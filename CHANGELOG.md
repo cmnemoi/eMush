@@ -1,3 +1,10 @@
+## [0.35.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.35.0...0.35.1) (2026-08-23)
+
+
+### Bug Fixes
+
+* missing planet sector value in gameConfigData ([3baa205](https://gitlab.com/eternaltwin/mush/mush/commit/3baa205f99dcdeb1ba093099b2517569b4269285))
+
 # [0.35.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.34.2...0.35.0) (2026-08-21)
 
 

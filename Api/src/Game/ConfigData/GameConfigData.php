@@ -391,6 +391,7 @@ class GameConfigData
                     PlanetSectorEnum::LOST . '_default',
                     PlanetSectorEnum::CRISTAL_FIELD . '_default',
                     PlanetSectorEnum::TREASURE_HUNT_SHIP . '_default',
+                    PlanetSectorEnum::TREASURE_HUNT_PET . '_default',
                 ],
                 'titleConfigs' => [
                     TitleEnum::COMMANDER,

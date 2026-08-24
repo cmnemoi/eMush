@@ -35,7 +35,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::FIRE_SENSOR,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 18,
+                'efficiency' => 6,
                 'bonusSkills' => [SkillEnum::RADIO_EXPERT, SkillEnum::FIREFIGHTER],
                 'activationRate' => 100,
                 'modifierConfigs' => [],
@@ -57,7 +57,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::EQUIPMENT_SENSOR,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 18,
+                'efficiency' => 12,
                 'bonusSkills' => [SkillEnum::RADIO_EXPERT, SkillEnum::TECHNICIAN],
                 'activationRate' => 100,
                 'modifierConfigs' => [],
@@ -81,7 +81,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::HEAT_LAMP,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 3,
+                'efficiency' => 6,
                 'bonusSkills' => [SkillEnum::TECHNICIAN, SkillEnum::BOTANIST],
                 'activationRate' => 50,
                 'modifierConfigs' => [],
@@ -92,7 +92,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::TRAIL_REDUCER,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 6,
+                'efficiency' => 3,
                 'bonusSkills' => [SkillEnum::PILOT, SkillEnum::TECHNICIAN],
                 'activationRate' => 100,
                 'modifierConfigs' => [
@@ -144,7 +144,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::AUXILIARY_TERMINAL,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 6,
+                'efficiency' => 18,
                 'bonusSkills' => [SkillEnum::RADIO_EXPERT, SkillEnum::IT_EXPERT],
                 'activationRate' => 100,
                 'modifierConfigs' => [],
@@ -171,7 +171,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::BRIC_BROC,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 6,
+                'efficiency' => 3,
                 'bonusSkills' => [SkillEnum::CONCEPTOR, SkillEnum::CREATIVE],
                 'activationRate' => 15,
                 'modifierConfigs' => [],
@@ -278,7 +278,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::BAY_DOOR_XXL,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 6,
+                'efficiency' => 18,
                 'bonusSkills' => [SkillEnum::PILOT, SkillEnum::TECHNICIAN],
                 'activationRate' => 100,
                 'modifierConfigs' => [
@@ -302,7 +302,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::FOOD_RETAILER,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 6,
+                'efficiency' => 18,
                 'bonusSkills' => [SkillEnum::ROBOTICS_EXPERT, SkillEnum::CHEF],
                 'activationRate' => 100,
                 'modifierConfigs' => [],
@@ -324,7 +324,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::RADAR_TRANS_VOID,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 12,
+                'efficiency' => 18,
                 'bonusSkills' => [SkillEnum::TECHNICIAN, SkillEnum::RADIO_EXPERT],
                 'activationRate' => 100,
                 'modifierConfigs' => [],
@@ -361,7 +361,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::HYDROPONIC_INCUBATOR,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 6,
+                'efficiency' => 12,
                 'bonusSkills' => [SkillEnum::PHYSICIST, SkillEnum::BOTANIST],
                 'activationRate' => 100,
                 'modifierConfigs' => [],
@@ -374,7 +374,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::ICARUS_LAVATORY,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 18,
+                'efficiency' => 12,
                 'bonusSkills' => [SkillEnum::BIOLOGIST, SkillEnum::TECHNICIAN],
                 'activationRate' => 100,
                 'modifierConfigs' => [
@@ -400,7 +400,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::PATROL_SHIP_LAUNCHER,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 6,
+                'efficiency' => 12,
                 'bonusSkills' => [SkillEnum::PILOT, SkillEnum::PHYSICIST],
                 'activationRate' => 100,
                 'modifierConfigs' => [
@@ -413,7 +413,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::NERON_PROJECT_THREAD,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 6,
+                'efficiency' => 12,
                 'bonusSkills' => [SkillEnum::IT_EXPERT, SkillEnum::SHRINK],
                 'activationRate' => 5,
                 'modifierConfigs' => [],
@@ -464,7 +464,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::NOISE_REDUCER,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 3,
+                'efficiency' => 18,
                 'bonusSkills' => [SkillEnum::PHYSICIST, SkillEnum::BIOLOGIST],
                 'activationRate' => 100,
                 'modifierConfigs' => [
@@ -503,7 +503,7 @@ abstract class ProjectConfigData
             [
                 'name' => ProjectName::PARASITE_ELIM,
                 'type' => ProjectType::NERON_PROJECT,
-                'efficiency' => 12,
+                'efficiency' => 6,
                 'bonusSkills' => [SkillEnum::BOTANIST, SkillEnum::ROBOTICS_EXPERT],
                 'activationRate' => 4,
                 'modifierConfigs' => [],

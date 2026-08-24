@@ -114,9 +114,9 @@ final class ParticipateCest extends AbstractFunctionalTest
         );
         $this->participateAction->execute();
 
-        // then the project should progress by 6 to 9%
-        $I->assertGreaterThanOrEqual(6, $this->project->getProgress());
-        $I->assertLessThanOrEqual(9, $this->project->getProgress());
+        // then the project should progress by 3 to 4%
+        $I->assertGreaterThanOrEqual(3, $this->project->getProgress());
+        $I->assertLessThanOrEqual(4, $this->project->getProgress());
     }
 
     public function shouldCreateAPrivateLog(FunctionalTester $I): void
@@ -157,8 +157,8 @@ final class ParticipateCest extends AbstractFunctionalTest
         );
         $this->participateAction->execute();
 
-        // then Chun's efficiency should be reduced to 4-6%
-        $I->assertEquals(new PlayerEfficiency(4, 6), $this->chun->getEfficiencyForProject($this->project));
+        // then Chun's efficiency should be reduced to 1-1%
+        $I->assertEquals(new PlayerEfficiency(1, 1), $this->chun->getEfficiencyForProject($this->project));
     }
 
     public function shouldNotReduceEfficiencyForOtherProjects(FunctionalTester $I): void
@@ -193,8 +193,8 @@ final class ParticipateCest extends AbstractFunctionalTest
         );
         $this->participateAction->execute();
 
-        // then Chun's efficiency should be reset to 6-9%
-        $I->assertEquals(new PlayerEfficiency(6, 9), $this->chun->getEfficiencyForProject($this->project));
+        // then Chun's efficiency should be reset to 3-4%
+        $I->assertEquals(new PlayerEfficiency(3, 4), $this->chun->getEfficiencyForProject($this->project));
     }
 
     public function shouldCreateANeronAnnouncementWhenProjectIsFinished(FunctionalTester $I): void
@@ -238,7 +238,7 @@ final class ParticipateCest extends AbstractFunctionalTest
         $I->assertFalse($this->participateAction->isVisible());
     }
 
-    public function shouldPutEfficiencyToFiveSevenPercentsWithCpuPriority(FunctionalTester $I): void
+    public function shouldPutEfficiencyToTwoThreePercentsWithCpuPriority(FunctionalTester $I): void
     {
         // given CPU priority is set in the project
         $this->neronService->changeCpuPriority(
@@ -255,8 +255,8 @@ final class ParticipateCest extends AbstractFunctionalTest
         );
         $this->participateAction->execute();
 
-        // then Chun's efficiency should be 5-7%
-        $I->assertEquals(new PlayerEfficiency(5, 7), $this->chun->getEfficiencyForProject($this->project));
+        // then Chun's efficiency should be 2-3%
+        $I->assertEquals(new PlayerEfficiency(2, 3), $this->chun->getEfficiencyForProject($this->project));
     }
 
     public function shouldNotBeExecutableIfPlayerIsDirty(FunctionalTester $I): void
@@ -478,7 +478,7 @@ final class ParticipateCest extends AbstractFunctionalTest
 
         $this->whenKuanTriesToParticipateInProject();
 
-        $this->thenKuanTiShouldHaveEfficiency(new PlayerEfficiency(9, 9), $I);
+        $this->thenKuanTiShouldHaveEfficiency(new PlayerEfficiency(4, 4), $I);
     }
 
     public function shouldNotBeVisibleIfProjectIsNotProposed(FunctionalTester $I): void

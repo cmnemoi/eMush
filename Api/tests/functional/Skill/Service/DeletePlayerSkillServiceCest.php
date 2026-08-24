@@ -126,7 +126,7 @@ final class DeletePlayerSkillServiceCest extends AbstractFunctionalTest
         $this->whenKuanTiAdvancesProject($I);
         $this->whenKuanTiAdvancesProject($I);
         $this->thenKuanTiShouldHaveMaxITPointsOfAmount(4, $I);
-        $this->thenKuanTiShouldHaveITPointsOfAmount(2, $I);
+        $this->thenKuanTiShouldHaveITPointsOfAmount(3, $I);
     }
 
     public function shouldPolymathITCorrectlySpendITPointAfterITExpertLoss(FunctionalTester $I): void
@@ -151,7 +151,7 @@ final class DeletePlayerSkillServiceCest extends AbstractFunctionalTest
         $this->whenKuanTiAdvancesProject($I);
         $this->whenKuanTiAdvancesProject($I);
         $this->thenKuanTiShouldHaveMaxITPointsOfAmount(4, $I);
-        $this->thenKuanTiShouldHaveITPointsOfAmount(2, $I);
+        $this->thenKuanTiShouldHaveITPointsOfAmount(3, $I);
     }
 
     public function shouldMaintenanceCrewLoseAllPointTypesOnCuredMush(FunctionalTester $I): void

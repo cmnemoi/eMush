@@ -225,7 +225,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>hyperfreeze.description</source>
-        <target>Transforms a perishable foodstuff into a non-perishable.</target>
+        <target>Transforms a perishable foodstuff into a non-perishable one.</target>
       </segment>
     </unit>
     <unit id="infect">
@@ -459,7 +459,7 @@ Thanks for your help!</target>
       </segment>
       <segment id="description" state="translated">
         <source>wash_in_sink.description</source>
-        <target>When the grime thickens, when general cleanliness fails, when the shame of your odour overwhelms you. There is one solution. A sho... Well, this is going to be the sink, actually.
+        <target>When the grime thickens, when general cleanliness fails, when the shame of your odour overwhelms you. There is one solution. A sho... Well, you're going to use the sink, actually.
 //
 This action is only available once per day for the entire crew.
 Washing in the kitchen doesn't give you the benefit of a Thalasso.</target>
@@ -542,7 +542,7 @@ Washing in the kitchen doesn't give you the benefit of a Thalasso.</target>
       </segment>
       <segment id="description" state="translated">
         <source>open.description</source>
-        <target>Opening capsule is a delicate and sometimes risky task. Worse still is that in certain systems these eggs are considered a hard drug and opening these capsules can result in you being shunned from society.</target>
+        <target>Opening a capsule is a delicate and sometimes risky task. Worse still is that in certain systems these capsules are considered a hard drug and opening them can result in you being shunned from society.</target>
       </segment>
     </unit>
     <unit id="strengthen_hull">
@@ -558,11 +558,11 @@ Washing in the kitchen doesn't give you the benefit of a Thalasso.</target>
     <unit id="spread_fire">
       <segment id="name" state="translated">
         <source>spread_fire.name</source>
-        <target>Spread fire</target>
+        <target>Start a fire</target>
       </segment>
       <segment id="description" state="translated">
         <source>spread_fire.description</source>
-        <target>Allows to satisfy one of NERON's needs... and your interests.</target>
+        <target>Allows you to satisfy one of NERON's needs... and your interests.</target>
       </segment>
     </unit>
     <unit id="install_camera">
@@ -704,11 +704,11 @@ Washing in the kitchen doesn't give you the benefit of a Thalasso.</target>
     <unit id="fake_disease">
       <segment id="name" state="translated">
         <source>fake_disease.name</source>
-        <target>Hypocondria</target>
+        <target>Hypochondria</target>
       </segment>
       <segment id="description" state="translated">
         <source>fake_disease.description</source>
-        <target>Allows you to simulate a benign disease. Your teammates won't see through that... but your body may also fall for it.</target>
+        <target>Allows you to simulate a benign disease. The crew won't see through that... but your body may also fall for it.</target>
       </segment>
     </unit>
     <unit id="surgery">

@@ -794,13 +794,13 @@
 		},
 		"persistence": {
 			"title": "El Daedalus se va a instalar en tu semana.",
-			"time1": "Jueves — 08:00",
+			"time1": "Jueves, 08:00",
 			"beat1": "Vuelves a conectarte. El laboratorio se quemó y la cámara del Nexus ha desaparecido.",
-			"time2": "Viernes — 12:00",
+			"time2": "Viernes, 12:00",
 			"beat2": "La expedición todavía espera a un piloto.",
-			"time3": "Sábado — 18:00",
+			"time3": "Sábado, 18:00",
 			"beat3": "Eleesha acusa a Chao. Chao jura que Eleesha es Mush.",
-			"time4": "Domingo — 23:00",
+			"time4": "Domingo, 23:00",
 			"beat4": "Dos puntos de acción. Las plantas necesitan agua. Se escapa el oxígeno. Toca elegir.",
 			"body1": "Algunos días le echas un vistazo dos minutos desde el móvil, lo justo para regar las plantas y ver quién ha muerto; otras noches te pasas una hora releyendo los registros y comparando las versiones de cada uno con tres personas distintas. La nave, mientras tanto, avanza un ciclo cada tres horas, estés o no.",
 			"body2": "Al cabo de unos días, conoces a la tripulación. Sabes quién repara sin que se lo pidan, quién habla demasiado y quién siempre desaparece en el peor momento. A menos que ese comandante demasiado perfecto te esté llevando por pistas falsas.",
@@ -834,8 +834,8 @@
 			"title": "NERON lleva la cuenta.",
 			"daedaluses": "Daedalus en curso",
 			"mush": "Mush eliminados",
-			"messages": "mensajes enviados",
-			"expeditions": "expediciones lanzadas"
+			"messages": "Mensajes enviados",
+			"expeditions": "Expediciones lanzadas"
 		},
 		"voices": {
 			"title": "Recuerdos de la tripulación",

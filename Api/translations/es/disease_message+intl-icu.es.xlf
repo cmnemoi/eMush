@@ -205,7 +205,7 @@
       </segment>
       <segment id="adjective_coprolalia" state="translated">
         <source>adjective_coprolalia</source>
-        <target/>
+        <target>&lt;target/&gt;</target>
       </segment>
       <segment id="adjective_female_single" state="translated">
         <source>adjective_female_single_coprolalia</source>
@@ -359,7 +359,7 @@
     <unit id="deaf">
       <segment id="deaf" state="translated">
         <source>deaf</source>
-        <target>...</target>
+        <target>░░▒▒░░▓▓░  ░░░░▒▓▓▒░░ ░░</target>
       </segment>
     </unit>
   </file>

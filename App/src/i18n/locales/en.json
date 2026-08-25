@@ -794,13 +794,13 @@
 		},
 		"persistence": {
 			"title": "The Daedalus is going to move into your week.",
-			"time1": "Thursday — 08:00",
+			"time1": "Thursday, 08:00",
 			"beat1": "You log back in. The laboratory burned down and the Nexus camera is missing.",
-			"time2": "Friday — 12:00",
+			"time2": "Friday, 12:00",
 			"beat2": "The expedition is still waiting for a pilot.",
-			"time3": "Saturday — 18:00",
+			"time3": "Saturday, 18:00",
 			"beat3": "Eleesha accuses Chao. Chao swears Eleesha is Mush.",
-			"time4": "Sunday — 23:00",
+			"time4": "Sunday, 23:00",
 			"beat4": "Two action points. The plants need water. Oxygen is leaking. You have to choose.",
 			"body1": "Some days you glance at it for two minutes on your phone, just long enough to water the plants and see who died; other evenings you spend an hour rereading the logs and comparing everyone's story with three different people. The ship, meanwhile, moves on one cycle every three hours, whether you are there or not.",
 			"body2": "After a few days, you know the crew. You know who repairs without being asked, who talks too much and who always disappears at the wrong moment. Unless that far-too-perfect commander is leading you down the wrong path.",
@@ -834,8 +834,8 @@
 			"title": "NERON keeps count.",
 			"daedaluses": "Daedaluses in progress",
 			"mush": "Mush eliminated",
-			"messages": "messages sent",
-			"expeditions": "expeditions launched"
+			"messages": "Messages sent",
+			"expeditions": "Expeditions launched"
 		},
 		"voices": {
 			"title": "Memories from the crew",

@@ -64,7 +64,7 @@
     <unit id="in_space_capsule">
       <segment id="description" state="translated">
         <source>in_space_capsule.description</source>
-        <target>You cannot act because you're locked up inside of a space capsule.</target>
+        <target>You cannot act because you're locked inside a space capsule.</target>
       </segment>
     </unit>
     <unit id="in_patroller">
@@ -94,7 +94,7 @@
     <unit id="dmz_core_peace">
       <segment id="description" state="translated">
         <source>dmz_core_peace.description</source>
-        <target>:neron: [Hobble DMZ-corepeace]... check. Why would you do a thing like that? I see no reasons for such an abomination. Pin re-inserted and locked in place!</target>
+        <target>:neron: [Hobble DMZ-corepeace]... check. Why would you do a thing like that? I see no reason for such an abominable action. Pin re-inserted and locked in place!</target>
       </segment>
     </unit>
     <unit id="daedalus_traveling">
@@ -166,7 +166,7 @@
     <unit id="do_the_thing_witness">
       <segment id="description" state="translated">
         <source>do_the_thing_witness.description</source>
-        <target>There is no need to watch you in moments like this.</target>
+        <target>There is no need to have an audience when doing this.</target>
       </segment>
     </unit>
     <unit id="do_the_thing_asleep">
@@ -196,7 +196,7 @@
     <unit id="relax_asleep">
       <segment id="description" state="translated">
         <source>relax_asleep.description</source>
-        <target>This person is sleeping, hard to spend time together in those conditions.</target>
+        <target>This person is sleeping, it's hard to spend time together in that condition.</target>
       </segment>
     </unit>
     <unit id="flirt_already_flirted">
@@ -244,7 +244,7 @@
     <unit id="infect_immune">
       <segment id="description" state="translated">
         <source>infect_immune.description</source>
-        <target>This target is immune to Mush.</target>
+        <target>This target is immune to Mush infection.</target>
       </segment>
     </unit>
     <unit id="infect_no_spore">
@@ -256,7 +256,7 @@
     <unit id="infect_mush">
       <segment id="description" state="translated">
         <source>infect_mush.description</source>
-        <target>This target is already an agent of Mush.</target>
+        <target>This target is already an agent of the Mush.</target>
       </segment>
     </unit>
     <unit id="infect_daily_limit">
@@ -802,7 +802,7 @@
     <unit id="room_too_messy">
       <segment id="description" state="translated">
         <source>room_too_messy.description</source>
-        <target>What a mess in here! There isn't a good angle to throw the 'ball' at.</target>
+        <target>What a mess in here! There isn't a good direction to throw the 'ball' in.</target>
       </segment>
     </unit>
     <unit id="room_too_small">
@@ -814,7 +814,7 @@
     <unit id="room_too_tight">
       <segment id="description" state="translated">
         <source>room_too_tight.description</source>
-        <target>There isn't room to manoeuver in there...</target>
+        <target>There isn't room to maneuver in there...</target>
       </segment>
     </unit>
     <unit id="room_too_sad">

@@ -898,7 +898,7 @@
     <unit id="need_genius_or_alien_device">
       <segment id="description" state="translated">
         <source>need_genius_or_alien_device.description</source>
-        <target>Hay que ser un genio para poder hacer esto... pero si no lo eres, seguro que los extraterrestres han dejado el equipo adecuado en algún sitio.</target>
+        <target>Hay que ser un genio para poder hacer esto... pero si no hay nadie así en la nave, tendrás que buscar en lo que queda de las extintas civilizaciones de Magallanes con la esperanza de que alguien ya se haya cuestionado esto antes.</target>
       </segment>
     </unit>
   </file>

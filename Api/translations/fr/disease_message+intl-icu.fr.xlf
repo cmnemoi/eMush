@@ -359,7 +359,7 @@
     <unit id="deaf">
       <segment id="deaf" state="translated">
         <source>deaf</source>
-        <target>...</target>
+        <target>░░▒▒░░▓▓░  ░░░░▒▓▓▒░░ ░░</target>
       </segment>
     </unit>
   </file>

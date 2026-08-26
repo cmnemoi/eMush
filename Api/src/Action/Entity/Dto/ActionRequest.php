@@ -8,11 +8,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class ActionRequest
 {
-    /**
-     * @Assert\NotNull
-     *
-     * @Assert\Type(type="integer")
-     */
+    #[Assert\NotNull]
+    #[Assert\Type('integer')]
     private int $action;
 
     private ?array $params = [];

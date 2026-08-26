@@ -12,32 +12,19 @@ use Mush\User\Entity\User;
 use Mush\User\Validator\UniqueUser;
 use Symfony\Component\Validator\Constraints as Assert;
 
-/**
- * Class PlayerRequest.
- *
- * @UniqueCharacter
- *
- * @UniqueUser
- */
+#[UniqueCharacter]
+#[UniqueUser]
 class PlayerCreateRequest
 {
-    /**
-     * @Assert\NotBlank
-     */
+    #[Assert\NotBlank]
     private ?string $character = null;
 
-    /**
-     * @Assert\NotNull
-     *
-     * @StartingDaedalus
-     *
-     * @FullDaedalus
-     */
+    #[Assert\NotNull]
+    #[StartingDaedalus]
+    #[FullDaedalus]
     private ?Daedalus $daedalus = null;
 
-    /**
-     * @Assert\NotNull
-     */
+    #[Assert\NotNull]
     private ?User $user = null;
 
     public function getCharacter(): ?string

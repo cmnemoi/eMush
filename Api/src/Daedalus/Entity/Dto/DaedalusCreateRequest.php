@@ -12,19 +12,13 @@ use Symfony\Component\Validator\Constraints as Assert;
  */
 class DaedalusCreateRequest
 {
-    /**
-     * @Assert\NotBlank
-     */
+    #[Assert\NotBlank()]
     private ?string $name = null;
 
-    /**
-     * @Assert\NotNull
-     */
+    #[Assert\NotNull]
     private ?GameConfig $config = null;
 
-    /**
-     * @Assert\NotBlank
-     */
+    #[Assert\NotBlank()]
     private ?string $language = null;
 
     public function getName(): ?string

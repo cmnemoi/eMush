@@ -8,11 +8,8 @@ use Symfony\Component\Validator\Constraints as Assert;
 
 class PlayerEndRequest
 {
-    /**
-     * @Assert\Type("string")
-     *
-     * @Assert\Length(max = 512)
-     */
+    #[Assert\Type('string')]
+    #[Assert\Length(max: 512)]
     private ?string $message = null;
 
     private array $likedPlayers = [];

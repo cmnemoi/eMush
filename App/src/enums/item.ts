@@ -213,10 +213,10 @@ export const itemEnum: {[index: string]: {image: string}} = {
         'image': getImgUrl('items/book.jpg')
     },
     [COMMANDERS_MANUAL]: {
-        'image': getImgUrl('items/book.jpg')
+        'image': getImgUrl('items/manuel_violet.png')
     },
     [MUSH_RESEARCH_REVIEW]: {
-        'image': getImgUrl('items/book.jpg')
+        'image': getImgUrl('items/manuel_violet.png')
     },
     [BLUEPRINT]: {
         'image': getImgUrl('items/blueprint.jpg')

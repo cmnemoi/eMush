@@ -15,6 +15,17 @@ final class InMemoryClosedPlayerRepository implements ClosedPlayerRepositoryInte
         $this->closedPlayers[$closedPlayer->getId()] = $closedPlayer;
     }
 
+    public function findOneByUserIdAndClosedDaedalusId(int $userId, int $closedDaedalusId): ?ClosedPlayer
+    {
+        foreach ($this->closedPlayers as $closedPlayer) {
+            if ($closedPlayer->getUser()->getId() === $userId && $closedPlayer->getClosedDaedalusId() === $closedDaedalusId) {
+                return $closedPlayer;
+            }
+        }
+
+        return null;
+    }
+
     public function clear(): void
     {
         $this->closedPlayers = [];

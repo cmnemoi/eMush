@@ -11,12 +11,14 @@ use Mush\Achievement\Event\StatisticIncrementedEvent;
 use Mush\Achievement\Repository\StatisticConfigRepositoryInterface;
 use Mush\Achievement\Repository\StatisticRepositoryInterface;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Player\Repository\ClosedPlayerRepositoryInterface;
 use Symfony\Component\Messenger\Attribute\AsMessageHandler;
 
 #[AsMessageHandler]
 final readonly class UpdateUserStatisticCommandHandler
 {
     public function __construct(
+        private ClosedPlayerRepositoryInterface $closedPlayerRepository,
         private EventServiceInterface $eventService,
         private StatisticConfigRepositoryInterface $statisticConfigRepository,
         private StatisticRepositoryInterface $statisticRepository
@@ -30,6 +32,7 @@ final readonly class UpdateUserStatisticCommandHandler
 
         $config = $this->statisticConfigRepository->findOneByName($command->statisticName);
         $statistic = $this->statisticRepository->findByNameAndUserIdOrNull($command->statisticName, $command->userId);
+        $previousCount = $statistic?->getCount() ?? 0;
 
         if (!$statistic) {
             $statistic = new Statistic(
@@ -46,6 +49,16 @@ final readonly class UpdateUserStatisticCommandHandler
         }
 
         $this->statisticRepository->save($statistic);
+
+        $isDisplayableGain = $config->getStrategy() !== StatisticStrategyEnum::MAX || $command->count > $previousCount;
+
+        if ($command->closedDaedalusId !== null && $isDisplayableGain) {
+            $closedPlayer = $this->closedPlayerRepository->findOneByUserIdAndClosedDaedalusId($command->userId, $command->closedDaedalusId);
+            if ($closedPlayer !== null) {
+                $closedPlayer->recordStatisticGain($command->statisticName, $command->count, existing: $previousCount);
+                $this->closedPlayerRepository->save($closedPlayer);
+            }
+        }
 
         $this->eventService->callEvent(
             new StatisticIncrementedEvent(

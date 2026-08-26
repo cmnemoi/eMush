@@ -88,7 +88,8 @@ final readonly class DaedalusEventSubscriber implements EventSubscriberInterface
                     userId: $player->getUser()->getId(),
                     statisticName: StatisticEnum::TRIUMPH,
                     language: $closedDaedalus->getLanguage(),
-                    count: $player->getTriumph() ?? 0
+                    count: $player->getTriumph() ?? 0,
+                    closedDaedalusId: $closedDaedalus->getId(),
                 )
             );
         }
@@ -97,16 +98,12 @@ final readonly class DaedalusEventSubscriber implements EventSubscriberInterface
     private function incrementEndCauseStatisticFromEvent(DaedalusEvent $event): void
     {
         $daedalus = $event->getDaedalus();
-        $language = $daedalus->getLanguage();
 
         /** @var Player $player */
         foreach ($daedalus->getPlayers()->getPlayerAlive() as $player) {
-            $this->commandBus->dispatch(
-                new UpdateUserStatisticCommand(
-                    userId: $player->getUser()->getId(),
-                    statisticName: $this->getPlayerStatisticToIncrementFromEvent($player, $event),
-                    language: $language,
-                )
+            $this->updatePlayerStatisticService->execute(
+                player: $player,
+                statisticName: $this->getPlayerStatisticToIncrementFromEvent($player, $event),
             );
         }
     }

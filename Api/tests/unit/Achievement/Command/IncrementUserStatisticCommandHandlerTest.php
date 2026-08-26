@@ -13,6 +13,7 @@ use Mush\Achievement\Enum\StatisticEnum;
 use Mush\Achievement\Repository\StatisticRepositoryInterface;
 use Mush\Game\Enum\LanguageEnum;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Player\Repository\InMemoryClosedPlayerRepository;
 use Mush\Tests\unit\Achievement\TestDoubles\InMemoryStatisticConfigRepository;
 use Mush\Tests\unit\Achievement\TestDoubles\InMemoryStatisticRepository;
 use Mush\User\Entity\User;
@@ -34,6 +35,7 @@ final class IncrementUserStatisticCommandHandlerTest extends TestCase
     {
         $this->statisticRepository = new InMemoryStatisticRepository();
         $this->incrementUserStatistic = new UpdateUserStatisticCommandHandler(
+            closedPlayerRepository: new InMemoryClosedPlayerRepository(),
             eventService: self::createStub(EventServiceInterface::class),
             statisticConfigRepository: new InMemoryStatisticConfigRepository(),
             statisticRepository: $this->statisticRepository

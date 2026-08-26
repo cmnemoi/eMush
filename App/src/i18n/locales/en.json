@@ -178,9 +178,12 @@
 		"explorations": "Expeditions",
 		"titles": "Titles",
 		"funFacts": "Fun Facts",
-		"historyAndTriumph": "History and Glory",
-		"historyAndTriumphDescription": "Click here the history and the glory of **{character}**.",
+		"statistics": "Statistics",
+		"statisticsDescription": "Click here to see the statistics of **{character}**.",
 		"triumph": "Glory",
+		"triumphDescription": "Click here to see the glory of **{character}**.",
+		"highlights": "Highlights",
+		"highlightsDescription": "Click here to see the highlights **{character}**.",
 		"cheaterMessage": "This ship has breached eMush rules. It has therefore been excluded from the rankings by an administrator."
 	},
 	"userBanner": {
@@ -223,13 +226,15 @@
 	"logout": "Logout",
 	"deathpage": {
 		"name": "Name",
-		"death": "Death",
+		"death": "End of game",
 		"reason": "Reason",
 		"like": "Like",
 		"notyet": "You will be notified when the end game ranking is published.",
 		"endgame": "Confirm and continue",
-		"highlights": "Highlights",
-		"triumphHistory": "Glory history",
+		"highlights": ":ic_note: Highlights",
+		"triumph": ":triumph: Glory",
+		"statistics": ":ic_favorite: Statistics",
+		"statisticsEndHint": "These statistics will only appear on your profile once the ship is finished.",
 		"epitaphPlaceholder": "Leave your thoughts on the game here!",
 		"readMore": "Read more...",
 		"readLess": "Read less..."

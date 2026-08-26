@@ -82,6 +82,7 @@ class ClosedPlayerNormalizer implements NormalizerInterface, NormalizerAwareInte
             $data['triumph'] = $closedPlayer->getTriumph();
             $data['triumphGains'] = $this->normalizer->normalize($closedPlayer->getTriumphGains(), $format, $context);
             $data['playerHighlights'] = $this->getNormalizedPlayerHighlights($closedPlayer, $format, $context);
+            $data['statisticGains'] = $this->normalizer->normalize($closedPlayer->getStatisticGains(), $format, $context);
 
             // Tell moderators if closed player end message is hidden
             /** @var ?User $user */

@@ -102,19 +102,24 @@
         list-style: disc inside url("/src/assets/images/ui_icons/point.png");
     }
 
-    button {
+    .buttons {
         position: absolute;
+        flex-direction: row;
+        gap: 5px;
         right: 0;
-        bottom: 0;
-        padding: .6em;
-        background: rgba(17,84,165,0.5);
-        border-radius: 4px;
+        bottom: -1em;
 
-        transition: all .15s;
+        button {
+            padding: .6em;
+            background: rgba(17, 84, 165, 0.5);
+            border-radius: 4px;
 
-        &:hover, &:focus, &:active {
-            background: rgba(17, 84, 165, 1);
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15);
+            transition: all .15s;
+
+            &:hover, &:focus, &:active {
+                background: rgba(17, 84, 165, 1);
+                box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .15);
+            }
         }
     }
 }

@@ -5,7 +5,17 @@ declare(strict_types=1);
 namespace Mush\Tests\unit\Player\Normalizer;
 
 use Mockery;
+use Mush\Achievement\Entity\PendingStatistic;
+use Mush\Achievement\Entity\Statistic;
+use Mush\Achievement\Entity\StatisticConfig;
+use Mush\Achievement\Enum\StatisticEnum;
+use Mush\Achievement\Enum\StatisticStrategyEnum;
+use Mush\Achievement\Repository\PendingStatisticRepositoryInterface;
+use Mush\Achievement\Repository\StatisticRepositoryInterface;
+use Mush\Achievement\ValueObject\StatisticGain;
+use Mush\Daedalus\Entity\ClosedDaedalus;
 use Mush\Daedalus\Entity\Daedalus;
+use Mush\Daedalus\Entity\DaedalusInfo;
 use Mush\Game\Entity\GameConfig;
 use Mush\Game\Entity\LocalizationConfig;
 use Mush\Game\Enum\CharacterEnum;
@@ -32,14 +42,19 @@ final class DeadPlayerNormalizerTest extends TestCase
     /** @var Mockery\Mock|TranslationServiceInterface */
     private TranslationServiceInterface $translationService;
 
+    private PendingStatisticRepositoryInterface $pendingStatisticRepository;
+    private StatisticRepositoryInterface $statisticRepository;
+
     /**
      * @before
      */
     protected function setUp(): void
     {
         $this->translationService = \Mockery::mock(TranslationServiceInterface::class);
+        $this->pendingStatisticRepository = self::createStub(PendingStatisticRepositoryInterface::class);
+        $this->statisticRepository = self::createStub(StatisticRepositoryInterface::class);
 
-        $this->normalizer = new DeadPlayerNormalizer($this->translationService);
+        $this->normalizer = new DeadPlayerNormalizer($this->translationService, $this->pendingStatisticRepository, $this->statisticRepository);
         $this->normalizer->setNormalizer(self::createStub(NormalizerInterface::class));
     }
 
@@ -57,12 +72,16 @@ final class DeadPlayerNormalizerTest extends TestCase
         $localizationConfig = new LocalizationConfig();
         $localizationConfig->setLanguage(LanguageEnum::FRENCH);
 
+        $daedalusInfo = $this->createMock(DaedalusInfo::class);
+        $daedalusInfo->method('isDaedalusFinished')->willReturn(true);
+
         $daedalus = $this->createMock(Daedalus::class);
         $daedalus->method('getId')->willReturn(19);
         $daedalus->method('getGameConfig')->willReturn($gameConfig);
         $daedalus->method('getCycle')->willReturn(3);
         $daedalus->method('getDay')->willReturn(56);
         $daedalus->method('getLanguage')->willReturn(LanguageEnum::FRENCH);
+        $daedalus->method('getDaedalusInfo')->willReturn($daedalusInfo);
 
         $characterConfig = new CharacterConfig();
         $characterConfig
@@ -226,6 +245,7 @@ final class DeadPlayerNormalizerTest extends TestCase
             'isMush' => false,
             'triumphGains' => null,
             'playerHighlights' => [],
+            'statisticGains' => null,
             'players' => [
                 0 => [
                     'id' => 3,
@@ -237,6 +257,7 @@ final class DeadPlayerNormalizerTest extends TestCase
                     'deathDay' => 56,
                     'deathCycle' => 3,
                     'likes' => 1,
+                    'isMush' => false,
                     'endCause' => [
                         'key' => EndCauseEnum::ALLERGY,
                         'shortName' => 'translated end cause',
@@ -254,6 +275,7 @@ final class DeadPlayerNormalizerTest extends TestCase
                     'deathDay' => 0,
                     'deathCycle' => 0,
                     'likes' => 0,
+                    'isMush' => false,
                     'endCause' => [
                         'key' => EndCauseEnum::STILL_LIVING,
                         'shortName' => 'translated still living',
@@ -266,5 +288,216 @@ final class DeadPlayerNormalizerTest extends TestCase
 
         self::assertIsArray($data);
         self::assertSame($expected, $data);
+    }
+
+    public function testStatisticGainsPreviewsPendingStatisticsWhenDaedalusIsNotFinished(): void
+    {
+        $characterConfig = new CharacterConfig();
+        $characterConfig->setName(CharacterEnum::ELEESHA);
+
+        $user = $this->createMock(User::class);
+        $user->method('getId')->willReturn(7);
+
+        $closedDaedalus = $this->createMock(ClosedDaedalus::class);
+        $closedDaedalus->method('getId')->willReturn(42);
+
+        $daedalusInfo = $this->createMock(DaedalusInfo::class);
+        $daedalusInfo->method('isDaedalusFinished')->willReturn(false);
+        $daedalusInfo->method('getClosedDaedalus')->willReturn($closedDaedalus);
+
+        $daedalus = $this->createMock(Daedalus::class);
+        $daedalus->method('getDaedalusInfo')->willReturn($daedalusInfo);
+        $daedalus->method('getLanguage')->willReturn(LanguageEnum::FRENCH);
+
+        $player = $this->createMock(Player::class);
+        $playerInfo = new PlayerInfo($player, new User(), $characterConfig);
+        $playerInfo->setGameStatus(GameStatusEnum::FINISHED);
+        $player->method('getName')->willReturn(CharacterEnum::ELEESHA);
+        $player->method('getPlayerInfo')->willReturn($playerInfo);
+        $player->method('getDaedalus')->willReturn($daedalus);
+        $player->method('getUser')->willReturn($user);
+        $daedalus->method('getPlayers')->willReturn(new PlayerCollection([$player]));
+
+        $statisticConfig = new StatisticConfig(
+            StatisticEnum::CAT_CUDDLED,
+            StatisticStrategyEnum::INCREMENT,
+            false
+        );
+        $pendingStatistic = new PendingStatistic($statisticConfig, userId: 7, closedDaedalusId: 42, count: 3);
+
+        $pendingStatisticRepository = $this->createMock(PendingStatisticRepositoryInterface::class);
+        $pendingStatisticRepository
+            ->expects(self::once())
+            ->method('findAllByClosedDaedalusIdAndUserId')
+            ->with(42, 7)
+            ->willReturn([$pendingStatistic]);
+        $pendingStatisticRepository->expects(self::never())->method('delete');
+        $pendingStatisticRepository->expects(self::never())->method('save');
+
+        $translationService = \Mockery::mock(TranslationServiceInterface::class);
+        $translationService->shouldReceive('translate')->andReturn('translated');
+
+        $normalizer = new DeadPlayerNormalizer($translationService, $pendingStatisticRepository, $this->statisticRepository);
+        $normalizer->setNormalizer($this->createEchoingNormalizer());
+
+        $data = $normalizer->normalize($player, null, ['currentPlayer' => $player]);
+
+        self::assertCount(1, $data['statisticGains']);
+
+        /** @var StatisticGain $gain */
+        $gain = $data['statisticGains'][0];
+        self::assertSame(StatisticEnum::CAT_CUDDLED, $gain->getStatisticKey());
+        self::assertSame(3, $gain->getCount());
+        self::assertSame(0, $gain->getExisting());
+    }
+
+    public function testStatisticGainsSkipsPendingPreviewWhenDaedalusIsFinished(): void
+    {
+        $characterConfig = new CharacterConfig();
+        $characterConfig->setName(CharacterEnum::ELEESHA);
+
+        $user = $this->createMock(User::class);
+        $user->method('getId')->willReturn(7);
+
+        $daedalusInfo = $this->createMock(DaedalusInfo::class);
+        $daedalusInfo->method('isDaedalusFinished')->willReturn(true);
+
+        $daedalus = $this->createMock(Daedalus::class);
+        $daedalus->method('getDaedalusInfo')->willReturn($daedalusInfo);
+        $daedalus->method('getLanguage')->willReturn(LanguageEnum::FRENCH);
+
+        $player = $this->createMock(Player::class);
+        $playerInfo = new PlayerInfo($player, new User(), $characterConfig);
+        $playerInfo->setGameStatus(GameStatusEnum::FINISHED);
+        $closedPlayer = $playerInfo->getClosedPlayer();
+        $closedPlayer->recordStatisticGain(StatisticEnum::COFFEE_TAKEN, 5);
+
+        $player->method('getName')->willReturn(CharacterEnum::ELEESHA);
+        $player->method('getPlayerInfo')->willReturn($playerInfo);
+        $player->method('getDaedalus')->willReturn($daedalus);
+        $player->method('getUser')->willReturn($user);
+        $daedalus->method('getPlayers')->willReturn(new PlayerCollection([$player]));
+
+        $pendingStatisticRepository = $this->createMock(PendingStatisticRepositoryInterface::class);
+        $pendingStatisticRepository->expects(self::never())->method('findAllByClosedDaedalusIdAndUserId');
+
+        $translationService = \Mockery::mock(TranslationServiceInterface::class);
+        $translationService->shouldReceive('translate')->andReturn('translated');
+
+        $normalizer = new DeadPlayerNormalizer($translationService, $pendingStatisticRepository, $this->statisticRepository);
+        $normalizer->setNormalizer($this->createEchoingNormalizer());
+
+        $data = $normalizer->normalize($player, null, ['currentPlayer' => $player]);
+
+        self::assertCount(1, $data['statisticGains']);
+
+        /** @var StatisticGain $gain */
+        $gain = $data['statisticGains'][0];
+        self::assertSame(StatisticEnum::COFFEE_TAKEN, $gain->getStatisticKey());
+        self::assertSame(5, $gain->getCount());
+        self::assertSame(0, $gain->getExisting());
+    }
+
+    public function testMaxStrategyStatisticGainIsExcludedWhenNotANewRecord(): void
+    {
+        $data = $this->normalizeMaxStrategyPendingStatistic(pendingCount: 3, existingRecordCount: 5);
+
+        self::assertSame([], $data['statisticGains']);
+    }
+
+    public function testMaxStrategyStatisticGainIsExcludedWhenEqualToTheRecord(): void
+    {
+        $data = $this->normalizeMaxStrategyPendingStatistic(pendingCount: 5, existingRecordCount: 5);
+
+        self::assertSame([], $data['statisticGains']);
+    }
+
+    public function testMaxStrategyStatisticGainIsIncludedWhenItBeatsTheRecord(): void
+    {
+        $data = $this->normalizeMaxStrategyPendingStatistic(pendingCount: 9, existingRecordCount: 5);
+
+        self::assertCount(1, $data['statisticGains']);
+
+        /** @var StatisticGain $gain */
+        $gain = $data['statisticGains'][0];
+        self::assertSame(StatisticEnum::EDEN_BIODIVERSITY, $gain->getStatisticKey());
+        self::assertSame(9, $gain->getCount());
+        self::assertSame(5, $gain->getExisting());
+    }
+
+    public function testMaxStrategyStatisticGainIsIncludedWhenThereIsNoExistingRecord(): void
+    {
+        $data = $this->normalizeMaxStrategyPendingStatistic(pendingCount: 3, existingRecordCount: null);
+
+        self::assertCount(1, $data['statisticGains']);
+
+        /** @var StatisticGain $gain */
+        $gain = $data['statisticGains'][0];
+        self::assertSame(StatisticEnum::EDEN_BIODIVERSITY, $gain->getStatisticKey());
+        self::assertSame(3, $gain->getCount());
+        self::assertSame(0, $gain->getExisting());
+    }
+
+    private function normalizeMaxStrategyPendingStatistic(int $pendingCount, ?int $existingRecordCount): array
+    {
+        $characterConfig = new CharacterConfig();
+        $characterConfig->setName(CharacterEnum::ELEESHA);
+
+        $user = $this->createMock(User::class);
+        $user->method('getId')->willReturn(7);
+
+        $closedDaedalus = $this->createMock(ClosedDaedalus::class);
+        $closedDaedalus->method('getId')->willReturn(42);
+
+        $daedalusInfo = $this->createMock(DaedalusInfo::class);
+        $daedalusInfo->method('isDaedalusFinished')->willReturn(false);
+        $daedalusInfo->method('getClosedDaedalus')->willReturn($closedDaedalus);
+
+        $daedalus = $this->createMock(Daedalus::class);
+        $daedalus->method('getDaedalusInfo')->willReturn($daedalusInfo);
+        $daedalus->method('getLanguage')->willReturn(LanguageEnum::FRENCH);
+
+        $player = $this->createMock(Player::class);
+        $playerInfo = new PlayerInfo($player, new User(), $characterConfig);
+        $playerInfo->setGameStatus(GameStatusEnum::FINISHED);
+        $player->method('getName')->willReturn(CharacterEnum::ELEESHA);
+        $player->method('getPlayerInfo')->willReturn($playerInfo);
+        $player->method('getDaedalus')->willReturn($daedalus);
+        $player->method('getUser')->willReturn($user);
+        $daedalus->method('getPlayers')->willReturn(new PlayerCollection([$player]));
+
+        $statisticConfig = new StatisticConfig(
+            StatisticEnum::EDEN_BIODIVERSITY,
+            StatisticStrategyEnum::MAX,
+            true
+        );
+        $pendingStatistic = new PendingStatistic($statisticConfig, userId: 7, closedDaedalusId: 42, count: $pendingCount);
+
+        $pendingStatisticRepository = $this->createMock(PendingStatisticRepositoryInterface::class);
+        $pendingStatisticRepository->method('findAllByClosedDaedalusIdAndUserId')->with(42, 7)->willReturn([$pendingStatistic]);
+
+        $existingStatistic = $existingRecordCount === null
+            ? null
+            : new Statistic(config: $statisticConfig, userId: 7, count: $existingRecordCount);
+
+        $statisticRepository = $this->createMock(StatisticRepositoryInterface::class);
+        $statisticRepository->method('findByNameAndUserIdOrNull')->with(StatisticEnum::EDEN_BIODIVERSITY, 7)->willReturn($existingStatistic);
+
+        $translationService = \Mockery::mock(TranslationServiceInterface::class);
+        $translationService->shouldReceive('translate')->andReturn('translated');
+
+        $normalizer = new DeadPlayerNormalizer($translationService, $pendingStatisticRepository, $statisticRepository);
+        $normalizer->setNormalizer($this->createEchoingNormalizer());
+
+        return $normalizer->normalize($player, null, ['currentPlayer' => $player]);
+    }
+
+    private function createEchoingNormalizer(): NormalizerInterface
+    {
+        $normalizer = $this->createMock(NormalizerInterface::class);
+        $normalizer->method('normalize')->willReturnCallback(static fn ($object) => $object);
+        $normalizer->method('supportsNormalization')->willReturn(true);
+
+        return $normalizer;
     }
 }

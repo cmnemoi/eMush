@@ -31,6 +31,7 @@ final readonly class PublishPendingStatisticsService
                     statisticName: $pendingStatistic->getConfig()->getName(),
                     language: $language,
                     count: $pendingStatistic->getCount(),
+                    closedDaedalusId: $closedDaedalusId,
                 )
             );
             $this->pendingStatisticRepository->delete($pendingStatistic);

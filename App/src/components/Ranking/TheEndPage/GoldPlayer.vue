@@ -45,13 +45,33 @@
                         <span v-html="formatText(highlight)" />
                     </li>
                 </ul>
-                <Tippy tag="button" @click="$emit('showHistory', player)">
-                    <img :src="getImgUrl('notes.gif')" :alt="$t('theEnd.historyAndTriumph')">
-                    <template #content>
-                        <h1>{{ $t('theEnd.historyAndTriumph') }}</h1>
-                        <p v-html="formatText($t('theEnd.historyAndTriumphDescription', { character: player.getCharacterCompleteName() }))" />
-                    </template>
-                </Tippy>
+                <div class="buttons">
+                    <Tippy
+v-if="player.statisticGains.length > 0"
+tag="button"
+:touch="false"
+@click="$emit('showStatistics', player)">
+                        <img :src="getImgUrl('comms/fav.png')" :alt="$t('theEnd.statistics')">
+                        <template #content>
+                            <h1>{{ $t('theEnd.statistics') }}</h1>
+                            <p v-html="formatText($t('theEnd.statisticsDescription', { character: player.getCharacterCompleteName() }))" />
+                        </template>
+                    </Tippy>
+                    <Tippy tag="button" :touch="false" @click="$emit('showTriumph', player)">
+                        <img :src="getImgUrl('ui_icons/player_variables/triumph.png')" :alt="$t('theEnd.triumph')">
+                        <template #content>
+                            <h1>{{ $t('theEnd.triumph') }}</h1>
+                            <p v-html="formatText($t('theEnd.triumphDescription', { character: player.getCharacterCompleteName() }))" />
+                        </template>
+                    </Tippy>
+                    <Tippy tag="button" :touch="false" @click="$emit('showHighlights', player)">
+                        <img :src="getImgUrl('notes.gif')" :alt="$t('theEnd.highlights')">
+                        <template #content>
+                            <h1>{{ $t('theEnd.highlights') }}</h1>
+                            <p v-html="formatText($t('theEnd.highlightsDescription', { character: player.getCharacterCompleteName() }))" />
+                        </template>
+                    </Tippy>
+                </div>
             </div>
         </div>
     </div>
@@ -75,7 +95,9 @@ defineEmits<{
     openHideDialog: [player: ClosedPlayer]
     openEditDialog: [player: ClosedPlayer]
     openReportDialog: [player: ClosedPlayer]
-    showHistory: [player: ClosedPlayer]
+    showHighlights: [player: ClosedPlayer]
+    showTriumph: [player: ClosedPlayer]
+    showStatistics: [player: ClosedPlayer]
 }>();
 
 const store = useStore();
@@ -163,8 +185,6 @@ p { margin: 0; }
 }
 
 @media only screen and (max-width: 560px) {
-    // ARBITRARY, NEEDED
-
     .star-card .triumph .score {
         width: 100%;
         margin: 0 auto 0.8em;

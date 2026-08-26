@@ -11,6 +11,7 @@ use Mush\Achievement\Command\UpdateUserStatisticCommandHandler;
 use Mush\Achievement\Enum\StatisticEnum;
 use Mush\Achievement\Repository\PendingStatisticRepositoryInterface;
 use Mush\Achievement\Repository\StatisticRepositoryInterface;
+use Mush\Achievement\ValueObject\StatisticGain;
 use Mush\Action\Actions\ExchangeBody;
 use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Enum\ActionEnum;
@@ -173,6 +174,42 @@ final class FinishDaedalusEventCest extends AbstractFunctionalTest
         $this->whenDaedalusEndsWith(EndCauseEnum::SUPER_NOVA);
 
         $this->thenChunHasPendingStatistics($I);
+    }
+
+    public function shouldRecordStatisticGainOnClosedPlayerWhenDaedalusEnds(FunctionalTester $I): void
+    {
+        // given user1 has 2 cycles as chun
+        $this->givenPlayerHasLivedCycles(2, $this->chun);
+
+        $this->whenDaedalusEndsWith(EndCauseEnum::SUPER_NOVA);
+
+        $statisticGains = $this->chun->getPlayerInfo()->getClosedPlayer()->getStatisticGains();
+        $chunStatisticGain = current(array_filter($statisticGains, static fn (StatisticGain $gain) => $gain->getStatisticKey() === StatisticEnum::CHUN));
+
+        $I->assertNotFalse($chunStatisticGain, 'Closed player should have a "chun" statistic gain');
+        $I->assertEquals(2, $chunStatisticGain->getCount());
+    }
+
+    public function shouldRecordEdenStatisticGainOnClosedPlayerWhenDaedalusReachesEden(FunctionalTester $I): void
+    {
+        $this->whenDaedalusEndsWith(EndCauseEnum::EDEN);
+
+        $statisticGains = $this->chun->getPlayerInfo()->getClosedPlayer()->getStatisticGains();
+        $edenStatisticGain = current(array_filter($statisticGains, static fn (StatisticGain $gain) => $gain->getStatisticKey() === StatisticEnum::EDEN));
+
+        $I->assertNotFalse($edenStatisticGain, 'Closed player should have an "eden" statistic gain');
+        $I->assertEquals(1, $edenStatisticGain->getCount());
+    }
+
+    public function shouldRecordBackToRootStatisticGainOnClosedPlayerWhenDaedalusReturnsToSol(FunctionalTester $I): void
+    {
+        $this->whenDaedalusEndsWith(EndCauseEnum::SOL_RETURN);
+
+        $statisticGains = $this->chun->getPlayerInfo()->getClosedPlayer()->getStatisticGains();
+        $backToRootStatisticGain = current(array_filter($statisticGains, static fn (StatisticGain $gain) => $gain->getStatisticKey() === StatisticEnum::BACK_TO_ROOT));
+
+        $I->assertNotFalse($backToRootStatisticGain, 'Closed player should have a "back_to_root" statistic gain');
+        $I->assertEquals(1, $backToRootStatisticGain->getCount());
     }
 
     public function shouldNotIncrementDeprecatedCycleCount(FunctionalTester $I): void

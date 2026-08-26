@@ -14,6 +14,11 @@ interface PendingStatisticRepositoryInterface
      */
     public function findAllByClosedDaedalusId(int $closedDaedalusId): array;
 
+    /**
+     * @return PendingStatistic[]
+     */
+    public function findAllByClosedDaedalusIdAndUserId(int $closedDaedalusId, int $userId): array;
+
     public function findByNameUserIdAndClosedDaedalusIdOrNull(StatisticEnum $name, int $userId, int $closedDaedalusId): ?PendingStatistic;
 
     public function findOrCreateByNameUserIdAndClosedDaedalusId(StatisticEnum $name, int $userId, int $closedDaedalusId): PendingStatistic;

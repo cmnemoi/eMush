@@ -40,7 +40,7 @@ import ShipPanel from "@/components/Game/Ship/ShipPanel.vue";
 import CommsPanel from "@/components/Game/Communications/CommsPanel.vue";
 import ProjectsPanel from "@/components/Game/ProjectsPanel.vue";
 import { mapActions, mapState, mapGetters } from "vuex";
-import Purgatory from "@/components/PurgatoryPage.vue";
+import Purgatory from "@/components/Purgatory/PurgatoryPage.vue";
 import InvitationPrivateChannelMenu from "@/components/Game/Communications/InvitationPrivateChannelMenu.vue";
 import ExpeditionPopUp from "@/components/Game/ExpeditionPopUp.vue";
 import { defineComponent } from "vue";

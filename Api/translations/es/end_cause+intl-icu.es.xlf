@@ -652,7 +652,7 @@
     <unit id="still_living">
       <segment id="name" state="translated">
         <source>still_living.name</source>
-        <target>Aún no</target>
+        <target>Todavía con vida</target>
       </segment>
       <segment id="short_name" state="translated">
         <source>still_living.short_name</source>

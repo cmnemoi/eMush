@@ -1,6 +1,7 @@
 import { toArray } from "@/utils/toArray";
 import { characterEnum } from "@/enums/character";
 import { formatText } from "@/utils/formatText";
+import { StatisticGain } from "@/entities/StatisticGain";
 
 export type ClosedPlayerData = {
     "@id"?: string;
@@ -25,6 +26,7 @@ export type ClosedPlayerData = {
     triumphGains?: string[];
     // NB: read here but assigned to this.highlights (deliberate rename), not a mismatch bug.
     playerHighlights?: string[];
+    statisticGains?: StatisticGain[];
 };
 
 export class ClosedPlayer {
@@ -52,6 +54,7 @@ export class ClosedPlayer {
     public hasBadEndCause!: boolean;
     public triumphGains: string[] = [];
     public highlights: string[] = [];
+    public statisticGains: StatisticGain[] = [];
 
     constructor() {
         this.iri = null;
@@ -108,6 +111,11 @@ export class ClosedPlayer {
             if (object.playerHighlights) {
                 toArray(object.playerHighlights).forEach((highlightObject: string) => {
                     this.highlights.push(highlightObject);
+                });
+            }
+            if (object.statisticGains) {
+                toArray(object.statisticGains).forEach((statisticGainObject: StatisticGain) => {
+                    this.statisticGains.push(statisticGainObject);
                 });
             }
         }

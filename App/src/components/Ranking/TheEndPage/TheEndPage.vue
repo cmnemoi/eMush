@@ -13,7 +13,19 @@
         @submit-report=submitReport
     />
 
-    <PlayerHistoryPopup/>
+    <PopUp
+        :is-open="summaryPopupVisible"
+        @close="closeSummaryPopup"
+    >
+        <h1 class="popup-title" v-if="summaryPlayer">{{ summaryPlayer.getCharacterCompleteName() }}</h1>
+        <StatisticsSummary
+            v-if="summaryTab === 'statistics' && summaryPlayer"
+            :statistic-gains="summaryPlayer.statisticGains"
+            :show-hint="false"
+        />
+        <LogSummary v-else-if="summaryTab === 'triumph' && summaryPlayer" :logs="summaryPlayer.triumphGains"/>
+        <LogSummary v-else-if="summaryTab === 'highlights' && summaryPlayer" :logs="summaryPlayer.highlights"/>
+    </PopUp>
 
     <div class="container" v-if="closedDaedalus">
         <div class="ending-screen">
@@ -34,7 +46,9 @@
                 @open-hide-dialog="openHideDialog"
                 @open-edit-dialog="openEditDialog"
                 @open-report-dialog="openReportDialog"
-                @show-history="showPlayerDetailedHistory"
+                @show-statistics="showStatistics"
+                @show-triumph="showTriumph"
+                @show-highlights="showHighlights"
             />
         </template>
 
@@ -49,7 +63,9 @@
                     @open-hide-dialog="openHideDialog"
                     @open-edit-dialog="openEditDialog"
                     @open-report-dialog="openReportDialog"
-                    @show-history="showPlayerDetailedHistory"
+                    @show-statistics="showStatistics"
+                    @show-triumph="showTriumph"
+                    @show-highlights="showHighlights"
                 />
             </div>
         </template>
@@ -64,7 +80,9 @@
                     @open-hide-dialog="openHideDialog"
                     @open-edit-dialog="openEditDialog"
                     @open-report-dialog="openReportDialog"
-                    @show-history="showPlayerDetailedHistory"
+                    @show-statistics="showStatistics"
+                    @show-triumph="showTriumph"
+                    @show-highlights="showHighlights"
                 />
             </div>
         </template>
@@ -216,7 +234,9 @@ import ModerationActionPopup from "@/components/Moderation/ModerationActionPopup
 import { getImgUrl } from "@/utils/getImgUrl";
 import { useReportHandlers } from "@/utils/moderation/useReportHandlers";
 import ReportPopup from "@/components/Moderation/ReportPopup.vue";
-import PlayerHistoryPopup from "@/components/Ranking/PlayerHistoryPopup.vue";
+import PopUp from "@/components/Utils/PopUp.vue";
+import StatisticsSummary from "@/components/Utils/StatisticsSummary.vue";
+import LogSummary from "@/components/Utils/LogSummary.vue";
 import DaedalusProjectCard from "@/components/Game/DaedalusProjectCard.vue";
 import CharacterSignature from "@/components/Game/CharacterSignature.vue";
 import { getEndCauseConfig } from "@/enums/endcause.enum";
@@ -235,12 +255,27 @@ const currentAction = ref<{ key: string, value: string }>({ key: "", value: "" }
 const currentPlayer = ref<ClosedPlayer | null>(null);
 const projectTypes = ['researchProjects', 'neronProjects', 'pilgredProjects'] as const;
 const errors = ref<{[key: string]: string[]}>({});
-function showPlayerDetailedHistory(player: ClosedPlayer) {
-    store.dispatch('popup/openPlayerHistoryPopUp', {
-        playerName: player.getCharacterCompleteName(),
-        gains: player.triumphGains,
-        highlights: player.highlights
-    });
+
+// Player summary popup (statistics / triumph / highlights)
+const summaryPopupVisible = ref(false);
+const summaryPlayer = ref<ClosedPlayer | null>(null);
+const summaryTab = ref<'statistics' | 'triumph' | 'highlights'>('statistics');
+function showSummary(player: ClosedPlayer, tab: 'statistics' | 'triumph' | 'highlights') {
+    summaryPlayer.value = player;
+    summaryTab.value = tab;
+    summaryPopupVisible.value = true;
+}
+function showStatistics(player: ClosedPlayer) {
+    showSummary(player, 'statistics');
+}
+function showTriumph(player: ClosedPlayer) {
+    showSummary(player, 'triumph');
+}
+function showHighlights(player: ClosedPlayer) {
+    showSummary(player, 'highlights');
+}
+function closeSummaryPopup() {
+    summaryPopupVisible.value = false;
 }
 
 // Report
@@ -474,6 +509,10 @@ a.back {
         margin: auto;
         margin-top: 1em;
     }
+}
+
+.popup-title {
+    margin-bottom: 1em !important;
 }
 
 @media only screen and (max-width: $breakpoint-mobile-l) {

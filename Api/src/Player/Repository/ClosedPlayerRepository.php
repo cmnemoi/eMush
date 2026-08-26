@@ -23,4 +23,17 @@ class ClosedPlayerRepository extends ServiceEntityRepository implements ClosedPl
         $this->getEntityManager()->persist($closedPlayer);
         $this->getEntityManager()->flush();
     }
+
+    public function findOneByUserIdAndClosedDaedalusId(int $userId, int $closedDaedalusId): ?ClosedPlayer
+    {
+        return $this->createQueryBuilder('closed_player')
+            ->innerJoin('closed_player.playerInfo', 'player_info')
+            ->innerJoin('player_info.user', 'user')
+            ->where('user.id = :userId')
+            ->andWhere('closed_player.closedDaedalus = :closedDaedalusId')
+            ->setParameter('userId', $userId)
+            ->setParameter('closedDaedalusId', $closedDaedalusId)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
 }

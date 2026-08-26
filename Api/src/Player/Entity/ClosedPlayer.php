@@ -12,6 +12,8 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
+use Mush\Achievement\Enum\StatisticEnum;
+use Mush\Achievement\ValueObject\StatisticGain;
 use Mush\Daedalus\Entity\ClosedDaedalus;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\MetaGame\Entity\SanctionEvidenceInterface;
@@ -106,6 +108,9 @@ class ClosedPlayer implements SanctionEvidenceInterface
 
     #[ORM\Column(type: 'array', nullable: false, options: ['default' => 'a:0:{}'])]
     private array $playerHighlights = [];
+
+    #[ORM\Column(type: 'array', nullable: false, options: ['default' => 'a:0:{}'])]
+    private array $statisticGains = [];
 
     public function getId(): int
     {
@@ -394,6 +399,29 @@ class ClosedPlayer implements SanctionEvidenceInterface
         array_unshift($this->playerHighlights, $playerHighlight->toArray());
 
         return $this;
+    }
+
+    public function recordStatisticGain(StatisticEnum $statisticKey, int $count, int $existing = 0): void
+    {
+        foreach ($this->statisticGains as $key => $gainArray) {
+            $gain = StatisticGain::fromArray($gainArray);
+            if ($gain->getStatisticKey() === $statisticKey) {
+                $gain->incrementCount($count);
+                $this->statisticGains[$key] = $gain->toArray();
+
+                return;
+            }
+        }
+
+        $this->statisticGains[] = (new StatisticGain($statisticKey, $count, $existing))->toArray();
+    }
+
+    /**
+     * @return StatisticGain[]
+     */
+    public function getStatisticGains(): array
+    {
+        return array_map(static fn (array $gain) => StatisticGain::fromArray($gain), $this->statisticGains);
     }
 
     public function getName(): string

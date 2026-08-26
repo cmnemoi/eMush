@@ -9,13 +9,6 @@ type BasicPopUp = {
     isOpen: boolean;
 }
 
-type PlayerHistoryPopUpData = {
-    isOpen: boolean;
-    playerName: string | null;
-    gains: string[] | null;
-    highlights: string[] | null;
-};
-
 type PlayerNotificationPopUp = {
     title?: string;
     subTitle?: string;
@@ -29,7 +22,6 @@ interface PopupModuleState {
     skillSelectionPopUp: BasicPopUp;
     learnSkillPopUp: BasicPopUp;
     playerNotificationPopUp: PlayerNotificationPopUp;
-    playerHistoryPopUp: PlayerHistoryPopUpData;
     userMenu: BasicPopUp;
 }
 
@@ -50,12 +42,6 @@ const state: PopupModuleState = {
         image: '',
         isOpen: false
     },
-    playerHistoryPopUp: {
-        isOpen: false,
-        playerName: null,
-        gains: null,
-        highlights: null
-    } as PlayerHistoryPopUpData,
     userMenu: {
         isOpen: false
     }
@@ -73,9 +59,6 @@ const getters: GetterTree<PopupModuleState, PopupModuleState> = {
     },
     playerNotificationPopUp: (state): PlayerNotificationPopUp => {
         return state.playerNotificationPopUp;
-    },
-    playerHistoryPopUp: (state): PlayerHistoryPopUpData => {
-        return state.playerHistoryPopUp;
     },
     userMenu: (state): BasicPopUp => {
         return state.userMenu;
@@ -114,18 +97,6 @@ const mutations: MutationTree<PopupModuleState> = {
     },
     closePlayerNotificationPopUp(state) {
         state.playerNotificationPopUp.isOpen = false;
-    },
-    openPlayerHistoryPopUp(state, payload: { playerName: string, gains: string[], highlights: string[] }) {
-        state.playerHistoryPopUp.isOpen = true;
-        state.playerHistoryPopUp.playerName = payload.playerName;
-        state.playerHistoryPopUp.gains = payload.gains;
-        state.playerHistoryPopUp.highlights = payload.highlights;
-    },
-    closePlayerHistoryPopUp(state) {
-        state.playerHistoryPopUp.isOpen = false;
-        state.playerHistoryPopUp.playerName = null;
-        state.playerHistoryPopUp.gains = null;
-        state.playerHistoryPopUp.highlights = null;
     },
     openUserMenu(state) {
         state.userMenu.isOpen = true;
@@ -168,12 +139,6 @@ const actions: ActionTree<PopupModuleState, PopupModuleState> = {
     },
     closePlayerNotificationPopUp({ commit }) {
         commit('closePlayerNotificationPopUp');
-    },
-    openPlayerHistoryPopUp({ commit }, payload: { playerName: string, gains: string[], highlights: string[] }) {
-        commit('openPlayerHistoryPopUp', payload);
-    },
-    closePlayerHistoryPopUp({ commit }) {
-        commit('closePlayerHistoryPopUp');
     },
     openUserMenu({ commit, dispatch }) {
         commit('openUserMenu');

@@ -46,7 +46,8 @@ final readonly class UpdatePlayerStatisticService
                     userId: $user->getId(),
                     statisticName: $statisticName,
                     language: $player->getLanguage(),
-                    count: $count
+                    count: $count,
+                    closedDaedalusId: $daedalusInfo->getClosedDaedalus()->getId(),
                 )
             );
         } else {

@@ -36,6 +36,21 @@ final class PendingStatisticRepository extends ServiceEntityRepository implement
         return array_map(fn (PendingStatistic $statistic) => $this->hydrate($statistic), $queryBuilder->getQuery()->getResult());
     }
 
+    /**
+     * @return PendingStatistic[]
+     */
+    public function findAllByClosedDaedalusIdAndUserId(int $closedDaedalusId, int $userId): array
+    {
+        $queryBuilder = $this->createQueryBuilder('pending_statistic')
+            ->innerJoin('pending_statistic.config', 'statisticConfig')
+            ->where('pending_statistic.closedDaedalusId = :closedDaedalusId')
+            ->andWhere('pending_statistic.userId = :userId')
+            ->setParameter('closedDaedalusId', $closedDaedalusId)
+            ->setParameter('userId', $userId);
+
+        return array_map(fn (PendingStatistic $statistic) => $this->hydrate($statistic), $queryBuilder->getQuery()->getResult());
+    }
+
     public function findByNameUserIdAndClosedDaedalusIdOrNull(StatisticEnum $name, int $userId, int $closedDaedalusId): ?PendingStatistic
     {
         $queryBuilder = $this->createQueryBuilder('pending_statistic')

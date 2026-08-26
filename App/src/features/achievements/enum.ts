@@ -1,6 +1,12 @@
-import { getImgUrl } from "@/utils/getImgUrl";
+import {getImgUrl} from "@/utils/getImgUrl";
 
-export const enum StatisticEnum {
+export enum StatisticStrategyEnum {
+    MAX = 'max',
+    INCREMENT = 'increment',
+    NULL = '',
+}
+
+export enum StatisticEnum {
     ANDIE = "andie",
     CHAO = "chao",
     CHUN = "chun",
@@ -94,7 +100,7 @@ export const enum StatisticEnum {
     TREASURE_OPENED = 'treasure_opened',
 }
 
-export const StatisticRecords: {[index: string]: {icon: string}} = {
+export const StatisticRecords: { [index: string]: { icon: string } } = {
     [StatisticEnum.ANDIE]: {
         'icon': getImgUrl('char/head/andie.png')
     },

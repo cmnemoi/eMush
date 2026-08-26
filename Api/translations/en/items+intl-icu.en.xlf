@@ -2273,13 +2273,13 @@ The F.R.A.K.U. automatic assault rifle, is better known as the "lead spitter". I
         <source>lizaro_jungle.description</source>
         <target>The ultimate in precision rifles.
 //
-Expedition: +1 added to the strength of your team during combats.</target>
+Expedition: +2 added to the strength of your team during combats.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>lizaro_jungle.examine</source>
         <target>The ultimate in precision rifles.
 //
-Expedition: +1 added to the strength of your team during combats.
+Expedition: +2 added to the strength of your team during combats.
 //
 Since time immemorial, the solo shooter and his weapon have been a cornerstone of the armed forces. The Lizaro Jungle sniper rifle was created by rebel factions, it's fairly expensive and can be used in rain, hail or snow. Its semi-automatic loading mechanism gives it a deadly rate of fire. To be used with extreme caution.</target>
       </segment>

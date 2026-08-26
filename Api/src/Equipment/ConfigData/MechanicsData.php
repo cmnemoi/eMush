@@ -1313,7 +1313,7 @@ class MechanicsData
             ],
             'baseAccuracy' => 99,
             'baseDamageRange' => [],
-            'expeditionBonus' => 1,
+            'expeditionBonus' => 2,
             'actions' => [
                 ActionEnum::SHOOT,
                 ActionEnum::SHOOT_EQUIPMENT,

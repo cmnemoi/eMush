@@ -2349,13 +2349,13 @@ Un arma impresionante, pesada y peligrosa. El juguete soñado.</target>
         <source>lizaro_jungle.description</source>
         <target>Fusil de gran precisión
 //
-Expedición: + 1 a la fuerza de tu equipo en caso de combate.</target>
+Expedición: + 2 a la fuerza de tu equipo en caso de combate.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>lizaro_jungle.examine</source>
         <target>Fusil de gran precisión.
 //
-Expedición: + 1 a la fuerza de tu equipo en caso de combate.
+Expedición: + 2 a la fuerza de tu equipo en caso de combate.
 //
 Fue creado por las organizaciones rebeldes, es barato y funciona en condiciones extremas. A usar con precaución.</target>
       </segment>

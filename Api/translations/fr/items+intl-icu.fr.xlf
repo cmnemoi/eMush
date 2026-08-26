@@ -2257,13 +2257,13 @@ Le fusil d'assaut automatique dit "cracheuse de plomb" F.R.A.K.U. Son débit et 
       <segment id="description" state="translated">
         <source>lizaro_jungle.description</source>
         <target>Fusil de précision par excellence.//
-Expédition : +1 à la force de votre équipe en cas de combat.</target>
+Expédition : +2 à la force de votre équipe en cas de combat.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>lizaro_jungle.examine</source>
         <target>Fusil de précision par excellence.
 //
-Expédition : +1 à la force de votre équipe en cas de combat.
+Expédition : +2 à la force de votre équipe en cas de combat.
 //
 Depuis la nuit des temps, le tireur isolé et son arme sont une pierre angulaire des dispositifs armés. Le fusil Lizaro Jungle a été créé pendant la Sale Guerre par des factions rebelles, il est peu onéreux et marche dans toutes les situations qu'il vente ou qu'il neige. Son chargeur semi-automatique rend sa cadence mortelle. À manier avec précaution.</target>
       </segment>

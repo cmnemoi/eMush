@@ -17,7 +17,7 @@
 :point: Puedes realizar **injertos**.//
 :point: +2 :pa_garden: por día (puntos de acción **Jardinería**).//
 :point: Expedición: El evento **Cosecha** da un fruto adicional.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 4 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="firefighter">
@@ -32,7 +32,7 @@
         <target>{character_gender, select,
         female {La bombera}
         other {El bombero}} sabe bien cómo usar un extintor, aunque a veces puede arreglárselas sin él.//:point: Para ti, la acción **Apagar el fuego** es siempre exitosa.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.//:point: Permite **apagar el fuego con las manos**.</target>
+:point: 2 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.//:point: Permite **apagar el fuego con las manos**.</target>
       </segment>
     </unit>
     <unit id="pilot">
@@ -46,7 +46,7 @@
         female {La piloto es una experta en maniobrar las naves Icarus, Pasiphae y Patrullero.}
         other {El piloto es un experto en maniobrar las naves Icarus, Pasiphae y Patrullero.}} Su dominio del espacio es impresionante.//:point: **Probabilidad duplicada** al disparar desde patrulleros.//
 :point: **No falla nunca** los aterrizajes ni los despegues.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 8 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="radio_expert">
@@ -62,7 +62,7 @@
         female {La experta}
         other {El experto}} en radio sabe decodificar las ondas espaciales para enviar mensajes hacia el otro lado del universo.//:point: **Doble eficacia** para establecer **contacto** con Sol.//
 :point: Mejora en 50% los intentos de **restablecer contacto** de otros tripulantes en la misma sala. //
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 8 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="robotics_expert">
@@ -76,7 +76,7 @@
         female {La experta}
         other {El experto}} en robótica puede crear y controlar los drones como mejor le parezca.//:point: Comienza la partida con el **plano de un dron**.//
 :point: Puede **mejorar los drones**.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 5 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="physicist">
@@ -89,7 +89,7 @@
       <segment id="physicist.description" state="translated">
         <source>physicist.description</source>
         <target>Conoce la mecánica que mueven al universo. Tiene notables ventajas en la reparación de PILGRED.//:point: Da 1 :pa_pilgred: (punto de acción para la **reparación de PILGRED**) cada día.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON** y **Reparar PILGRED**.</target>
+:point: 10 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad, al igual que **Reparar PILGRED**.</target>
       </segment>
     </unit>
     <unit id="technician">
@@ -108,7 +108,7 @@
 :point: Puede **Desarmar** objetos.//
 :point: Puede **Blindar** objetos.//
 :point: Probabilidades de éxito duplicadas para las **Reparaciones** y las **Renovaciones**.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON** y **Reparar PILGRED**.</target>
+:point: 20 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad, al igual que **Reparar PILGRED**.</target>
       </segment>
     </unit>
     <unit id="astrophysicist">
@@ -124,7 +124,7 @@
         female {La astrofísica está habilitada para usar el escáner para detectar planetas o conocer su composición.}
         other {El astrofísico está habilitado para usar el escáner para detectar planetas o conocer su composición.}}//:point: La acción **Escanear** un planeta vale 1 :pa: menos. //
 :point: +1 sector descubierto en los **análisis** de superficie.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 2 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="computer">
@@ -139,7 +139,7 @@
         <target>{character_gender, select,
         female {La informática}
         other {El informático}} encuentra su felicidad frente a una pantalla. Domina a la perfección los terminales del Nexus, de navegación y de comunicación.//:point: +2 :pa_comp: por día (puntos de acción **Informática**).//:point: Probabilidades de éxito duplicadas al usar el **Kit de Hackeo**.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 4 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="conceptor">
@@ -152,7 +152,7 @@
         <target>{character_gender, select,
         female {La artífice}
         other {El artífice}} cuenta con 2 acciones gratuitas para usar el núcleo de NERON.//:point: +2 :pa_core: al día (puntos de acción en **Proyectos NERON**) .//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 2 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="creative">
@@ -164,7 +164,7 @@
       </segment>
       <segment id="creative.description" state="translated">
         <source>creative.description</source>
-        <target>Hay que saber darle la vuelta a los problemas.//:point: Cada uno de tus fracasos tiene 50% de probabilidades de reembolsarte **1** :pa:.//:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+        <target>Hay que saber darle la vuelta a los problemas.//:point: Cada uno de tus fracasos tiene 50% de probabilidades de reembolsarte **1** :pa:.//:point: 3 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="shrink">
@@ -179,7 +179,7 @@
         <target>Se encarga del bienestar psicológico del equipo. Mantiene la moral alta y cuida los trastornos mentales.//:point: En cada ciclo, **1 Punto de Ánimo (:pmo:) es regenerado** para cada personaje recostado en su sala.//
 :point: **Trata los trastornos psicológicos** de esos compañeros en cada ciclo.//
 :point: Da la acción **Reconfortar**, que mejora el ánimo.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 1 **Proyecto NERON** se beneficia de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="caffeine_junkie">
@@ -194,7 +194,7 @@
         <target>{character_gender, select,
         female {La cafeinómana}
         other {El cafeinómano}} trabaja 2 veces mejor que sus compañeros mientras tenga acceso a la cafetera.//:point: +2 :pa: cuando consume un **Café**.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 1 **Proyecto NERON** se beneficia de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="shooter">
@@ -209,7 +209,7 @@
         <target>{character_gender, select,
         female {La pistolera}
         other {El pistolero}} domina el uso de las armas de fuego.//:point: +2 :pa_shoot: **Disparos gratis** al día.//:point: Expedición: +1 a la fuerza de tu equipo en caso de combate, si portas un arma de fuego.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.//
+:point: 3 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.//
 :point: Aumenta la probabilidad de impacto crítico y reduce la probabilidad de falla crítica con armas de fuego.</target>
       </segment>
     </unit>
@@ -225,7 +225,7 @@
         other {El chef es un experto en la preparación de deliciosos platillos.}} También sabe muy bien (o casi) lo que se puede comer y lo que no.//:point: Puede leer las **propiedades de los alimentos**.//
 :point: Puede leer las **propiedades de los frutos**.//
 :point: +4 :pa_cook: por día (puntos de acción **Cocinar**).//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 2 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="nurse">
@@ -240,7 +240,7 @@
         <target>{character_gender, select,
         female {La enfermera siempre está lista para servir.}
         other {El enfermero siempre está listo para servir.}}//":point: +2 :pa_heal: cada día (punto de acción **Curar**).//
-:point: Puede leer las **propiedades de los medicamentos.**//:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: Puede leer las **propiedades de los medicamentos.**//:point: 1 **Proyecto NERON** se beneficia de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="paranoid">
@@ -254,7 +254,7 @@
         <source>paranoid.description</source>
         <target>{character_gender, select,
         female {La paranoica}
-        other {El paranoico}} piensa que todos sus compañeros son potencialmente peligrosos, anda siempre vigilando sus espaldas con su cámara extra.//:point: Comienza la partida con 1 **Cámara** adicional.//:point: **Instalar** y **Sacar** cámaras es **gratis** para ti.//:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+        other {El paranoico}} piensa que todos sus compañeros son potencialmente peligrosos, anda siempre vigilando sus espaldas con su cámara extra.//:point: Comienza la partida con 1 **Cámara** adicional.//:point: **Instalar** y **Sacar** cámaras es **gratis** para ti.//:point: 1 **Proyecto NERON** se beneficia de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="biologist">
@@ -270,7 +270,7 @@
         female {La bióloga}
         other {El biólogo}} es muy eficaz en las investigaciones de laboratorio.//:point: Puede leer las **propiedades de los medicamentos**.//
 :point: **+4% de bonus** en cada **Investigación** del Laboratorio.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 3 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="mankind_only_hope">
@@ -862,7 +862,7 @@
 :point: Expedición: El evento **Cosecha** da un fruto adicional.//
 :point: Expedición: Elimina las probabilidades de eventos de **Combate** en los encuentros extraterrestres.//
 :point: **+4% de bonus** en cada **Investigación** del Laboratorio.//
-:point: Bonus para desarrollar ciertos **Proyectos NERON**.</target>
+:point: 7 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="strateguru">
@@ -1021,7 +1021,7 @@
       </segment>
       <segment id="scrapper.description" state="translated">
         <source>scrapper.description</source>
-        <target>Aquel que nada desperdicia, particularmente cuando la nave comienza a romperse...//:point: **Diario**: En cada **almacén**, por **0** :pa:, puedes encontrar piezas, o algo mejor.</target>
+        <target>Aquel que nada desperdicia, particularmente cuando la nave comienza a romperse...//:point: **Diario**: En cada **almacén**, por **0** :pa:, puedes encontrar piezas, o algo mejor.//:point: 1 **Proyecto NERON** se beneficia de una bonificación relacionada con esta habilidad.</target>
       </segment>
     </unit>
     <unit id="doorman">

@@ -14,7 +14,7 @@
 :point: Can carry out **transplants**.//
 :point: +2 :pa_garden: per day (**Gardening** Action Points).//
 :point: Expedition: The **Harvest** event yields an additional fruit.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 4 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="firefighter">
@@ -27,7 +27,7 @@
         <target>The Firefighter has great experience which means they will always succeed when using the extinguisher... and they can also make it without an extinguisher!//
 :point: **Ending a fire** with an extinguisher is always successful.//
 :point: Can **extinguish manually** without an extinguisher.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 2 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="pilot">
@@ -43,7 +43,7 @@
 //
 :point: **Never fails** landings and take-offs.
 //
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 8 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="radio_expert">
@@ -56,7 +56,7 @@
         <target>The radio expert can decode the most complicated jumble of spatial waves in order to rebuild or send messages to the other end of the universe.//
 :point: **Twice as effective** at establishing **contact** with Sol.//
 :point: Improves the quality of teammates' attempts to **contact** Sol by 50% when they’re in the same room.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 8 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="robotics_expert">
@@ -69,7 +69,7 @@
         <target>The robotics expert can create and operate drones in any way they see fit.//
 :point: Starts out with a **drone blueprint**.//
 :point: Can **upgrade drones**.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 5 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="physicist">
@@ -79,7 +79,7 @@
       </segment>
       <segment id="physicist.description" state="translated">
         <source>physicist.description</source>
-        <target>The physicist is a high flier in the field of physics research. Their understanding of quantum mechanics and even the essence of the strings that make up our universe is their major talent. They also have the advantage when repairing PILGRED.//:point: +1 :pa_pilgred: per day (**PILGRED repair** Action Point).//:point: Bonus for developing certain **NERON projects** and **repairing PILGRED**.</target>
+        <target>The physicist is a high flier in the field of physics research. Their understanding of quantum mechanics and even the essence of the strings that make up our universe is their major talent. They also have the advantage when repairing PILGRED.//:point: +1 :pa_pilgred: per day (**PILGRED repair** Action Point).//:point: 10 **NERON projects** benefit from a bonus related to this skill, as does **repairing PILGRED**.</target>
       </segment>
     </unit>
     <unit id="technician">
@@ -95,7 +95,7 @@
 :point: Can **Reinforce** objects.//
 :point: Chances to perform successful **Repairs** doubled.//
 :point: Chances to perform successful **Renovations** doubled.//
-:point: Bonus for developing certain **NERON projects** and **repairing PILGRED**.</target>
+:point: 20 **NERON projects** benefit from a bonus related to this skill, as does **repairing PILGRED**.</target>
       </segment>
     </unit>
     <unit id="astrophysicist">
@@ -108,7 +108,7 @@
         <target>Skilled in scanning for planets in range or to determine their composition.//
 :point: **Scanning** for new planets costs 1 less :pa:.//
 :point: **Analyzing** found planets uncovers one additional planet property.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 2 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="computer">
@@ -121,7 +121,7 @@
         <target>The IT Expert is at home as soon as they are in front of a screen. They manipulate the nexus, navigation and communications terminals with ease.//
 :point: +2 :pa_comp: per day (**IT** Action Points).//
 :point: Odds of success are doubled when using the **Hacker Kit**.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 4 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="conceptor">
@@ -133,7 +133,7 @@
         <source>conceptor.description</source>
         <target>Can contribute for free to NERON projects twice per day.//
 :point: +2 :pa_core: per day (**NERON projects** Action Points)//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 2 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="creative">
@@ -145,7 +145,7 @@
         <source>creative.description</source>
         <target>Sometimes you need to think outside the box.//
 :point: Failed actions have a 50% chance of refunding **1** :pa:.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 3 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="shrink">
@@ -159,7 +159,7 @@
 :point: Each cycle, **1 Morale Point (:pmo:) is regained** by all crewmates lying down in the same room.//
 :point: **Treats the psychological illnesses** of those crewmates.//
 :point: Grants the **Comfort** Action for raising morale.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 1 **NERON project** benefits from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="caffeine_junkie">
@@ -171,7 +171,7 @@
         <source>caffeine_junkie.description</source>
         <target>The Caffeine Junkie is twice as effective as their colleagues when they have access to the coffee machine.//
 :point: +2 :pa: when they drink a **Coffee**.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 1 **NERON project** benefits from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="shooter">
@@ -184,7 +184,7 @@
         <target>At ease handling all kinds of weapons.//
 :point: +2 :pa_shoot: per day (**Shoot** Action Points).//
 :point: Expedition: +1 to combat strength, if you have a gun.//
-:point: Bonus for developing certain ** NERON projects **.//
+:point: 3 **NERON projects** benefit from a bonus related to this skill.//
 :point: Increase critical hit chance and decrease critical fail chance with guns.</target>
       </segment>
     </unit>
@@ -199,7 +199,7 @@
 :point: Can read **food nutrition information**.//
 :point: Can read **fruit nutrition information**.//
 :point: +4 :pa_cook: per day (**Cooking** Action Points).//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 2 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="nurse">
@@ -212,7 +212,7 @@
         <target>Always ready to help.//
 :point: +2 :pa_heal: every day (**Heal** Action Point).//
 :point: Can read **properties of medicines**.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 1 **NERON project** benefits from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="paranoid">
@@ -224,7 +224,7 @@
         <source>paranoid.description</source>
         <target>The paranoid crewmember always believes their crewmates to be potentially dangerous, they always watch their back using cameras.//
 :point: Starts out with 1 additional **camera**.//
-:point: Bonus for developing certain **NERON projects**.//
+:point: 1 **NERON project** benefits from a bonus related to this skill.//
 :point: **Installing** and **Removing** cameras is **free**.</target>
       </segment>
     </unit>
@@ -238,7 +238,7 @@
         <target>Highly skilled in laboratory research.//
 :point: Can read **properties of medicines**.//
 :point: **+4% bonus** when contributing to all **Research** in the laboratory.//
-:point: Bonus for developing certain **NERON projects**.</target>
+:point: 3 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="mankind_only_hope">
@@ -774,7 +774,7 @@
       </segment>
       <segment id="polyvalent.description" state="translated">
         <source>polyvalent.description</source>
-        <target>You have skills, they're always useful...//:point: You are considered a **Botanist**, **Diplomat** and **Biologist** but you don't have their actions or resources.</target>
+        <target>You have skills, they're always useful...//:point: You are considered a **Botanist**, **Diplomat** and **Biologist** but you don't have their actions or resources.//:point: 7 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="strateguru">
@@ -914,7 +914,7 @@
       </segment>
       <segment id="scrapper.description" state="translated">
         <source>scrapper.description</source>
-        <target>Waste not, want not. Particularly when the ship is breaking down...//:point: **Daily**: In each **storage room**, for **0** :pa:, you can dig up scraps, or better.</target>
+        <target>Waste not, want not. Particularly when the ship is breaking down...//:point: **Daily**: In each **storage room**, for **0** :pa:, you can dig up scraps, or better.//:point: 1 **NERON project** benefits from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="doorman">

@@ -80,7 +80,7 @@ final class ProjectNormalizerForPilgredCest extends AbstractFunctionalTest
                     [
                         'key' => 'physicist',
                         'name' => 'Physicien·ne',
-                        'description' => "Lea Physicien·ne est un·e chercheur·se en physique de haut vol, sa compréhension des mécaniques quantiques et de l'essence même des cordes qui composent notre Univers est son atout. Il possède des avantages pour réparer PILGRED.//:point: Accorde 1 :pa_pilgred: (point d'action de **réparation de PILGRED**) par jour.//:point: Bonus pour développer certains **Projets NERON** et **réparer PILGRED**.",
+                        'description' => "Lea Physicien·ne est un·e chercheur·se en physique de haut vol, sa compréhension des mécaniques quantiques et de l'essence même des cordes qui composent notre Univers est son atout. Il possède des avantages pour réparer PILGRED.//:point: Accorde 1 :pa_pilgred: (point d'action de **réparation de PILGRED**) par jour.//:point: 10 **Projets NERON** bénéficient d'un bonus lié à cette compétence, tout comme la **réparation de PILGRED**.",
                     ],
                     [
                         'key' => 'technician',
@@ -91,7 +91,7 @@ final class ProjectNormalizerForPilgredCest extends AbstractFunctionalTest
         :point: Peut **Blinder** des objets.//
         :point: Chances de réussites doublées pour les **Réparations**.//
         :point: Chances de réussites doublées pour les **Rénovations**.//
-        :point: Bonus pour développer certains **Projets NERON** et **réparer PILGRED**.',
+        :point: 20 **Projets NERON** bénéficient d\'un bonus lié à cette compétence, tout comme la **réparation de PILGRED**.',
                     ],
                 ],
                 'isLastAdvancedProject' => false,

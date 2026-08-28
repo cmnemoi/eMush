@@ -58,6 +58,6 @@ class GetHolidayForDaedalusService
 
     private function isSummer(\DateTime $dateTime): bool
     {
-        return ($dateTime->format('j') >= 16 && $dateTime->format('F') === 'August') || ($dateTime->format('j') <= 6 && $dateTime->format('F') === 'September');
+        return ($dateTime->format('j') >= 16 && $dateTime->format('F') === 'August') || ($dateTime->format('j') <= 13 && $dateTime->format('F') === 'September');
     }
 }

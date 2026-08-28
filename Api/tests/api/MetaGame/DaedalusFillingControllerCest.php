@@ -23,16 +23,12 @@ final class DaedalusFillingControllerCest
     {
         $gameConfig = $I->grabEntityFromRepository(GameConfig::class, ['name' => GameConfigEnum::DEFAULT]);
 
-        $daedalus = $this->daedalusService->createDaedalus($gameConfig, 'my_french_daedalus', LanguageEnum::FRENCH);
-        $daedalus->setCycle(8);
-        $I->haveInRepository($daedalus);
+        $this->daedalusService->createDaedalus($gameConfig, 'my_french_daedalus', LanguageEnum::FRENCH);
 
         $I->sendGetRequest('/filling-daedaluses');
         $I->seeResponseCodeIs(200);
         $I->seeResponseContainsJson([
             'fr' => [
-                'day' => 1,
-                'cycle' => 8,
                 'currentPlayers' => 0,
                 'maxPlayers' => 16,
             ],

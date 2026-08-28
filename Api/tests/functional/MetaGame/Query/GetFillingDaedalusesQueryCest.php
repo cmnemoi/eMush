@@ -34,16 +34,11 @@ final class GetFillingDaedalusesQueryCest
         $gameConfig = $I->grabEntityFromRepository(GameConfig::class, ['name' => GameConfigEnum::DEFAULT]);
 
         $frenchDaedalus = $this->daedalusService->createDaedalus($gameConfig, 'my_french_daedalus', LanguageEnum::FRENCH);
-        $englishDaedalus = $this->daedalusService->createDaedalus($gameConfig, 'my_english_daedalus', LanguageEnum::ENGLISH);
+        $this->daedalusService->createDaedalus($gameConfig, 'my_english_daedalus', LanguageEnum::ENGLISH);
 
         $user = UserFactory::createUser();
         $I->haveInRepository($user);
         $this->playerService->createPlayer($frenchDaedalus, $user, CharacterEnum::ANDIE);
-
-        $frenchDaedalus->setCycle(8);
-        $englishDaedalus->setCycle(8);
-        $I->haveInRepository($frenchDaedalus);
-        $I->haveInRepository($englishDaedalus);
 
         $results = $this->queryHandler->execute(
             new GetFillingDaedalusesQuery()
@@ -52,14 +47,10 @@ final class GetFillingDaedalusesQueryCest
         $I->assertEquals(
             [
                 'en' => new FillingDaedalusViewModel(
-                    day: 1,
-                    cycle: 8,
                     currentPlayers: 0,
                     maxPlayers: 16,
                 ),
                 'fr' => new FillingDaedalusViewModel(
-                    day: 1,
-                    cycle: 8,
                     currentPlayers: 1,
                     maxPlayers: 16,
                 ),

@@ -218,7 +218,7 @@
     },
     "pageTitle": "Fiche de {user}",
     "iLikeToBeMushActivated": "Je veux être mush plus souvent ! (Activé)",
-    "iLikeToBeMushDeactivated": "Je veux être mush plus souvent ! (Désactivé)",
+    "iLikeToBeMushDeactivated": "Je veux être Mush plus souvent ! (Désactivé)",
     "iLikeToBeMushButtonName": "Je veux être mush plus souvent !",
     "iLikeToBeMushButtonDescription": "Le système s'assure que tout les joueurs jouent régulièrement le rôle de Mush. Mais certains veulent l'être un peu plus souvent que d'autres et cette option est là pour eux.//***Pour le bon fonctionnement du jeu, il est interdit de partager votre choix à l'intérieur ou à l'extérieur du jeu. Merci.***"
   },
@@ -696,11 +696,20 @@
     }
   },
   "charSelection": {
-    "selectLanguage": "Sélectionnez une langue pour rejoindre une partie 👉",
+    "selectShip": "Choisissez votre vaisseau",
+    "shipColumn": "Vaisseaux disponibles",
+    "crewColumn": "Équipage",
+    "freeSeats": "{count} place libre | {count} places libres",
+    "newShip": "Nouveau vaisseau",
+    "join": "Rejoindre",
+    "backToShips": "Retour aux vaisseaux",
     "shipNotFound": "Aucun vaisseau n'a été trouvé. Un nouveau devrait être créé dans l'heure !",
     "startGame": "Démarrer la partie",
-    "youChoose": "Vous avez choisi ",
-    "moreInfo": "Survolez les portraits avec votre souris pour en savoir plus sur les personnages."
+    "youChoose": "Vous avez choisi :{characterKey}: **{characterName}**",
+    "youCantChoose": ":{characterKey}: **{characterName}** a déjà été sélectionné.e par un autre joueur",
+    "traits": "Traits",
+    "skills": "Compétences",
+    "moreInfo": "Cliquez sur un personnage pour en savoir plus sur celui-ci."
   },
   "game": {
     "communications": {

@@ -538,6 +538,17 @@ other{Charges are the number of times you can use an object. **Charged** objects
         <target>Your mission is way too important to pick and choose your allies.//Every **human** crewmember **clawed** by this cat will see their **contamination level go up by one**.//*You can see this message because you are one of the Mush.*</target>
       </segment>
     </unit>
+    <unit id="cat_owner">
+      <segment id="name" state="translated">
+        <source>cat_owner.name</source>
+        <target>Schrödinger</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>cat_owner.description</source>
+        <target>Schrödinger is a pretty grumpy, but undeniably silky, cat.
+          "A lovely cat, so soft and poised. When it miaows, it can hardly be heard, As its timbre is so soft and discreet." This is Raluca's cat.</target>
+      </segment>
+    </unit>
     <unit id="chicken_infected">
       <segment id="name" state="translated">
         <source>chicken_infected.name</source>

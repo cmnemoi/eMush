@@ -43,6 +43,7 @@ export enum StatusPlayerNameEnum {
     MANKIND_ONLY_HOPE_STATUS = 'mankind_only_hope_status',
     SPORE_SUCKER_USED = 'spore_sucker_used',
     PROTECTED_BY_PET = 'protected_by_pet',
+    CAT_OWNER = 'cat_owner',
 };
 
 export const statusPlayerEnum: {[index: string]: {icon: string}} = {
@@ -171,5 +172,8 @@ export const statusPlayerEnum: {[index: string]: {icon: string}} = {
     },
     [StatusPlayerNameEnum.PROTECTED_BY_PET]: {
         'icon': getImgUrl('status/she_protec.png')
+    },
+    [StatusPlayerNameEnum.CAT_OWNER]: {
+        'icon': getImgUrl('char/body/cat.png')
     },
 };

@@ -14,8 +14,6 @@ use Mush\Game\Entity\GameConfig;
 use Mush\Game\Enum\GameConfigEnum;
 use Mush\Game\Service\CycleServiceInterface;
 use Mush\Game\Service\GameConfigServiceInterface;
-use Mush\Game\Service\RandomServiceInterface;
-use Mush\Game\Service\TranslationServiceInterface;
 use Mush\MetaGame\Service\AdminServiceInterface;
 use Mush\Player\Entity\Config\CharacterConfig;
 use Mush\Player\Enum\EndCauseEnum;
@@ -33,16 +31,12 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
 #[Route('/daedaluses')]
 class DaedalusController extends AbstractGameController
 {
-    private const int MAX_CHARACTERS_TO_RETURN = 4;
-
     public function __construct(
         AdminServiceInterface $adminService,
         private DaedalusServiceInterface $daedalusService,
         private DaedalusWidgetServiceInterface $daedalusWidgetService,
-        private TranslationServiceInterface $translationService,
         private PlayerInfoRepository $playerInfoRepository,
         private ValidatorInterface $validator,
-        private RandomServiceInterface $randomService,
         private GameConfigServiceInterface $gameConfigService,
         private CycleServiceInterface $cycleService,
         private SelectableCharacterNormalizer $selectableCharacterNormalizer,
@@ -74,19 +68,16 @@ class DaedalusController extends AbstractGameController
         $daedalus = $this->daedalusService->findOrCreateAvailableDaedalus($language, $user, $gameConfig);
 
         $availableCharacters = $this->daedalusService->findAvailableCharacterForDaedalus($daedalus);
-
-        $nbCharactersToReturn = min(self::MAX_CHARACTERS_TO_RETURN, \count($availableCharacters));
-
-        $availableCharacters = $this->randomService->getRandomElements($availableCharacters->toArray(), $nbCharactersToReturn);
         $characters = [];
 
         /** @var CharacterConfig $character */
-        foreach ($availableCharacters as $character) {
+        foreach ($daedalus->getAvailableCharacters() as $character) {
             $characters[] = $this->selectableCharacterNormalizer->normalize(
                 $character,
                 context: [
                     'character' => $character,
                     'daedalus' => $daedalus,
+                    'available' => $availableCharacters->contains($character),
                 ]
             );
         }

@@ -627,6 +627,16 @@ Todas tus acciones se vuelven más difíciles.</target>
         <target>Tu misión es demasiado importante como para discriminar a tus aliados.//Cada  **humano** que este gato **arañe** será **contaminado con una espora**.//*Puedes ver este mensaje porque eres parte del Mush.*</target>
       </segment>
     </unit>
+    <unit id="cat_owner">
+      <segment id="name" state="translated">
+        <source>cat_owner.name</source>
+        <target>Schrödinger</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>cat_owner.description</source>
+        <target>Este gato es roñoso pero su pelaje es suave como la seda. El gato de Raluca.</target>
+      </segment>
+    </unit>
     <unit id="chicken_infected">
       <segment id="name" state="translated">
         <source>chicken_infected.name</source>

@@ -115,7 +115,6 @@ export default defineComponent({
     min-width: 100%;
     min-height: 100%;
     background: #0f0f43 url("/src/assets/images/bg.jpg") no-repeat center 32px;
-    overflow-y: auto;
     padding-top: 32px;
 }
 

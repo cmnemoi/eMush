@@ -4,14 +4,14 @@
             <GameContent :player-id="getUserInfo.playerInfo" />
         </div>
         <div v-else>
-            <CharSelection />
+            <GameSelection />
         </div>
     </div>
 </template>
 
 <script lang="ts">
 import GameContent from "@/components/Game/GameContent.vue";
-import CharSelection from "@/components/CharSelection.vue";
+import GameSelection from "@/features/shipSelection/GameSelection.vue";
 import { mapGetters } from "vuex";
 import { defineComponent } from "vue";
 
@@ -19,7 +19,7 @@ export default defineComponent ({
     name: "GamePage",
     components: {
         GameContent,
-        CharSelection
+        GameSelection
     },
     computed: {
         ...mapGetters('auth', [

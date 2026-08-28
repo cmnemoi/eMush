@@ -33,6 +33,7 @@ final class SelectableCharacterNormalizer implements NormalizerInterface, Normal
     {
         $character = $this->selectableCharacter($object);
         $daedalus = $this->daedalus($context);
+        $available = $this->available($context);
 
         return [
             'key' => $character->getName(),
@@ -50,6 +51,8 @@ final class SelectableCharacterNormalizer implements NormalizerInterface, Normal
             ),
             'level' => $character->getSkillConfigs()->count(),
             'skills' => $this->normalizer->normalize($character->getSkillConfigs(), context: $context),
+            'traits' => $this->normalizer->normalize($character->getInitStatuses(), context: $context),
+            'available' => $available,
         ];
     }
 
@@ -61,5 +64,10 @@ final class SelectableCharacterNormalizer implements NormalizerInterface, Normal
     private function selectableCharacter(mixed $object): CharacterConfig
     {
         return $object instanceof CharacterConfig ? $object : throw new \RuntimeException('This normalizer only supports CharacterConfig');
+    }
+
+    private function available(array $context): bool
+    {
+        return $context['available'] ?? throw new \RuntimeException("This normalizer requires the parameted 'available' in the context");
     }
 }

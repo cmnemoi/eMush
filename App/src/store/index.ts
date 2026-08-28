@@ -30,6 +30,9 @@ import { createUserSearchModule } from "@/features/userSearch/store";
 import { gateway as userSearchGateway } from "@/features/userSearch/gateway";
 import { createHomePageModule } from "@/features/homePage/store";
 import GameCountersService from "@/services/game_counters.service";
+import { createGameSelectionModule } from "@/features/shipSelection/store";
+import { createGameSelectionGateway } from "@/features/shipSelection/gateway";
+import ApiService from "@/services/api.service";
 import NewsService from "@/services/news.service";
 
 export default createStore({
@@ -74,6 +77,13 @@ export default createStore({
             loadGameCounters: GameCountersService.getGameCounters,
             loadPinnedNews: NewsService.getLastPinnedNews
         }),
-        userSearch: createUserSearchModule(userSearchGateway.searchUsers)
+        userSearch: createUserSearchModule(userSearchGateway.searchUsers),
+        gameSelection: createGameSelectionModule({
+            gateway: createGameSelectionGateway(ApiService),
+            selectCharacter: async (userId: number, daedalusId: number, character: string) => {
+                const PlayerService = (await import("@/services/player.service")).default;
+                return PlayerService.selectCharacter(userId, daedalusId, character);
+            }
+        })
     }
 });

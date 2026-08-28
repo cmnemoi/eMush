@@ -12,9 +12,8 @@
 <script setup lang="ts">
 import { defineProps } from "vue";
 import { getImgUrl } from "@/utils/getImgUrl";
-import { Character } from "@/entities/Character";
 
-defineProps<{character: Character}>();
+defineProps<{character: {key: string, name: string}}>();
 </script>
 
 <style lang="scss" scoped>

@@ -535,6 +535,15 @@
         <target>cat_infected.description</target>
       </segment>
     </unit>
+    <unit id="cat_owner">
+      <segment id="name" state="translated">
+        <source>cat_owner.name</source>
+        <target>Schrödinger</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>cat_owner.description</source>
+      </segment>
+    </unit>
     <unit id="chicken_infected">
       <segment id="name" state="initial">
         <source>chicken_infected.name</source>

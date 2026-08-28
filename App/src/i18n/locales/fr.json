@@ -696,11 +696,20 @@
 		}
 	},
 	"charSelection": {
-		"selectLanguage": "Sélectionnez une langue pour rejoindre une partie 👉",
+		"selectShip": "Choisissez votre vaisseau",
+		"shipColumn": "Vaisseaux disponibles",
+		"crewColumn": "Équipage",
+		"freeSeats": "{count} place libre | {count} places libres",
+		"newShip": "Nouveau vaisseau",
+		"join": "Rejoindre",
+		"backToShips": "Retour aux vaisseaux",
 		"shipNotFound": "Aucun vaisseau n'a été trouvé. Un nouveau devrait être créé dans l'heure !",
 		"startGame": "Démarrer la partie",
-		"youChoose": "Vous avez choisi ",
-		"moreInfo": "Survolez les portraits avec votre souris pour en savoir plus sur les personnages."
+		"youChoose": "Vous avez choisi :{characterKey}: **{characterName}**",
+		"youCantChoose": ":{characterKey}: **{characterName}** a déjà été sélectionné.e par un autre joueur",
+		"traits": "Traits",
+		"skills": "Compétences",
+		"moreInfo": "Cliquez sur un personnage pour en savoir plus sur celui-ci."
 	},
 	"game": {
 		"communications": {

@@ -187,7 +187,7 @@
     <unit id="antisocial">
       <segment id="name" state="translated">
         <source>antisocial.name</source>
-        <target>Asocial</target>
+        <target>{character_gender, select, male {Asocial} female {Asociale} other {Asocial}}</target>
       </segment>
       <segment id="description" state="translated">
         <source>antisocial.description</source>
@@ -544,6 +544,17 @@
       <segment id="description" state="translated">
         <source>cat_infected.description</source>
         <target>Votre mission est trop importante pour discriminer sur votre choix d'alliés...//Tout membre d'équipage **humain** que ce chat **griffera** se verra **contaminé par une spore.**//*Vous voyez ce message car vous faites partie du Mush.*</target>
+      </segment>
+    </unit>
+    <unit id="cat_owner">
+      <segment id="name" state="translated">
+        <source>cat_owner.name</source>
+        <target>Schrödinger</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>cat_owner.description</source>
+          <target>Schrödinger est un chat un peu grincheux mais tout à fait soyeux.
+              "Un beau chat, fort doux et charmant. Quand il miaule, on l'entend à peine, tant son timbre est tendre et discret." C'est le chat de Raluca.</target>
       </segment>
     </unit>
     <unit id="chicken_infected">

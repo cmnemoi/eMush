@@ -9,6 +9,7 @@ use Mush\Player\Entity\Config\CharacterConfig;
 use Mush\Player\Normalizer\SelectableCharacterNormalizer;
 use Mush\Skill\Entity\SkillConfig;
 use Mush\Skill\Enum\SkillEnum;
+use Mush\Status\Entity\Config\StatusConfig;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
@@ -35,6 +36,9 @@ final class SelectableCharacterNormalizerCest extends AbstractFunctionalTest
         $characterConfig->setSkillConfigs([
             $I->grabEntityFromRepository(SkillConfig::class, ['name' => SkillEnum::DIPLOMAT]),
         ]);
+        $characterConfig->setInitStatuses([
+            $I->grabEntityFromRepository(StatusConfig::class, ['name' => 'hyperactive_default']),
+        ]);
 
         // when
         $normalizedCharacter = $this->normalizer->normalize(
@@ -42,6 +46,7 @@ final class SelectableCharacterNormalizerCest extends AbstractFunctionalTest
             context: [
                 'character' => $characterConfig,
                 'daedalus' => $this->daedalus,
+                'available' => true,
             ]
         );
 
@@ -57,7 +62,15 @@ final class SelectableCharacterNormalizerCest extends AbstractFunctionalTest
                     'description' => 'Un bon diplomate sait comment entrer en contact avec les races extraterrestres.//:point: Remplace l\'évènement **Combat** par l\'évenement **Nouveau secteur** sur les secteurs **Vie intelligente**.//:point: Remplace l\'évènement **Combat** par l\'évenement **Rien à signaler** sur les autres secteurs.//:point: Peut déclarer un cessez-le-feu une fois par partie. Le cessez-le-feu dure **3** Cycles.//:point: Ouvre de nouvelles possibilités d\'échanges commerciaux.',
                 ],
             ],
+            'traits' => [
+                [
+                    'key' => 'hyperactive',
+                    'name' => 'Hyperactif',
+                    'description' => 'Vous gagnez un point de mouvement supplémentaire à chaque cycle. Vous ne gagnez aucun PA supplémentaire en vous allongeant.',
+                ],
+            ],
             'level' => 1,
+            'available' => true,
         ], $normalizedCharacter);
     }
 }

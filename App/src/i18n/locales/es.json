@@ -696,11 +696,20 @@
 		}
 	},
 	"charSelection": {
-		"selectLanguage": "Selecciona un lenguaje para unirte a una partida 👉",
+		"selectShip": "Elige tu nave",
+		"shipColumn": "Naves disponibles",
+		"crewColumn": "Tripulación",
+		"freeSeats": "{count} plaza libre | {count} plazas libres",
+		"newShip": "Nueva nave",
+		"join": "Unirse",
+		"backToShips": "Volver a las naves",
 		"shipNotFound": "No se encontró ninguna nave. ¡En un ahora debería atracar una nueva!",
 		"startGame": "¡Inicia la partida!",
-		"youChoose": "Has elegido a ",
-		"moreInfo": "Pasa el cursor por los retratos de los personajes para conocerlos mejor."
+		"youChoose": "Has elegido a :{characterKey}: **{characterName}**.",
+		"youCantChoose": ":{characterKey}: **{characterName}** ya ha sido elegido por otro jugador.",
+		"traits": "Rasgos",
+		"skills": "Habilidades",
+		"moreInfo": "Haz clic en un personaje para saber más sobre él."
 	},
 	"game": {
 		"communications": {

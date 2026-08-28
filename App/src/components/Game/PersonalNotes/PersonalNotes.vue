@@ -260,6 +260,7 @@ const onDrag = (e: MouseEvent | TouchEvent) => {
                     flex: 1;
                     box-sizing: border-box;
                     resize: none;
+                    color: black;
                 }
             }
 

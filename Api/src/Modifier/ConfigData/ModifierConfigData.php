@@ -2173,7 +2173,9 @@ abstract class ModifierConfigData
                 targetEvent: ActionVariableEvent::ROLL_ACTION_PERCENTAGE,
                 priority: ModifierPriorityEnum::MULTIPLICATIVE_MODIFIER_VALUE,
                 applyWhenTargeted: true,
-                tagConstraints: [],
+                tagConstraints: [
+                    ActionTypeEnum::ACTION_AGGRESSIVE->value => ModifierRequirementEnum::ANY_TAGS,
+                ],
                 delta: 0.5,
                 targetVariable: ActionVariableEnum::PERCENTAGE_SUCCESS,
                 mode: VariableModifierModeEnum::MULTIPLICATIVE,

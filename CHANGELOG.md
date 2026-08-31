@@ -1,3 +1,26 @@
+# [0.36.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.35.1...0.36.0) (2026-08-31)
+
+
+### Bug Fixes
+
+* doors can't be examined ([8b8ff03](https://gitlab.com/eternaltwin/mush/mush/commit/8b8ff03d71abb102b3dd4e43cb9e26a7f5ca93c5))
+* exploration don't last an extra 10min and actions related to be in exploration can't be done if you are lost or left behind. ([0e212b1](https://gitlab.com/eternaltwin/mush/mush/commit/0e212b18bc69dd2ff5782dd4efba13175c546749))
+* fixed multiple constraints, including the one that was supposed to prevent two players from taking the same character ([7fc9a60](https://gitlab.com/eternaltwin/mush/mush/commit/7fc9a603e35eb4589432b77c968de715bbfd116e))
+* force black text color on personal notes textarea ([c13e3d1](https://gitlab.com/eternaltwin/mush/mush/commit/c13e3d10526421bb3c71d6d5f143f5c6b3d7a2d8))
+* new Crowdin translations ([821dcc0](https://gitlab.com/eternaltwin/mush/mush/commit/821dcc09f14daa1d79bdbbbe856e2959c977dc1c))
+* new Crowdin translations ([5952b11](https://gitlab.com/eternaltwin/mush/mush/commit/5952b11429452476f7a3a6a4164e877f964a03de))
+* sally do not reduce the % of all action on the player and she follow the player for an extra day ([54df584](https://gitlab.com/eternaltwin/mush/mush/commit/54df58417073dc267c5e3dc379fd8f6bb2b3bfa2))
+
+
+### Features
+
+* Display the list of ships available when joining a new game ([23735e5](https://gitlab.com/eternaltwin/mush/mush/commit/23735e5ba7779a3cdd8a4c783d0d460e976b98bd))
+* Increase lizaro's expedition bonus from 1 to 2 ([0ebe917](https://gitlab.com/eternaltwin/mush/mush/commit/0ebe917a193da785be9ce2db926c38764d78931f))
+* New picture for manuels ([3b0139a](https://gitlab.com/eternaltwin/mush/mush/commit/3b0139ac6dce332242e3fb0a3cdf5b2fb9cbd4bb))
+* Rebalancing project relay values ([732f39d](https://gitlab.com/eternaltwin/mush/mush/commit/732f39d0e3796d3dda6b64734f068056f8315cb6))
+* Refacto purgatory page and add stats to purgatory and endpage ([9e66eaa](https://gitlab.com/eternaltwin/mush/mush/commit/9e66eaad8c80072f81b5bc367159ab58769dd963))
+* skills now indicate how many projects they're useful onto ([3107bb2](https://gitlab.com/eternaltwin/mush/mush/commit/3107bb2515ae6008ac8b40fb5cbe596ee174d716))
+
 ## [0.35.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.35.0...0.35.1) (2026-08-23)
 
 

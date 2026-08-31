@@ -231,11 +231,11 @@
 		"like": "Like",
 		"notyet": "You will be notified when the end game ranking is published.",
 		"endgame": "Confirm and continue",
+		"epitaphPlaceholder": "Leave your thoughts on the game here!",
 		"highlights": ":ic_note: Highlights",
 		"triumph": ":triumph: Glory",
 		"statistics": ":ic_favorite: Statistics",
 		"statisticsEndHint": "These statistics will only appear on your profile once the ship is finished.",
-		"epitaphPlaceholder": "Leave your thoughts on the game here!",
 		"readMore": "Read more...",
 		"readLess": "Read less..."
 	},

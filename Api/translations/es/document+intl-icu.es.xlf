@@ -8,15 +8,15 @@
       </segment>
     </unit>
     <unit id="mush_research_review">
-      <segment id="mush_research_review" state="initial">
+      <segment id="mush_research_review" state="translated">
         <source>mush_research_review</source>
-        <target>mush_research_review</target>
+        <target>Para lograr un avance real en la investigación sobre el Mush://He dejado mi mejor muestra de Mush a bordo del Daedalus. Se trata de una dendrita fúngica de fase 3. También opino que Zhong es un recurso de inmenso valor y que estudiar su composición genética podría reportar beneficios increíbles. Un cuerpo de Mush criogenizado podría ser una fuente de datos inestimable. Además, llevar puesto un mandil es esencial para mantener limpio nuestro estudio.//No obstante, la investigación debe llevarse a cabo con cuidado y discreción, ya que el Mush está en todas partes y sin duda intentará obstaculizar nuestro trabajo. La ciencia derrotará al Mush. Tiene que hacerlo.//Nils Carlsson</target>
       </segment>
     </unit>
     <unit id="commanders_manual">
-      <segment id="commanders_manual" state="initial">
+      <segment id="commanders_manual" state="translated">
         <source>commanders_manual</source>
-        <target>commanders_manual</target>
+        <target>Nota del Comandante Kim Jin-Su.//Demasiados capitanes aún no saben cómo operar una nave interestelar estándar. Hoy en día, con el PILGRED, la propulsión a combustible es obsoleta, relegada al estatus de tecnología arcaica. Sin embargo, siento la necesidad de describir el procedimiento de viaje de emergencia en caso de que desaparezca.//1. Encuentra un planeta.//2. Carga la cámara de combustión con las unidades de combustible adecuadas.//3. Asegúrate de que todas los patrulleros hayan regresado a la nave y que las comunicaciones no estén en proceso de decodificación.//4. Orienta la nave en la dirección correcta.//5. Ahora puedes iniciar el procedimiento de viaje de emergencia impulsado por combustible.//Espero que nunca tengas que usarlo, querida tripulación.</target>
       </segment>
     </unit>
   </file>

@@ -553,7 +553,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>cat_owner.description</source>
-          <target>Schrödinger est un chat un peu grincheux mais tout à fait soyeux.
+        <target>Schrödinger est un chat un peu grincheux mais tout à fait soyeux.
               "Un beau chat, fort doux et charmant. Quand il miaule, on l'entend à peine, tant son timbre est tendre et discret." C'est le chat de Raluca.</target>
       </segment>
     </unit>

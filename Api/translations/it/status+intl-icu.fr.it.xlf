@@ -540,8 +540,9 @@
         <source>cat_owner.name</source>
         <target>Schrödinger</target>
       </segment>
-      <segment id="description" state="translated">
+      <segment id="description" state="initial">
         <source>cat_owner.description</source>
+        <target>cat_owner.description</target>
       </segment>
     </unit>
     <unit id="chicken_infected">

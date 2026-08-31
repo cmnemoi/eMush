@@ -2519,7 +2519,6 @@ class EquipmentConfigData
             'actions' => [
                 'repair_percent_25',
                 'report_equipment',
-                'examine',
             ],
             'mechanics' => ['tool_door_default'],
             'initStatuses' => [],

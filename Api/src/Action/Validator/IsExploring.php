@@ -10,4 +10,5 @@ namespace Mush\Action\Validator;
 final class IsExploring extends ClassConstraint
 {
     public string $message = 'You are not exploring';
+    public bool $active = false;
 }

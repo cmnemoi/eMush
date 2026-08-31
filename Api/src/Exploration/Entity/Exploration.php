@@ -455,7 +455,7 @@ class Exploration
     public function getReasonToCloseExploration(): ?string
     {
         $allNonLostExploratorsAreDead = $this->getNotLostActiveExplorators()->isEmpty();
-        $allExplorationStepsDone = $this->getCycle() >= $this->getNumberOfSectionsToVisit() + 1;
+        $allExplorationStepsDone = $this->getCycle() >= $this->getNumberOfSectionsToVisit();
         $allSectorsVisited = $this->getPlanet()->getUnvisitedSectors()->isEmpty();
 
         if ($allNonLostExploratorsAreDead) {

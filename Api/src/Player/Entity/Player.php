@@ -1034,7 +1034,7 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
             return false;
         }
 
-        return $this->exploration->hasOxygen() || ($this->exploration->hasOxygen() === false && $this->hasOperationalEquipmentByName(GearItemEnum::SPACESUIT));
+        return $this->exploration->hasOxygen() || $this->hasOperationalEquipmentByName(GearItemEnum::SPACESUIT);
     }
 
     /** @return Collection<int, Message> */

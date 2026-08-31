@@ -8,7 +8,6 @@ use Doctrine\ORM\NoResultException;
 use Mush\Action\Actions\RunHome;
 use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Enum\ActionEnum;
-use Mush\Action\Enum\ActionImpossibleCauseEnum;
 use Mush\Exploration\Entity\Exploration;
 use Mush\Exploration\Enum\PlanetSectorEnum;
 use Mush\Player\Entity\PlayerNotification;
@@ -60,14 +59,14 @@ final class RunHomeCest extends AbstractExplorationTester
         $this->thenActionShouldNotBeVisible($I);
     }
 
-    public function shouldNotBeExecutableIfPlayerIsLost(FunctionalTester $I): void
+    public function shouldNotVisibleIfPlayerIsLost(FunctionalTester $I): void
     {
         $this->givenPlayersAreInAnExpedition($I);
         $this->givenChunIsLost($I);
 
         $this->whenChunTriesToRunHome($I);
 
-        $this->thenActionShouldNotBeExecutableWithMessage(ActionImpossibleCauseEnum::RUN_HOME_LOST, $I);
+        $this->thenActionShouldNotBeVisible($I);
     }
 
     private function givenPlayersAreInAnExpedition(FunctionalTester $I): void

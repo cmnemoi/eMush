@@ -66,14 +66,14 @@ final class SabotageExplorationCest extends AbstractExplorationTester
         $this->thenActionShouldNotBeVisible($I);
     }
 
-    public function shouldNotBeExecutableIfPlayerIsLost(FunctionalTester $I): void
+    public function shouldNotBeVisibleIfPlayerIsLost(FunctionalTester $I): void
     {
         $this->givenPlayersAreInAnExpedition($I);
         $this->givenKuanTiIsLost($I);
 
         $this->whenKuanTiTriesToSabotageExploration($I);
 
-        $this->thenActionShouldNotBeExecutableWithMessage(ActionImpossibleCauseEnum::SABOTAGE_EXPLORATION_LOST, $I);
+        $this->thenActionShouldNotBeVisible($I);
     }
 
     public function shouldNotBeExecutableIfExplorationIsSabotaged(FunctionalTester $I): void

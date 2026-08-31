@@ -24,7 +24,10 @@ final class IsExploringValidator extends ConstraintValidator
         $action = $value;
         $player = $action->getPlayer();
 
-        if ($player->isExploring() === false) {
+        if (
+            $player->isExploring() === false
+            || ($constraint->active && !$player->isActivelyExploring())
+        ) {
             $this->context->buildViolation($constraint->message)->addViolation();
         }
     }

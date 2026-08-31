@@ -10,7 +10,9 @@ use Mush\Action\Entity\ActionResult\Fail;
 use Mush\Action\Entity\ActionResult\Success;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Service\ActionServiceInterface;
+use Mush\Action\Validator\ClassConstraint;
 use Mush\Action\Validator\HasStatus;
+use Mush\Action\Validator\IsExploring;
 use Mush\Action\Validator\PlaceName;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
@@ -52,6 +54,12 @@ final class SearchTreasure extends AbstractAction
                 'target' => HasStatus::DAEDALUS,
                 'contain' => true,
                 'groups' => ['visibility'],
+            ])
+        );
+        $metadata->addConstraint(
+            new IsExploring([
+                'groups' => [ClassConstraint::VISIBILITY],
+                'active' => true,
             ])
         );
     }

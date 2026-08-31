@@ -41,13 +41,7 @@ final class SabotageExploration extends AbstractAction
     {
         $metadata->addConstraint(new IsExploring([
             'groups' => [ClassConstraint::VISIBILITY],
-        ]));
-        $metadata->addConstraint(new HasStatus([
-            'status' => PlayerStatusEnum::LOST,
-            'target' => HasStatus::PLAYER,
-            'contain' => false,
-            'groups' => [ClassConstraint::EXECUTE],
-            'message' => ActionImpossibleCauseEnum::SABOTAGE_EXPLORATION_LOST,
+            'active' => true,
         ]));
         $metadata->addConstraint(new HasStatus([
             'status' => PlayerStatusEnum::HAS_USED_TRAITOR_THIS_EXPEDITION,

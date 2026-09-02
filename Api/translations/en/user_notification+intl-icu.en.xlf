@@ -21,6 +21,26 @@
         <target/>
       </segment>
     </unit>
+    <unit id="statistic_lost">
+      <segment id="key" state="initial">
+        <source>statistic_lost.title</source>
+        <target>statistic_lost.title</target>
+      </segment>
+      <segment id="description" state="initial">
+        <source>statistic_lost.description</source>
+        <target>statistic_lost.description</target>
+      </segment>
+    </unit>
+    <unit id="achievement_lost">
+      <segment id="key" state="initial">
+        <source>achievement_lost.title</source>
+        <target>achievement_lost.title</target>
+      </segment>
+      <segment id="description" state="initial">
+        <source>achievement_lost.description</source>
+        <target>achievement_lost.description</target>
+      </segment>
+    </unit>
     <unit id="ok">
       <segment state="translated">
         <source>ok</source>

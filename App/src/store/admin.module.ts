@@ -4,17 +4,22 @@ import { AxiosResponse } from "axios";
 
 interface AdminState {
     gameInMaintenance: boolean;
+    antiSpamActivated: boolean;
     isLoading: boolean;
 }
 
 const state: AdminState = {
     gameInMaintenance: false,
+    antiSpamActivated: false,
     isLoading: false
 };
 
 const getters: GetterTree<AdminState, AdminState> = {
     gameInMaintenance: (state): boolean => {
         return state.gameInMaintenance;
+    },
+    antiSpamActivated: (state): boolean => {
+        return state.antiSpamActivated;
     },
     isLoading: (state): boolean => {
         return state.isLoading;
@@ -39,12 +44,28 @@ const actions: ActionTree<AdminState, AdminState> = {
             console.error(e);
             return false;
         }
+    },
+
+    async loadGameAntiSpamStatus({ commit }): Promise<boolean> {
+        try {
+            const antispam: boolean = await AdminService.getAntiSpamStatus().then((response: AxiosResponse<{ isAntisSpamActivated: boolean }>) => {
+                return response.data?.isAntisSpamActivated;
+            });
+            commit('setAntiSpamStatus', antispam);
+            return true;
+        } catch (e) {
+            console.error(e);
+            return false;
+        }
     }
 };
 
 const mutations: MutationTree<AdminState> = {
     setMaintenanceStatus(state, status: boolean): void {
         state.gameInMaintenance = status;
+    },
+    setAntiSpamStatus(state, status: boolean): void {
+        state.antiSpamActivated = status;
     },
     setLoading(state, newValue: boolean): void {
         state.isLoading = newValue;

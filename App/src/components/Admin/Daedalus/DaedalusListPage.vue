@@ -45,6 +45,18 @@
                 v-else>
                 {{$t("admin.daedalus.maintenanceOn")}}
             </button>
+            <button
+                type="button"
+                @click="deactivateAntiSpam"
+                v-if="antiSpam()">
+                {{$t("admin.daedalus.antiSpamoff")}}
+            </button>
+            <button
+                type="button"
+                @click="activateAntiSpam"
+                v-else>
+                {{$t("admin.daedalus.antiSpamOn")}}
+            </button>
         </DropList>
     </div>
     <Datatable
@@ -172,10 +184,12 @@ export default defineComponent({
     },
     methods: {
         ...mapGetters({
-            gameInMaintenance: 'admin/gameInMaintenance'
+            gameInMaintenance: 'admin/gameInMaintenance',
+            antiSpam: 'admin/antiSpamActivated',
         }),
         ...mapActions({
             loadGameMaintenanceStatus: 'admin/loadGameMaintenanceStatus',
+            loadGameAntiSpamStatus: 'admin/loadGameAntiSpamStatus',
             banDaedalus: 'adminActions/markDaedalusAsCheater'
         }),
         formatDate: (date: string): string => {
@@ -227,6 +241,18 @@ export default defineComponent({
                 this.loadData();
             });
         },
+        activateAntiSpam() {
+            AdminService.activateAntiSpam().then(() => {
+                this.loadGameAntiSpamStatus();
+                this.loadData();
+            });
+        },
+        deactivateAntiSpam() {
+            AdminService.deactivateAntiSpam().then(() => {
+                this.loadGameAntiSpamStatus();
+                this.loadData();
+            });
+        },
         unlockDaedalus(id: number) {
             AdminService.unlockDaedalus(id).then(() => {
                 this.loadData();
@@ -250,6 +276,7 @@ export default defineComponent({
     },
     beforeMount() {
         this.loadGameMaintenanceStatus();
+        this.loadGameAntiSpamStatus();
         this.loadData();
     }
 });

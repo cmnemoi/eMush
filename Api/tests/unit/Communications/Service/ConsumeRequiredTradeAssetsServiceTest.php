@@ -39,6 +39,7 @@ use Mush\Status\Factory\StatusFactory;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryTradeOptionRepository;
 use Mush\Tests\unit\Communications\TestDoubles\Service\FakeDeleteEquipmentService;
 use Mush\Tests\unit\Communications\TestDoubles\Service\FakeEventService;
+use Mush\Tests\unit\Game\TestDoubles\FakeAdminService;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -408,7 +409,7 @@ final class ConsumeRequiredTradeAssetsServiceTest extends TestCase
             $this->createRoomLogServiceStub(),
             $this->createPlayerInfoRepositoryStub(),
             $this->createEntityManagerInterfaceStub(),
-            false,
+            adminService: new FakeAdminService(),
         );
         $this->randomService = new RandomService(
             $this->createEntityManagerInterfaceStub(),

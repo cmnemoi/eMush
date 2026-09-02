@@ -21,6 +21,7 @@ use Mush\Player\Repository\InMemoryPlayerRepository;
 use Mush\Player\Repository\PlayerInfoRepositoryInterface;
 use Mush\Player\Service\PlayerService;
 use Mush\RoomLog\Service\RoomLogServiceInterface;
+use Mush\Tests\unit\Game\TestDoubles\FakeAdminService;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -41,7 +42,7 @@ final class OneShotWeaponEffectHandlerTest extends TestCase
                 roomLogService: self::createStub(RoomLogServiceInterface::class),
                 playerInfoRepository: self::createStub(PlayerInfoRepositoryInterface::class),
                 entityManager: self::createStub(EntityManagerInterface::class),
-                antiSpam: false,
+                adminService: new FakeAdminService(),
             )
         );
     }

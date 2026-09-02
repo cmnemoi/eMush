@@ -14,6 +14,7 @@ use Mush\Game\Enum\GameStatusEnum;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Event\VariableEventInterface;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\MetaGame\Service\AdminServiceInterface;
 use Mush\Modifier\Enum\ModifierNameEnum;
 use Mush\Place\Entity\Place;
 use Mush\Place\Enum\RoomEnum;
@@ -52,7 +53,7 @@ final class PlayerService implements PlayerServiceInterface
         private RoomLogServiceInterface $roomLogService,
         private PlayerInfoRepositoryInterface $playerInfoRepository,
         private EntityManagerInterface $entityManager,
-        private bool $antiSpam,
+        private AdminServiceInterface $adminService,
     ) {}
 
     public function persist(Player $player): Player
@@ -135,8 +136,8 @@ final class PlayerService implements PlayerServiceInterface
     {
         try {
             $this->playerRepository->startTransaction();
-            if ($ignoreAntispam === false && $this->antiSpam && $user->getCreatedAt() > new \DateTime('24 hours ago')) {
-                throw new \Exception('User too recent to play');
+            if ($ignoreAntispam === false && $this->adminService->isAntiSpamActivated() && $user->getCreatedAt() > new \DateTime('24 hours ago')) {
+                throw new \RuntimeException('Temporary measure against malicious users : Need to wait 24h to play.');
             }
 
             // Lock Daedalus to prevent concurrent player creation

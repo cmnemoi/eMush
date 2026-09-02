@@ -249,6 +249,51 @@ class AdminController extends AbstractController
     }
 
     /**
+     * Get anti spam status.
+     */
+    #[Route('/antispam', methods: ['GET'])]
+    public function getAntiSpamStatus(): JsonResponse
+    {
+        $isAntisSpamActivated = $this->adminService->isAntiSpamActivated();
+
+        return $this->json(['isAntisSpamActivated' => $isAntisSpamActivated], Response::HTTP_OK);
+    }
+
+    /**
+     * Activate the anti spam mode.
+     */
+    #[Route('/antispam', methods: ['POST'])]
+    public function activateAntiSpam(): JsonResponse
+    {
+        $this->denyAccessIfNotAdmin();
+
+        if ($this->adminService->isAntiSpamActivated()) {
+            return $this->json('Anti spam already activated', Response::HTTP_BAD_REQUEST);
+        }
+
+        $this->adminService->activateAntiSpam();
+
+        return $this->json('Anti spam activated successfully', Response::HTTP_OK);
+    }
+
+    /**
+     * Deactivate the anti spam mode.
+     */
+    #[Route('/antispam', methods: ['DELETE'])]
+    public function deactivateAntiSpam(): JsonResponse
+    {
+        $this->denyAccessIfNotAdmin();
+
+        if (!$this->adminService->isAntiSpamActivated()) {
+            return $this->json('Anti spam is not activated', Response::HTTP_BAD_REQUEST);
+        }
+
+        $this->adminService->deactivateAntiSpam();
+
+        return $this->json('Anti spam deactivated successfully.', Response::HTTP_OK);
+    }
+
+    /**
      * Send a NERON announcement to all non-finished Daedaluses.
      */
     #[Route('/neron-announcement', methods: ['POST'])]

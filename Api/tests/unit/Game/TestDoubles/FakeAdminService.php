@@ -9,6 +9,7 @@ use Mush\MetaGame\Service\AdminServiceInterface;
 final class FakeAdminService implements AdminServiceInterface
 {
     private bool $isInMaintenance = false;
+    private bool $isAntiSpamActivated = false;
 
     public function isGameInMaintenance(): bool
     {
@@ -28,5 +29,20 @@ final class FakeAdminService implements AdminServiceInterface
     public function setIsInMaintenance(bool $isInMaintenance): void
     {
         $this->isInMaintenance = $isInMaintenance;
+    }
+
+    public function isAntiSpamActivated(): bool
+    {
+        return $this->isAntiSpamActivated;
+    }
+
+    public function activateAntiSpam(): void
+    {
+        $this->isAntiSpamActivated = true;
+    }
+
+    public function deactivateAntiSpam(): void
+    {
+        $this->isAntiSpamActivated = false;
     }
 }

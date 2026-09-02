@@ -31,6 +31,7 @@ use Mush\Player\Repository\InMemoryPlayerRepository;
 use Mush\Player\Service\PlayerService;
 use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Entity\Config\StatusConfig;
+use Mush\Tests\unit\Game\TestDoubles\FakeAdminService;
 use Mush\User\Entity\User;
 use PHPUnit\Framework\TestCase;
 
@@ -84,7 +85,7 @@ final class PlayerServiceTest extends TestCase
             roomLogService: $this->roomLogService,
             playerInfoRepository: $this->playerInfoRepository,
             entityManager: $this->entityManager,
-            antiSpam: false,
+            adminService: new FakeAdminService(),
         );
     }
 

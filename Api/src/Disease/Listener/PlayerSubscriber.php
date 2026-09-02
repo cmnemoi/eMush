@@ -101,6 +101,10 @@ final class PlayerSubscriber implements EventSubscriberInterface
         if ($event->hasAnyTag(EndCauseEnum::getNotDeathEndCauses()->toArray())) {
             return;
         }
+        // Do not apply trauma diseases if player's end cause is a quarantine
+        if ($event->hasTag(EndCauseEnum::QUARANTINE)) {
+            return;
+        }
 
         $this->applyTraumaToDeathAuthor($event);
         $this->applyTraumaToDeathWitnesses($event);

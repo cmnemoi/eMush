@@ -58,6 +58,27 @@ const AdminService = {
 
         return response;
     },
+    getAntiSpamStatus: async(): Promise<AxiosResponse> => {
+        store.dispatch('gameConfig/setLoading', { loading: true });
+        const response = await ApiService.get(ADMIN_ENDPOINT + '/antispam');
+        store.dispatch('gameConfig/setLoading', { loading: false });
+
+        return response;
+    },
+    activateAntiSpam: async(): Promise<AxiosResponse> => {
+        store.dispatch('gameConfig/setLoading', { loading: true });
+        const response = await ApiService.post(ADMIN_ENDPOINT + '/antispam');
+        store.dispatch('gameConfig/setLoading', { loading: false });
+
+        return response;
+    },
+    deactivateAntiSpam: async(): Promise<AxiosResponse> => {
+        store.dispatch('gameConfig/setLoading', { loading: true });
+        const response = await ApiService.delete(ADMIN_ENDPOINT + '/antispam');
+        store.dispatch('gameConfig/setLoading', { loading: false });
+
+        return response;
+    },
     sendNeronAnnouncementToAllDaedalusesByLanguage: async(announcement: string, language: string): Promise<AxiosResponse> => {
         store.dispatch('gameConfig/setLoading', { loading: true });
         const response = await ApiService.post(

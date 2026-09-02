@@ -16,4 +16,6 @@ interface StatisticRepositoryInterface
     public function findOneById(int $id): Statistic;
 
     public function save(Statistic $statistic): void;
+
+    public function delete(Statistic $statistic): void;
 }

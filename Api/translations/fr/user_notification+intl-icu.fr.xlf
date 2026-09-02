@@ -21,6 +21,26 @@
         <target/>
       </segment>
     </unit>
+    <unit id="statistic_lost">
+      <segment id="key" state="translated">
+        <source>statistic_lost.title</source>
+        <target>Un administrateur vous a retiré {count} picto **{statistic}**.</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>statistic_lost.description</source>
+        <target/>
+      </segment>
+    </unit>
+    <unit id="achievement_lost">
+      <segment id="key" state="translated">
+        <source>achievement_lost.title</source>
+        <target>Un administrateur vous a retiré le titre **{achievement}**.</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>achievement_lost.description</source>
+        <target/>
+      </segment>
+    </unit>
     <unit id="ok">
       <segment state="translated">
         <source>ok</source>

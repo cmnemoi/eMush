@@ -39,6 +39,8 @@ final class InMemoryAchievementRepository implements AchievementRepositoryInterf
         $this->achievements[] = $this->copy($achievement);
     }
 
+    public function delete(Achievement $achievement): void {}
+
     public function findOneByNameOrNull(AchievementEnum $name): ?Achievement
     {
         foreach ($this->achievements as $achievement) {

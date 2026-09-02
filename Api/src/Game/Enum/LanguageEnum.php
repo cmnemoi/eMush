@@ -38,6 +38,7 @@ abstract class LanguageEnum
     public const string TARGET_DRONE = 'target_drone';
     public const string SKILL = 'skill';
     public const string ACHIEVEMENT = 'achievement';
+    public const string STATISTIC = 'statistic';
 
     // translation domains
     public const string CHARACTERS = 'characters';
@@ -79,6 +80,7 @@ abstract class LanguageEnum
         LogDeclinationEnum::ANIMAL_COPROLALIA => self::DISEASE_MESSAGE,
         LogDeclinationEnum::WORD_COPROLALIA => self::DISEASE_MESSAGE,
         self::ACHIEVEMENT => self::STATISTICS,
+        self::STATISTIC => self::STATISTICS,
     ];
 
     public const array TRANSLATE_PARAMETERS = [
@@ -98,6 +100,7 @@ abstract class LanguageEnum
             self::PROJECT => ['name'],
             self::SKILL => ['name'],
             self::ACHIEVEMENT => ['name'],
+            self::STATISTIC => ['name'],
             LogDeclinationEnum::BALLS_COPROLALIA => ['balls_coprolalia'],
             LogDeclinationEnum::PREFIX_COPROLALIA => ['prefix_coprolalia'],
             LogDeclinationEnum::ADJECTIVE_COPROLALIA => [
@@ -132,6 +135,7 @@ abstract class LanguageEnum
             self::PROJECT => ['name'],
             self::SKILL => ['name'],
             self::ACHIEVEMENT => ['name'],
+            self::STATISTIC => ['name'],
             LogDeclinationEnum::BALLS_COPROLALIA => ['balls_coprolalia'],
             LogDeclinationEnum::PREFIX_COPROLALIA => ['prefix_coprolalia'],
             LogDeclinationEnum::ADJECTIVE_COPROLALIA => ['adjective_coprolalia'],
@@ -160,6 +164,7 @@ abstract class LanguageEnum
             self::PROJECT => ['name'],
             self::SKILL => ['name'],
             self::ACHIEVEMENT => ['name'],
+            self::STATISTIC => ['name'],
             LogDeclinationEnum::BALLS_COPROLALIA => ['balls_coprolalia'],
             LogDeclinationEnum::PREFIX_COPROLALIA => ['prefix_coprolalia'],
             LogDeclinationEnum::ADJECTIVE_COPROLALIA => [

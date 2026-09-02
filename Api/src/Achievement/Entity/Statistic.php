@@ -86,6 +86,11 @@ class Statistic
         $this->count += $amount;
     }
 
+    public function decreaseCount(int $amount = 1): void
+    {
+        $this->count -= $amount;
+    }
+
     public function updateIfSuperior(int $newValue): void
     {
         if ($newValue > $this->count) {

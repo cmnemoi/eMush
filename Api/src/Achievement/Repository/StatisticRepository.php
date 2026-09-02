@@ -64,6 +64,14 @@ final class StatisticRepository extends ServiceEntityRepository implements Stati
         $entityManager->flush();
     }
 
+    public function delete(Statistic $statistic): void
+    {
+        $entityManager = $this->getEntityManager();
+
+        $entityManager->remove($statistic);
+        $entityManager->flush();
+    }
+
     private function hydrate(?Statistic $statistic): ?Statistic
     {
         if ($statistic === null) {

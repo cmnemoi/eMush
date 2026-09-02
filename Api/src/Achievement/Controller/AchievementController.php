@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mush\Achievement\Controller;
 
+use Mush\Achievement\Command\DecrementUserStatisticCommand;
 use Mush\Achievement\Command\UpdateUserStatisticCommand;
 use Mush\Achievement\Query\GetUserAchievementsQuery;
 use Mush\Achievement\Query\GetUserStatisticsQuery;
@@ -51,6 +52,18 @@ final class AchievementController extends AbstractController
 
         return $this->json(
             data: ['message' => "Statistic {$command->statisticName->value} updated successfully for user {$command->userId} to {$command->count}"],
+            status: Response::HTTP_OK
+        );
+    }
+
+    #[Route('/statistics/reduce', methods: ['POST'])]
+    #[IsGranted('ROLE_ADMIN')]
+    public function decrementUserAchievementEndpoint(#[MapRequestPayload] DecrementUserStatisticCommand $command): JsonResponse
+    {
+        $this->commandBus->dispatch($command);
+
+        return $this->json(
+            data: ['message' => "{$command->count} Statistics {$command->statisticName->value} removed successfully for user {$command->userId}."],
             status: Response::HTTP_OK
         );
     }

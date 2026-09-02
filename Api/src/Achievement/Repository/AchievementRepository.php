@@ -44,4 +44,12 @@ final class AchievementRepository extends ServiceEntityRepository implements Ach
             ->getQuery()
             ->getResult();
     }
+
+    public function delete(Achievement $achievement): void
+    {
+        $entityManager = $this->getEntityManager();
+
+        $entityManager->remove($achievement);
+        $entityManager->flush();
+    }
 }

@@ -44,4 +44,6 @@ final class InMemoryStatisticRepository implements StatisticRepositoryInterface
         new \ReflectionProperty($statistic, 'id')->setValue($statistic, crc32(serialize($statistic)));
         $this->statistics[$statistic->toArray()['name']->value . ':' . $statistic->getUserId()] = $statistic;
     }
+
+    public function delete(Statistic $statistic): void {}
 }

@@ -1,3 +1,10 @@
+## [0.36.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.36.0...0.36.1) (2026-09-02)
+
+
+### Bug Fixes
+
+* new Crowdin translations ([91796ed](https://gitlab.com/eternaltwin/mush/mush/commit/91796ed54c52ef7619cee6192e3e162e28e64173))
+
 # [0.36.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.35.1...0.36.0) (2026-08-31)
 
 

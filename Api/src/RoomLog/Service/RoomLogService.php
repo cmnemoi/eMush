@@ -295,7 +295,7 @@ final class RoomLogService implements RoomLogServiceInterface
         $player = $event->getAuthor();
 
         $parameters = [];
-        $parameters[$player->getLogKey()] = $actionResult?->getVisibility() === VisibilityEnum::PUBLIC ? $player->getAnonymousKeyOrLogName() : $player->getLogName();
+        $parameters[$player->getLogKey()] = $player->getAnonymousKeyOrLogName();
 
         if (($quantity = $actionResult?->getQuantity()) !== null) {
             $parameters['quantity'] = $quantity;

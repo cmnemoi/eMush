@@ -11,6 +11,7 @@ use Mush\Alert\Repository\AlertRepository;
 use Mush\Daedalus\Entity\Daedalus;
 
 #[ORM\Entity(repositoryClass: AlertRepository::class)]
+#[ORM\Index(columns: ['daedalus_id', 'name'], name: 'alert_daedalus_id_name_idx')]
 class Alert
 {
     #[ORM\Version]

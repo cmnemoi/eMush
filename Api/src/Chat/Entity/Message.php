@@ -34,6 +34,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
     ],
 )]
 #[ORM\Entity]
+#[ORM\Index(columns: ['channel_id', 'updated_at'], name: 'message_channel_id_updated_at_idx')]
 class Message implements TimestampableCancelInterface, SanctionEvidenceInterface
 {
     use TimestampableEntity;

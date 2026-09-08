@@ -21,6 +21,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'communication_channel')]
+#[ORM\Index(columns: ['daedalus_info_id', 'scope'], name: 'communication_channel_daedalus_info_id_scope_idx')]
 #[ApiResource(
     normalizationContext: ['groups' => ['channel_read', 'moderation_read']],
     denormalizationContext: ['groups' => ['channel_write']],

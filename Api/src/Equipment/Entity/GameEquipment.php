@@ -57,6 +57,8 @@ use Symfony\Component\Validator\Exception\UnexpectedTypeException;
 
 #[ORM\Entity]
 #[ORM\InheritanceType('SINGLE_TABLE')]
+#[ORM\Index(columns: ['place_id', 'name'], name: 'game_equipment_place_id_name_idx')]
+#[ORM\Index(columns: ['player_id', 'name'], name: 'game_equipment_player_id_name_idx')]
 #[ORM\DiscriminatorColumn(name: 'type', type: 'string')]
 #[ORM\DiscriminatorMap([
     'game_equipment' => GameEquipment::class,

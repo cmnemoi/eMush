@@ -33,6 +33,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
     ],
 )]
 #[ORM\Entity(repositoryClass: RoomLogRepository::class)]
+#[ORM\Index(columns: ['daedalus_info_id', 'place', 'created_at'], name: 'room_log_daedalus_info_id_place_created_at_idx')]
 class RoomLog implements TimestampableCancelInterface, SanctionEvidenceInterface
 {
     use TimestampableEntity;

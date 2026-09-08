@@ -32,9 +32,8 @@
                 <p class="score" :class="[{'mush': player.isMush}]">
                     {{ player.score }}
                 </p>
-                <p class="death-cause">
-                    <img :src="getImgUrl('ui_icons/dead.png')" alt="Dead" v-if="player.hasBadEndCause">
-                    <img :src="getImgUrl('ready.png')" alt="Alive" v-else>
+                <p>
+                    <img :src="player.getEndCauseIcon()" alt="end cause">
                     {{ $t("theEnd.endCause." + player.endCause) }}
                 </p>
                 <p class="nova">
@@ -47,10 +46,11 @@
                 </ul>
                 <div class="buttons">
                     <Tippy
-v-if="player.statisticGains.length > 0"
-tag="button"
-:touch="false"
-@click="$emit('showStatistics', player)">
+                        v-if="player.statisticGains.length > 0"
+                        tag="button"
+                        :touch="false"
+                        @click="$emit('showStatistics', player)"
+                    >
                         <img :src="getImgUrl('comms/fav.png')" :alt="$t('theEnd.statistics')">
                         <template #content>
                             <h1>{{ $t('theEnd.statistics') }}</h1>
@@ -87,9 +87,7 @@ import PlayerMessage from "@/components/Ranking/TheEndPage/PlayerMessage.vue";
 import ReportButton from "@/components/Moderation/ReportButton.vue";
 import { Tippy } from "vue-tippy";
 
-defineProps<{
-    player: ClosedPlayer
-}>();
+defineProps<{ player: ClosedPlayer }>();
 
 defineEmits<{
     openHideDialog: [player: ClosedPlayer]

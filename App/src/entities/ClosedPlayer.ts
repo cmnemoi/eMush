@@ -2,6 +2,7 @@ import { toArray } from "@/utils/toArray";
 import { characterEnum } from "@/enums/character";
 import { formatText } from "@/utils/formatText";
 import { StatisticGain } from "@/entities/StatisticGain";
+import { getEndCauseIcon, hasGoodEndCause } from "@/utils/endCause";
 
 export type ClosedPlayerData = {
     "@id"?: string;
@@ -173,5 +174,13 @@ export class ClosedPlayer {
 
     getFormattedMessage() {
         return `« ${formatText(this.message)} »`;
+    }
+
+    hasGoodEndCause(): boolean {
+        return hasGoodEndCause(this.endCause, this.isMush ?? false);
+    }
+
+    getEndCauseIcon(): string {
+        return getEndCauseIcon(this.endCause, this.isMush ?? false);
     }
 }

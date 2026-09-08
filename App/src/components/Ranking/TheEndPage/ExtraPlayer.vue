@@ -19,17 +19,18 @@
                 <ReportButton class="report" @click="$emit('openReportDialog', player)" />
             </div>
             <div class="triumph">
-                <p class="score mush" v-if="player.isMush">
-                    {{ player.score }}
-                </p>
-                <p class="score" v-else>
-                    {{ player.score }}
-                </p>
-                <p class="death-cause">
-                    <img :src="getImgUrl('ui_icons/dead.png')" alt="Dead" v-if="player.hasBadEndCause">
-                    <img :src="getImgUrl('ready.png')" alt="Alive" v-else>
-                    {{ $t('theEnd.endCause.' + player.endCause) }}
-                </p>
+                <div class="death-cause">
+                    <p class="score mush" v-if="player.isMush">
+                        {{ player.score }}
+                    </p>
+                    <p class="score" v-else>
+                        {{ player.score }}
+                    </p>
+                    <p>
+                        <img :src="player.getEndCauseIcon()" alt="end cause">
+                        {{ $t('theEnd.endCause.' + player.endCause) }}
+                    </p>
+                </div>
                 <p class="nova">
                     <img :src="getImgUrl('nova/sixth.png')" alt="sixth"> {{ $t('theEnd.normalSuperNova') }}
                 </p>
@@ -49,10 +50,11 @@
                 </ul>
                 <div class="buttons">
                     <Tippy
-v-if="player.statisticGains.length > 0"
-tag="button"
-:touch="false"
-@click="$emit('showStatistics', player)">
+                        v-if="player.statisticGains.length > 0"
+                        tag="button"
+                        :touch="false"
+                        @click="$emit('showStatistics', player)"
+                    >
                         <img :src="getImgUrl('comms/fav.png')" :alt="$t('theEnd.statistics')">
                         <template #content>
                             <h1>{{ $t('theEnd.statistics') }}</h1>
@@ -89,9 +91,7 @@ import PlayerMessage from "@/components/Ranking/TheEndPage/PlayerMessage.vue";
 import ReportButton from "@/components/Moderation/ReportButton.vue";
 import { Tippy } from "vue-tippy";
 
-defineProps<{
-    player: ClosedPlayer
-}>();
+defineProps<{ player: ClosedPlayer }>();
 
 defineEmits<{
     openHideDialog: [player: ClosedPlayer]
@@ -108,8 +108,6 @@ const isModerator = computed(() => store.getters['auth/isModerator']);
 
 <style lang="scss" scoped>
 @use "@/assets/scss/theEndPage" as *;
-
-p { margin: 0; }
 
 .card { @extend %player-card; }
 
@@ -129,12 +127,16 @@ p { margin: 0; }
         padding-bottom: 0;
         font-size: .9rem;
 
-        .score {
-            font-size: 1.75rem;
-            margin-right: 0.25em;
-        }
+        .death-cause {
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 0.5em;
 
-        .death-cause { margin: 0; }
+            .score {
+                font-size: 1.75rem;
+            }
+        }
 
         .epitaph {
             overflow-wrap: break-word;

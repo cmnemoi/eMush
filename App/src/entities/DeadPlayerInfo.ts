@@ -2,7 +2,7 @@ import { Character } from "@/entities/Character";
 import { StatisticGain } from "@/entities/StatisticGain";
 import { toArray } from "@/utils/toArray";
 import {EndCauseEnum} from "@/enums/endcause.enum";
-import {getImgUrl} from "@/utils/getImgUrl";
+import {getEndCauseIcon, hasGoodEndCause} from "@/utils/endCause";
 
 type DeadPlayerInfoData = {
     id?: number;
@@ -101,10 +101,7 @@ export class DeadPlayerInfo {
     }
 
     hasGoodEndCause(isMush: boolean): boolean {
-        if (isMush) {
-            return [EndCauseEnum.SOL_RETURN_INFECTED, EndCauseEnum.EDEN_INFECTED].includes(this.endCauseKey);
-        }
-        return [EndCauseEnum.SOL_RETURN, EndCauseEnum.EDEN].includes(this.endCauseKey);
+        return hasGoodEndCause(this.endCauseKey, isMush);
     }
 
     isStillAlive(): boolean {
@@ -112,15 +109,6 @@ export class DeadPlayerInfo {
     }
 
     getEndCauseIcon(): string {
-        if (this.isStillAlive()) {
-            return getImgUrl('in_game.png');
-        }
-        if (this.isMush && this.hasGoodEndCause(this.isMush)) {
-            return getImgUrl('status/berzerk.png');
-        }
-        if (this.hasGoodEndCause(this.isMush)) {
-            return getImgUrl('ready.png');
-        }
-        return getImgUrl('ui_icons/dead.png');
+        return getEndCauseIcon(this.endCauseKey, this.isMush, this.isStillAlive());
     }
 }

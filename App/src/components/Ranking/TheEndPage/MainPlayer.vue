@@ -21,14 +21,15 @@
                 <ReportButton class="report" @click="$emit('openReportDialog', player)" />
             </div>
             <div class="triumph">
-                <p class="score" :class="[{'mush': player.isMush}]">
-                    {{ player.score }}
-                </p>
-                <p class="death-cause">
-                    <img :src="getImgUrl('ui_icons/dead.png')" alt="Dead" v-if="player.hasBadEndCause">
-                    <img :src="getImgUrl('ready.png')" alt="Alive" v-else>
-                    {{ $t('theEnd.endCause.' + player.endCause) }}
-                </p>
+                <div class="death-cause">
+                    <p class="score" :class="[{'mush': player.isMush}]">
+                        {{ player.score }}
+                    </p>
+                    <p>
+                        <img :src="player.getEndCauseIcon()" alt="end cause">
+                        {{ $t('theEnd.endCause.' + player.endCause) }}
+                    </p>
+                </div>
                 <p class="nova">
                     <img :src="getImgUrl(novae[rank].image)" :alt="novae[rank].alt"> {{ $t(novae[rank].description) }}
                 </p>
@@ -48,10 +49,11 @@
                 </ul>
                 <div class="buttons">
                     <Tippy
-v-if="player.statisticGains.length > 0"
-tag="button"
-:touch="false"
-@click="$emit('showStatistics', player)">
+                        v-if="player.statisticGains.length > 0"
+                        tag="button"
+                        :touch="false"
+                        @click="$emit('showStatistics', player)"
+                    >
                         <img :src="getImgUrl('comms/fav.png')" :alt="$t('theEnd.statistics')">
                         <template #content>
                             <h1>{{ $t('theEnd.statistics') }}</h1>
@@ -148,12 +150,16 @@ p { margin: 0; }
         padding-bottom: 3em;
         font-size: .9rem;
 
-        .score {
-            font-size: 1.75rem;
-            margin-right: 0.25em;
-        }
+        .death-cause {
+            flex-direction: row;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 0.5em;
 
-        .death-cause { margin: 0; }
+            .score {
+                font-size: 1.75rem;
+            }
+        }
 
         .epitaph {
             overflow-wrap: break-word;

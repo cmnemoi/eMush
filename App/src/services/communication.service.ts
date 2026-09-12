@@ -110,7 +110,7 @@ const CommunicationService = {
             });
         }
 
-        return channels.filter((channel: Channel) => channel.scope !== ChannelType.MUSH);
+        return channels;
     },
 
     createPrivateChannel: async (): Promise<Channel> => {

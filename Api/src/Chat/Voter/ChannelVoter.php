@@ -38,6 +38,9 @@ final class ChannelVoter extends Voter
 
     public function playerCanPostMessage(Player $player, Channel $channel): bool
     {
+        if ($player->isDead()) {
+            return false;
+        }
         // all Mush players can post in mush channel, whatever the conditions
         if ($channel->isMushChannel() && $player->isMush()) {
             return true;
@@ -108,7 +111,7 @@ final class ChannelVoter extends Voter
         // check for pirated channels
         $piratedPlayer = $this->channelService->getPiratedPlayer($player);
 
-        return $channel->isPublic() || $channel->isPlayerParticipant($playerInfo)
+        return $channel->isPublic() || $this->canSeeMushChannel($channel, $playerInfo) || $channel->isPlayerParticipant($playerInfo)
             || ($piratedPlayer && $channel->isPlayerParticipant($piratedPlayer->getPlayerInfo()));
     }
 
@@ -116,5 +119,10 @@ final class ChannelVoter extends Voter
     {
         return $this->playerCanPostMessage($player, $channel)
             && $channel->getDaedalusInfo()->getDaedalus() === $player->getDaedalus();
+    }
+
+    private function canSeeMushChannel(Channel $channel, PlayerInfo $playerInfo): bool
+    {
+        return $channel->isMushChannel() && $playerInfo->getPlayerOrThrow()->isMush();
     }
 }

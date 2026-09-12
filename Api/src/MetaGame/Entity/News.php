@@ -20,7 +20,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
     denormalizationContext: ['groups' => ['news_write']],
     operations: [
         new GetCollection(
-            filters: ['default.search_filter', 'default.order_filter', 'news.search_filter', 'news.order_filter', 'date.order_filter'],
+            filters: ['default.search_filter', 'default.order_filter', 'news.boolean_filter', 'news.order_filter', 'date.order_filter'],
         ),
         new Post(
             security: 'is_granted("ROLE_MODERATOR")',
@@ -146,7 +146,7 @@ class News
         $this->spanishContent = $spanishContent;
     }
 
-    public function isPinned(): bool
+    public function getisPinned(): bool
     {
         return $this->isPinned;
     }

@@ -65,9 +65,9 @@ services:
         autowire: false
         autoconfigure: false
         public: false
-    news.search_filter:
+    news.boolean_filter:
         parent: 'api_platform.doctrine.orm.boolean_filter'
-        arguments: [ { news.isPinned: ~, news.isPublished: ~ } ]
+        arguments: [ { isPinned: ~} ]
         tags: [ 'api_platform.filter' ]
         autowire: false
         autoconfigure: false

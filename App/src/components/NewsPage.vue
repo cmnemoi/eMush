@@ -76,14 +76,17 @@ export default defineComponent ({
             if (this.numberOfNews) {
                 params.params['itemsPerPage'] = this.numberOfNews;
             }
-            params.params['isPublished'] = true;
             qs.stringify(params.params['order'] = { ['publicationDate']: 'DESC' });
 
             await ApiService.get(urlJoin(import.meta.env.VITE_APP_API_URL+'news'), params)
                 .then((result) => {
                     this.news = new Array<News>();
                     for (const newsData of result.data['hydra:member']) {
-                        this.news.push((new News()).load(newsData));
+                        const news = new News().load(newsData);
+                        if(news.isPublished)
+                        {
+                            this.news.push(news);
+                        }
                     }
                     this.fillEmptyNews();
                     this.displayFirstNews();

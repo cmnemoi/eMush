@@ -64,29 +64,24 @@ const NewsService = {
         let news: News[] = [];
         store.dispatch('gameConfig/setLoading', { loading: true });
 
-        const params: {
-            header: Record<string, string>;
-            params: Record<string, unknown>;
-            paramsSerializer: typeof qs.stringify;
-        } = {
+        const params: { header: Record<string, string>; params: Record<string, unknown>; paramsSerializer: typeof qs.stringify } = {
             header: {
                 'accept': 'application/ld+json'
             },
-            params: { },
+            params: {},
             paramsSerializer: qs.stringify
         };
 
-        params.params['news.isPinned'] = true;
-        params.params['news.isPublished'] = true;
-        qs.stringify(params.params['order'] = { ['news.publicationDate']: 'ASC' });
+        params.params['isPinned'] = true;
+        qs.stringify(params.params['order'] = { ['publicationDate']: 'ASC' });
 
-        await ApiService.get(NEWS_ENDPOINT, { params }).then((response) => {
+        await ApiService.get(urlJoin(NEWS_ENDPOINT), params).then((response) => {
             news = response.data['hydra:member'].map((newsData) => {
                 return (new News()).load(newsData);
             });
         }).finally(() => (store.dispatch('gameConfig/setLoading', { loading: false })));
 
-        return news;
+        return news.filter(n => n.isPublished === true);
     }
 };
 export default NewsService;

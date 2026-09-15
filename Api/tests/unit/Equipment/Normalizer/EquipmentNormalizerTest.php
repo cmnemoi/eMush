@@ -87,24 +87,21 @@ final class EquipmentNormalizerTest extends TestCase
         $daedalus = new Daedalus();
         new DaedalusInfo($daedalus, $gameConfig, $localizationConfig);
 
-        $place = new Place();
+        $place = $this->createMock(Place::class);
         $player = new Player();
         $player->setDaedalus($daedalus);
-        $playerInfo = new PlayerInfo($player, new User(), new CharacterConfig());
 
-        $equipmentConfig = new EquipmentConfig();
+        $equipment = $this->createMock(GameEquipment::class);
+        $equipment->method('getId')->willReturn(2);
+        $equipment->method('getStatuses')->willReturn(new ArrayCollection([]));
+        $equipment->method('getHolder')->willReturn($place);
+        $equipment->method('getPlace')->willReturn($place);
+        $equipment->method('getClassName')->willReturn(GameEquipment::class);
 
-        $equipment = \Mockery::mock(GameEquipment::class);
-        $equipment->shouldReceive('getId')->andReturn(2);
-        $equipment->shouldReceive('getStatuses')->andReturn(new ArrayCollection([]));
-        $equipment->shouldReceive('getHolder')->andReturn($place);
-        $equipment->shouldReceive('getPlace')->andReturn($place);
-        $equipment->shouldReceive('getClassName')->andReturn(GameEquipment::class);
-        $equipment->makePartial();
+        $place->method('getDaedalus')->willReturn($daedalus);
 
-        $equipment
-            ->setEquipment($equipmentConfig)
-            ->setName('equipment');
+        $equipment->method('getName')->willReturn('equipment');
+        $equipment->method('getNormalizationType')->willReturn('equipments');
 
         $this->translationService
             ->shouldReceive('translate')
@@ -127,6 +124,7 @@ final class EquipmentNormalizerTest extends TestCase
             'description' => 'translated description',
             'statuses' => [],
             'actions' => [],
+            'skins' => [],
             'effects' => [],
             'isBroken' => false,
         ];
@@ -143,25 +141,25 @@ final class EquipmentNormalizerTest extends TestCase
         $daedalus = new Daedalus();
         new DaedalusInfo($daedalus, $gameConfig, $localizationConfig);
 
-        $place = new Place();
+        $time = new \DateTime();
+
+        $place = $this->createMock(Place::class);
         $player = new Player();
         $player->setDaedalus($daedalus);
-        $playerInfo = new PlayerInfo($player, new User(), new CharacterConfig());
 
-        $equipmentConfig = new ItemConfig();
+        $equipment = $this->createMock(GameEquipment::class);
+        $equipment->method('getId')->willReturn(2);
+        $equipment->method('getStatuses')->willReturn(new ArrayCollection([]));
+        $equipment->method('getHolder')->willReturn($place);
+        $equipment->method('getPlace')->willReturn($place);
+        $equipment->method('getUpdatedAt')->willReturn($time);
+        $equipment->method('getClassName')->willReturn(GameEquipment::class);
 
-        $equipment = \Mockery::mock(GameItem::class);
-        $equipment->shouldReceive('getId')->andReturn(2);
-        $equipment->shouldReceive('getStatuses')->andReturn(new ArrayCollection([]));
-        $equipment->shouldReceive('getHolder')->andReturn($place);
-        $time = new \DateTime();
-        $equipment->shouldReceive('getUpdatedAt')->andReturn($time);
-        $equipment->shouldReceive('getClassName')->andReturn(GameItem::class);
-        $equipment->makePartial();
+        $place->method('getDaedalus')->willReturn($daedalus);
 
-        $equipment
-            ->setEquipment($equipmentConfig)
-            ->setName('equipment');
+        $equipment->method('getName')->willReturn('equipment');
+        $equipment->method('getNormalizationType')->willReturn('items');
+        $equipment->method('getNormalizationClass')->willReturn('game_item');
 
         $this->translationService
             ->shouldReceive('translate')
@@ -184,6 +182,7 @@ final class EquipmentNormalizerTest extends TestCase
             'description' => 'translated description',
             'statuses' => [],
             'actions' => [],
+            'skins' => [],
             'effects' => [],
             'isBroken' => false,
             'updatedAt' => $time,
@@ -202,6 +201,7 @@ final class EquipmentNormalizerTest extends TestCase
         new DaedalusInfo($daedalus, $gameConfig, $localizationConfig);
 
         $place = new Place();
+        $place->setDaedalus($daedalus);
         $player = new Player();
         $player->setDaedalus($daedalus);
         $playerInfo = new PlayerInfo($player, new User(), new CharacterConfig());
@@ -261,6 +261,7 @@ final class EquipmentNormalizerTest extends TestCase
             'description' => 'translated description//ingredient 1//ingredient 2',
             'statuses' => [],
             'actions' => [],
+            'skins' => [],
             'effects' => [],
             'isBroken' => false,
         ];
@@ -278,6 +279,7 @@ final class EquipmentNormalizerTest extends TestCase
         new DaedalusInfo($daedalus, $gameConfig, $localizationConfig);
 
         $place = new Place();
+        $place->setDaedalus($daedalus);
         $player = new Player();
         $player->setDaedalus($daedalus);
         $playerInfo = new PlayerInfo($player, new User(), new CharacterConfig());
@@ -325,6 +327,7 @@ final class EquipmentNormalizerTest extends TestCase
             'description' => 'Un bananier',
             'statuses' => [],
             'actions' => [],
+            'skins' => [],
             'effects' => [],
             'isBroken' => false,
             'updatedAt' => $time,
@@ -343,6 +346,7 @@ final class EquipmentNormalizerTest extends TestCase
         new DaedalusInfo($daedalus, $gameConfig, $localizationConfig);
 
         $place = new Place();
+        $place->setDaedalus($daedalus);
         $player = new Player();
         $player->setDaedalus($daedalus);
         $playerInfo = new PlayerInfo($player, new User(), new CharacterConfig());
@@ -390,6 +394,7 @@ final class EquipmentNormalizerTest extends TestCase
             'description' => 'Un bananier',
             'statuses' => [],
             'actions' => [],
+            'skins' => [],
             'effects' => [],
             'isBroken' => false,
             'updatedAt' => $time,

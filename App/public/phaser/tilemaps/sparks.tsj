@@ -1,0 +1,14 @@
+{ "columns":5,
+ "image":"..\/..\/..\/..\/..\/mush_sup\/test_reskin\/sparks.png",
+ "imageheight":60,
+ "imagewidth":130,
+ "margin":0,
+ "name":"sparks",
+ "spacing":0,
+ "tilecount":5,
+ "tiledversion":"1.11.1-99-gec89c545",
+ "tileheight":60,
+ "tilewidth":26,
+ "type":"tileset",
+ "version":"1.10"
+}

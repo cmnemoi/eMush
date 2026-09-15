@@ -117,6 +117,7 @@ final class OtherPlayerNormalizerTest extends TestCase
                 'value' => 'translated eleesha',
                 'description' => 'translated eleesha description',
             ],
+            'skins' => [],
             'statuses' => [],
             'skills' => [
                 [

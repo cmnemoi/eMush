@@ -1,9 +1,10 @@
-import { Item } from "@/entities/Item";
-import { Door } from "@/entities/Door";
-import { Player } from "@/entities/Player";
-import { Equipment } from "@/entities/Equipment";
-import { Status } from "@/entities/Status";
+import { Item, ItemData } from "@/entities/Item";
+import { Door, DoorData } from "@/entities/Door";
+import { Player, PlayerData } from "@/entities/Player";
+import { Equipment, EquipmentData } from "@/entities/Equipment";
+import { Status, StatusData } from "@/entities/Status";
 import { Hunter } from "./Hunter";
+import { Skin, SkinData } from "@/entities/Skin";
 
 //@Hack: rooms that are handled by phaser and displayed with Phaser
 export const PhaserRooms = [
@@ -45,15 +46,17 @@ export const PhaserRooms = [
 ];
 
 type RoomData = {
-    id?: number;
-    key?: string;
-    name?: string;
-    type?: string;
-    items?: Array<Item>;
-    doors?: Array<Door>;
-    players?: Array<Player>;
-    equipments?: Array<Equipment>;
-    statuses?: Array<Status>;
+    id: number;
+    key: string;
+    name: string;
+    type: string;
+    items: Array<ItemData>;
+    doors: Array<DoorData>;
+    players: Array<PlayerData>;
+    equipments: Array<EquipmentData>;
+    entities : Array<EquipmentData>;SkinData
+    statuses: Array<StatusData>;
+    skins: Array<SkinData>;
 };
 
 export class Room {
@@ -64,10 +67,12 @@ export class Room {
     public doors: Array<Door>;
     public statuses: Array<Status>;
     public equipments: Array<Equipment>;
+    public entities: Array<Equipment>;
     public players: Array<Player>;
     public isOnFire: boolean;
     public type: string|null;
     public hunters: Array<Hunter>;
+    public skins: Array<Skin>;
 
     constructor() {
         this.id = null;
@@ -75,11 +80,13 @@ export class Room {
         this.items = [];
         this.doors = [];
         this.equipments = [];
+        this.entities = [];
         this.players = [];
         this.statuses = [];
         this.isOnFire = false;
         this.type = null;
         this.hunters = [];
+        this.skins = [];
     }
     load(object: RoomData): Room {
         if (typeof object !== "undefined") {
@@ -87,30 +94,38 @@ export class Room {
             this.key = object.key;
             this.name = object.name;
             this.type = object.type;
-            object.items.forEach((itemObject: Item) => {
+            object.items.forEach((itemObject: ItemData) => {
                 const item = (new Item).load(itemObject);
                 this.items.push(item);
             });
-            object.doors.forEach((doorObject: Door) => {
+            object.doors.forEach((doorObject: DoorData) => {
                 const door = (new Door).load(doorObject);
                 this.doors.push(door);
             });
-            object.players.forEach((playerObject: Player) => {
+            object.players.forEach((playerObject: PlayerData) => {
                 const player = (new Player).load(playerObject);
                 this.players.push(player);
             });
 
-            object.equipments.forEach((equipmentObject: Equipment) => {
+            object.equipments.forEach((equipmentObject: EquipmentData) => {
                 const equipment = (new Equipment()).load(equipmentObject);
                 this.equipments.push(equipment);
             });
-            object.statuses.forEach((statusObject: Status) => {
+            object.entities.forEach((equipmentObject:EquipmentData) => {
+                const entity = (new Equipment()).load(equipmentObject);
+                this.entities.push(entity);
+            });
+            object.statuses.forEach((statusObject:StatusData) => {
                 const status = (new Status()).load(statusObject);
                 this.statuses.push(status);
 
                 if (status.key === 'fire') {
                     this.isOnFire = true;
                 }
+            });
+            object.skins.forEach((skinObject : SkinData) => {
+                const skin = (new Skin()).load(skinObject);
+                this.skins.push(skin);
             });
         }
         return this;

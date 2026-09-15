@@ -1,0 +1,14 @@
+{ "columns":5,
+ "image":"..\/..\/..\/..\/..\/..\/mush_sup\/test_reskin\/new_tilesets\/ground_damage.png",
+ "imageheight":48,
+ "imagewidth":100,
+ "margin":0,
+ "name":"ground_damage",
+ "spacing":0,
+ "tilecount":20,
+ "tiledversion":"1.11.1-99-gec89c545",
+ "tileheight":12,
+ "tilewidth":20,
+ "type":"tileset",
+ "version":"1.10"
+}

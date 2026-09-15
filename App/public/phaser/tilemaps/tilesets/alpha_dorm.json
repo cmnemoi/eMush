@@ -1,0 +1,14 @@
+{ "columns":6,
+ "image":"leaks.png",
+ "imageheight":38,
+ "imagewidth":78,
+ "margin":0,
+ "name":"leaks",
+ "spacing":0,
+ "tilecount":6,
+ "tiledversion":"1.11.1-99-gec89c545",
+ "tileheight":38,
+ "tilewidth":13,
+ "type":"tileset",
+ "version":"1.10"
+}

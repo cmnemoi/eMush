@@ -58,6 +58,7 @@ class ProjectConfig
         array $spawnEquipmentConfigs = [],
         array $replaceEquipmentConfigs = [],
         array $requirements = [],
+        array $skins = [],
     ) {
         $this->name = $name;
         $this->type = $type;

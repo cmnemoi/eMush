@@ -44,6 +44,7 @@ use Mush\Game\Enum\GameStatusEnum;
 use Mush\Game\Enum\TitleEnum;
 use Mush\Game\Service\Random\D100RollServiceInterface;
 use Mush\Hunter\Entity\HunterTargetEntityInterface;
+use Mush\MetaGame\Entity\Skin\Skin;
 use Mush\Modifier\Entity\Collection\ModifierCollection;
 use Mush\Modifier\Entity\ModifierHolder;
 use Mush\Modifier\Entity\ModifierHolderInterface;
@@ -173,6 +174,9 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
     #[ORM\Column(type: 'integer', nullable: true)]
     private ?int $readTipsChannelId = null;
 
+    #[ORM\ManyToOne(targetEntity: Skin::class, cascade: ['ALL'])]
+    private ?Skin $skin;
+
     public function __construct()
     {
         $this->items = new ArrayCollection();
@@ -187,6 +191,7 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
         $this->notifications = new ArrayCollection();
         $this->receivedMissions = new ArrayCollection();
         $this->availableSkills = new SkillConfigCollection();
+        $this->skin = null;
     }
 
     public static function createNull(): self
@@ -1482,6 +1487,18 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
         return $this;
     }
 
+    public function getSkin(): ?Skin
+    {
+        return $this->skin;
+    }
+
+    public function setSkin(Skin $skin): static
+    {
+        $this->skin = $skin;
+
+        return $this;
+    }
+
     public function getPirateVictim(): ?self
     {
         $pirateStatus = $this->getStatusByName(PlayerStatusEnum::TALKIE_SCREWED);
@@ -1536,7 +1553,7 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
 
         $efficiency = $this->getScalableEfficiencyForProject($project);
 
-        return $this->getEfficiencyWithExternalItems($efficiency, $project);
+        return min(100, max(0, $this->getEfficiencyWithExternalItems($efficiency, $project)));
     }
 
     private function getMaxEfficiencyForProject(Project $project): int
@@ -1549,7 +1566,7 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
         $efficiency = (int) ($efficiency + $efficiency / 2);
         $efficiency = $this->getEfficiencyWithExternalItems($efficiency, $project);
 
-        return min($efficiency, 100);
+        return max(0, min($efficiency, 100));
     }
 
     private function getEfficiencyWithBonusSkills(int $efficiency, Project $project): int

@@ -21,14 +21,17 @@ use Mush\Equipment\Entity\Mechanics\Book;
 use Mush\Equipment\Entity\Mechanics\Plant;
 use Mush\Equipment\Entity\Mechanics\Ration;
 use Mush\Equipment\Entity\SpaceShip;
+use Mush\Equipment\Enum\EquipmentClassEnum;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\EquipmentMechanicEnum;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Service\EquipmentEffectServiceInterface;
 use Mush\Game\Service\TranslationServiceInterface;
+use Mush\MetaGame\Enum\SkinEnum;
 use Mush\Modifier\Enum\ModifierNameEnum;
 use Mush\Player\Entity\Player;
 use Mush\Project\Enum\ProjectName;
+use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
@@ -90,6 +93,8 @@ class EquipmentNormalizer implements NormalizerInterface, NormalizerAwareInterfa
 
         $definition = $this->getDefinition($equipment, $key, $type, $language);
 
+        $skins = $this->getSkins($equipment);
+
         $normalizedEquipment = [
             'id' => $equipment->getId(),
             'key' => $key,
@@ -97,11 +102,15 @@ class EquipmentNormalizer implements NormalizerInterface, NormalizerAwareInterfa
             'description' => $definition,
             'statuses' => $statuses,
             'actions' => $this->getNormalizedActions($equipment, ActionHolderEnum::EQUIPMENT, $currentPlayer, $format, $context),
+            'skins' => $skins,
             'effects' => $this->getEquipmentEffects($equipment, $currentPlayer),
             'isBroken' => $equipment->isBroken(),
         ];
 
-        if ($equipment->shouldBeNormalizedAsItem() || $equipment->getName() === EquipmentEnum::SWEDISH_SOFA) {
+        if (
+            \in_array($equipment->getNormalizationClass(), [EquipmentClassEnum::GAME_ITEM, EquipmentClassEnum::ENTITY], true)
+            || $equipment->getName() === EquipmentEnum::SWEDISH_SOFA
+        ) {
             $normalizedEquipment['updatedAt'] = $equipment->getUpdatedAt();
         }
 
@@ -352,6 +361,49 @@ class EquipmentNormalizer implements NormalizerInterface, NormalizerAwareInterfa
         }
 
         return $description;
+    }
+
+    private function getSkins(GameEquipment $equipment): array
+    {
+        $skins = $this->getProjectSkins($equipment);
+
+        // add reactors skins
+        if (\in_array(
+            $equipment->getName(),
+            [EquipmentEnum::EMERGENCY_REACTOR, EquipmentEnum::REACTOR_LATERAL_ALPHA, EquipmentEnum::REACTOR_LATERAL_BRAVO],
+            true
+        )) {
+            // broken reactors
+            if ($equipment->isBroken()) {
+                $skins[] = ['skinName' => SkinEnum::REACTOR_BROKEN];
+            // if Daedalus is not mooving put reactor in idling mode
+            } elseif (!$equipment->getDaedalus()->hasStatus(DaedalusStatusEnum::TRAVELING)) {
+                $skins[] = ['skinName' => SkinEnum::REACTOR_IDLE];
+            }
+        }
+
+        return $skins;
+    }
+
+    private function getProjectSkins(GameEquipment $equipment): array
+    {
+        $daedalus = $equipment->getDaedalus();
+
+        $skinMap = SkinEnum::getProjectEquipmentsSkins();
+        $equipmentKey = $equipment->getName();
+        if (!\array_key_exists($equipmentKey, $skinMap)) {
+            return [];
+        }
+
+        $skins = [];
+        $placeSkins = $skinMap[$equipmentKey];
+        foreach ($placeSkins as $project => $skin) {
+            if ($daedalus->hasFinishedProject(ProjectName::from($project))) {
+                $skins[] = ['skinName' => $skin];
+            }
+        }
+
+        return $skins;
     }
 
     private function getFrugivoreBonus(GameEquipment $food, Player $player): int

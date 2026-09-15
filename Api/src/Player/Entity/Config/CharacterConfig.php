@@ -18,6 +18,7 @@ use Mush\Action\Enum\ActionEnum;
 use Mush\Disease\Entity\Config\DiseaseConfig;
 use Mush\Equipment\Entity\Config\ItemConfig;
 use Mush\Game\Entity\GameConfig;
+use Mush\MetaGame\Entity\Skin\Skin;
 use Mush\RoomLog\Enum\LogParameterKeyEnum;
 use Mush\Skill\Entity\SkillConfig;
 use Mush\Skill\Entity\SkillConfigCollection;
@@ -140,6 +141,9 @@ class CharacterConfig
     #[Groups(['character_config_read', 'character_config_write'])]
     private int $initMovementPoint = 0;
 
+    #[ORM\ManyToMany(targetEntity: Skin::class, mappedBy: 'characterConfig', cascade: ['REMOVE'], orphanRemoval: true)]
+    private Collection $skins;
+
     public function __construct()
     {
         $this->initStatuses = new ArrayCollection();
@@ -147,6 +151,7 @@ class CharacterConfig
         $this->startingItems = new ArrayCollection();
         $this->initDiseases = new ArrayCollection();
         $this->skillConfigs = new ArrayCollection();
+        $this->skins = new ArrayCollection();
     }
 
     public static function fromConfigData(array $data): self
@@ -456,6 +461,25 @@ class CharacterConfig
     public function setMaxDiscoverablePlanets(int $maxDiscoverablePlanets): static
     {
         $this->maxDiscoverablePlanets = $maxDiscoverablePlanets;
+
+        return $this;
+    }
+
+    public function getSkins(): ArrayCollection
+    {
+        return new ArrayCollection($this->skins->toArray());
+    }
+
+    public function addSlot(Skin $skin): static
+    {
+        $this->skins->add($skin);
+
+        return $this;
+    }
+
+    public function setSkins(ArrayCollection $skins): static
+    {
+        $this->skins = $skins;
 
         return $this;
     }

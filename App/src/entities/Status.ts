@@ -1,4 +1,4 @@
-type StatusData = {
+export type StatusData = {
     id?: number;
     key?: string;
     name?: string;

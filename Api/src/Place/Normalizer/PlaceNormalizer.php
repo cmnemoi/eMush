@@ -6,18 +6,23 @@ namespace Mush\Place\Normalizer;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
+use Mush\Daedalus\Enum\DaedalusVariableEnum;
 use Mush\Equipment\Entity\Config\ItemConfig;
 use Mush\Equipment\Entity\Door;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Entity\GameItem;
 use Mush\Equipment\Entity\Mechanics\Blueprint;
 use Mush\Equipment\Entity\Mechanics\Book;
+use Mush\Equipment\Enum\EquipmentClassEnum;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\EquipmentMechanicEnum;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\TranslationServiceInterface;
+use Mush\MetaGame\Enum\SkinEnum;
 use Mush\Place\Entity\Place;
+use Mush\Place\Enum\RoomEnum;
 use Mush\Player\Entity\Player;
+use Mush\Project\Enum\ProjectName;
 use Mush\Status\Entity\ChargeStatus;
 use Mush\Status\Entity\ContentStatus;
 use Mush\Status\Entity\Status;
@@ -80,16 +85,38 @@ class PlaceNormalizer implements NormalizerInterface, NormalizerAwareInterface
             $context
         );
 
-        // Split equipments between items and equipments, do not normalize doors
-        [$equipments, $items] = $this->partitionItemsAndEquipments($room->getEquipments());
+        $grouped = array_reduce(
+            $room->getEquipments()->toArray(),
+            static function (array $carry, GameEquipment $equipment): array {
+                $class = $equipment->getNormalizationClass();
+                $carry[$class][] = $equipment;
 
+                return $carry;
+            },
+            []
+        );
+
+        $items = new ArrayCollection($grouped[EquipmentClassEnum::GAME_ITEM] ?? []);
+        $equipments = new ArrayCollection($grouped[EquipmentClassEnum::GAME_EQUIPMENT] ?? []);
+        $entities = new ArrayCollection($grouped[EquipmentClassEnum::ENTITY] ?? []);
+
+        // If there are multiple sofas in the same room, allow them to be displayed in the shelf
+        $items = $this->handleMultipleInstanceEquipments($room, $equipments, $items);
+        $items = $this->putContaminatedItemsOnTop($items);
         $normalizedEquipments = $this->normalizeEquipments(
-            $currentPlayer,
-            $equipments,
-            $format,
-            $context
+            currentPlayer: $currentPlayer,
+            equipments: $equipments,
+            format: $format,
+            context: $context
         );
         $normalizedItems = $this->buildNormalizedItems($room, $equipments, $items, $currentPlayer, $format, $context);
+
+        $normalizedEntities = $this->normalizeEquipments(
+            currentPlayer: $currentPlayer,
+            equipments: $entities,
+            format: $format,
+            context: $context
+        );
 
         $language = $room->getDaedalus()->getLanguage();
 
@@ -104,7 +131,9 @@ class PlaceNormalizer implements NormalizerInterface, NormalizerAwareInterface
             'players' => !$currentPlayerIsFocused ? $players : [],
             'items' => !$currentPlayerIsFocused ? $normalizedItems : [],
             'equipments' => !$currentPlayerIsFocused ? $normalizedEquipments : [],
+            'entities' => !$currentPlayerIsFocused ? $normalizedEntities : [],
             'type' => $room->getType(),
+            'skins' => $this->getSkins($room),
         ];
     }
 
@@ -214,17 +243,14 @@ class PlaceNormalizer implements NormalizerInterface, NormalizerAwareInterface
     /**
      * Splits a collection of equipments between equipments and items, ignoring doors.
      *
-     * @param Collection<array-key, GameEquipment> $equipments
-     *
-     * @return array{0: Collection<array-key, GameEquipment>, 1: Collection<array-key, GameEquipment>}
+     * @param ArrayCollection<array-key, GameEquipment> $equipments
      */
-    private function partitionItemsAndEquipments(Collection $equipments): array
+    private function partitionItemsAndEquipments(ArrayCollection $equipments): array
     {
         $partitioned = $equipments
             ->filter(static fn (GameEquipment $gameEquipment) => $gameEquipment->getClassName() !== Door::class)
             ->partition(
-                static fn ($_, GameEquipment $gameEquipment) => !$gameEquipment->shouldBeNormalizedAsItem()
-                || ($gameEquipment instanceof GameItem && $gameEquipment->shouldBeNormalizedAsEquipment())
+                static fn ($_, GameEquipment $gameEquipment) => $gameEquipment->getNormalizationClass() === EquipmentClassEnum::GAME_EQUIPMENT
             );
 
         return [$partitioned[0], $partitioned[1]];
@@ -232,16 +258,11 @@ class PlaceNormalizer implements NormalizerInterface, NormalizerAwareInterface
 
     /**
      * Applies the shelf-display rules (multiple instances, contaminated on top) and normalizes items.
-     *
-     * @param Collection<array-key, GameEquipment> $equipments
-     * @param Collection<array-key, GameEquipment> $items
-     *
-     * @throws \Exception
      */
     private function buildNormalizedItems(
         Place $room,
-        Collection $equipments,
-        Collection $items,
+        ArrayCollection $equipments,
+        ArrayCollection $items,
         Player $currentPlayer,
         ?string $format,
         array $context
@@ -255,15 +276,8 @@ class PlaceNormalizer implements NormalizerInterface, NormalizerAwareInterface
 
     /**
      * Normalizes items in the room for the given player.
-     *
-     * @param Player                                      $currentPlayer player to normalize items for
-     * @param ArrayCollection<int<0, max>, GameEquipment> $items         items to normalize
-     * @param ?string                                     $format        format to use for normalization
-     * @param array                                       $context       context to use for normalization
-     *
-     * @throws \Exception
      */
-    private function normalizeItems(Collection $items, Player $currentPlayer, ?string $format, array $context): array
+    private function normalizeItems(ArrayCollection $items, Player $currentPlayer, ?string $format, array $context): array
     {
         $piles = [];
 
@@ -367,11 +381,8 @@ class PlaceNormalizer implements NormalizerInterface, NormalizerAwareInterface
      * Groups a collection of items by their names.
      *
      * Items hidden from the player will not be included in the result.
-     *
-     * @param Collection<int<0, max>, GameEquipment> $items         the collection of items to be grouped
-     * @param Player                                 $currentPlayer the player for whom visibility and grouping are determined
      */
-    private function groupItemCollectionByName(Collection $items, Player $currentPlayer): array
+    private function groupItemCollectionByName(ArrayCollection $items, Player $currentPlayer): array
     {
         $itemsGroup = [];
 
@@ -469,12 +480,8 @@ class PlaceNormalizer implements NormalizerInterface, NormalizerAwareInterface
 
     /**
      * Put contaminated items on top of the shelf.
-     *
-     * @param Collection<array-key, GameEquipment> $items
-     *
-     * @return ArrayCollection<int<0, max>, GameEquipment>
      */
-    private function putContaminatedItemsOnTop(Collection $items): ArrayCollection
+    private function putContaminatedItemsOnTop(ArrayCollection $items): ArrayCollection
     {
         $items = $items->toArray();
         usort(
@@ -485,15 +492,71 @@ class PlaceNormalizer implements NormalizerInterface, NormalizerAwareInterface
         return new ArrayCollection($items);
     }
 
+    private function getSkins(Place $place): array
+    {
+        $skins = $this->getProjectSkins($place);
+
+        // add damage skins (only if bric broc is not finished)
+        if (!$place->getDaedalus()->hasFinishedProject(ProjectName::BRIC_BROC)) {
+            $daedalusHull = $place->getDaedalus()->getVariableByName(DaedalusVariableEnum::HULL);
+            $hullPercentage = floor($daedalusHull->getValue() / $daedalusHull->getMaxValue() * 100);
+
+            $damageTiers = [
+                90 => SkinEnum::DAMAGE_TIER_1,
+                70 => SkinEnum::DAMAGE_TIER_2,
+                50 => SkinEnum::DAMAGE_TIER_3,
+            ];
+
+            foreach ($damageTiers as $threshold => $skin) {
+                if ($hullPercentage < $threshold) {
+                    $skins[] = ['skinName' => $skin];
+                }
+            }
+        }
+
+        // add dead mush in medlab
+        if (
+            $place->getName() === RoomEnum::MEDLAB
+            && $place->getDaedalus()->getPlayers()->isThereAMushUnlockingProjects()
+        ) {
+            $skins[] = ['skinName' => SkinEnum::MUSH_DEAD];
+        }
+
+        return $skins;
+    }
+
+    private function getProjectSkins(Place $place): array
+    {
+        $skins = [];
+        $daedalus = $place->getDaedalus();
+
+        $skinMap = SkinEnum::getProjectPlacesSkins();
+
+        $placeSkins = $skinMap[SkinEnum::ALL_ROOM];
+        foreach ($placeSkins as $project => $skin) {
+            if ($daedalus->hasFinishedProject(ProjectName::from($project))) {
+                $skins[] = ['skinName' => $skin];
+            }
+        }
+
+        $placeKey = $place->getName();
+        if (!\array_key_exists($placeKey, $skinMap)) {
+            return $skins;
+        }
+        $placeSkins = $skinMap[$placeKey];
+        foreach ($placeSkins as $project => $skin) {
+            if ($daedalus->hasFinishedProject(ProjectName::from($project))) {
+                $skins[] = ['skinName' => $skin];
+            }
+        }
+
+        return $skins;
+    }
+
     /**
      * Handles the logic for displaying multiple instances of specific equipment types in the shelf.
-     *
-     * @param Collection<array-key, GameEquipment> $equipments
-     * @param Collection<array-key, GameEquipment> $items
-     *
-     * @return Collection<array-key, GameEquipment>
      */
-    private function handleMultipleInstanceEquipments(Place $room, Collection $equipments, Collection $items): Collection
+    private function handleMultipleInstanceEquipments(Place $room, ArrayCollection $equipments, ArrayCollection $items): ArrayCollection
     {
         $multiInstanceEquipments = [EquipmentEnum::SWEDISH_SOFA];
 

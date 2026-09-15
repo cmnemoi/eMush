@@ -10,8 +10,11 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\Put;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Mush\Daedalus\Entity\DaedalusConfig;
+use Mush\MetaGame\Entity\Skin\Skin;
 use Mush\Place\Enum\PlaceTypeEnum;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Annotation\Groups;
@@ -82,8 +85,16 @@ class PlaceConfig
     #[Groups(['place_config_read', 'place_config_write'])]
     private array $equipments = [];
 
+    #[ORM\ManyToMany(targetEntity: Skin::class, mappedBy: 'placeConfig', cascade: ['REMOVE'], orphanRemoval: true)]
+    private Collection $skins;
+
     #[ORM\Column(type: 'array', nullable: false, options: ['default' => 'a:0:{}'])]
     private array $patrolShipNames = [];
+
+    public function __construct()
+    {
+        $this->skins = new ArrayCollection();
+    }
 
     public function getId(): int
     {
@@ -177,6 +188,25 @@ class PlaceConfig
     public function setPatrolShipNames(array $patrolShipNames): static
     {
         $this->patrolShipNames = $patrolShipNames;
+
+        return $this;
+    }
+
+    public function getSkins(): ArrayCollection
+    {
+        return new ArrayCollection($this->skins->toArray());
+    }
+
+    public function addSkin(Skin $skin): static
+    {
+        $this->skins->add($skin);
+
+        return $this;
+    }
+
+    public function setSkins(ArrayCollection $skins): static
+    {
+        $this->skins = $skins;
 
         return $this;
     }

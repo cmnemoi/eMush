@@ -1,0 +1,14 @@
+{ "columns":5,
+ "image":"fallen_plates.png",
+ "imageheight":22,
+ "imagewidth":90,
+ "margin":0,
+ "name":"fallen_plates",
+ "spacing":0,
+ "tilecount":5,
+ "tiledversion":"1.11.1-99-gec89c545",
+ "tileheight":22,
+ "tilewidth":18,
+ "type":"tileset",
+ "version":"1.10"
+}

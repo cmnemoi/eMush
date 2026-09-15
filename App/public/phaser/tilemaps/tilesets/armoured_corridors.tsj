@@ -1,0 +1,15 @@
+{ "columns":2,
+ "image":"armoured_corridors.png",
+ "imageheight":50,
+ "imagewidth":34,
+ "margin":0,
+ "name":"armoured_corridors",
+ "spacing":0,
+ "tilecount":2,
+ "tiledversion":"1.12.0",
+ "tileheight":50,
+ "tilewidth":17,
+ "type":"tileset",
+ "objectalignment":"center",
+ "version":"1.10"
+}

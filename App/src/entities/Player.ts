@@ -29,7 +29,7 @@ export type PlayerNotification = {
     image: string;
 };
 
-type PlayerData = {
+export type PlayerData = {
     id?: number;
     gameStatus?: string;
     character?: Character;

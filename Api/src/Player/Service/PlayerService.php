@@ -398,7 +398,6 @@ final class PlayerService implements PlayerServiceInterface
             ->setPlace($laboratory)
             ->setPlayerVariables($characterConfig)
             ->setAvailableHumanSkills($characterConfig->getSkillConfigs());
-
         $playerInfo = new PlayerInfo($player, $user, $characterConfig);
         $this->persistPlayerInfo($playerInfo);
 

@@ -24,6 +24,7 @@ use Mush\Equipment\Enum\BreakableTypeEnum;
 use Mush\Equipment\Enum\EquipmentMechanicEnum;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Game\Entity\GameConfig;
+use Mush\MetaGame\Entity\Skin\Skin;
 use Mush\Place\Entity\Place;
 use Mush\Player\Entity\Player;
 use Mush\RoomLog\Enum\LogParameterKeyEnum;
@@ -106,12 +107,16 @@ class EquipmentConfig
     #[ORM\OneToMany(mappedBy: 'equipment', targetEntity: GameEquipment::class, cascade: ['remove'])]
     private Collection $equipmentsCollection;
 
+    #[ORM\OneToMany(mappedBy: 'equipmentConfig', targetEntity: Skin::class, cascade: ['REMOVE'], orphanRemoval: true)]
+    private Collection $skins;
+
     public function __construct()
     {
         $this->mechanics = new ArrayCollection();
         $this->actionConfigs = new ArrayCollection();
         $this->initStatuses = new ArrayCollection();
         $this->equipmentsCollection = new ArrayCollection();
+        $this->skins = new ArrayCollection();
     }
 
     public static function fromConfigData(array $configData): self
@@ -345,5 +350,19 @@ class EquipmentConfig
         $className = EquipmentMechanicEnum::getClassByName($name);
 
         return $this->getMechanics()->exists(static fn (int $n, EquipmentMechanic $equipmentMechanic) => $equipmentMechanic->getClass() === $className);
+    }
+
+    public function addSkin(Skin $skin): static
+    {
+        $this->skins->add($skin);
+
+        return $this;
+    }
+
+    public function setSkins(ArrayCollection $skins): static
+    {
+        $this->skins = $skins;
+
+        return $this;
     }
 }

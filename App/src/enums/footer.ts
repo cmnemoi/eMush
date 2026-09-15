@@ -46,7 +46,9 @@ export const team: (Contributor)[] = [
     { name: 'Sephiran', role: 'helper', coreTeam: true },
     { name: 'Puzzo', role: 'helper', coreTeam: true },
     { name: 'Celarent', role: 'moderator', coreTeam: true },
-    { name: 'Guilherande', role: 'moderator', coreTeam: false }
+    { name: 'Guilherande', role: 'moderator', coreTeam: false },
+    { name: 'Scoubidoubidou', role: 'artist', coreTeam: false },
+    { name: 'Hapon', role: 'developer', coreTeam: false }
 ];
 
 export const crowdin = "https://eternaltwin.crowdin.com/multilingual/c9f4ef84da7d855637e201101992f6ed/all?languages=fr,es,en&filter=basic&value=0";

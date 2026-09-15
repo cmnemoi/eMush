@@ -1,14 +1,16 @@
 import { Action } from "@/entities/Action";
 import { Status } from "@/entities/Status";
+import { Skin, SkinData } from "@/entities/Skin";
 
 export type EquipmentData = {
-    id?: number;
-    key?: string;
-    name?: string;
-    description?: string;
-    isBroken?: boolean;
+    id: number;
+    key: string;
+    name: string;
+    description: string;
+    isBroken: boolean;
     actions: Array<Parameters<Action["load"]>[0]>;
     statuses: Array<Parameters<Status["load"]>[0]>;
+    skins: Array<SkinData>;
 };
 
 export class Equipment {
@@ -19,6 +21,7 @@ export class Equipment {
     public actions: Array<Action>;
     public statuses: Array<Status>;
     public isBroken: boolean;
+    public skins: Array<Skin>;
 
     constructor() {
         this.id = 0;
@@ -27,6 +30,7 @@ export class Equipment {
         this.statuses = [];
         this.description = null;
         this.isBroken = false;
+        this.skins = [];
     }
     load(object : EquipmentData): Equipment {
         if (typeof object !== "undefined") {
@@ -43,6 +47,10 @@ export class Equipment {
             object.statuses.forEach((statusObject: Parameters<Status["load"]>[0]) => {
                 const status = (new Status()).load(statusObject);
                 this.statuses.push(status);
+            });
+            object.skins.forEach((skinObject : SkinData) => {
+                const skin = (new Skin()).load(skinObject);
+                this.skins.push(skin);
             });
         }
         return this;

@@ -116,6 +116,15 @@ class Place implements StatusHolderInterface, VisibleStatusHolderInterface, Modi
         return $place;
     }
 
+    public static function createPlaceFromConfig(PlaceConfig $placeConfig): self
+    {
+        $place = self::createRoomByName($placeConfig->getPlaceName());
+        $place
+            ->setType($placeConfig->getType());
+
+        return $place;
+    }
+
     public static function createNull(): self
     {
         $place = new self();

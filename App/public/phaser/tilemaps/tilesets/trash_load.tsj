@@ -1,0 +1,14 @@
+{ "columns":2,
+ "image":"trash_load.png",
+ "imageheight":51,
+ "imagewidth":48,
+ "margin":0,
+ "name":"trash_load",
+ "spacing":0,
+ "tilecount":2,
+ "tiledversion":"1.12.0-1-gd3530f437",
+ "tileheight":51,
+ "tilewidth":24,
+ "type":"tileset",
+ "version":"1.10"
+}

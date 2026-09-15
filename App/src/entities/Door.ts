@@ -2,7 +2,7 @@ import { Action } from "@/entities/Action";
 import { Status } from "@/entities/Status";
 import { Equipment, EquipmentData } from "@/entities/Equipment";
 
-type DoorData = EquipmentData & {
+export type DoorData = EquipmentData & {
     direction?: string;
 };
 

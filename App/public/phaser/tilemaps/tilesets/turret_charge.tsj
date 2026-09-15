@@ -1,0 +1,14 @@
+{ "columns":2,
+ "image":"turret_charge.png",
+ "imageheight":38,
+ "imagewidth":44,
+ "margin":0,
+ "name":"turret_charge",
+ "spacing":0,
+ "tilecount":4,
+ "tiledversion":"1.12.0-1-gd3530f437",
+ "tileheight":19,
+ "tilewidth":22,
+ "type":"tileset",
+ "version":"1.10"
+}

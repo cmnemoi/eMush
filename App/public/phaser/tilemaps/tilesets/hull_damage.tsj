@@ -1,0 +1,14 @@
+{ "columns":5,
+ "image":"hull_damage.png",
+ "imageheight":26,
+ "imagewidth":55,
+ "margin":0,
+ "name":"hull_damage",
+ "spacing":0,
+ "tilecount":10,
+ "tiledversion":"1.11.1-99-gec89c545",
+ "tileheight":13,
+ "tilewidth":11,
+ "type":"tileset",
+ "version":"1.10"
+}

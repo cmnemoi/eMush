@@ -1,0 +1,14 @@
+{ "columns":2,
+ "image":"turret_tesla.png",
+ "imageheight":70,
+ "imagewidth":102,
+ "margin":0,
+ "name":"turret_tesla",
+ "spacing":0,
+ "tilecount":4,
+ "tiledversion":"1.12.0-1-gd3530f437",
+ "tileheight":35,
+ "tilewidth":51,
+ "type":"tileset",
+ "version":"1.10"
+}

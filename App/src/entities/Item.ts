@@ -1,6 +1,6 @@
 import { Equipment, EquipmentData } from "@/entities/Equipment";
 
-type ItemData = EquipmentData & {
+export type ItemData = EquipmentData & {
     number?: number;
     effects?: { title?: string; effects?: string[] };
 };

@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Repository\ActionConfigRepositoryInterface;
+use Mush\Equipment\Enum\EquipmentClassEnum;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\EquipmentMechanicEnum;
 use Mush\Equipment\NPCTasks\Drone\AbstractDroneTask;
@@ -226,6 +227,11 @@ class Drone extends Npc
     public function huntersAreAttacking(): bool
     {
         return $this->getDaedalus()->getAttackingHunters()->count() > 0;
+    }
+
+    public function getNormalizationClass(): string
+    {
+        return EquipmentClassEnum::ENTITY;
     }
 
     /**

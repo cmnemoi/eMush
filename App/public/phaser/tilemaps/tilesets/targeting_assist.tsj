@@ -1,0 +1,14 @@
+{ "columns":1,
+ "image":"targeting_assist.png",
+ "imageheight":9,
+ "imagewidth":7,
+ "margin":0,
+ "name":"targeting_assist",
+ "spacing":0,
+ "tilecount":1,
+ "tiledversion":"1.12.0-1-gd3530f437",
+ "tileheight":9,
+ "tilewidth":7,
+ "type":"tileset",
+ "version":"1.10"
+}

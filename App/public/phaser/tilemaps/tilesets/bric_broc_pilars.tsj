@@ -1,0 +1,14 @@
+{ "columns":2,
+ "image":"bric_broc_pilars.png",
+ "imageheight":52,
+ "imagewidth":48,
+ "margin":0,
+ "name":"bric_broc_pilars",
+ "spacing":0,
+ "tilecount":2,
+ "tiledversion":"1.12.0-1-gd3530f437",
+ "tileheight":52,
+ "tilewidth":24,
+ "type":"tileset",
+ "version":"1.10"
+}

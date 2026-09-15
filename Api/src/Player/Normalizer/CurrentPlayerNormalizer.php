@@ -154,6 +154,7 @@ class CurrentPlayerNormalizer implements NormalizerInterface, NormalizerAwareInt
             'moralPoint' => $this->normalizePlayerGameVariable($player, PlayerVariableEnum::MORAL_POINT, $language),
             'skillPoints' => $this->getNormalizedSkillPoints($player, $language),
             'isMush' => $player->isMush(),
+            'skins' => $this->normalizeSkins($player),
         ]);
         if ($player->hasNotification()) {
             $playerData['notification'] = $this->normalizer->normalize($player->getFirstNotificationOrThrow(), $format, $context);
@@ -340,5 +341,18 @@ class CurrentPlayerNormalizer implements NormalizerInterface, NormalizerAwareInt
             ),
             $personalTriumphs
         ));
+    }
+
+    private function normalizeSkins(Player $player): array
+    {
+        $skins = [];
+
+        if (($skin = $player->getSkin()) !== null) {
+            $skins[] = [
+                'skinName' => $skin->getName(),
+            ];
+        }
+
+        return $skins;
     }
 }

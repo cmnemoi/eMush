@@ -72,6 +72,7 @@ class OtherPlayerNormalizer implements NormalizerInterface, NormalizerAwareInter
                     $player->getDaedalus()->getLanguage()
                 ),
             ],
+            'skins' => [],
         ];
 
         if (isset($context['currentPlayer'])) {

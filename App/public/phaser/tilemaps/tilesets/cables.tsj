@@ -1,0 +1,14 @@
+{ "columns":3,
+ "image":"cables.png",
+ "imageheight":43,
+ "imagewidth":30,
+ "margin":0,
+ "name":"cables",
+ "spacing":0,
+ "tilecount":3,
+ "tiledversion":"1.11.1-99-gec89c545",
+ "tileheight":43,
+ "tilewidth":10,
+ "type":"tileset",
+ "version":"1.10"
+}

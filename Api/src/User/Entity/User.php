@@ -17,6 +17,7 @@ use Mush\Achievement\Entity\PendingStatistics;
 use Mush\Achievement\ValueObject\CycleCounts;
 use Mush\MetaGame\Entity\Collection\ModerationSanctionCollection;
 use Mush\MetaGame\Entity\ModerationSanction;
+use Mush\MetaGame\Entity\Skin\Skin;
 use Mush\Player\Entity\Player;
 use Mush\User\Enum\RoleEnum;
 use Mush\User\Repository\UserRepository;
@@ -89,6 +90,10 @@ class User implements UserInterface
     #[ORM\Column(type: 'boolean', nullable: false, options: ['default' => false])]
     private bool $hasReadLatestNews = false;
 
+    #[ORM\ManyToMany(targetEntity: Skin::class)]
+    #[ORM\JoinTable(name: 'unlocked_skins')]
+    private Collection $unlockedSkins;
+
     #[ORM\Column(type: 'datetime', nullable: false, options: ['default' => 'CURRENT_TIMESTAMP'])]
     private \DateTime $lastActivityAt;
 
@@ -108,6 +113,7 @@ class User implements UserInterface
     public function __construct()
     {
         $this->moderationSanctions = new ArrayCollection();
+        $this->unlockedSkins = new ArrayCollection();
         $this->lastActivityAt = new \DateTime();
         $this->pendingStatistics = new PendingStatistics();
     }
@@ -284,6 +290,18 @@ class User implements UserInterface
     public function hasNotReadLatestNews(): bool
     {
         return $this->hasReadLatestNews === false;
+    }
+
+    public function getUnlockedSkins(): Collection
+    {
+        return $this->unlockedSkins;
+    }
+
+    public function addUnlockedSkin(Skin $skin): self
+    {
+        $this->unlockedSkins->add($skin);
+
+        return $this;
     }
 
     public function getLastActivityAt(): \DateTime

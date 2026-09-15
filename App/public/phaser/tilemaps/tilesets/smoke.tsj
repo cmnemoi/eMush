@@ -1,0 +1,14 @@
+{ "columns":2,
+ "image":"smoke.png",
+ "imageheight":45,
+ "imagewidth":28,
+ "margin":0,
+ "name":"smoke",
+ "spacing":0,
+ "tilecount":2,
+ "tiledversion":"1.11.1-99-gec89c545",
+ "tileheight":45,
+ "tilewidth":14,
+ "type":"tileset",
+ "version":"1.10"
+}

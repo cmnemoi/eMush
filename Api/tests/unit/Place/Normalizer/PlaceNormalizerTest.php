@@ -6,9 +6,11 @@ namespace Mush\Tests\unit\Place\Normalizer;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Mockery;
+use Mush\Daedalus\Entity\Daedalus;
 use Mush\Equipment\Entity\Config\ItemConfig;
 use Mush\Equipment\Entity\Door;
 use Mush\Equipment\Entity\GameItem;
+use Mush\Game\Entity\GameVariable;
 use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Place\Entity\Place;
 use Mush\Place\Enum\PlaceTypeEnum;
@@ -63,6 +65,13 @@ final class PlaceNormalizerTest extends TestCase
         $room->method('getStatuses')->willReturn(new ArrayCollection());
         $room->method('getType')->willReturn(PlaceTypeEnum::ROOM);
 
+        $daedalus = $this->createMock(Daedalus::class);
+        $room->method('getDaedalus')->willReturn($daedalus);
+        $daedalusHull = $this->createMock(GameVariable::class);
+        $daedalus->method('getVariableByName')->willReturn($daedalusHull);
+        $daedalusHull->method('getMaxValue')->willReturn(100);
+        $daedalusHull->method('getValue')->willReturn(100);
+
         $this->translationService->shouldReceive('translate')->andReturn('translated')->once();
 
         $data = $this->normalizer->normalize($room, null, ['currentPlayer' => new Player()]);
@@ -76,7 +85,9 @@ final class PlaceNormalizerTest extends TestCase
             'players' => [],
             'items' => [],
             'equipments' => [],
+            'entities' => [],
             'type' => PlaceTypeEnum::ROOM,
+            'skins' => [],
         ];
 
         self::assertIsArray($data);
@@ -103,6 +114,13 @@ final class PlaceNormalizerTest extends TestCase
         $room->method('getStatuses')->willReturn(new ArrayCollection());
         $room->method('getType')->willReturn(PlaceTypeEnum::ROOM);
 
+        $daedalus = $this->createMock(Daedalus::class);
+        $room->method('getDaedalus')->willReturn($daedalus);
+        $daedalusHull = $this->createMock(GameVariable::class);
+        $daedalus->method('getVariableByName')->willReturn($daedalusHull);
+        $daedalusHull->method('getMaxValue')->willReturn(100);
+        $daedalusHull->method('getValue')->willReturn(100);
+
         $this->translationService->shouldReceive('translate')->andReturn('translated')->once();
 
         $normalizer = \Mockery::mock(NormalizerInterface::class);
@@ -121,7 +139,9 @@ final class PlaceNormalizerTest extends TestCase
             'players' => [],
             'items' => [],
             'equipments' => [],
+            'entities' => [],
             'type' => PlaceTypeEnum::ROOM,
+            'skins' => [],
         ];
 
         self::assertIsArray($data);
@@ -138,6 +158,13 @@ final class PlaceNormalizerTest extends TestCase
         $room->method('getDoors')->willReturn(new ArrayCollection());
         $room->method('getStatuses')->willReturn(new ArrayCollection());
         $room->method('getType')->willReturn(PlaceTypeEnum::ROOM);
+
+        $daedalus = $this->createMock(Daedalus::class);
+        $room->method('getDaedalus')->willReturn($daedalus);
+        $daedalusHull = $this->createMock(GameVariable::class);
+        $daedalus->method('getVariableByName')->willReturn($daedalusHull);
+        $daedalusHull->method('getMaxValue')->willReturn(100);
+        $daedalusHull->method('getValue')->willReturn(100);
 
         $gameItem1 = $this->createGameItem('name');
         $gameItem2 = $this->createGameItem('name2');
@@ -162,7 +189,9 @@ final class PlaceNormalizerTest extends TestCase
             'players' => [],
             'items' => [[], []],
             'equipments' => [],
+            'entities' => [],
             'type' => PlaceTypeEnum::ROOM,
+            'skins' => [],
         ];
 
         self::assertIsArray($data);
@@ -179,6 +208,13 @@ final class PlaceNormalizerTest extends TestCase
         $room->method('getDoors')->willReturn(new ArrayCollection());
         $room->method('getStatuses')->willReturn(new ArrayCollection());
         $room->method('getType')->willReturn(PlaceTypeEnum::ROOM);
+
+        $daedalus = $this->createMock(Daedalus::class);
+        $room->method('getDaedalus')->willReturn($daedalus);
+        $daedalusHull = $this->createMock(GameVariable::class);
+        $daedalus->method('getVariableByName')->willReturn($daedalusHull);
+        $daedalusHull->method('getMaxValue')->willReturn(100);
+        $daedalusHull->method('getValue')->willReturn(100);
 
         $gameItem1 = $this->createGameItem('name', true);
         $gameItem2 = $this->createGameItem('name', true);
@@ -205,7 +241,9 @@ final class PlaceNormalizerTest extends TestCase
             'players' => [],
             'items' => [['number' => 2]],
             'equipments' => [],
+            'entities' => [],
             'type' => PlaceTypeEnum::ROOM,
+            'skins' => [],
         ];
 
         self::assertIsArray($data);
@@ -222,6 +260,13 @@ final class PlaceNormalizerTest extends TestCase
         $room->method('getDoors')->willReturn(new ArrayCollection());
         $room->method('getStatuses')->willReturn(new ArrayCollection());
         $room->method('getType')->willReturn(PlaceTypeEnum::ROOM);
+
+        $daedalus = $this->createMock(Daedalus::class);
+        $room->method('getDaedalus')->willReturn($daedalus);
+        $daedalusHull = $this->createMock(GameVariable::class);
+        $daedalus->method('getVariableByName')->willReturn($daedalusHull);
+        $daedalusHull->method('getMaxValue')->willReturn(100);
+        $daedalusHull->method('getValue')->willReturn(100);
 
         $gameItem1 = $this->createGameItem('name', true);
         $gameItem2 = $this->createGameItem('name', true);
@@ -253,7 +298,9 @@ final class PlaceNormalizerTest extends TestCase
             'players' => [],
             'items' => [['number' => 2], []],
             'equipments' => [],
+            'entities' => [],
             'type' => PlaceTypeEnum::ROOM,
+            'skins' => [],
         ];
 
         self::assertIsArray($data);
@@ -282,6 +329,13 @@ final class PlaceNormalizerTest extends TestCase
         $room->method('getStatuses')->willReturn(new ArrayCollection());
         $room->method('getType')->willReturn(PlaceTypeEnum::ROOM);
 
+        $daedalus = $this->createMock(Daedalus::class);
+        $room->method('getDaedalus')->willReturn($daedalus);
+        $daedalusHull = $this->createMock(GameVariable::class);
+        $daedalus->method('getVariableByName')->willReturn($daedalusHull);
+        $daedalusHull->method('getMaxValue')->willReturn(100);
+        $daedalusHull->method('getValue')->willReturn(100);
+
         $this->translationService->shouldReceive('translate')->andReturn('translated')->once();
 
         $normalizer = \Mockery::mock(NormalizerInterface::class);
@@ -300,7 +354,9 @@ final class PlaceNormalizerTest extends TestCase
             'players' => [],
             'items' => [],
             'equipments' => [], // Door should not be here
+            'entities' => [],
             'type' => PlaceTypeEnum::ROOM,
+            'skins' => [],
         ];
 
         self::assertIsArray($data);

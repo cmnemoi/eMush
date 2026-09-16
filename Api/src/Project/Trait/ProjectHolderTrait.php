@@ -50,7 +50,11 @@ trait ProjectHolderTrait
 
     public function hasFinishedProject(ProjectName $projectName): bool
     {
-        return $this->getProjectByName($projectName)->isFinished();
+        try {
+            return $this->getProjectByName($projectName)->isFinished();
+        } catch (DaedalusShouldHaveProjectException) {
+            return false;
+        }
     }
 
     public function getAllAvailableProjects(): ProjectCollection

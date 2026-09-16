@@ -278,7 +278,7 @@
                  "gid":412,
                  "height":73,
                  "id":52,
-                 "name":"garden_incubator",
+                 "name":"garden_lamps",
                  "opacity":1,
                  "properties":[
                         {
@@ -309,7 +309,7 @@
                         {
                          "name":"skin",
                          "type":"string",
-                         "value":"garden_lamp"
+                         "value":"garden_lamps"
                         }],
                  "rotation":0,
                  "type":"decoration",

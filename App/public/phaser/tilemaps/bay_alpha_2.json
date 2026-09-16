@@ -43,6 +43,7 @@
                  "height":36,
                  "id":3,
                  "name":"door_ground",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -86,6 +87,7 @@
                  "height":73,
                  "id":4,
                  "name":"door",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -212,6 +214,7 @@
                  "height":106,
                  "id":16,
                  "name":"small_takeoff_platform",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -245,6 +248,7 @@
                  "height":27,
                  "id":8,
                  "name":"bay_tag",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -268,6 +272,7 @@
                  "height":17,
                  "id":9,
                  "name":"camera_equipment",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"animationYoyo",
@@ -311,6 +316,7 @@
                  "height":106,
                  "id":12,
                  "name":"small_takeoff_platform",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -344,6 +350,7 @@
                  "height":106,
                  "id":14,
                  "name":"small_takeoff_platform",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -377,6 +384,7 @@
                  "height":230,
                  "id":1,
                  "name":"bay_door",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -400,6 +408,7 @@
                  "height":15,
                  "id":26,
                  "name":"wall_box",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -438,6 +447,7 @@
                  "height":33,
                  "id":27,
                  "name":"magnetic_net",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -466,6 +476,7 @@
                  "height":40,
                  "id":10,
                  "name":"shelf_object",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -494,6 +505,7 @@
                  "height":24,
                  "id":45,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -527,6 +539,7 @@
                  "height":24,
                  "id":46,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -560,6 +573,7 @@
                  "height":24,
                  "id":47,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -593,6 +607,7 @@
                  "height":24,
                  "id":48,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -626,6 +641,7 @@
                  "height":24,
                  "id":49,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -659,6 +675,7 @@
                  "height":24,
                  "id":50,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -692,6 +709,7 @@
                  "height":24,
                  "id":51,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -725,6 +743,7 @@
                  "height":24,
                  "id":52,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -758,6 +777,7 @@
                  "height":24,
                  "id":53,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -791,6 +811,7 @@
                  "height":24,
                  "id":54,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -824,6 +845,7 @@
                  "height":24,
                  "id":55,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -857,6 +879,7 @@
                  "height":24,
                  "id":56,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -890,6 +913,7 @@
                  "height":24,
                  "id":57,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -923,6 +947,7 @@
                  "height":24,
                  "id":58,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -956,6 +981,7 @@
                  "height":24,
                  "id":59,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -990,6 +1016,7 @@
                  "height":24,
                  "id":60,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1023,6 +1050,7 @@
                  "height":31,
                  "id":11,
                  "name":"jukebox",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1056,6 +1084,7 @@
                  "height":24,
                  "id":61,
                  "name":"floor_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1089,6 +1118,7 @@
                  "height":36,
                  "id":5,
                  "name":"door_ground",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1127,6 +1157,7 @@
                  "height":36,
                  "id":6,
                  "name":"door_ground",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1165,6 +1196,7 @@
                  "height":36,
                  "id":7,
                  "name":"door_ground",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1203,6 +1235,7 @@
                  "height":82,
                  "id":19,
                  "name":"dynarcade",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1276,6 +1309,7 @@
                  "height":78,
                  "id":20,
                  "name":"patrol_ship",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1309,6 +1343,7 @@
                  "height":93,
                  "id":24,
                  "name":"pasiphae",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1342,6 +1377,7 @@
                  "height":69,
                  "id":25,
                  "name":"yellow_lamp",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1380,6 +1416,7 @@
                  "height":47,
                  "id":63,
                  "name":"sofa",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1458,6 +1495,7 @@
                  "height":47,
                  "id":64,
                  "name":"sofa",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1511,6 +1549,7 @@
                  "height":12,
                  "id":66,
                  "name":"noise_reducer",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1539,6 +1578,7 @@
                  "height":12,
                  "id":67,
                  "name":"noise_reducer",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1567,6 +1607,7 @@
                  "height":12,
                  "id":68,
                  "name":"noise_reducer",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1595,6 +1636,7 @@
                  "height":12,
                  "id":69,
                  "name":"noise_reducer",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1623,6 +1665,7 @@
                  "height":13,
                  "id":71,
                  "name":"antispore_gas",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1651,6 +1694,7 @@
                  "height":93,
                  "id":74,
                  "name":"repair_patrol",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1679,6 +1723,7 @@
                  "height":16,
                  "id":91,
                  "name":"bric_broc_plates",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1707,6 +1752,7 @@
                  "height":16,
                  "id":96,
                  "name":"bric_broc_plates",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1735,6 +1781,7 @@
                  "height":16,
                  "id":94,
                  "name":"bric_broc_plates",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1763,6 +1810,7 @@
                  "height":16,
                  "id":92,
                  "name":"bric_broc_plates",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1791,6 +1839,7 @@
                  "height":43,
                  "id":75,
                  "name":"cables",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1819,6 +1868,7 @@
                  "height":22,
                  "id":79,
                  "name":"fallen_plates",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1848,6 +1898,7 @@
                  "height":13,
                  "id":80,
                  "name":"hull_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1876,6 +1927,7 @@
                  "height":13,
                  "id":83,
                  "name":"hull_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1904,6 +1956,7 @@
                  "height":13,
                  "id":84,
                  "name":"hull_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1932,6 +1985,7 @@
                  "height":13,
                  "id":100,
                  "name":"hull_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1960,6 +2014,7 @@
                  "height":15,
                  "id":86,
                  "name":"electric_damages",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -1993,6 +2048,7 @@
                  "height":38,
                  "id":85,
                  "name":"leaks",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2021,6 +2077,7 @@
                  "height":12,
                  "id":103,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2049,6 +2106,7 @@
                  "height":12,
                  "id":104,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2077,6 +2135,7 @@
                  "height":12,
                  "id":105,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2105,6 +2164,7 @@
                  "height":12,
                  "id":106,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2133,6 +2193,7 @@
                  "height":12,
                  "id":107,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2161,6 +2222,7 @@
                  "height":12,
                  "id":108,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2189,6 +2251,7 @@
                  "height":12,
                  "id":109,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2217,6 +2280,7 @@
                  "height":12,
                  "id":110,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2245,6 +2309,7 @@
                  "height":12,
                  "id":111,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2273,6 +2338,7 @@
                  "height":12,
                  "id":112,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2301,6 +2367,7 @@
                  "height":12,
                  "id":113,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2329,6 +2396,7 @@
                  "height":12,
                  "id":114,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2357,6 +2425,7 @@
                  "height":12,
                  "id":115,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2385,6 +2454,7 @@
                  "height":12,
                  "id":116,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2413,6 +2483,7 @@
                  "height":12,
                  "id":117,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2441,6 +2512,7 @@
                  "height":12,
                  "id":118,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2469,6 +2541,7 @@
                  "height":12,
                  "id":119,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2497,6 +2570,7 @@
                  "height":12,
                  "id":120,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2526,6 +2600,7 @@
                  "height":12,
                  "id":121,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2554,6 +2629,7 @@
                  "height":12,
                  "id":122,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2582,6 +2658,7 @@
                  "height":12,
                  "id":123,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2610,6 +2687,7 @@
                  "height":12,
                  "id":124,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2638,6 +2716,7 @@
                  "height":12,
                  "id":125,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2666,6 +2745,7 @@
                  "height":12,
                  "id":126,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2694,6 +2774,7 @@
                  "height":12,
                  "id":127,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2722,6 +2803,7 @@
                  "height":12,
                  "id":128,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2750,6 +2832,7 @@
                  "height":12,
                  "id":129,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2778,6 +2861,7 @@
                  "height":12,
                  "id":130,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2806,6 +2890,7 @@
                  "height":12,
                  "id":131,
                  "name":"ground_damage",
+                 "opacity":1,
                  "properties":[
                         {
                          "name":"collides",
@@ -2839,15 +2924,15 @@
  "nextobjectid":135,
  "orientation":"isometric",
  "renderorder":"right-down",
- "tiledversion":"1.11.1-99-gec89c545",
+ "tiledversion":"1.12.2-2-geb83ddb9",
  "tileheight":16,
  "tilesets":[
         {
          "columns":16,
          "firstgid":1,
          "image":"tilesets\/bay_door.png",
-         "imageheight":465,
-         "imagewidth":5573,
+         "imageheight":460,
+         "imagewidth":5344,
          "margin":0,
          "name":"bay_door",
          "objectalignment":"center",
@@ -4182,7 +4267,7 @@
          "columns":1,
          "firstgid":280,
          "image":"tilesets\/pasiphae.png",
-         "imageheight":187,
+         "imageheight":186,
          "imagewidth":106,
          "margin":0,
          "name":"pasiphae",
@@ -4647,16 +4732,16 @@
          "tilewidth":20
         }, 
         {
-         "columns":5,
+         "columns":6,
          "firstgid":439,
          "image":"tilesets\/floor_heating.png",
          "imageheight":11,
-         "imagewidth":119,
+         "imagewidth":120,
          "margin":0,
          "name":"floor_heating",
          "objectalignment":"center",
          "spacing":0,
-         "tilecount":5,
+         "tilecount":6,
          "tileheight":11,
          "tiles":[
                 {
@@ -4686,7 +4771,7 @@
          "tilewidth":20
         }, 
         {
-         "firstgid":444,
+         "firstgid":445,
          "source":"tilesets\/floor_heating.tsj"
         }],
  "tilewidth":32,

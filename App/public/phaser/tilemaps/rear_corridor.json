@@ -2665,7 +2665,7 @@
          "firstgid":294,
          "image":"tilesets\/floor_heating.png",
          "imageheight":11,
-         "imagewidth":119,
+         "imagewidth":120,
          "margin":0,
          "name":"floor_heating",
          "objectalignment":"center",

@@ -866,7 +866,7 @@
                  "y":96
                 }, 
                 {
-                 "gid":328,
+                 "gid":323,
                  "height":34,
                  "id":34,
                  "name":"trash_load",
@@ -925,7 +925,7 @@
  "nextobjectid":35,
  "orientation":"isometric",
  "renderorder":"right-down",
- "tiledversion":"1.12.1-8-g449813058",
+ "tiledversion":"1.12.2-2-geb83ddb9",
  "tileheight":16,
  "tilesets":[
         {
@@ -2202,47 +2202,8 @@
          "tilewidth":10
         }, 
         {
-         "columns":5,
-         "firstgid":322,
-         "image":"tilesets\/floor_heating.png",
-         "imageheight":11,
-         "imagewidth":119,
-         "margin":0,
-         "name":"floor_heating",
-         "objectalignment":"center",
-         "spacing":0,
-         "tilecount":5,
-         "tileheight":11,
-         "tiles":[
-                {
-                 "animation":[
-                        {
-                         "duration":200,
-                         "tileid":0
-                        }, 
-                        {
-                         "duration":200,
-                         "tileid":1
-                        }, 
-                        {
-                         "duration":200,
-                         "tileid":2
-                        }, 
-                        {
-                         "duration":200,
-                         "tileid":3
-                        }, 
-                        {
-                         "duration":200,
-                         "tileid":4
-                        }],
-                 "id":0
-                }],
-         "tilewidth":20
-        }, 
-        {
          "columns":2,
-         "firstgid":327,
+         "firstgid":322,
          "image":"tilesets\/trash_load.png",
          "imageheight":34,
          "imagewidth":48,

@@ -182,4 +182,5 @@ abstract class ModifierNameEnum
     public const string SUMMER_EVENT_ARTEFACT_ALIEN_DEVICE_CANCEL = 'summer_event_artefact_alien_device_cancel';
     public const string ATTACKS_ON_SELF_X0_5 = 'attack_on_self_x0_5';
     public const string PREVENT_METAL_PLATE_0_7 = 'prevent_metal_plate_o_7';
+    public const string NERON_TARGETING_ASSIST_MODIFIER = 'neron_targeting_assist_modifier';
 }

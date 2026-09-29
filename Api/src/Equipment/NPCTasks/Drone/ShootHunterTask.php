@@ -21,6 +21,8 @@ use Mush\Status\Service\StatusServiceInterface;
 
 class ShootHunterTask extends AbstractDroneTask
 {
+    public const string DRONE_SHOOT_HUNTER = 'drone_shoot_hunter';
+
     public function __construct(
         protected EventServiceInterface $eventService,
         protected StatusServiceInterface $statusService,
@@ -108,7 +110,7 @@ class ShootHunterTask extends AbstractDroneTask
             hunter: $hunter,
             variableName: HunterVariableEnum::HEALTH,
             quantity: -$health,
-            tags: [],
+            tags: [self::DRONE_SHOOT_HUNTER],
             time: new \DateTime(),
         );
         $this->eventService->callEvent($hunterVariableEvent, VariableEventInterface::CHANGE_VARIABLE);
@@ -119,7 +121,7 @@ class ShootHunterTask extends AbstractDroneTask
         $this->statusService->updateCharge(
             chargeStatus: $patrolShip->getChargeStatusByNameOrThrow(EquipmentStatusEnum::ELECTRIC_CHARGES),
             delta: -1,
-            tags: [],
+            tags: [self::DRONE_SHOOT_HUNTER],
             time: $time,
         );
     }

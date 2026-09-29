@@ -374,10 +374,19 @@ class Drone extends Npc
 
     private function pilotBonus(): float
     {
-        return $this
+        $pilotDroneModifier = $this
             ->getModifiers()
-            ->getByModifierNameOrThrow(ModifierNameEnum::PILOT_DRONE_MODIFIER)
-            ->getVariableModifierConfigOrThrow()
-            ->getDelta();
+            ->getByModifierNameOrNull(ModifierNameEnum::PILOT_DRONE_MODIFIER);
+
+        $pilotDroneModifierBonus = $pilotDroneModifier ? $pilotDroneModifier->getVariableModifierConfigOrThrow()->getDelta() : 1;
+
+        $neronTargetingAssit = $this
+            ->getDaedalus()
+            ->getModifiers()
+            ->getByModifierNameOrNull(ModifierNameEnum::NERON_TARGETING_ASSIST_MODIFIER);
+
+        $neronTargetingAssitBonus = $neronTargetingAssit ? $neronTargetingAssit->getVariableModifierConfigOrThrow()->getDelta() : 1;
+
+        return $pilotDroneModifierBonus * $neronTargetingAssitBonus;
     }
 }

@@ -19,6 +19,7 @@ use Mush\Equipment\Enum\GameFruitEnum;
 use Mush\Equipment\Enum\GameRationEnum;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Enum\WeaponEventType;
+use Mush\Equipment\NPCTasks\Drone\ShootHunterTask;
 use Mush\Exploration\Enum\PlanetSectorEnum;
 use Mush\Exploration\Event\ExplorationEvent;
 use Mush\Exploration\Event\ExplorationSelectionEvent;
@@ -805,6 +806,7 @@ abstract class ModifierConfigData
                 tagConstraints: [
                     ActionEnum::SHOOT_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
                     ActionEnum::SHOOT_RANDOM_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
+                    ShootHunterTask::DRONE_SHOOT_HUNTER => ModifierRequirementEnum::ANY_TAGS,
                 ],
                 delta: 2,
                 targetVariable: ActionVariableEnum::PERCENTAGE_SUCCESS,
@@ -1018,6 +1020,7 @@ abstract class ModifierConfigData
                 tagConstraints: [
                     ActionEnum::SHOOT_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
                     ActionEnum::SHOOT_RANDOM_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
+                    ShootHunterTask::DRONE_SHOOT_HUNTER => ModifierRequirementEnum::ANY_TAGS,
                 ],
                 delta: -1,
                 targetVariable: HunterVariableEnum::HEALTH,
@@ -1126,7 +1129,7 @@ abstract class ModifierConfigData
             ),
             new VariableEventModifierConfigDto(
                 key: 'modifier_for_daedalus_x1.25_percentage_on_shoot_hunter',
-                name: null,
+                name: ModifierNameEnum::NERON_TARGETING_ASSIST_MODIFIER,
                 strategy: ModifierStrategyEnum::VARIABLE_MODIFIER,
                 modifierRange: ModifierHolderClassEnum::DAEDALUS,
                 modifierActivationRequirements: [],
@@ -1138,6 +1141,7 @@ abstract class ModifierConfigData
                     ActionEnum::SHOOT_RANDOM_HUNTER->value => ModifierRequirementEnum::ANY_TAGS,
                     ActionEnum::SHOOT_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
                     ActionEnum::SHOOT_RANDOM_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
+                    ShootHunterTask::DRONE_SHOOT_HUNTER => ModifierRequirementEnum::ANY_TAGS,
                 ],
                 delta: 1.25,
                 targetVariable: ActionVariableEnum::PERCENTAGE_SUCCESS,
@@ -2050,6 +2054,7 @@ abstract class ModifierConfigData
                 tagConstraints: [
                     ActionEnum::SHOOT_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
                     ActionEnum::SHOOT_RANDOM_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
+                    ShootHunterTask::DRONE_SHOOT_HUNTER => ModifierRequirementEnum::ANY_TAGS,
                 ],
                 delta: -1,
                 targetVariable: HunterVariableEnum::HEALTH,

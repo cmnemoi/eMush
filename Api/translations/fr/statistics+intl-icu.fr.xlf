@@ -999,6 +999,20 @@
         <target>{gender, select, female {Dévoreuse} other {Dévoreur}} des mondes</target>
       </segment>
     </unit>
+    <unit id="mage_book_learned">
+      <segment id="name" state="translated">
+        <source>mage_book_learned.name</source>
+        <target>Eden, terre contaminée</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>mage_book_learned.description</source>
+        <target>Titre réservé aux Mushs ayant infesté Eden, la terre contaminée !</target>
+      </segment>
+      <segment id="x1" state="translated">
+        <source>mage_book_learned_1.name</source>
+        <target>Nostalgique du mode Or</target>
+      </segment>
+    </unit>
     <unit id="politician">
       <segment id="name" state="translated">
         <source>politician.name</source>

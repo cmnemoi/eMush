@@ -171,6 +171,11 @@ final class PlayerService implements PlayerServiceInterface
     {
         $playerInfo = $player->getPlayerInfo();
 
+        // player already closed.
+        if ($playerInfo->getGameStatus() === GameStatusEnum::CLOSED) {
+            return $player;
+        }
+
         $closedPlayer = $playerInfo->getClosedPlayer();
         $closedPlayer->setMessage($message);
 

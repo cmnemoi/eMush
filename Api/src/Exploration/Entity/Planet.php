@@ -12,6 +12,7 @@ use Mush\Action\Enum\ActionHolderEnum;
 use Mush\Action\Enum\ActionRangeEnum;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Entity\DaedalusStatistics;
+use Mush\Exploration\Enum\PlanetSectorEnum;
 use Mush\Player\Entity\Player;
 use Mush\RoomLog\Entity\LogParameterInterface;
 use Mush\RoomLog\Enum\LogParameterKeyEnum;
@@ -159,6 +160,12 @@ class Planet implements LogParameterInterface, ActionHolderInterface
     public function getUnvisitedSectors(): Collection
     {
         return $this->sectors->filter(static fn (PlanetSector $sector) => !$sector->isVisited());
+    }
+
+    /** @return Collection<int, PlanetSector> */
+    public function getUnvisitedLostSectors(): Collection
+    {
+        return $this->sectors->filter(static fn (PlanetSector $sector) => !$sector->isVisited() && $sector->getName() === PlanetSectorEnum::LOST);
     }
 
     public function getPlayer(): Player

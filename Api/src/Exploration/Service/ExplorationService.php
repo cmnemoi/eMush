@@ -176,6 +176,8 @@ final class ExplorationService implements ExplorationServiceInterface
         );
         $this->eventService->callEvent($event, PlanetSectorEvent::PLANET_SECTOR_EVENT);
 
+        $exploration->incrementCycle();
+
         $reason = $exploration->getReasonToCloseExploration();
         if (!$exploration->isFinished() && $reason !== null) {
             $this->closeExploration($exploration, [$reason]);
@@ -232,7 +234,7 @@ final class ExplorationService implements ExplorationServiceInterface
     {
         $planet = $exploration->getPlanet();
         // do not roll a next sector if the planet is fully explored or the exploration is about to close
-        if ($exploration->getPlanet()->getUnvisitedSectors()->isEmpty() || $exploration->getCycle() >= $exploration->getNumberOfSectionsToVisit() + 1) {
+        if ($exploration->getPlanet()->getUnvisitedSectors()->isEmpty() || $exploration->getCycle() >= $exploration->getNumberOfSectionsToVisit()) {
             $exploration->setNextSector(null);
         } // if a sector has already been selected through other means, don't select another one
         elseif ($exploration->getIgnoreNextSectorSelection()) {

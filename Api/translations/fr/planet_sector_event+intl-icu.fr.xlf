@@ -112,6 +112,10 @@
         <source>nothing_to_report.mountain_description</source>
         <target>Un grand cri résonne. Un moment de panique. Puis plus rien…</target>
       </segment>
+      <segment id="lost_description" state="translated">
+        <source>nothing_to_report.lost_description</source>
+        <target>Vous tournez en rond pendant des heures à la recherche de votre camarade, sans le moindre résultat. C'est comme si quelqu'un était passé avant vous pour effacer ses traces... Vous finissez par reprendre votre route quand vous comprenez enfin que tout espoir est perdu.</target>
+      </segment>
     </unit>
     <unit id="tired">
       <segment id="name" state="translated">

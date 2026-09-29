@@ -66,7 +66,7 @@ final class CycleServiceCest extends AbstractExplorationTester
         );
 
         // given exploration is in its first step
-        $I->assertEquals(1, $exploration->getCycle());
+        $I->assertEquals(0, $exploration->getCycle());
 
         // when I handle cycle change after a regular cycle duration
         $explorationStepDurationInMinutes = $exploration->getCycleLength() + 1;
@@ -79,7 +79,7 @@ final class CycleServiceCest extends AbstractExplorationTester
         );
 
         // then the exploration should have advanced one step
-        $I->assertEquals(2, $exploration->getCycle());
+        $I->assertEquals(1, $exploration->getCycle());
     }
 
     public function shouldTriggerRebelBaseContact(FunctionalTester $I): void

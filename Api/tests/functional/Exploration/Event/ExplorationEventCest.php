@@ -302,6 +302,29 @@ final class ExplorationEventCest extends AbstractExplorationTester
         $I->assertEquals(30, $exploration->getEstimatedDuration());
     }
 
+    public function testLostExploratorsShouldDieOnAPlanetWithoutLostSector(FunctionalTester $I): void
+    {
+        // given an exploration is created without lost sector
+        $exploration = $this->createExploration(
+            planet: $this->createPlanet([PlanetSectorEnum::OXYGEN], $I),
+            explorators: new PlayerCollection([$this->chun, $this->kuanTi]),
+        );
+
+        // given Kuan Ti is lost
+        $this->createStatusOn(PlayerStatusEnum::LOST, $this->kuanTi);
+
+        // when I have a cycle change
+        $cycleEvent = new ExplorationEvent(
+            $exploration,
+            [EventEnum::NEW_CYCLE],
+            new \DateTime(),
+        );
+        $this->eventService->callEvent($cycleEvent, ExplorationEvent::EXPLORATION_NEW_CYCLE);
+
+        // then Kuan Ti should be dead.
+        $I->assertTrue($this->kuanTi->isDead());
+    }
+
     public function testExplorationsStartedCounterShouldIncrementWhenAnExplorationIsCreated(FunctionalTester $I): void
     {
         // given players have a spacesuit

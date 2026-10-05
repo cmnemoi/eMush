@@ -56,6 +56,7 @@ class EquipmentStatusEnum
             self::HAZARDOUS,
             self::FROZEN,
             self::DOCUMENT_CONTENT,
+            self::PRIVATE_PROPERTY,
         ];
     }
 

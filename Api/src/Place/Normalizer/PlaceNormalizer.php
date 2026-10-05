@@ -456,26 +456,31 @@ class PlaceNormalizer implements NormalizerInterface, NormalizerAwareInterface
             return 'no_status';
         }
 
-        $statusNames = [];
-
-        /** @var Status $status */
-        foreach ($relevantStatuses as $status) {
-            if ($status instanceof ContentStatus) {
-                $statusName = $status->getContent();
-            } elseif ($status instanceof ChargeStatus) {
-                $statusName = $status->getName() . '_' . $status->getCharge();
-            } else {
-                $statusName = $status->getName();
-            }
-
-            $statusNames[] = $statusName;
-        }
+        $statusNames = $relevantStatuses->map(fn (Status $status) => $this->getStatusPileName($status))->toArray();
 
         // Sort status names to ensure consistent ordering
         sort($statusNames);
 
         // Join all status names with underscores to create unique pile name
         return implode('_', $statusNames);
+    }
+
+    /**
+     * Return the part of the pile name contributed by a given status.
+     */
+    private function getStatusPileName(Status $status): string
+    {
+        if ($status instanceof ContentStatus) {
+            return $status->getContent();
+        }
+        if ($status instanceof ChargeStatus) {
+            return $status->getName() . '_' . $status->getCharge();
+        }
+        if ($status->getName() === EquipmentStatusEnum::PRIVATE_PROPERTY) {
+            return $status->getName() . '_' . $status->getTarget()?->getId();
+        }
+
+        return $status->getName();
     }
 
     /**

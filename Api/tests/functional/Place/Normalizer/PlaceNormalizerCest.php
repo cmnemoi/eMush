@@ -15,6 +15,7 @@ use Mush\Equipment\Enum\GameRationEnum;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Place\Normalizer\PlaceNormalizer;
+use Mush\Player\Entity\Player;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Status\Enum\PlaceStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -120,6 +121,26 @@ final class PlaceNormalizerCest extends AbstractFunctionalTest
         $this->thenItemsAreSplitIntoSeparatePiles($I);
     }
 
+    public function shouldNotStackSecurityBlastersOwnedByDifferentPlayers(FunctionalTester $I): void
+    {
+        $this->givenPlayerOwnsSecurityBlasterInRoom($this->player1);
+        $this->givenPlayerOwnsSecurityBlasterInRoom($this->player2);
+
+        $this->whenPlaceIsNormalized();
+
+        $this->thenPlaceHasSecurityBlasterPiles(2, $I);
+    }
+
+    public function shouldStackSecurityBlastersOwnedBySamePlayer(FunctionalTester $I): void
+    {
+        $this->givenPlayerOwnsSecurityBlasterInRoom($this->player1);
+        $this->givenPlayerOwnsSecurityBlasterInRoom($this->player1);
+
+        $this->whenPlaceIsNormalized();
+
+        $this->thenPlaceHasSecurityBlasterPiles(1, $I);
+    }
+
     public function shouldNormalizeMultipleSofasAsEquipmentsAndItems(FunctionalTester $I): void
     {
         // given I have a sofa in player's place
@@ -196,6 +217,20 @@ final class PlaceNormalizerCest extends AbstractFunctionalTest
             $this->player->getPlace(),
             [],
             new \DateTime()
+        );
+    }
+
+    private function givenPlayerOwnsSecurityBlasterInRoom(Player $owner): void
+    {
+        $blaster = $this->gameEquipmentService->createGameEquipmentFromName(
+            equipmentName: ItemEnum::SECURITY_BLASTER,
+            equipmentHolder: $owner,
+            reasons: [],
+            time: new \DateTime()
+        );
+        $this->gameEquipmentService->moveEquipmentTo(
+            equipment: $blaster,
+            newHolder: $this->player->getPlace(),
         );
     }
 
@@ -359,6 +394,15 @@ final class PlaceNormalizerCest extends AbstractFunctionalTest
             [],
             new \DateTime()
         );
+    }
+
+    private function thenPlaceHasSecurityBlasterPiles(int $expectedPiles, FunctionalTester $I): void
+    {
+        $blasterPiles = array_filter(
+            $this->normalizedPlace['items'],
+            static fn (array $item) => $item['key'] === ItemEnum::SECURITY_BLASTER
+        );
+        $I->assertCount($expectedPiles, $blasterPiles);
     }
 
     private function thenItemsAreSplitIntoSeparatePiles(FunctionalTester $I): void

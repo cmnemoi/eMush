@@ -31,6 +31,7 @@ class NeronMessageEnum
     public const MERCHANT_LEAVE = 'merchant_leave';
     public const NERON_DEPRESSION = 'neron_depression';
     public const NEW_FIRE = 'new_fire';
+    public const PLANT_DISEASE = 'plant_disease';
     public const NEW_PROJECT = 'new_project';
     public const NO_SHOWER = 'no_shower';
     public const OXYGENATED_DUCTS = 'oxygenated_ducts';

@@ -22,4 +22,6 @@ interface NeronMessageServiceInterface
     public function getMessageNeronCycleFailures(Daedalus $daedalus, \DateTime $time, array $eventTags = []): Message;
 
     public function createTitleAttributionMessage(Player $player, string $title, \DateTime $time): void;
+
+    public function createPlantDiseaseMessage(Daedalus $daedalus, \DateTime $time, array $eventTags = []): void;
 }

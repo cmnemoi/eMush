@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mush\Daedalus\Service;
 
 use Mush\Daedalus\Entity\Daedalus;
+use Mush\Equipment\Entity\GameEquipment;
 use Mush\Game\Entity\Collection\ProbaCollection;
 
 interface DaedalusIncidentServiceInterface
@@ -28,4 +29,9 @@ interface DaedalusIncidentServiceInterface
     public function handleOxygenTankBreak(array $tanks, \DateTime $date): void;
 
     public function handleFuelTankBreak(array $tanks, \DateTime $date): void;
+
+    /**
+     * @param GameEquipment[] $plants
+     */
+    public function handlePlantDisease(array $plants, Daedalus $daedalus, \DateTime $date): void;
 }

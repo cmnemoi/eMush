@@ -13,6 +13,7 @@ use Mush\Action\Entity\ActionResult\Success;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\BreakableTypeEnum;
+use Mush\Equipment\Service\DeleteEquipmentServiceInterface;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Event\VariableEventInterface;
 use Mush\Game\Service\EventServiceInterface;
@@ -39,15 +40,18 @@ class StatusService implements StatusServiceInterface
     private EntityManagerInterface $entityManager;
     private StatusRepository $statusRepository;
     private EventServiceInterface $eventService;
+    private DeleteEquipmentServiceInterface $deleteEquipmentService;
 
     public function __construct(
         EntityManagerInterface $entityManager,
         EventServiceInterface $eventService,
         StatusRepository $statusRepository,
+        DeleteEquipmentServiceInterface $deleteEquipmentService,
     ) {
         $this->entityManager = $entityManager;
         $this->eventService = $eventService;
         $this->statusRepository = $statusRepository;
+        $this->deleteEquipmentService = $deleteEquipmentService;
     }
 
     public function persist(Status $status): Status
@@ -83,6 +87,8 @@ class StatusService implements StatusServiceInterface
             return;
         }
 
+        $tags[] = $statusName;
+
         $statusEvent = new StatusEvent(
             $status,
             $holder,
@@ -95,12 +101,21 @@ class StatusService implements StatusServiceInterface
             ->setAuthor($author);
         $events = $this->eventService->callEvent($statusEvent, StatusEvent::STATUS_REMOVED);
 
+        /**
+         * @var null|StatusEvent $initialEvent
+         */
+        $initialEvent = $events->getInitialEvent();
         // If the event has been prevented, do not delete the event
-        if ($events->getInitialEvent() === null) {
+        if ($initialEvent === null) {
             return;
         }
 
         $this->delete($status);
+
+        $equipmentToDelete = $initialEvent->getGameEquipmentToDelete();
+        if ($equipmentToDelete) {
+            $this->deleteEquipmentService->execute($equipmentToDelete, VisibilityEnum::HIDDEN, $tags, $time);
+        }
 
         $statusEvent = new StatusEvent(
             $status,

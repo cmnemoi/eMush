@@ -20,6 +20,9 @@ interface GameEquipmentRepositoryInterface
 
     public function findEquipmentsByNameAndDaedalus(string $name, Daedalus $daedalus): array;
 
+    /**
+     * @return GameEquipment[]
+     */
     public function findByNamesAndDaedalus(array $names, Daedalus $daedalus): array;
 
     public function findByOwner(Player $player): array;

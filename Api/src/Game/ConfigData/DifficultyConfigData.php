@@ -36,7 +36,7 @@ abstract class DifficultyConfigData
                 tremorPlayerDamage: [1 => 1, 2 => 1, 3 => 1],
                 metalPlatePlayerDamage: [4 => 1, 5 => 1, 6 => 1],
                 panicCrisisPlayerDamage: [3 => 1],
-                plantDiseaseRate: 5,
+                plantDiseaseRate: 70,
                 cycleDiseaseRate: 20,
                 equipmentBreakRateDistribution: [
                     EquipmentEnum::BIOS_TERMINAL => 3,

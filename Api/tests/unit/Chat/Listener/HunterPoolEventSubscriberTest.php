@@ -19,6 +19,7 @@ use Mush\Hunter\Entity\HunterConfig;
 use Mush\Hunter\Event\HunterPoolEvent;
 use Mush\Place\Entity\Place;
 use Mush\Place\Enum\RoomEnum;
+use Mush\Tests\unit\Status\TestDoubles\InMemoryStatusRepository;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -44,6 +45,7 @@ final class HunterPoolEventSubscriberTest extends TestCase
             getRandomInteger: new FakeGetRandomIntegerService(result: 0),
             messageRepository: $this->messageRepository,
             translationService: $translationService,
+            statusRepository: new InMemoryStatusRepository(),
         );
         $this->subscriber = new HunterPoolEventSubscriber($this->neronMessageService);
 

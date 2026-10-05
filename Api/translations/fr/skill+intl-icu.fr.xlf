@@ -10,7 +10,7 @@
         <source>botanist.description</source>
         <target>{character_gender, select, male {Le} female {La} other {Lea}} Botaniste peut distinguer les caractéristiques des fruits et des plantes. {character_gender, select, male {Il} female {Elle} other {Iel}} est également redoutablement efficace dans la maintenance du Jardin.//:point: Peut lire les **propriétés des
                     fruits**.//
-                    :point: Peut lire les **propriétés des plantes**.//
+                    :point: Peut lire les **propriétés des plantes** ainsi que voir quand elles sont **Malades**.//
                     :point: Peut effectuer des **greffes**.//
                     :point: +2 :pa_garden: par jour (points d'action **Jardinage**).//
                     :point: Expédition : L'évènement **Récolte** donne un fruit de plus.//

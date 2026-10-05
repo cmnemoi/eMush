@@ -624,7 +624,7 @@ class GameEquipment implements StatusHolderInterface, VisibleStatusHolderInterfa
 
     public function canProduceFruit(): bool
     {
-        foreach ([EquipmentStatusEnum::PLANT_YOUNG, EquipmentStatusEnum::PLANT_DRY, EquipmentStatusEnum::PLANT_DISEASED, EquipmentStatusEnum::PLANT_THIRSTY] as $status) {
+        foreach ([EquipmentStatusEnum::PLANT_YOUNG, EquipmentStatusEnum::PLANT_DRY, EquipmentStatusEnum::PLANT_THIRSTY] as $status) {
             if ($this->hasStatus($status)) {
                 return false;
             }
@@ -635,7 +635,7 @@ class GameEquipment implements StatusHolderInterface, VisibleStatusHolderInterfa
 
     public function canProduceOxygen(): bool
     {
-        foreach ([EquipmentStatusEnum::PLANT_YOUNG, EquipmentStatusEnum::PLANT_DRY, EquipmentStatusEnum::PLANT_DISEASED] as $status) {
+        foreach ([EquipmentStatusEnum::PLANT_YOUNG, EquipmentStatusEnum::PLANT_DRY] as $status) {
             if ($this->hasStatus($status)) {
                 return false;
             }

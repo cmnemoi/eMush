@@ -46,26 +46,7 @@ final class PlantCycleHandler extends AbstractCycleHandler
         private GetHolidayForDaedalusService $getHolidayForDaedalusService
     ) {}
 
-    public function handleNewCycle(GameEquipment $gameEquipment, \DateTime $dateTime): void
-    {
-        $daedalus = $gameEquipment->getDaedalus();
-        if (!$gameEquipment->hasMechanicByName(EquipmentMechanicEnum::PLANT)) {
-            return;
-        }
-
-        $diseaseRate = $daedalus->getGameConfig()->getDifficultyConfig()->getPlantDiseaseRate();
-
-        $shouldSkipDisease = $daedalus->hasActiveProject(ProjectName::PARASITE_ELIM) && $gameEquipment->isInPlaceByName(RoomEnum::HYDROPONIC_GARDEN);
-
-        if (!$shouldSkipDisease && $this->randomService->isSuccessful($diseaseRate)) {
-            $this->statusService->createStatusFromName(
-                EquipmentStatusEnum::PLANT_DISEASED,
-                $gameEquipment,
-                [EventEnum::NEW_CYCLE],
-                new \DateTime()
-            );
-        }
-    }
+    public function handleNewCycle(GameEquipment $gameEquipment, \DateTime $dateTime): void {}
 
     public function handleNewDay(GameEquipment $gameEquipment, \DateTime $dateTime): void
     {

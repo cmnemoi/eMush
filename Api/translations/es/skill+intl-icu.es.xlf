@@ -10,14 +10,7 @@
       </segment>
       <segment id="botanist.description" state="translated">
         <source>botanist.description</source>
-        <target>{character_gender, select,
-        female {La botánica sabe distinguir las propiedades de los vegetales. Es la más eficiente en el mantenimiento del jardín.}
-        other {El botánico sabe distinguir las propiedades de los vegetales. Es el más eficiente en el mantenimiento del jardín.}}//:point: Puedes leer las **propiedades de los frutos**.//
-:point: Puedes leer las **propiedades de las plantas**.//
-:point: Puedes realizar **injertos**.//
-:point: +2 :pa_garden: por día (puntos de acción **Jardinería**).//
-:point: Expedición: El evento **Cosecha** da un fruto adicional.//
-:point: 4 **Proyectos NERON** se benefician de una bonificación relacionada con esta habilidad.</target>
+        <target>botanist.description</target>
       </segment>
     </unit>
     <unit id="firefighter">

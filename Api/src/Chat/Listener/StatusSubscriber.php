@@ -50,6 +50,7 @@ final class StatusSubscriber implements EventSubscriberInterface
         match ($event->getStatusName()) {
             EquipmentStatusEnum::BROKEN => $this->handleBrokenStatusApplied($event),
             StatusEnum::FIRE => $this->neronMessageService->createNewFireMessage($event->getDaedalus(), $event->getTime(), $event->getTags()),
+            DaedalusStatusEnum::DISEASE_INCIDENT_COOLDOWN => $this->neronMessageService->createPlantDiseaseMessage($event->getDaedalus(), $event->getTime(), $event->getTags()),
             PlayerStatusEnum::LOST => $this->channelService->updatePlayerPrivateChannels($event->getPlayerStatusHolder(), PlayerStatusEnum::LOST, $event->getTime()),
             EquipmentStatusEnum::CAT_INFECTED => $this->messageService->createSystemMessage(MushMessageEnum::MUSH_CONVERT_CAT_EVENT, $mushChannel, $params, $time),
             EquipmentStatusEnum::CHICKEN_INFECTED => $this->messageService->createSystemMessage(MushMessageEnum::MUSH_CONVERT_CHICKEN_EVENT, $mushChannel, $params, $time),

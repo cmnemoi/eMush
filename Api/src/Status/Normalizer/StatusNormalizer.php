@@ -106,7 +106,8 @@ class StatusNormalizer implements NormalizerInterface
     {
         return $visibility === VisibilityEnum::PUBLIC
             || ($visibility === VisibilityEnum::MUSH && $currentPlayer->isMush())
-            || ($visibility === VisibilityEnum::CHEF && ($currentPlayer->hasSkill(SkillEnum::CHEF) || $currentPlayer->isMush()));
+            || ($visibility === VisibilityEnum::CHEF && ($currentPlayer->hasSkill(SkillEnum::CHEF) || $currentPlayer->isMush()))
+            || ($visibility === VisibilityEnum::BOTANIST && ($currentPlayer->hasSkill(SkillEnum::BOTANIST) || $currentPlayer->isMush()));
     }
 
     private function getRelevantPlayer(?StatusHolderInterface $statusOwner, ?StatusHolderInterface $statusTarget): ?Player

@@ -691,5 +691,16 @@
                 }</target>
       </segment>
     </unit>
+    <unit id="plant_disease">
+      <segment id="plant_disease" state="translated">
+        <source>plant_disease</source>
+        <target>{neronMood, select,
+                  neutral {Alerte, détection d'un **nouvel agent pathogène léthal** à bord ciblant les **plantes**. Un traitement *immédiat* est requis.}
+                  crazy {ALERTE !! **PLANTES en danger !** [HAAAX] Plantes décédées peuvent pas *BRÛLER* !!}
+                  uninhibited {Alerte : La forme de vie la plus évoluée ici vient de tomber **malade**. Je parle bien évidemment des **plantes**. Dépechez vous de les soignées avant que la moyenne du QI à bord ne recule *encore*.}
+                  other {invalid mood input}
+                }</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

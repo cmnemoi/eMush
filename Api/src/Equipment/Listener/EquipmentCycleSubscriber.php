@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Mush\Equipment\Listener;
 
 use Mush\Equipment\Entity\Npc;
-use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Event\EquipmentCycleEvent;
 use Mush\Equipment\NPCTasks\AiHandler\CatTasksHandler;
 use Mush\Equipment\NPCTasks\AiHandler\DogTasksHandler;
@@ -45,6 +44,10 @@ final class EquipmentCycleSubscriber implements EventSubscriberInterface
     public function onNewCycle(EquipmentCycleEvent $event): void
     {
         $equipment = $event->getGameEquipment();
+        // To avoid problem when an object is destroyed because of it's status.
+        if ($equipment->isNull()) {
+            return;
+        }
 
         $equipmentMechanics = $equipment->getAllMechanicsAndEquipmentName();
 
@@ -72,14 +75,6 @@ final class EquipmentCycleSubscriber implements EventSubscriberInterface
             if ($handler) {
                 $handler->execute($equipment, $event->getTime());
             }
-
-        // TODO Delete after 31/01/2026
-        } elseif ($equipment->getName() === ItemEnum::PAVLOV) {
-            $this->dogTasksHandler->execute($equipment, $event->getTime());
-        } elseif ($equipment->getName() === ItemEnum::SCHRODINGER) {
-            $this->catTasksHandler->execute($equipment, $event->getTime());
-        } elseif ($equipment->getName() === ItemEnum::SUPPORT_DRONE) {
-            $this->droneTasksHandler->execute($equipment, $event->getTime());
         }
     }
 }

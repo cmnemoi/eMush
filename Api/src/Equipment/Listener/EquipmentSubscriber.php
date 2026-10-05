@@ -163,7 +163,7 @@ class EquipmentSubscriber implements EventSubscriberInterface
     private function createHydropotIfPlantIsDestroyedByFire(EquipmentEvent $event): void
     {
         $gameEquipment = $event->getGameEquipment();
-        if (!$gameEquipment->isAPlant() || $event->doesNotHaveTag(StatusEnum::FIRE)) {
+        if (!$gameEquipment->isAPlant() || !$event->hasAnyTag([StatusEnum::FIRE, EquipmentStatusEnum::PLANT_DISEASED])) {
             return;
         }
 

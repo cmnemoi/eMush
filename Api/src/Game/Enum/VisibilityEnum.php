@@ -29,4 +29,5 @@ abstract class VisibilityEnum
     public const string HUMAN = 'human'; // not visible by mush
     public const string HIDDEN = 'hidden'; // internal status
     public const string CHEF = 'chef'; // only players with chef skill can see this element
+    public const string BOTANIST = 'botanist'; // only players with botanist skill can see this element
 }

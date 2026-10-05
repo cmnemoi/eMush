@@ -15,9 +15,12 @@ use Mush\Game\Service\EventServiceInterface;
 use Mush\Game\Service\Random\GetRandomElementsFromArrayServiceInterface;
 use Mush\Game\Service\RandomServiceInterface;
 use Mush\Place\Entity\Place;
+use Mush\Place\Enum\RoomEnum;
 use Mush\Place\Event\RoomEvent;
 use Mush\Player\Entity\Player;
 use Mush\Player\Event\PlayerEvent;
+use Mush\Project\Enum\ProjectName;
+use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Status\Enum\PlaceStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
@@ -122,6 +125,38 @@ final class DaedalusIncidentService implements DaedalusIncidentServiceInterface
             EquipmentStatusEnum::BROKEN,
             $equipmentToBreak[0],
             [EventEnum::NEW_CYCLE, EquipmentEvent::EQUIPMENT_BROKEN],
+            $date
+        );
+    }
+
+    /**
+     * @param GameEquipment[] $plants
+     */
+    public function handlePlantDisease(array $plants, Daedalus $daedalus, \DateTime $date): void
+    {
+        $diseaseRate = $daedalus->getGameConfig()->getDifficultyConfig()->getPlantDiseaseRate();
+
+        $parasiteElim = $daedalus->hasActiveProject(ProjectName::PARASITE_ELIM);
+
+        foreach ($plants as $plant) {
+            if ($parasiteElim && $plant->isInPlaceByName(RoomEnum::HYDROPONIC_GARDEN)) {
+                continue;
+            }
+
+            if ($this->randomService->isSuccessful($diseaseRate)) {
+                $this->statusService->createStatusFromName(
+                    EquipmentStatusEnum::PLANT_DISEASED,
+                    $plant,
+                    [EventEnum::NEW_CYCLE, EquipmentEvent::PLANT_DISEASE],
+                    $date
+                );
+            }
+        }
+
+        $this->statusService->createStatusFromName(
+            DaedalusStatusEnum::DISEASE_INCIDENT_COOLDOWN,
+            $daedalus,
+            [EventEnum::NEW_CYCLE, EquipmentEvent::PLANT_DISEASE],
             $date
         );
     }

@@ -12,6 +12,7 @@ use Mush\Equipment\Criteria\GameEquipmentCriteria;
 use Mush\Equipment\Entity\Door;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\EquipmentEnum;
+use Mush\Equipment\Enum\GamePlantEnum;
 use Mush\Equipment\Repository\GameEquipmentRepositoryInterface;
 use Mush\Game\Entity\Collection\ProbaCollection;
 use Mush\Game\Service\EventServiceInterface;
@@ -20,6 +21,7 @@ use Mush\Game\Service\Random\ProbaCollectionRandomElementServiceInterface;
 use Mush\Game\Service\Random\RandomFloatServiceInterface;
 use Mush\Place\Entity\Place;
 use Mush\Player\Entity\Player;
+use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Enum\PlaceStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Enum\StatusEnum;
@@ -84,6 +86,7 @@ final class DispatchCycleIncidentsService
                 GameEquipment::class => $this->getValidDaedalusEquipmentForIncident($daedalus, $incidentName),
                 Player::class => $this->getValidDaedalusPlayersForIncident($daedalus, $incidentName),
                 'random_equipment' => $this->getWorkingEquipmentDistributionFromDaedalus($daedalus)->toArray(),
+                'random_plants' => $this->getAllPlants($daedalus),
                 default => throw new \LogicException("Incident type {$incidentName->value} not supported"),
             };
 
@@ -147,6 +150,11 @@ final class DispatchCycleIncidentsService
             ),
             CycleIncidentEnum::ELECTROCUTION => $this->daedalusIncidentService->handleElectricArcEvents(
                 rooms: $targets,
+                date: $time,
+            ),
+            CycleIncidentEnum::PLANT_DISEASE => $this->daedalusIncidentService->handlePlantDisease(
+                plants: $targets,
+                daedalus: $daedalus,
                 date: $time,
             ),
             default => throw new \LogicException("Incident type {$incident->name->value} not supported"),
@@ -236,6 +244,16 @@ final class DispatchCycleIncidentsService
         }
 
         return $equipmentBreakRateDistribution->withdrawElements($absentEquipments);
+    }
+
+    private function getAllPlants(Daedalus $daedalus): array
+    {
+        // return an empty array to prevent the use of the incident if it is still in cooldown.
+        if ($daedalus->hasStatus(DaedalusStatusEnum::DISEASE_INCIDENT_COOLDOWN)) {
+            return [];
+        }
+
+        return $this->gameEquipmentRepository->findByNamesAndDaedalus(GamePlantEnum::getAll(), $daedalus);
     }
 
     /**

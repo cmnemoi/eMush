@@ -22,6 +22,9 @@ use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\Player\Enum\EndCauseEnum;
 use Mush\RoomLog\Enum\LogDeclinationEnum;
+use Mush\Status\Criteria\StatusCriteria;
+use Mush\Status\Enum\EquipmentStatusEnum;
+use Mush\Status\Repository\StatusRepositoryInterface;
 
 final class NeronMessageService implements NeronMessageServiceInterface
 {
@@ -30,7 +33,8 @@ final class NeronMessageService implements NeronMessageServiceInterface
         private D100RollInterface $d100RollService,
         private GetRandomIntegerInterface $getRandomInteger,
         private MessageRepositoryInterface $messageRepository,
-        private TranslationServiceInterface $translationService
+        private TranslationServiceInterface $translationService,
+        private StatusRepositoryInterface $statusRepository,
     ) {}
 
     public function createNeronMessage(
@@ -118,6 +122,21 @@ final class NeronMessageService implements NeronMessageServiceInterface
         $parentMessage = $this->getMessageNeronCycleFailures($daedalus, $time, $eventTags);
 
         $this->createNeronMessage(NeronMessageEnum::NEW_FIRE, $daedalus, ['quantity' => 1], $time, $parentMessage);
+    }
+
+    public function createPlantDiseaseMessage(Daedalus $daedalus, \DateTime $time, array $eventTags = []): void
+    {
+        $criteria = new StatusCriteria($daedalus)
+            ->setName(EquipmentStatusEnum::PLANT_DISEASED);
+        // do not create a message if no plant has a disease.
+
+        if (\count($this->statusRepository->findByCriteria($criteria)) === 0) {
+            return;
+        }
+
+        $parentMessage = $this->getMessageNeronCycleFailures($daedalus, $time, $eventTags);
+
+        $this->createNeronMessage(NeronMessageEnum::PLANT_DISEASE, $daedalus, [], $time, $parentMessage);
     }
 
     public function createTitleAttributionMessage(Player $player, string $title, \DateTime $time): void

@@ -14,6 +14,7 @@ use Mush\Daedalus\Factory\DaedalusFactory;
 use Mush\Game\Service\Random\FakeD100RollService as FakeD100Roll;
 use Mush\Game\Service\Random\FakeGetRandomIntegerService as FakeGetRandomInteger;
 use Mush\Game\Service\TranslationServiceInterface;
+use Mush\Tests\unit\Status\TestDoubles\InMemoryStatusRepository;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -45,7 +46,8 @@ final class NeronMessageServiceTest extends TestCase
             $this->neronCrazyRoll,
             $this->getRandomInteger,
             $this->messageRepository,
-            $this->translationService
+            $this->translationService,
+            new InMemoryStatusRepository(),
         );
     }
 

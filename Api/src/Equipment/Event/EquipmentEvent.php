@@ -30,6 +30,7 @@ class EquipmentEvent extends EquipmentCycleEvent implements LoggableEventInterfa
     public const DOOR_BROKEN = 'door.broken';
     public const INVENTORY_OVERFLOW = 'inventory.overflow';
     public const CHANGE_HOLDER = 'change.holder';
+    public const PLANT_DISEASE = 'plant.disease';
 
     private string $visibility;
     private bool $created;

@@ -38,6 +38,7 @@ class StatusEvent extends AbstractGameEvent implements LoggableEventInterface, T
     protected StatusHolderInterface $holder;
     protected ?StatusHolderInterface $target = null;
     protected Daedalus $daedalus;
+    protected ?GameEquipment $gameEquipmentToDelete = null; // use this to delete an equipment after deleting a status to avoid infinite loop.
 
     protected string $visibility = VisibilityEnum::HIDDEN;
 
@@ -205,6 +206,18 @@ class StatusEvent extends AbstractGameEvent implements LoggableEventInterface, T
     public function getDaedalus(): Daedalus
     {
         return $this->daedalus;
+    }
+
+    public function setGameEquipmentToDelete(?GameEquipment $gameEquipment): self
+    {
+        $this->gameEquipmentToDelete = $gameEquipment;
+
+        return $this;
+    }
+
+    public function getGameEquipmentToDelete(): ?GameEquipment
+    {
+        return $this->gameEquipmentToDelete;
     }
 
     protected function addEventTags(): void

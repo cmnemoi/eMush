@@ -103,7 +103,7 @@ final class PlantCycleEventCest extends AbstractFunctionalTest
 
         $this->whenDayChangesForBananaTree($bananaTree);
 
-        $this->thenTheresNoBananaInRoom($bananaTree->getPlace(), $I);
+        $this->thenThereIsABananaInRoom($bananaTree->getPlace(), $I);
     }
 
     public function testThirstyPlantDayChange(FunctionalTester $I): void
@@ -162,46 +162,6 @@ final class PlantCycleEventCest extends AbstractFunctionalTest
         $this->whenCycleChangesForBananaTree($bananaTree);
 
         $this->thenBananaTreeShouldBe(2, $bananaTree, $I);
-    }
-
-    public function testPlantCycleChangeDisease(FunctionalTester $I): void
-    {
-        $bananaTree = $this->givenAMatureBananaTreeInPlace(RoomEnum::HYDROPONIC_GARDEN, $I);
-
-        $this->daedalus->getGameConfig()->getDifficultyConfig()->setPlantDiseaseRate(100);
-
-        $this->whenCycleChangesForBananaTree($bananaTree);
-
-        // plant grew sick
-        $I->assertTrue($bananaTree->hasStatus(EquipmentStatusEnum::PLANT_DISEASED));
-    }
-
-    public function shouldNotMakePlantSickIfInGardenWithNanoLadybugs(FunctionalTester $I): void
-    {
-        $bananaTree = $this->givenAMatureBananaTreeInPlace(RoomEnum::HYDROPONIC_GARDEN, $I);
-
-        $this->daedalus->getGameConfig()->getDifficultyConfig()->setPlantDiseaseRate(100);
-
-        $this->givenNanoLadybugsProjectIsFinished($I);
-
-        $this->whenCycleChangesForBananaTree($bananaTree);
-
-        // plant did not grow sick
-        $I->assertFalse($bananaTree->hasStatus(EquipmentStatusEnum::PLANT_DISEASED));
-    }
-
-    public function shouldMakePlantSickOutsideOfGardenWithNanoLadybugs(FunctionalTester $I): void
-    {
-        $bananaTree = $this->givenAMatureBananaTreeInPlace(RoomEnum::LABORATORY, $I);
-
-        $this->daedalus->getGameConfig()->getDifficultyConfig()->setPlantDiseaseRate(100);
-
-        $this->givenNanoLadybugsProjectIsFinished($I);
-
-        $this->whenCycleChangesForBananaTree($bananaTree);
-
-        // plant grew sick
-        $I->assertTrue($bananaTree->hasStatus(EquipmentStatusEnum::PLANT_DISEASED));
     }
 
     // Heatlamps and halloween jumpkin production are tested in PlantCycleHandlerTest
@@ -268,15 +228,6 @@ final class PlantCycleEventCest extends AbstractFunctionalTest
     {
         $this->finishProject(
             project: $this->daedalus->getProjectByName(ProjectName::HYDROPONIC_INCUBATOR),
-            author: $this->chun,
-            I: $I
-        );
-    }
-
-    private function givenNanoLadybugsProjectIsFinished(FunctionalTester $I): void
-    {
-        $this->finishProject(
-            project: $this->daedalus->getProjectByName(ProjectName::PARASITE_ELIM),
             author: $this->chun,
             I: $I
         );

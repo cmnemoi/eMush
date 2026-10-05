@@ -10,10 +10,14 @@ use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Entity\GameItem;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\ItemEnum;
+use Mush\Equipment\Service\DeleteEquipmentServiceInterface;
+use Mush\Game\Enum\EventEnum;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Player\Entity\Player;
+use Mush\RoomLog\Enum\PlantLogEnum;
 use Mush\RoomLog\Enum\StatusEventLogEnum;
+use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Entity\Status;
 use Mush\Status\Entity\StatusHolderInterface;
 use Mush\Status\Enum\DaedalusStatusEnum;
@@ -28,8 +32,12 @@ final class StatusEventSubscriber implements EventSubscriberInterface
     private EventServiceInterface $eventService;
     private StatusServiceInterface $statusService;
 
-    public function __construct(EventServiceInterface $eventService, StatusServiceInterface $statusService)
-    {
+    public function __construct(
+        EventServiceInterface $eventService,
+        StatusServiceInterface $statusService,
+        private RoomLogServiceInterface $roomLogService,
+        private DeleteEquipmentServiceInterface $deleteEquipmentService,
+    ) {
         $this->eventService = $eventService;
         $this->statusService = $statusService;
     }
@@ -76,6 +84,7 @@ final class StatusEventSubscriber implements EventSubscriberInterface
             ),
             PlayerStatusEnum::MUSH => $this->handleMushStatusRemoved($event),
             PlayerStatusEnum::LYING_DOWN => $this->removeStatusFromPlayer(PlayerStatusEnum::FITFUL_SLEEP, $event),
+            EquipmentStatusEnum::PLANT_DISEASED => $this->handlePlantDisease($event),
             default => null,
         };
     }
@@ -243,5 +252,27 @@ final class StatusEventSubscriber implements EventSubscriberInterface
             $event->getTags(),
             $event->getTime()
         );
+    }
+
+    private function handlePlantDisease(
+        StatusEvent $event
+    ): void {
+        $status = $event->getStatus();
+        $holder = $status->getEquipmentOwnerOrThrow();
+
+        if (!$holder->isAPlant() || !$event->hasTag(EventEnum::NEW_CYCLE)) {
+            return;
+        }
+
+        $this->roomLogService->createLog(
+            PlantLogEnum::PLANT_DEATH,
+            $holder->getPlace(),
+            VisibilityEnum::PUBLIC,
+            'event_log',
+            parameters: ['equipment' => $holder->getLogName()],
+            dateTime: $event->getTime()
+        );
+
+        $event->setGameEquipmentToDelete($holder);
     }
 }

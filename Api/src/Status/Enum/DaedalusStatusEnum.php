@@ -26,6 +26,7 @@ abstract class DaedalusStatusEnum
     public const string GHOST_CHUN = 'ghost_chun';
     public const string FIRST_STARMAP_FRAGMENT = 'first_starmap_fragment';
     public const string REMOVED_COMPLETELY_REVEALED_PLANETS = 'removed_completely_revealed_planets';
+    public const string DISEASE_INCIDENT_COOLDOWN = 'disease_incident_cooldown';
 
     // summer event status
     public const string PLANET_IMPOSSIBLE_TO_SCAN = 'planet_impossible_to_scan';

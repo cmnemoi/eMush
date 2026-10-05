@@ -108,31 +108,6 @@ final class PlantCest extends AbstractFunctionalTest
         );
     }
 
-    public function shouldDisplayDiseasedPlantEffectsToBotanist(FunctionalTester $I): void
-    {
-        $this->givenPlayerIsABotanist($I);
-
-        $this->givenPlantIsMature();
-        $this->givenPlantIsDiseased();
-
-        $normalizedBananaTree = $this->equipmentNormalizer->normalize(
-            $this->bananaTree,
-            format: null,
-            context: ['currentPlayer' => $this->player]
-        );
-
-        $I->assertEquals(
-            expected: [
-                'title' => 'Données sur la plante :',
-                'effects' => [
-                    'Productivité Fruit : 0 / jour',
-                    'Productivité O2 : 0 / jour',
-                ],
-            ],
-            actual: $normalizedBananaTree['effects']
-        );
-    }
-
     public function shouldDisplayYoungPlantEffectsToBotanist(FunctionalTester $I): void
     {
         $this->givenPlayerIsABotanist($I);

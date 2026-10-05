@@ -178,7 +178,7 @@ class GameConfigData
                     'frozen_default',
                     'plant_thirsty_default',
                     'plant_dry_default',
-                    'plant_diseased_default',
+                    EquipmentStatusEnum::PLANT_DISEASED . 'deadly_default',
                     'document_content_default',
                     'reinforced_default',
                     'antisocial_default',
@@ -354,6 +354,7 @@ class GameConfigData
                     DaedalusStatusEnum::TREASURE_SECTOR . '_default',
                     PlayerStatusEnum::SPORE_SUCKER_USED . '_default',
                     PlayerStatusEnum::PROTECTED_BY_PET . '_default',
+                    DaedalusStatusEnum::DISEASE_INCIDENT_COOLDOWN . '_default',
                 ],
                 'triumphConfigs' => array_map(static fn (TriumphConfigDto $triumphConfig) => $triumphConfig->name->toConfigKey('default'), TriumphConfigData::getAll()),
                 'hunterConfigs' => [

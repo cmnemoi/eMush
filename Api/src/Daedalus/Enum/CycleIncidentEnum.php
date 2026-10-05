@@ -20,6 +20,7 @@ enum CycleIncidentEnum: string
     case DOOR_BLOCKED = 'door_blocked';
     case ANXIETY_ATTACK = 'anxiety_attack';
     case BOARD_DISEASE = 'board_disease';
+    case PLANT_DISEASE = 'plant_disease';
 
     public function getWeight(): int
     {
@@ -34,6 +35,7 @@ enum CycleIncidentEnum: string
             self::DOOR_BLOCKED => 10,
             self::ANXIETY_ATTACK => 5,
             self::BOARD_DISEASE => 3,
+            self::PLANT_DISEASE => 3,
         };
     }
 
@@ -50,6 +52,7 @@ enum CycleIncidentEnum: string
             self::DOOR_BLOCKED => 3,
             self::ANXIETY_ATTACK => 2,
             self::BOARD_DISEASE => 3,
+            self::PLANT_DISEASE => 4,
         };
     }
 
@@ -60,6 +63,7 @@ enum CycleIncidentEnum: string
             self::DOOR_BLOCKED, self::OXYGEN_LEAK, self::FUEL_LEAK => GameEquipment::class,
             self::ACCIDENT, self::ANXIETY_ATTACK, self::BOARD_DISEASE => Player::class,
             self::EQUIPMENT_FAILURE => 'random_equipment',
+            self::PLANT_DISEASE => 'random_plants',
             default => throw new \LogicException("Incident {$this->value} not supported"),
         };
     }

@@ -37,9 +37,11 @@ use Mush\Status\Enum\ChargeStrategyTypeEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Enum\StatusEnum;
+use Mush\Status\Event\StatusEvent;
 use Mush\Status\Factory\StatusFactory;
 use Mush\Status\Repository\StatusRepository;
 use Mush\Status\Service\StatusService;
+use Mush\Tests\unit\Communications\TestDoubles\Service\FakeDeleteEquipmentService;
 use Mush\User\Entity\User;
 use PHPUnit\Framework\TestCase;
 
@@ -66,6 +68,7 @@ final class StatusServiceTest extends TestCase
             $this->entityManager,
             $this->eventService,
             $this->repository,
+            new FakeDeleteEquipmentService(),
         );
     }
 
@@ -148,7 +151,7 @@ final class StatusServiceTest extends TestCase
         $this->entityManager->shouldReceive('remove')->with(\Mockery::type('Mush\Status\Entity\StatusTarget'))->atLeast()->once();
         $this->entityManager->shouldReceive('flush')->once();
         $this->eventService->shouldReceive('callEvent')->once();
-        $deleteEvent = new AbstractGameEvent([], new \DateTime());
+        $deleteEvent = new StatusEvent($chargeStatus, $gameEquipment, [], new \DateTime());
         $deleteEvent->setPriority(0);
         $this->eventService->shouldReceive('callEvent')->once()->andReturn(new EventChain([$deleteEvent]));
         $this->eventService->shouldReceive('callEvent')->once();

@@ -146,9 +146,9 @@
         <source>plant_diseased.name</source>
         <target>Enferma</target>
       </segment>
-      <segment id="description" state="translated">
+      <segment id="description" state="initial">
         <source>plant_diseased.description</source>
-        <target>Esta planta está **Enferma**, no producirá ni frutos ni oxígeno.</target>
+        <target>plant_diseased.description</target>
       </segment>
     </unit>
     <unit id="commander">

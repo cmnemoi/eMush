@@ -1,3 +1,11 @@
+## [0.37.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.37.0...0.37.1) (2026-10-06)
+
+
+### Bug Fixes
+
+* **communications:** Order astro emotes by color ([f4a44a0](https://gitlab.com/eternaltwin/mush/mush/commit/f4a44a0d066e696f79a7727d74c6f3b3fcb3bee5))
+* restore Phaser rendering regressions from project skins migration ([d001862](https://gitlab.com/eternaltwin/mush/mush/commit/d001862b3b03d5158f2154e527043ac62df98b7f))
+
 # [0.37.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.36.1...0.37.0) (2026-10-06)
 
 

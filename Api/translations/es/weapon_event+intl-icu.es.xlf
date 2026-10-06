@@ -246,7 +246,7 @@ other {**{character}** ha disparado sobre **{target_character}**, pero no fue ca
     <unit id="knife_break_weapon">
       <segment id="knife_break_weapon" state="translated">
         <source>knife_break_weapon</source>
-        <target>Zip, el arma de **{character}** esquiva elegantemente a **{target_character}** solo para aplastarse en un muro insolente. El cuchillo se rompe.</target>
+        <target>Zip, el arma de **{character}** esquiva elegantemente a **{target_character}** solo para estrellarse en un muro insolente. El cuchillo se rompe.</target>
       </segment>
     </unit>
     <unit id="knife_break_weapon_shooter_torn_tongue">

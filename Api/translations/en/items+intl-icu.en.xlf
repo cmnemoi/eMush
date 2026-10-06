@@ -866,6 +866,7 @@ On every even cycle, you earn extra 1 :pm: during :pa:-:pm: conversion.</target>
         <source>sniper_helmet.examine</source>
         <target>If the force isn't with you, you need to find something to help you aim.
 //
+:point: +10% accuracy against hunters.//:point: +33% accuracy to fire weapons.//
 The aiming helmet is a valuable aid in the fog, in the dark, or simply if you don't know how to use a weapon.</target>
       </segment>
     </unit>

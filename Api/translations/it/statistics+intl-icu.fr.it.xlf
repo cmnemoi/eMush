@@ -999,6 +999,20 @@
         <target>eden_contaminated_1.name</target>
       </segment>
     </unit>
+    <unit id="mage_book_learned">
+      <segment id="name" state="initial">
+        <source>mage_book_learned.name</source>
+        <target>mage_book_learned.name</target>
+      </segment>
+      <segment id="description" state="initial">
+        <source>mage_book_learned.description</source>
+        <target>mage_book_learned.description</target>
+      </segment>
+      <segment id="x1" state="initial">
+        <source>mage_book_learned_1.name</source>
+        <target>mage_book_learned_1.name</target>
+      </segment>
+    </unit>
     <unit id="politician">
       <segment id="name" state="translated">
         <source>politician.name</source>
@@ -1593,20 +1607,6 @@
       <segment id="x4000" state="translated">
         <source>team_mush_killed_4000.name</source>
         <target>team_mush_killed_4000.name</target>
-      </segment>
-    </unit>
-    <unit id="mage_books_learned">
-      <segment id="name" state="translated">
-        <source>mage_books_learned.name</source>
-        <target>mage_books_learned.name</target>
-      </segment>
-      <segment id="description" state="translated">
-        <source>mage_books_learned.description</source>
-        <target>mage_books_learned.description</target>
-      </segment>
-      <segment id="x1" state="translated">
-        <source>mage_books_learned_1.name</source>
-        <target>mage_books_learned_1.name</target>
       </segment>
     </unit>
     <unit id="natamist">

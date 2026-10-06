@@ -1549,7 +1549,7 @@ Puede tomar un Patrullero e intentar destruir todos los Hunters antes de desplaz
       <segment id="description" state="translated">
         <source>upgrade_drone_to_sensor.description</source>
         <target>Permite agregar a este dron: //
-Se desplaza inteligentemente hacia el incendio equipo o patrullero más cercano en lugar de desplazarse aleatoriamente. // ¡El dron puede ser perfeccionado!</target>
+Se desplaza inteligentemente hacia el incendio, equipo o patrullero más cercano en lugar de desplazarse aleatoriamente. // ¡El dron puede ser perfeccionado!</target>
       </segment>
     </unit>
     <unit id="take_cat">

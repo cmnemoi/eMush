@@ -22,23 +22,23 @@
       </segment>
     </unit>
     <unit id="statistic_lost">
-      <segment id="key" state="initial">
+      <segment id="key" state="translated">
         <source>statistic_lost.title</source>
-        <target>statistic_lost.title</target>
+        <target>An administrator has removed  {count} picto **{statistic}** from your profile.</target>
       </segment>
-      <segment id="description" state="initial">
+      <segment id="description" state="translated">
         <source>statistic_lost.description</source>
-        <target>statistic_lost.description</target>
+        <target>Maybe you didn't deserve it.</target>
       </segment>
     </unit>
     <unit id="achievement_lost">
-      <segment id="key" state="initial">
+      <segment id="key" state="translated">
         <source>achievement_lost.title</source>
-        <target>achievement_lost.title</target>
+        <target>An administrator has removed **{achievement}** title from your profile.</target>
       </segment>
-      <segment id="description" state="initial">
+      <segment id="description" state="translated">
         <source>achievement_lost.description</source>
-        <target>achievement_lost.description</target>
+        <target>Maybe it was attributed to you by mistake. Sadge.</target>
       </segment>
     </unit>
     <unit id="ok">

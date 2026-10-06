@@ -235,7 +235,7 @@
 		"highlights": ":ic_note: Grands Moments",
 		"triumph": ":triumph: Triomphe",
 		"statistics": ":ic_favorite: Statistiques",
-		"statisticsEndHint": "Ces statistiques n'apparaitrons sur votre profil qu'une fois le vaisseau terminé.",
+		"statisticsEndHint": "Ces statistiques n'apparaitront sur votre profil qu'une fois le vaisseau terminé.",
 		"readMore": "Voir plus...",
 		"readLess": "Voir moins..."
 	},
@@ -414,8 +414,8 @@
 			"language": "Langue du Daedalus",
 			"maintenanceOn": "Mettre le jeu en maintenance",
 			"maintenanceOff": "Retirer le jeu de la maintenance",
-			"antiSpamOn": "Activer l'anti spam",
-			"antiSpamoff": "Retirer l'anti spam",
+			"antiSpamOn": "Activer l'anti-spam",
+			"antiSpamoff": "Retirer l'anti-spam",
 			"createAPlanet": "Créer une planète",
 			"markAsCheater": "Marquer le Daedalus comme tricheurs",
 			"deliverStats": "Délivrer les pictos"
@@ -707,11 +707,11 @@
 		"backToShips": "Retour aux vaisseaux",
 		"shipNotFound": "Aucun vaisseau n'a été trouvé. Un nouveau devrait être créé dans l'heure !",
 		"startGame": "Démarrer la partie",
-		"youChoose": "Vous avez choisi :{characterKey}: **{characterName}**",
+		"youChoose": "Vous avez choisi :{characterKey}: **{characterName}**.",
 		"youCantChoose": ":{characterKey}: **{characterName}** a déjà été sélectionné.e par un autre joueur",
 		"traits": "Traits",
 		"skills": "Compétences",
-		"moreInfo": "Cliquez sur un personnage pour en savoir plus sur celui-ci."
+		"moreInfo": "Cliquez sur un membre d'équipage pour en savoir plus sur celui-ci."
 	},
 	"game": {
 		"communications": {

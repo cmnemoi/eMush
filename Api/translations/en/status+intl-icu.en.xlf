@@ -151,7 +151,7 @@ other{Charges are the number of times you can use an object. **Charged** objects
       </segment>
       <segment id="description" state="initial">
         <source>plant_diseased.description</source>
-        <target>plant_diseased.description</target>
+        <target>This plant is **Diseased**, if it isn't treated, it will die in {charge} cycles.</target>
       </segment>
     </unit>
     <unit id="commander">
@@ -191,7 +191,7 @@ other{Charges are the number of times you can use an object. **Charged** objects
       </segment>
       <segment id="description" state="translated">
         <source>antisocial.description</source>
-        <target>At the start of each cycle, if an antisocial person is in a room containing another crewmember, they'll lose a morale point.</target>
+        <target>At the start of each cycle, if an asocial person is in a room containing another crewmember, they'll lose a morale point.</target>
       </segment>
     </unit>
     <unit id="berzerk">
@@ -411,7 +411,7 @@ other{Charges are the number of times you can use an object. **Charged** objects
       </segment>
       <segment id="description" state="translated">
         <source>pariah.description</source>
-        <target>You have been judged by the others. A heavy burden weighs on your shoulders. They point at you, they spy on you, and they watch you closely. You are the whipping-boy. The victim.//Your **secret** actions become **covert**.//It is harder for you to do everything.</target>
+        <target>You have been judged by the others. A heavy burden weighs on your shoulders. They point at you, they spy on you, and they watch you closely. You are the whipping-boy. The victim.//Your **covert** actions become **secret**.//It is harder for you to do everything.</target>
       </segment>
     </unit>
     <unit id="pacifist">

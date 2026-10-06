@@ -98,6 +98,10 @@
         <source>nothing_to_report.mountain_description</source>
         <target>A loud scream resonates. Panic rises. Then nothing...</target>
       </segment>
+      <segment id="lost_description" state="translated">
+        <source>nothing_to_report.lost_description</source>
+        <target>You wander in circles for hours looking for your crewmate, to no avail. It is as if someone had passed by before you and erased their tracks... You finally resume your journey once you realize that all hope is lost.</target>
+      </segment>
     </unit>
     <unit id="tired">
       <segment id="name" state="translated">

@@ -87,7 +87,7 @@ Os ofrecemos a cambio tecnología que podría ser útil.</target>
     <unit id="hydropot">
       <segment id="hydropot" state="translated">
         <source>hydropot</source>
-        <target>{quantity, plural, one {# Hidromaceta} other {# Hidromacetas}}</target>
+        <target>{quantity, plural, one {# Hydromaceta} other {# Hydromacetas}}</target>
       </segment>
     </unit>
     <unit id="oxygen_capsule">

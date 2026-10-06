@@ -316,7 +316,7 @@
     <unit id="mass_ggeddon">
       <segment id="highlight" state="translated">
         <source>mass_ggeddon.highlight</source>
-        <target>You have triggered a massive mould outbreak!</target>
+        <target>You have triggered a massive mold outbreak!</target>
       </segment>
     </unit>
     <unit id="reinforce">

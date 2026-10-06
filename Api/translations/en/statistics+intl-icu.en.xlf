@@ -999,6 +999,20 @@
         <target>Devourer of worlds</target>
       </segment>
     </unit>
+    <unit id="mage_book_learned">
+      <segment id="name" state="translated">
+        <source>mage_book_learned.name</source>
+        <target>Mage Books read</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>mage_book_learned.description</source>
+        <target>Number of mage books you have read.</target>
+      </segment>
+      <segment id="x1" state="translated">
+        <source>mage_book_learned_1.name</source>
+        <target>Bookworm</target>
+      </segment>
+    </unit>
     <unit id="politician">
       <segment id="name" state="translated">
         <source>politician.name</source>
@@ -1498,7 +1512,7 @@
     <unit id="disease_contracted">
       <segment id="name" state="translated">
         <source>disease_contracted.name</source>
-        <target>Disease contracted</target>
+        <target>Contracted diseases</target>
       </segment>
       <segment id="description" state="translated">
         <source>disease_contracted.description</source>
@@ -1593,20 +1607,6 @@
       <segment id="x4000" state="translated">
         <source>team_mush_killed_4000.name</source>
         <target>Great Ancient Purifier of Cheaters of Death</target>
-      </segment>
-    </unit>
-    <unit id="mage_books_learned">
-      <segment id="name" state="translated">
-        <source>mage_books_learned.name</source>
-        <target>Mage Books</target>
-      </segment>
-      <segment id="description" state="translated">
-        <source>mage_books_learned.description</source>
-        <target>Number of mage books read.</target>
-      </segment>
-      <segment id="x1" state="translated">
-        <source>mage_books_learned_1.name</source>
-        <target>Savant</target>
       </segment>
     </unit>
     <unit id="natamist">

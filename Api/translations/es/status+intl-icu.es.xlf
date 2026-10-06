@@ -148,7 +148,7 @@
       </segment>
       <segment id="description" state="initial">
         <source>plant_diseased.description</source>
-        <target>plant_diseased.description</target>
+        <target>Esta planta está **Enferma**, si no es tratada, morirá en {charge} ciclos.</target>
       </segment>
     </unit>
     <unit id="commander">

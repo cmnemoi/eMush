@@ -289,5 +289,11 @@
         <target>travel_to_event_planet</target>
       </segment>
     </unit>
+    <unit id="plant_disease">
+      <segment id="plant_disease" state="initial">
+        <source>plant_disease</source>
+        <target>plant_disease</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

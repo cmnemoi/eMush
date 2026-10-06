@@ -436,11 +436,11 @@
       </segment>
       <segment id="description" state="translated">
         <source>ploshmina.description</source>
-        <target>El Tupimino sirve sobretodo como juguete para los niños porque es difícil de comer y hace un ruido gracioso al sacudirlo.</target>
+        <target>El Tupimino sirve sobre todo como juguete para los niños porque es difícil de comer y hace un ruido gracioso al sacudirlo.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>ploshmina.examine</source>
-        <target>El Tupimino sirve sobretodo como juguete para los niños porque es difícil de comer y hace un ruido gracioso al sacudirlo.</target>
+        <target>El Tupimino sirve sobre todo como juguete para los niños porque es difícil de comer y hace un ruido gracioso al sacudirlo.</target>
       </segment>
     </unit>
     <unit id="precati">
@@ -832,8 +832,8 @@ El último modelo de la marca GnilWor antes de quebrar.</target>
       </segment>
       <segment id="description" state="translated">
         <source>rolling_boulder.description</source>
-        <target>Es bastante inestable y hace mucho ruido al recorrer los pasillos, pero te permite ir de un extremo a otro del Daedalus sin cansarte.
-En cada ciclo par, ganas 1 :pm: extra durante la conversión :pa:-:pm:.</target>
+        <target>Es bastante inestable y hace mucho ruido al recorrer los pasillos, pero te permite ir de un extremo a otro del Daedalus sin cansarte.//
+:point: En cada ciclo par, ganas 1 :pm: extra durante la conversión :pa:-:pm:.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>rolling_boulder.examine</source>
@@ -864,12 +864,14 @@ En cada ciclo par, ganas 1 :pm: extra durante la conversión :pa:-:pm:.</target>
       </segment>
       <segment id="description" state="translated">
         <source>sniper_helmet.description</source>
-        <target>Ayuda a tener más puntería.</target>
+        <target>Si la fuerza no está contigo, necesitas encontrar algo que te ayude a apuntar.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>sniper_helmet.examine</source>
-        <target>Ayuda a tener más puntería.
+        <target>Si la Fuerza no está contigo, necesitas encontrar algo que te ayude a apuntar.
 //
+:point: +10% de precisión a tus acciones de tiro al usar torretas y patrulleros.//
+:point: +33% de precisión a tus acciones de tiro con armas de fuego.//
 Ayuda a apuntar en situaciones de poca visibilidad o si no sabes usar un arma.</target>
       </segment>
     </unit>
@@ -968,9 +970,9 @@ Esto podría interesar a los pilotos de Patrulleros.</target>
       </segment>
       <segment id="description" state="translated">
         <source>plastenite_armor.description</source>
-        <target>Aconsejada para ir de expedición.
+        <target>Esta armadura es recomendada para usar en expediciones.
 //
-Neutraliza 1 punto de daños en combate.</target>
+:point: Otorga 1 punto de armadura. Los puntos de armadura reducen 1 punto de daño en combate dentro del Daedalus y eventos de Combate en expediciones. *Los golpes críticos ignoran la armadura*.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>plastenite_armor.examine</source>
@@ -1071,7 +1073,7 @@ Permite explorar un planeta con atmósfera no respirable.</target>
       </segment>
       <segment id="description" state="translated">
         <source>stainproof_apron.description</source>
-        <target>No te ensuciarás al realizar tareas manuales.</target>
+        <target>Un mandil muy usado, pero tan útil como siempre. // :point: Al portarlo, nunca te ensuciarás al realizar una acción que pueda ensuciarte.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>stainproof_apron.examine</source>
@@ -1751,7 +1753,9 @@ Con las herramientas adecuadas se pueden hacer cosas muy útiles.</target>
       </segment>
       <segment id="description" state="translated">
         <source>metal_scraps.description</source>
-        <target>Un trozo de metal sin importancia.</target>
+        <target>Un trozo de metal sin importancia. //
+:point: Puede ser usada para reparar el casco :shield: del Daedalus. //
+:point: Puede ser usada por Técnicos para **Reforzar** equipos u objetos. *Será consumida incluso si fallas*.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>metal_scraps.examine</source>
@@ -1779,12 +1783,12 @@ Es sorprendente lo que se puede hacer con pedazos de aluminio.</target>
       </segment>
       <segment id="description" state="translated">
         <source>thick_tube.description</source>
-        <target>Un tubo frío...</target>
+        <target>Un tubo hueco y frío...</target>
       </segment>
       <segment id="examine" state="translated">
         <source>thick_tube.examine</source>
-        <target>Un tubo frío...
-Un tubo ancho. ¿Para qué?...</target>
+        <target>Un tubo frío y hueco...
+Un tubo ancho. ¿Para qué podría servir?...</target>
       </segment>
     </unit>
     <unit id="schrodinger">
@@ -1811,7 +1815,7 @@ Un tubo ancho. ¿Para qué?...</target>
       <segment id="examine" state="translated">
         <source>schrodinger.examine</source>
         <target>Este gato es roñoso pero su pelaje es suave como la seda.
-El gato de Raluca.</target>
+"Un gato encantador, tan suave y sereno. Apenas se le oye maullar, pues su timbre es muy suave y discreto." Es el gato de Raluca.</target>
       </segment>
     </unit>
     <unit id="support_drone">
@@ -1970,7 +1974,7 @@ Tras las terribles guerras de los Mush, los estados gobernantes decidieron reduc
         <source>retro_fungal_serum.examine</source>
         <target>Permite erradicar la presencia del Mush del sistema nervioso de un vertebrado.
 //
-Neutraliza la contaminación Mush encapsulando la espora en un quiste lejos del sistema nervioso.</target>
+El suero retrofúngico está diseñado para eliminar el mecanismo de partenogénesis en la cepa B del virus Mush y, de este modo, dar al organismo del huésped la oportunidad de rechazar las esporas y evitar así una mayor contaminación.</target>
       </segment>
     </unit>
     <unit id="spore_sucker">
@@ -2291,15 +2295,15 @@ Hay que ser bastante maniático para llevar esto en un viaje espacial...</target
     <unit id="old_faithful">
       <segment id="name" state="translated">
         <source>old_faithful.name</source>
-        <target>Sulfatosa</target>
+        <target>Ametralladora</target>
       </segment>
       <segment id="short_name" state="translated">
         <source>old_faithful.short_name</source>
-        <target>Sulfatosa</target>
+        <target>Ametralladora</target>
       </segment>
       <segment id="plural_name" state="translated">
         <source>old_faithful.plural_name</source>
-        <target>Sulfatosas</target>
+        <target>Ametralladoras</target>
       </segment>
       <segment id="genre" state="translated">
         <source>old_faithful.gender</source>
@@ -2311,13 +2315,13 @@ Hay que ser bastante maniático para llevar esto en un viaje espacial...</target
       </segment>
       <segment id="description" state="translated">
         <source>old_faithful.description</source>
-        <target>La sulfatosa es un arma muy pesada. Algunas normas internacionales condenan dispararle a un humano con ella. Al verla, sabrás por qué.
+        <target>La ametralladora es un arma muy pesada. Algunas normas internacionales condenan dispararle a un humano con ella. Al verla, sabrás por qué.
 //
 Expedición: + 2 a la fuerza de tu equipo en caso de combate.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>old_faithful.examine</source>
-        <target>La sulfatosa es un arma muy pesada. Algunas normas internacionales condenan dispararle a un humano con ella. Al verla, sabrás por qué.
+        <target>La ametralladora es un arma muy pesada. Algunas normas internacionales condenan dispararle a un humano con ella. Al verla, sabrás por qué.
 //
 Expedición: + 2 a la fuerza de tu equipo en caso de combate.
 //
@@ -2485,7 +2489,7 @@ Te ayudará a defenderte con elegancia.</target>
       </segment>
       <segment id="description" state="translated">
         <source>alien_blaster.description</source>
-        <target>Prueba de que el número de tentáculos importa muy poco: En realidad nunca somos tan diferentes.//Expedición: +1 añadido a la fuerza de tu equipo durante los combates.</target>
+        <target>Prueba de que el número de tentáculos importa muy poco: En realidad nunca somos tan diferentes.//Expedición: +1 a la fuerza de tu equipo durante los combates.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>alien_blaster.examine</source>
@@ -3098,11 +3102,11 @@ Sirve para colocar una planta en el jardín.</target>
         <target>{age, select,
        young {Joven }
        other {}
-}Tupimino</target>
+}Tubiliscus</target>
       </segment>
       <segment id="short_name" state="translated">
         <source>tubiliscus.short_name</source>
-        <target>Tupimino</target>
+        <target>Tubiliscus</target>
       </segment>
       <segment id="genre" state="translated">
         <source>tubiliscus.gender</source>
@@ -4057,7 +4061,7 @@ Puede ser insertado en la cámara de combustión.</target>
       </segment>
       <segment id="description" state="translated">
         <source>swedish_sofa_kit.description</source>
-        <target>Un kit completo, aún sellado después de tantos años. ¡Garantizado de incluir todos los materiales necesarios! // :point: Se puede armar crear un Sofá.</target>
+        <target>Un kit completo, aún sellado después de tantos años. ¡Garantizado de incluir todos los materiales necesarios! // :point: Se puede armar para crear un Sofá.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>swedish_sofa_kit.examine</source>

@@ -3596,13 +3596,13 @@ Impérissable
       </segment>
     </unit>
     <unit id="apprentron">
-      <segment id="name" state="translated">
+      <segment id="name" state="final">
         <source>apprentron.name</source>
-        <target>Apprenton : {skill}</target>
+        <target>Apprentron : {skill}</target>
       </segment>
-      <segment id="short_name" state="translated">
+      <segment id="short_name" state="final">
         <source>apprentron.short_name</source>
-        <target>Apprenton</target>
+        <target>Apprentron</target>
       </segment>
       <segment id="genre" state="translated">
         <source>apprentron.gender</source>
@@ -4407,7 +4407,7 @@ Un chasseur et son fusil ne sont jamais séparés.</target>
       </segment>
       <segment id="examine" state="translated">
         <source>treasure_hunt_tablet.examine</source>
-        <target>Vous n'en croyez pas vos yeux : une tablette ayant appartenu au grand **Grixar l'Intrépide** ! Après avoir pillé les 12 systèmes, il aurait disparu avec son **trésor** légendaire. On dit même qu'il conaissait le chemin vers l'Eden...//Il n'y a aucun doute que la quête vers son trésor sera extrêmement périlleuse. Il faudra se préparer au pire.</target>
+        <target>Vous n'en croyez pas vos yeux : une tablette ayant appartenu au grand **Grixar l'Intrépide** ! Après avoir pillé les 12 systèmes, il aurait disparu avec son **trésor** légendaire. On dit même qu'il connaissait le chemin vers l'Eden...//Il n'y a aucun doute que la quête vers son trésor sera extrêmement périlleuse. Il faudra se préparer au pire.</target>
       </segment>
     </unit>
     <unit id="treasure_hunt_device">

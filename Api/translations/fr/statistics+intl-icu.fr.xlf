@@ -1002,11 +1002,11 @@
     <unit id="mage_book_learned">
       <segment id="name" state="translated">
         <source>mage_book_learned.name</source>
-        <target>Eden, terre contaminée</target>
+        <target>Apprentron lu</target>
       </segment>
       <segment id="description" state="translated">
         <source>mage_book_learned.description</source>
-        <target>Titre réservé aux Mushs ayant infesté Eden, la terre contaminée !</target>
+        <target>Nombre d'apprentrons que vous avez consulté.</target>
       </segment>
       <segment id="x1" state="translated">
         <source>mage_book_learned_1.name</source>
@@ -1607,20 +1607,6 @@
       <segment id="x4000" state="translated">
         <source>team_mush_killed_4000.name</source>
         <target>Purificateur Des Trompes De La Mort Des Grandes Anciennes</target>
-      </segment>
-    </unit>
-    <unit id="mage_books_learned">
-      <segment id="name" state="translated">
-        <source>mage_books_learned.name</source>
-        <target>Apprentrons</target>
-      </segment>
-      <segment id="description" state="translated">
-        <source>mage_books_learned.description</source>
-        <target>Nombre d'apprentrons que vous avez consulté.</target>
-      </segment>
-      <segment id="x1" state="translated">
-        <source>mage_books_learned_1.name</source>
-        <target>Savant</target>
       </segment>
     </unit>
     <unit id="natamist">

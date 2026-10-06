@@ -999,6 +999,20 @@
         <target>{gender, select, female {Devoradora} other {Devorador}} de mundos</target>
       </segment>
     </unit>
+    <unit id="mage_book_learned">
+      <segment id="name" state="translated">
+        <source>mage_book_learned.name</source>
+        <target>Librotones leídos</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>mage_book_learned.description</source>
+        <target>Cantidad de librotones que has leído.</target>
+      </segment>
+      <segment id="x1" state="translated">
+        <source>mage_book_learned_1.name</source>
+        <target>{gender, select, female {Sabia} other {Sabio}}</target>
+      </segment>
+    </unit>
     <unit id="politician">
       <segment id="name" state="translated">
         <source>politician.name</source>
@@ -1593,20 +1607,6 @@
       <segment id="x4000" state="translated">
         <source>team_mush_killed_4000.name</source>
         <target>Aniquilador de Mush</target>
-      </segment>
-    </unit>
-    <unit id="mage_books_learned">
-      <segment id="name" state="translated">
-        <source>mage_books_learned.name</source>
-        <target>Librotones</target>
-      </segment>
-      <segment id="description" state="translated">
-        <source>mage_books_learned.description</source>
-        <target>Cantidad de librotones que has leído.</target>
-      </segment>
-      <segment id="x1" state="translated">
-        <source>mage_books_learned_1.name</source>
-        <target>{gender, select, female {Sabia} other {Sabio}}</target>
       </segment>
     </unit>
     <unit id="natamist">

@@ -414,6 +414,8 @@
 			"language": "Daedalus language",
 			"maintenanceOn": "Put the game into maintenance",
 			"maintenanceOff": "Remove game from maintenance",
+			"antiSpamOn": "Enable anti-spam",
+			"antiSpamoff": "Disable anti-spam",
 			"createAPlanet": "Create a planet",
 			"markAsCheater": "Mark Daedalus as cheaters",
 			"deliverStats": "Deliver Statistics"

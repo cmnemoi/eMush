@@ -28,7 +28,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>statistic_lost.description</source>
-        <target/>
+        <target>Peut-être que vous ne le méritiez pas, ou les admins sentent les pieds. À voir.</target>
       </segment>
     </unit>
     <unit id="achievement_lost">
@@ -38,7 +38,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>achievement_lost.description</source>
-        <target/>
+        <target>Peut-être que c'était une erreur de vous l'avoir fait gagner. Dommage.</target>
       </segment>
     </unit>
     <unit id="ok">

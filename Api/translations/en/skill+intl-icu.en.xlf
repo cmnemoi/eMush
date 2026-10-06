@@ -8,7 +8,13 @@
       </segment>
       <segment id="botanist.description" state="initial">
         <source>botanist.description</source>
-        <target>botanist.description</target>
+        <target>Capable of distinguishing the characteristics of the various plants and fruits. They are also equally effective when maintaining the garden.//
+:point: Can read the **fruit nutrition information**.//
+:point: Can read the **plant properties** and also see if they are **Sick**.//
+:point: Can carry out **transplants**.//
+:point: +2 :pa_garden: per day (**Gardening** Action Points).//
+:point: Expedition: The **Harvest** event yields an additional fruit.//
+:point: 4 **NERON projects** benefit from a bonus related to this skill.</target>
       </segment>
     </unit>
     <unit id="firefighter">
@@ -1012,10 +1018,10 @@ This skill is in :beta: beta: we welcome your feedback on the Eternaltwin forum 
       </segment>
       <segment id="infantryman.description" state="translated">
         <source>infantryman.description</source>
-        <target>:beta: A service weapon and enough training not to accidentally shoot yourself in the foot, you are a shining example of what the rich and powerful may call "canon fodder". //
+        <target>:beta: A service weapon and enough training not to accidentally shoot yourself in the foot, you are a shining example of what the rich and powerful may call "cannon fodder". //
 :point: +1 :pa_shoot: per day (**Shoot** Action Points).//
 :point: **Doubles the odds of successful hits** when using turrets.//
-:point: Starts out with an **Improved Blaster**.</target>
+:point: Starts out with a **Customized Blaster** only you can use.</target>
       </segment>
     </unit>
   </file>

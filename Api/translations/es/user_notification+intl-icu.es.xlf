@@ -18,27 +18,27 @@
       </segment>
       <segment id="description" state="translated">
         <source>achievement_unlocked.description</source>
-        <target>&lt;target/&gt;</target>
+        <target/>
       </segment>
     </unit>
     <unit id="statistic_lost">
-      <segment id="key" state="initial">
+      <segment id="key" state="translated">
         <source>statistic_lost.title</source>
-        <target>statistic_lost.title</target>
+        <target>Un administrador ha retirado {count} picto **{statistic}** de tu perfil.</target>
       </segment>
-      <segment id="description" state="initial">
+      <segment id="description" state="translated">
         <source>statistic_lost.description</source>
-        <target>statistic_lost.description</target>
+        <target>Quizás no te lo merecías, o quizás los administradores tienen problemas de pies. Ya veremos.</target>
       </segment>
     </unit>
     <unit id="achievement_lost">
-      <segment id="key" state="initial">
+      <segment id="key" state="translated">
         <source>achievement_lost.title</source>
-        <target>achievement_lost.title</target>
+        <target>Un administrador ha retirado la ganancia **{achivement}**  de tu perfil.</target>
       </segment>
-      <segment id="description" state="initial">
+      <segment id="description" state="translated">
         <source>achievement_lost.description</source>
-        <target>achievement_lost.description</target>
+        <target>Tal vez fue atribuido a ti por error. Que lástima.</target>
       </segment>
     </unit>
     <unit id="ok">

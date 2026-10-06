@@ -414,6 +414,8 @@
 			"language": "Lenguaje del Daedalus",
 			"maintenanceOn": "Poner el juego en mantenimiento",
 			"maintenanceOff": "Retirar el juego del mantenimiento",
+			"antiSpamOn": "Activar antispam",
+			"antiSpamoff": "Desactivar antispam",
 			"createAPlanet": "Crear un planeta",
 			"markAsCheater": "Marcar Daedalus como tramposos",
 			"deliverStats": "Distribuir estadísticas"
@@ -1285,7 +1287,7 @@
 	},
 	"toast": {
 		"notification": {
-			"subscribeSuccess": "¡Ahora estás suscrito a las notificaciones!",
+			"subscribeSuccess": "¡Te has suscrito a las notificaciones!",
 			"subscribeError": "Se produjo un error al suscribirse a las notificaciones.",
 			"unsubscribeSuccess": "Te has dado de baja de las notificaciones.",
 			"unsubscribeError": "Se produjo un error al darse de baja de las notificaciones."

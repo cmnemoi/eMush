@@ -105,6 +105,10 @@
         <source>nothing_to_report.mountain_description</source>
         <target>Un grito resuena. Un momento de pánico. Y después, nada...</target>
       </segment>
+      <segment id="lost_description" state="translated">
+        <source>nothing_to_report.lost_description</source>
+        <target>Das vueltas en círculos durante horas buscando a tu compañero, sin resultado alguno. Es como si alguien hubiera pasado antes que tú para borrar sus huellas... Finalmente retomas el camino cuando comprendes por fin que toda esperanza está perdida.</target>
+      </segment>
     </unit>
     <unit id="tired">
       <segment id="name" state="translated">

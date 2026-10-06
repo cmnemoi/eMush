@@ -96,9 +96,9 @@
         <source>cook.name</source>
         <target>Le Labrousse de Cuisine édition 2830</target>
       </segment>
-      <segment id="description" state="translated">
+      <segment id="description" state="final">
         <source>cook.description</source>
-        <target>Vous tombez sur un fichier contenant des recettes. Beaucoup de recettes. Beaucoup, beaucoup de recettes.//**Provoque l'impression d'un Apprenton pour devenir Cuistot.**</target>
+        <target>Vous tombez sur un fichier contenant des recettes. Beaucoup de recettes. Beaucoup, beaucoup de recettes.//**Provoque l'impression d'un Apprentron pour devenir Cuistot.**</target>
       </segment>
     </unit>
     <unit id="mage_books">
@@ -106,9 +106,9 @@
         <source>mage_books.name</source>
         <target>Manuel scolaires</target>
       </segment>
-      <segment id="description" state="translated">
+      <segment id="description" state="final">
         <source>mage_books.description</source>
-        <target>Vous avis mis la main sur l'archive du centre de formation de Xyloph ! Ce trésor d'intelligence vous aidera à former les abrutis de votre équipage...//**Provoque l'impression de 2** ***Apprentons***.</target>
+        <target>Vous avis mis la main sur l'archive du centre de formation de Xyloph ! Ce trésor d'intelligence vous aidera à former les abrutis de votre équipage...//**Provoque l'impression de 2** ***Apprentrons***.</target>
       </segment>
     </unit>
     <unit id="list">

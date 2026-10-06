@@ -224,11 +224,11 @@
       </segment>
       <segment id="extra_hydroponpots.name" state="translated">
         <source>extra_hydroponpots.name</source>
-        <target>Hidromacetas adicionales</target>
+        <target>Hydromacetas adicionales</target>
       </segment>
       <segment id="extra_hydroponpots.description" state="translated">
         <source>extra_hydroponpots.description</source>
-        <target>Añade 3 macetas para hacer crecer nuevas plantas.</target>
+        <target>Añade 3 macetas en el jardín para hacer crecer nuevas plantas.</target>
       </segment>
       <segment id="extra_hydroponpots.lore" state="translated">
         <source>extra_hydroponpots.lore</source>

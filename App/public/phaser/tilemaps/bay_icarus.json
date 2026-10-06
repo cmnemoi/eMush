@@ -765,7 +765,7 @@
                         {
                          "name":"sitFlip",
                          "type":"bool",
-                         "value":false
+                         "value":true
                         }, 
                         {
                          "name":"sitX",

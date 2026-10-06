@@ -120,6 +120,7 @@ export default class DaedalusScene extends Phaser.Scene
         this.load.atlas('characters', 'characters.png', 'characters.json');
         this.load.atlas('base_textures', 'baseTextures.png', 'baseTextures.json');
         this.load.atlas('planets', 'planets.png', 'planets.json');
+        this.load.image('planet_2048', 'tilemaps/tilesets/planet_2048.png');
 
         this.load.multiatlas('equipments', 'equipments.json');
     }
@@ -191,6 +192,7 @@ export default class DaedalusScene extends Phaser.Scene
             if (this.room.type !== 'room') {
                 return;
             }
+            this.createEntities();
             this.updateStatuses();
             this.createPlayers();
 
@@ -241,11 +243,13 @@ export default class DaedalusScene extends Phaser.Scene
         const room = this.player.room;
 
         if (room === null) { throw new Error("player room should be defined");}
+        const equipmentsToUpdate = [...room.equipments, ...room.entities];
+
         for (let i=0; i < sceneGameObjects.length; i++) {
             const gameObject = sceneGameObjects[i];
 
             if (gameObject instanceof EquipmentObject) {
-                const updatedEquipment = room.equipments.filter((equipment: Equipment) => (equipment.id === gameObject.equipment.id))[0];
+                const updatedEquipment = equipmentsToUpdate.filter((equipment: Equipment) => (equipment.id === gameObject.equipment.id))[0];
 
                 gameObject.updateEquipment(updatedEquipment);
 
@@ -466,14 +470,26 @@ export default class DaedalusScene extends Phaser.Scene
             this.planetSprite.destroy();
         }
 
+        const { texture, frame } = this.getPlanetTexture(inOrbitPlanet);
         this.planetSprite = this.add.tileSprite(
             this.game.scale.gameSize.width-(268/2),
             this.game.scale.gameSize.height-(191/2),
             268, 191,
-            `planet_${inOrbitPlanet.imageId}`
+            texture,
+            frame
         );
         this.planetSprite.setScrollFactor(0, 0);
         this.planetSprite.setDepth(3);
+    }
+
+    getPlanetTexture(planet: Planet): { texture: string, frame?: string }
+    {
+        const standaloneTexture = `planet_${planet.imageId}`;
+        if (this.textures.exists(standaloneTexture)) {
+            return { texture: standaloneTexture };
+        }
+
+        return { texture: 'planets', frame: `planet_${planet.imageId}.png` };
     }
 
     createHunterParticles(): void

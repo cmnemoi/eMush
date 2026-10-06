@@ -179,7 +179,7 @@ abstract class StatusConfigData
         [
             'name' => 'plant_diseased_default', // do not use. Kept to prevent a crash when updating the game.
             'statusName' => 'plant_diseased_deprecated',
-            'visibility' => 'public',
+            'visibility' => VisibilityEnum::HIDDEN,
             'type' => 'status_config',
             'chargeVisibility' => null,
             'chargeStrategy' => 'none',

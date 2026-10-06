@@ -168,4 +168,11 @@ export default class DroneObject extends EquipmentObject {
             this.shadow.setDepth(depth);
         }
     }
+
+    delete(): void
+    {
+        this.scene.tweens.killTweensOf([this, this.shadow]);
+        this.shadow.destroy();
+        super.delete();
+    }
 }

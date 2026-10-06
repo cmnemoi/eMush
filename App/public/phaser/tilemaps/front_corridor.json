@@ -1874,7 +1874,7 @@
                  "gid":341,
                  "height":11,
                  "id":105,
-                 "name":"heating_floor",
+                 "name":"floor_heating",
                  "opacity":1,
                  "properties":[
                         {
@@ -1890,7 +1890,7 @@
                         {
                          "name":"skin",
                          "type":"string",
-                         "value":"heating_floor"
+                         "value":"floor_heating"
                         }],
                  "rotation":0,
                  "type":"decoration",

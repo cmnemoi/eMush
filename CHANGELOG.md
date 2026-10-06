@@ -1,3 +1,27 @@
+# [0.37.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.36.1...0.37.0) (2026-10-06)
+
+
+### Bug Fixes
+
+* EndPage now also display better icon, KILLED_BY_NERON now considered as good mush endcause ([e9a4885](https://gitlab.com/eternaltwin/mush/mush/commit/e9a48858ea44a3bba580c3324c3c887ca1050fc0))
+* new Crowdin translations ([e075d41](https://gitlab.com/eternaltwin/mush/mush/commit/e075d41b3f23a2052d5884519d35cc953d4c7298))
+* news are finally sorted as they should be. ([2f189d1](https://gitlab.com/eternaltwin/mush/mush/commit/2f189d1dfb6fe55e93c00c398c06b6e7006e2823))
+* reactor animation ([5105780](https://gitlab.com/eternaltwin/mush/mush/commit/5105780ad2b76a1a4da1ef0ad044fb7f9ca245d6))
+* reactor hitbox ([bda758e](https://gitlab.com/eternaltwin/mush/mush/commit/bda758e0362c155643f50d1f73255ede5cc4f7d9))
+* Security blasters with different owner do not stack anymore ([fb0835a](https://gitlab.com/eternaltwin/mush/mush/commit/fb0835acb58b2f0491aa937b3d4c3508fd04c4de))
+* skins : garden lamps + antenna + kitchen ([8716ccb](https://gitlab.com/eternaltwin/mush/mush/commit/8716ccb18a5b960c1819b0d1a6acc2193e269f5e))
+* various fixes and added tag immune to action point malus to multiples zero cost actions and admin actions ([b78d716](https://gitlab.com/eternaltwin/mush/mush/commit/b78d716b5d7d05c98909ef9f1aa33ba589903a99))
+
+
+### Features
+
+* dead mush can continue to see the mush channel ([f517249](https://gitlab.com/eternaltwin/mush/mush/commit/f517249bbc90b966c9852a4d5fb6dbe9c6b6f7d4))
+* introduce project skins ([cc49286](https://gitlab.com/eternaltwin/mush/mush/commit/cc492863c74f787c228277e017c397c9e16f4e07))
+* manual new img ([33ff97b](https://gitlab.com/eternaltwin/mush/mush/commit/33ff97b937f0bac55d7a4bc11f11540d74e323b5))
+* new disease plant incident and plant disease kill them ([4bb2645](https://gitlab.com/eternaltwin/mush/mush/commit/4bb2645e3a18e8911a7e1af1d0cabbec4b124adf))
+* ninja actions are always anonymous ([ec83693](https://gitlab.com/eternaltwin/mush/mush/commit/ec836939643595152fb342c36fc2d8e0c196d09e))
+* When a planet no longer has any lost sector, every lost player die. Fixed exploration duration. ([4a6d0a9](https://gitlab.com/eternaltwin/mush/mush/commit/4a6d0a982eed52ba5ef7302b2054a0e7fd3df514))
+
 ## [0.36.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.36.0...0.36.1) (2026-09-02)
 
 

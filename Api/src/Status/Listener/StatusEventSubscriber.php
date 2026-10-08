@@ -269,7 +269,7 @@ final class StatusEventSubscriber implements EventSubscriberInterface
             $holder->getPlace(),
             VisibilityEnum::PUBLIC,
             'event_log',
-            parameters: ['equipment' => $holder->getLogName()],
+            parameters: ['target_equipment' => $holder->getLogName()],
             dateTime: $event->getTime()
         );
 

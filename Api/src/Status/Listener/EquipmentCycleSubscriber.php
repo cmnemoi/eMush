@@ -7,8 +7,7 @@ namespace Mush\Status\Listener;
 use Mush\Equipment\Event\EquipmentCycleEvent;
 use Mush\Game\Enum\EventPriorityEnum;
 use Mush\Game\Service\EventServiceInterface;
-use Mush\Status\Entity\Status;
-use Mush\Status\Event\StatusCycleEvent;
+use Mush\Status\Service\StatusServiceInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class EquipmentCycleSubscriber implements EventSubscriberInterface
@@ -16,10 +15,8 @@ class EquipmentCycleSubscriber implements EventSubscriberInterface
     private EventServiceInterface $eventService;
 
     public function __construct(
-        EventServiceInterface $eventService
-    ) {
-        $this->eventService = $eventService;
-    }
+        private StatusServiceInterface $statusService,
+    ) {}
 
     public static function getSubscribedEvents(): array
     {
@@ -30,17 +27,6 @@ class EquipmentCycleSubscriber implements EventSubscriberInterface
 
     public function onNewCycle(EquipmentCycleEvent $event): void
     {
-        $equipment = $event->getGameEquipment();
-
-        /** @var Status $status */
-        foreach ($equipment->getStatuses() as $status) {
-            $statusNewCycle = new StatusCycleEvent(
-                $status,
-                $equipment,
-                $event->getTags(),
-                $event->getTime()
-            );
-            $this->eventService->callEvent($statusNewCycle, StatusCycleEvent::STATUS_NEW_CYCLE);
-        }
+        $this->statusService->handleStatusCycle($event->getGameEquipment(), $event->getTags(), $event->getTime());
     }
 }

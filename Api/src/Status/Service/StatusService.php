@@ -32,6 +32,7 @@ use Mush\Status\Entity\StatusTarget;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Status\Enum\StatusEnum;
 use Mush\Status\Event\ChargeStatusEvent;
+use Mush\Status\Event\StatusCycleEvent;
 use Mush\Status\Event\StatusEvent;
 use Mush\Status\Repository\StatusRepository;
 
@@ -457,6 +458,23 @@ class StatusService implements StatusServiceInterface
     {
         $status->setTarget($target);
         $this->persist($status);
+    }
+
+    public function handleStatusCycle(StatusHolderInterface $statusHolder, array $tags, \DateTime $time): void
+    {
+        /** @var Status $status */
+        foreach ($statusHolder->getStatuses() as $status) {
+            if ($status->isNull()) {
+                continue;
+            }
+            $statusNewCycle = new StatusCycleEvent(
+                $status,
+                $statusHolder,
+                $tags,
+                $time
+            );
+            $this->eventService->callEvent($statusNewCycle, StatusCycleEvent::STATUS_NEW_CYCLE);
+        }
     }
 
     private function handleAttemptOnFailure(

@@ -128,4 +128,6 @@ interface StatusServiceInterface
     ): ContentStatus;
 
     public function updateStatusTarget(Status $status, StatusHolderInterface $target): void;
+
+    public function handleStatusCycle(StatusHolderInterface $statusHolder, array $tags, \DateTime $time): void;
 }

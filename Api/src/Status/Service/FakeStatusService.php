@@ -321,4 +321,6 @@ final class FakeStatusService implements StatusServiceInterface
     {
         $this->statuses->clear();
     }
+
+    public function handleStatusCycle(StatusHolderInterface $statusHolder, array $tags, \DateTime $time): void {}
 }

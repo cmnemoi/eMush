@@ -4,18 +4,16 @@ declare(strict_types=1);
 
 namespace Mush\Status\Listener;
 
-use Mush\Game\Service\EventServiceInterface;
 use Mush\Player\Event\PlayerCycleEvent;
-use Mush\Status\Entity\Status;
-use Mush\Status\Event\StatusCycleEvent;
 use Mush\Status\Service\MakePlayerInactiveService;
+use Mush\Status\Service\StatusServiceInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 final class PlayerCycleSubscriber implements EventSubscriberInterface
 {
     public function __construct(
-        private EventServiceInterface $eventService,
-        private MakePlayerInactiveService $makePlayerInactiveService
+        private MakePlayerInactiveService $makePlayerInactiveService,
+        private StatusServiceInterface $statusService,
     ) {}
 
     public static function getSubscribedEvents(): array
@@ -27,19 +25,8 @@ final class PlayerCycleSubscriber implements EventSubscriberInterface
 
     public function onNewCycle(PlayerCycleEvent $event): void
     {
-        $player = $event->getPlayer();
+        $this->statusService->handleStatusCycle($event->getPlayer(), $event->getTags(), $event->getTime());
 
-        /** @var Status $status */
-        foreach ($player->getStatuses() as $status) {
-            $statusNewCycle = new StatusCycleEvent(
-                $status,
-                $player,
-                $event->getTags(),
-                $event->getTime()
-            );
-            $this->eventService->callEvent($statusNewCycle, StatusCycleEvent::STATUS_NEW_CYCLE);
-        }
-
-        $this->makePlayerInactiveService->execute($player);
+        $this->makePlayerInactiveService->execute($event->getPlayer());
     }
 }

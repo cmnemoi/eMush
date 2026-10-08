@@ -6,22 +6,18 @@ namespace Mush\Status\Listener;
 
 use Mush\Daedalus\Event\DaedalusCycleEvent;
 use Mush\Game\Enum\EventPriorityEnum;
-use Mush\Game\Service\EventServiceInterface;
-use Mush\Status\Entity\Status;
-use Mush\Status\Event\StatusCycleEvent;
+use Mush\Status\Service\StatusServiceInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\Lock\LockFactory;
 
 class DaedalusCycleSubscriber implements EventSubscriberInterface
 {
-    private EventServiceInterface $eventService;
     private LockFactory $lockFactory;
 
     public function __construct(
-        EventServiceInterface $eventService,
-        LockFactory $lockFactory
+        LockFactory $lockFactory,
+        private StatusServiceInterface $statusService,
     ) {
-        $this->eventService = $eventService;
         $this->lockFactory = $lockFactory;
     }
 
@@ -46,17 +42,6 @@ class DaedalusCycleSubscriber implements EventSubscriberInterface
 
     private function handleStatusesNewCycle(DaedalusCycleEvent $event): void
     {
-        $daedalus = $event->getDaedalus();
-
-        /** @var Status $status */
-        foreach ($daedalus->getStatuses() as $status) {
-            $statusNewCycle = new StatusCycleEvent(
-                $status,
-                $daedalus,
-                $event->getTags(),
-                $event->getTime()
-            );
-            $this->eventService->callEvent($statusNewCycle, StatusCycleEvent::STATUS_NEW_CYCLE);
-        }
+        $this->statusService->handleStatusCycle($event->getDaedalus(), $event->getTags(), $event->getTime());
     }
 }

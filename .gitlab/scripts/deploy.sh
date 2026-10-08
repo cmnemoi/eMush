@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # Check if environment parameter is provided
-if [ -z "$1" ]; then
+if [ -z "${1:-}" ]; then
   echo "Error: Environment parameter is required (staging or production)"
   exit 1
 fi
@@ -16,9 +16,15 @@ if [ "$ENVIRONMENT" != "staging" ] && [ "$ENVIRONMENT" != "production" ]; then
   exit 1
 fi
 
-CURRENT_CONTENT=$(curl --silent --header "PRIVATE-TOKEN: ${CONFIG_REPO_TOKEN}" \
-  "https://gitlab.com/api/v4/projects/eternaltwin%2Fconfig/repository/files/pousty%2Fapps%2Femush%2Fchannels%2F${ENVIRONMENT}.json?ref=main" \
-  | jq -r '.content' | base64 -d)
+FILE_URL="https://gitlab.com/api/v4/projects/eternaltwin%2Fconfig/repository/files/pousty%2Fapps%2Femush%2Fchannels%2F${ENVIRONMENT}.json"
+
+RESPONSE=$(curl --silent --show-error --fail-with-body \
+  --header "PRIVATE-TOKEN: ${CONFIG_REPO_TOKEN}" \
+  "${FILE_URL}?ref=main") \
+  || { echo "Error: failed to fetch ${ENVIRONMENT}.json: $RESPONSE"; exit 1; }
+
+CURRENT_CONTENT=$(echo "$RESPONSE" | jq -er '.content' | base64 -d) \
+  || { echo "Error: unexpected response when fetching ${ENVIRONMENT}.json: $RESPONSE"; exit 1; }
 
 NEW_CONTENT=$(echo "$CURRENT_CONTENT" | jq --arg hash "$CI_COMMIT_SHA" \
 '.release = $hash')
@@ -27,7 +33,8 @@ echo "Updating ${ENVIRONMENT}.json with commit $CI_COMMIT_SHA"
 
 echo "$NEW_CONTENT" | jq '.'
 
-curl --request PUT \
+RESPONSE=$(curl --silent --show-error --fail-with-body \
+  --request PUT \
   --header "PRIVATE-TOKEN: ${CONFIG_REPO_TOKEN}" \
   --header "Content-Type: application/json" \
   --data "{
@@ -35,4 +42,7 @@ curl --request PUT \
     \"content\": $(echo "$NEW_CONTENT" | jq -Rs .),
     \"commit_message\": \"[emush] [${ENVIRONMENT}] $CI_COMMIT_SHA\"
   }" \
-  "https://gitlab.com/api/v4/projects/eternaltwin%2Fconfig/repository/files/pousty%2Fapps%2Femush%2Fchannels%2F${ENVIRONMENT}.json"
+  "${FILE_URL}") \
+  || { echo "Error: failed to update ${ENVIRONMENT}.json: $RESPONSE"; exit 1; }
+
+echo "$RESPONSE"

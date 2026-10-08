@@ -1,3 +1,10 @@
+## [0.37.2](https://gitlab.com/eternaltwin/mush/mush/compare/0.37.1...0.37.2) (2026-10-08)
+
+
+### Bug Fixes
+
+* deleted status can no longer try to have a new cycle event ([1a3ac1a](https://gitlab.com/eternaltwin/mush/mush/commit/1a3ac1a28266f065986730a6dc58f40a87d9d81d))
+
 ## [0.37.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.37.0...0.37.1) (2026-10-06)
 
 

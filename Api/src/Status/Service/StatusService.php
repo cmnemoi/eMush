@@ -420,12 +420,16 @@ class StatusService implements StatusServiceInterface
 
         /** @var Status $status */
         foreach ($statusesToDelete as $status) {
-            $this->removeStatus(
-                $status->getName(),
-                $status->getOwner(),
-                [],
-                new \DateTime(),
-            );
+            if ($status->isSetToBeDeleted()) {
+                $this->deleteWithoutOwner($status); // we want to remove status that are filling the db for no reason.
+            } else {
+                $this->removeStatus(
+                    $status->getName(),
+                    $status->getOwner(),
+                    [],
+                    new \DateTime(),
+                );
+            }
         }
     }
 
@@ -464,7 +468,7 @@ class StatusService implements StatusServiceInterface
     {
         /** @var Status $status */
         foreach ($statusHolder->getStatuses() as $status) {
-            if ($status->isNull()) {
+            if ($status->isSetToBeDeleted()) {
                 continue;
             }
             $statusNewCycle = new StatusCycleEvent(
@@ -633,6 +637,13 @@ class StatusService implements StatusServiceInterface
         $this->removeStatusEntity($status);
         $this->removeStatusTargetEntity($ownerTarget);
         $this->removeStatusTargetEntity($targetTarget, $ownerTarget);
+
+        $this->entityManager->flush();
+    }
+
+    private function deleteWithoutOwner(Status $status): void
+    {
+        $this->removeStatusEntity($status);
 
         $this->entityManager->flush();
     }

@@ -401,6 +401,11 @@ class Status implements ActionProviderInterface, ModifierProviderInterface
         return $this->id === 0 || $this->statusConfig->isNull();
     }
 
+    public function isSetToBeDeleted(): bool
+    {
+        return $this->owner === null;
+    }
+
     private function setOwner(StatusHolderInterface $owner): self
     {
         $statusOwner = new StatusTarget();

@@ -1,3 +1,11 @@
+## [0.37.3](https://gitlab.com/eternaltwin/mush/mush/compare/0.37.2...0.37.3) (2026-10-09)
+
+
+### Bug Fixes
+
+* **ci:** make deploy script fail with GitLab's error message when a config repo API call fails ([04a5f92](https://gitlab.com/eternaltwin/mush/mush/commit/04a5f92bba04ca15c6741bf195dbbb9cf270231c))
+* deleted status can no longer try to have a new cycle event + can delete status without owner from the db ([8ff121f](https://gitlab.com/eternaltwin/mush/mush/commit/8ff121f993d4ee5404c5d7c44ccf27fa9f03b268))
+
 ## [0.37.2](https://gitlab.com/eternaltwin/mush/mush/compare/0.37.1...0.37.2) (2026-10-08)
 
 

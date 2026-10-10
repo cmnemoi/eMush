@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mush\Equipment\Event;
 
+use Mush\Daedalus\Entity\DaedalusStatistics;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Place\Entity\Place;
@@ -51,6 +52,11 @@ class EquipmentEvent extends EquipmentCycleEvent implements LoggableEventInterfa
         && $this->daedalus->doesNotHaveStatus(DaedalusStatusEnum::FIRST_STARMAP_FRAGMENT)) {
             $this->addTag(DaedalusStatusEnum::FIRST_STARMAP_FRAGMENT);
         }
+    }
+
+    public function getDaedalusStatistics(): DaedalusStatistics
+    {
+        return $this->getDaedalus()->getDaedalusInfo()->getDaedalusStatistics();
     }
 
     public function isCreated(): bool

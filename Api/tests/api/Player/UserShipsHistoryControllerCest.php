@@ -62,16 +62,13 @@ final readonly class UserShipsHistoryControllerCest
         $I->seeResponseCodeIs(200);
         $I->seeResponseContainsJson([
             'data' => [
-                'characterBody' => ':andie:',
-                'characterName' => 'Andie',
-                'daysSurvived' => 0,
-                'nbExplorations' => 0,
-                'nbNeronProjects' => 0,
-                'nbResearchProjects' => 0,
-                'nbScannedPlanets' => 0,
-                'titles' => '',
+                'character' => 'andie',
+                'highlights' => [
+                    ['key' => 'mush', 'count' => 0],
+                ],
                 'triumph' => '0 :triumph:',
                 'endCause' => 'Daedalus détruit',
+                'shipEndCauseKey' => 'daedalus_destroyed',
                 'daedalusId' => $this->daedalus->getDaedalusInfo()->getClosedDaedalus()->getId(),
             ],
             'totalItems' => 1,

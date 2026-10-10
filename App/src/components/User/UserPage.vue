@@ -1,14 +1,15 @@
 <template>
     <div class="box-container">
         <h1>{{ $t('userProfile.pageTitle', { user: user.username }) }}</h1>
-        <div class="user-content-layout">
-            <div class="user-sidebar">
-                <UserAchievements />
-            </div>
-            <div class="user-ships-section">
-                <UserShipHistory  />
-            </div>
 
+        <div class="stats-wrapper">
+            <UserAchievements />
+            <CharacterActivity />
+        </div>
+
+        <ShipHistory  />
+
+        <div class="settings">
             <div v-if="user.likeToBeMush != undefined">
                 <Tippy
                     class="action-button"
@@ -22,15 +23,15 @@
                     </template>
                 </Tippy>
             </div>
-
         </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import UserAchievements from "@/features/achievements/UserAchievements.vue";
+import UserAchievements from "@/components/User/UserAchievements.vue";
 import { User } from "@/features/userProfile/models";
-import UserShipHistory from "@/features/userProfile/UserShipHistory.vue";
+import ShipHistory from "@/components/User/ShipHistory.vue";
+import CharacterActivity from "@/components/User/CharacterActivity.vue";
 import { computed, onBeforeMount, watch } from "vue";
 import { useRoute } from "vue-router";
 import { useStore } from "vuex";
@@ -52,36 +53,19 @@ const switchILikeToBeMush = async () => {
 </script>
 
 <style lang="scss" scoped>
-.user-content-layout {
+.stats-wrapper {
     display: flex;
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 0;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
 }
 
-.user-card {
-    position: relative;
-    padding: 12px 14px;
-    border: 1px solid #387fff;
-    background: rgba(34, 38, 102, 0.6);
-    box-shadow: inset 0 0 16px rgba(57, 101, 251, 0.32);
-    @include corner-bezel(10px, 0);
-    display: flex;
-    flex-direction: column;
-}
-
-.user-section-title {
-    margin: 0 0 6px 0;
-    color: #cfe7ff;
-    font-size: 1em;
-    letter-spacing: .01em;
-}
-
-.user-section-body {
-    margin: 0;
-    color: #b8c6ff;
-    font-style: italic;
-    font-size: .95em;
+// Same width as the ship history panel, so the button never gets wider.
+.settings {
+    width: 100%;
+    max-width: 920px;
+    align-self: center;
+    margin-top: 1em;
 }
 </style>

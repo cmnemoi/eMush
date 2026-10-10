@@ -33,6 +33,13 @@ final class AddSkillToPlayerServiceCest extends AbstractFunctionalTest
         $this->thenPlayerShouldHaveSkill(SkillEnum::TECHNICIAN, $I);
     }
 
+    public function shouldRecordSkillOnClosedPlayer(FunctionalTester $I): void
+    {
+        $this->whenIAddSkillToPlayer(SkillEnum::TECHNICIAN);
+
+        $this->thenClosedPlayerShouldHaveHumanSkills([SkillEnum::TECHNICIAN->value], $I);
+    }
+
     public function shouldCreateSkillModifierForDaedalus(FunctionalTester $I): void
     {
         $this->whenIAddSkillToPlayer(SkillEnum::MANKIND_ONLY_HOPE);
@@ -73,6 +80,11 @@ final class AddSkillToPlayerServiceCest extends AbstractFunctionalTest
     private function whenIAddSkillToPlayer(SkillEnum $skill): void
     {
         $this->addSkillToPlayerService->execute($skill, $this->player);
+    }
+
+    private function thenClosedPlayerShouldHaveHumanSkills(array $skills, FunctionalTester $I): void
+    {
+        $I->assertEquals($skills, $this->player->getPlayerInfo()->getClosedPlayer()->getHumanSkills());
     }
 
     private function thenPlayerShouldHaveSkill(SkillEnum $skill, FunctionalTester $I): void

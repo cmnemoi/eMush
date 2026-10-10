@@ -61,4 +61,22 @@ final class OpenTreasureCest extends AbstractFunctionalTest
         // Kuan Ti should have a stat for the treasure opened.
         $I->assertNotNull($this->pendingStatisticRepository->findByNameUserIdAndClosedDaedalusIdOrNull(StatisticEnum::TREASURE_OPENED, $this->kuanTi->getUser()->getId(), $closedDaelusid));
     }
+
+    public function shouldMarkTreasureHuntAsCompleted(FunctionalTester $I): void
+    {
+        // given the treasure hunt is not completed
+        $I->assertFalse($this->daedalus->getDaedalusInfo()->getDaedalusStatistics()->isTreasureHuntCompleted());
+
+        // when Chun opens the treasure
+        $this->openTreasure->loadParameters(
+            actionConfig: $this->config,
+            actionProvider: $this->treasure,
+            player: $this->chun,
+            target: $this->treasure
+        );
+        $this->openTreasure->execute();
+
+        // then the treasure hunt should be completed
+        $I->assertTrue($this->daedalus->getDaedalusInfo()->getDaedalusStatistics()->isTreasureHuntCompleted());
+    }
 }

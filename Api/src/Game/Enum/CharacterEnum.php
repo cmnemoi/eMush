@@ -78,6 +78,11 @@ abstract class CharacterEnum
         ];
     }
 
+    public static function getAllPlayable(): array
+    {
+        return array_values(array_diff(self::getAll(), [self::NERON, self::SOMEONE]));
+    }
+
     public static function getAllBiographies(): array
     {
         return [

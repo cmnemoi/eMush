@@ -202,20 +202,6 @@
 		}
 	},
 	"userProfile": {
-		"shipHistory": {
-			"character": "personaje",
-			"days": "días",
-			"explorations": "exploraciones",
-			"researches": "investigaciones",
-			"neronProjects": "proyectos NERON",
-			"scannedPlanets": "planetas escaneados",
-			"titles": "títulos",
-			"triumph": "gloria",
-			"endCause": "causa de fin",
-			"daedalus": "daedalus",
-			"awards": "Clasificación",
-			"trips": "Viajes"
-		},
 		"pageTitle": "Ficha de {user}",
 		"iLikeToBeMushActivated": "¡Quiero ser Mush más a menudo! (Activado)",
 		"iLikeToBeMushDeactivated": "¡Quiero ser Mush más a menudo! (Desactivado)",

@@ -105,7 +105,7 @@
 		"playerRankingSubMenu": "Players",
 		"shipRankingSubMenu": "Daedalus",
 		"linkToTheEnd": "Daedalus",
-		"goToTheEnd": "Honours List",
+		"goToTheEnd": "Awards",
 		"languages": "Daedalus language",
 		"all": "All ships",
 		"french": "French ships",
@@ -203,18 +203,61 @@
 	},
 	"userProfile": {
 		"shipHistory": {
-			"character": "character",
-			"days": "days",
-			"explorations": "explorations",
-			"researches": "research projects",
-			"neronProjects": "NERON projects",
-			"scannedPlanets": "scanned planets",
-			"titles": "titles",
-			"triumph": "glory",
-			"endCause": "end cause",
-			"daedalus": "daedalus",
-			"awards": "Awards",
-			"trips": "Trips"
+			"shipEnd": "Ship end:",
+			"characterEnd": "Character end:",
+			"trips": "Trips",
+			"highlight": {
+				"mush": {
+					"title": "Mush",
+					"description": "{count} Mush aboard."
+				},
+				"projects": {
+					"title": "NERON projects",
+					"description": "{count} NERON projects completed."
+				},
+				"researches": {
+					"title": "Research",
+					"description": "{count} research projects completed."
+				},
+				"plasma_shield": {
+					"title": "Plasma Shield",
+					"description": "The Plasma Shield was built."
+				},
+				"pilgred": {
+					"title": "PILGRED",
+					"description": "PILGRED was repaired."
+				},
+				"retro_fungal_serum": {
+					"title": "Retro-Fungal Serum",
+					"description": "The Retro-Fungal Serum was researched."
+				},
+				"explorations": {
+					"title": "Explorations",
+					"description": "{count} expeditions launched."
+				},
+				"starmap_fragments": {
+					"title": "Starmap Fragments",
+					"description": "{count} Starmap Fragments found."
+				},
+				"mankarog_kills": {
+					"title": "Mankarog",
+					"description": "{count} Mankarogs killed during expeditions."
+				},
+				"rockets_launched": {
+					"title": "Rocket Launcher",
+					"description": "{count} rockets launched aboard."
+				},
+				"treasure_hunt": {
+					"title": "Treasure hunt",
+					"description": "The summer treasure was opened."
+				}
+			}
+		},
+		"characterActivity": {
+			"title": "Character activity",
+			"ships": "{count} ships",
+			"cycles": "{count} cycles",
+			"empty": "No character played yet"
 		},
 		"pageTitle": "{user}'s file",
 		"iLikeToBeMushActivated": "I want to be Mush more often! (Enabled)",

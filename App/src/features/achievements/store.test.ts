@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it } from "vitest";
 import { createStore, Store } from "vuex";
 import { createAchievementsModule } from "./store";
-import { Achievement, Gender, Statistic } from "./models";
+import { Achievement, Gender, Statistic, Supernovae } from "./models";
 
 describe("Achievements Store", () => {
     let store: Store<Record<string, unknown>>;
@@ -28,10 +28,14 @@ describe("Achievements Store", () => {
         }]);
     };
 
+    const fetchUserSupernovae: (userId: string) => Promise<Supernovae> = async (_userId: string) => {
+        return Promise.resolve({ gold: 2, silver: 1, bronze: 0, discovered: 1, special: 3, normal: 4 });
+    };
+
     beforeEach(() => {
         store = createStore({
             modules: {
-                achievements: createAchievementsModule({ fetchUserStatistics, fetchUserAchievements })
+                achievements: createAchievementsModule({ fetchUserStatistics, fetchUserAchievements, fetchUserSupernovae })
             }
         });
     });
@@ -40,7 +44,8 @@ describe("Achievements Store", () => {
         expect(store.state.achievements).toEqual({
             statistics: [],
             achievements: [],
-            selectedGender: 'male'
+            selectedGender: 'male',
+            supernovae: { gold: 0, silver: 0, bronze: 0, discovered: 0, special: 0, normal: 0 }
         });
     });
 
@@ -74,7 +79,7 @@ describe("Achievements Store", () => {
     it("should return top N statistics by DESC count", async () => {
         const store = createStore({
             modules: {
-                achievements: createAchievementsModule({ fetchUserStatistics, fetchUserAchievements })
+                achievements: createAchievementsModule({ fetchUserStatistics, fetchUserAchievements, fetchUserSupernovae })
             }
         });
         store.state.achievements.statistics = [
@@ -144,7 +149,7 @@ describe("Achievements Store", () => {
     it("should return top N statistics with rare stats first, then sorted by DESC count", async () => {
         const store = createStore({
             modules: {
-                achievements: createAchievementsModule({ fetchUserStatistics, fetchUserAchievements })
+                achievements: createAchievementsModule({ fetchUserStatistics, fetchUserAchievements, fetchUserSupernovae })
             }
         });
         store.state.achievements.statistics = [
@@ -222,7 +227,7 @@ describe("Achievements Store", () => {
     it("should return number of statistics as sum of achievement points", async () => {
         const store = createStore({
             modules: {
-                achievements: createAchievementsModule({ fetchUserStatistics, fetchUserAchievements })
+                achievements: createAchievementsModule({ fetchUserStatistics, fetchUserAchievements, fetchUserSupernovae })
             }
         });
         store.state.achievements.achievements = [
@@ -272,5 +277,11 @@ describe("Achievements Store", () => {
         await store.dispatch('achievements/updateGender', 'female');
 
         expect(store.state.achievements.selectedGender).toEqual('female');
+    });
+
+    it("should fetch supernovae", async () => {
+        await store.dispatch("achievements/fetchSupernovae", { userId: "1" });
+
+        expect(store.getters["achievements/supernovae"]).toEqual({ gold: 2, silver: 1, bronze: 0, discovered: 1, special: 3, normal: 4 });
     });
 });

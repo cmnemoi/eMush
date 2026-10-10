@@ -14,6 +14,7 @@ use Mush\Action\Enum\ActionImpossibleCauseEnum;
 use Mush\Action\Service\ActionServiceInterface;
 use Mush\Action\Validator\PlaceType;
 use Mush\Action\Validator\Reach;
+use Mush\Daedalus\Repository\DaedalusRepositoryInterface;
 use Mush\Equipment\Entity\GameItem;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Enum\ReachEnum;
@@ -44,6 +45,7 @@ class OpenTreasure extends AbstractAction
         GameEquipmentServiceInterface $gameEquipmentService,
         RoomLogServiceInterface $roomLogService,
         private UpdatePlayerStatisticService $updatePlayerStatisticService,
+        private DaedalusRepositoryInterface $daedalusRepository,
     ) {
         parent::__construct(
             $eventService,
@@ -78,6 +80,7 @@ class OpenTreasure extends AbstractAction
         }
         $this->destroyEmptyContainer();
         $this->giveStatsToEveryone();
+        $this->markTreasureHuntAsCompleted();
     }
 
     private function getTreasureContents(): array
@@ -113,6 +116,13 @@ class OpenTreasure extends AbstractAction
             new \DateTime(),
         );
         $this->eventService->callEvent($equipmentEvent, EquipmentEvent::EQUIPMENT_DESTROYED);
+    }
+
+    private function markTreasureHuntAsCompleted(): void
+    {
+        $daedalus = $this->player->getDaedalus();
+        $daedalus->getDaedalusInfo()->getDaedalusStatistics()->markTreasureHuntAsCompleted();
+        $this->daedalusRepository->save($daedalus);
     }
 
     private function giveStatsToEveryone(): void

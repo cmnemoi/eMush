@@ -61,6 +61,24 @@ $face-position: //for the chars portraits, defines the position of the face in r
 
 /* MIXINS */
 
+/* White text with a dark halo, so it stays readable over images (portraits, ship backgrounds...). */
+@mixin high-contrast-text {
+    color: #fff;
+    text-shadow: 0 0 3px black, 0 0 3px black, 0 1px 2px black;
+}
+
+/* Small outlined count overlapping the bottom right corner of an icon. The parent must be positioned. */
+@mixin icon-count($right: -0.1em, $bottom: -0.3em) {
+    position: absolute;
+    right: $right;
+    bottom: $bottom;
+    font-size: 0.75em;
+    font-weight: bold;
+    color: white;
+    text-shadow: -1px -1px 0 black, 1px -1px 0 black, -1px 1px 0 black, 1px 1px 0 black;
+    pointer-events: none;
+}
+
 
 /* Add a clip-path with bezel-cuts for each corners of the element.
 Corners values stand clockwise starting from top left. Missing values in @include will inherit previous corner value. */

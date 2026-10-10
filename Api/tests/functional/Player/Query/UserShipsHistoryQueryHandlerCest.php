@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace Mush\Player\Query;
 
-use Mush\Game\Enum\TitleEnum;
 use Mush\Player\Enum\EndCauseEnum;
+use Mush\Player\Enum\ShipHighlightEnum;
+use Mush\Player\ViewModel\ShipHighlightViewModel;
 use Mush\Player\ViewModel\UserShipsHistoryViewModel;
 use Mush\Project\Enum\ProjectName;
 use Mush\Tests\AbstractFunctionalTest;
@@ -59,7 +60,6 @@ final class UserShipsHistoryQueryHandlerCest extends AbstractFunctionalTest
     {
         // given
         $this->daedalus->getDaedalusInfo()->getDaedalusStatistics()->incrementExplorationsStarted(1);
-        $this->daedalus->getDaedalusInfo()->getDaedalusStatistics()->incrementPlanetsFound(2);
         $this->daedalus->getDaedalusInfo()->getDaedalusProjectsStatistics()->addCompletedProject(
             $this->daedalus->getProjectByName(ProjectName::ANTISPORE_GAS)
         );
@@ -67,7 +67,6 @@ final class UserShipsHistoryQueryHandlerCest extends AbstractFunctionalTest
             $this->daedalus->getProjectByName(ProjectName::PLASMA_SHIELD)
         );
         $this->kuanTi->setTriumph(150);
-        $this->kuanTi->addTitle(TitleEnum::COMMANDER);
         $this->kuanTi->getPlayerInfo()->getClosedPlayer()->setEndCause(EndCauseEnum::ABANDONED);
         $this->kuanTi->getPlayerInfo()->getClosedPlayer()->setIsMush(true);
 
@@ -84,16 +83,21 @@ final class UserShipsHistoryQueryHandlerCest extends AbstractFunctionalTest
             expected: [
                 'data' => [
                     new UserShipsHistoryViewModel(
-                        characterBody: 'kuan_ti',
-                        characterName: 'kuan_ti',
-                        daysSurvived: 0,
-                        nbExplorations: 1,
-                        nbNeronProjects: 1,
-                        nbResearchProjects: 1,
-                        nbScannedPlanets: 2,
-                        titles: [TitleEnum::COMMANDER],
+                        character: 'kuan_ti',
+                        dayDeath: 0,
+                        cycleDeath: 0,
+                        highlights: [
+                            new ShipHighlightViewModel(ShipHighlightEnum::MUSH, 0),
+                            new ShipHighlightViewModel(ShipHighlightEnum::PROJECTS, 1),
+                            new ShipHighlightViewModel(ShipHighlightEnum::RESEARCHES, 1),
+                            new ShipHighlightViewModel(ShipHighlightEnum::EXPLORATIONS, 1),
+                            new ShipHighlightViewModel(ShipHighlightEnum::PLASMA_SHIELD),
+                        ],
                         triumph: 150,
                         endCause: EndCauseEnum::ABANDONED,
+                        shipEndDay: 0,
+                        shipEndCycle: 0,
+                        shipEndCause: EndCauseEnum::STILL_LIVING,
                         daedalusId: $this->daedalus->getDaedalusInfo()->getClosedDaedalus()->getId(),
                         playerWasMush: true,
                     ),

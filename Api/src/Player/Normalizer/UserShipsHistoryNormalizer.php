@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mush\Player\Normalizer;
 
 use Mush\Game\Service\TranslationServiceInterface;
+use Mush\Player\ViewModel\ShipHighlightViewModel;
 use Mush\Player\ViewModel\UserShipsHistoryViewModel;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
@@ -27,22 +28,11 @@ final class UserShipsHistoryNormalizer implements NormalizerInterface
         /** @var UserShipsHistoryViewModel $object */
         $object = $object;
 
-        $characterName = $this->translationService->translate(
-            key: \sprintf('%s.name', $object->characterName),
-            parameters: [],
-            domain: 'characters',
-            language: $this->getLanguageFromContext($context)
-        );
-
         return [
-            'characterBody' => \sprintf(':%s:', $object->characterName),
-            'characterName' => $characterName,
-            'daysSurvived' => $object->daysSurvived,
-            'nbExplorations' => $object->nbExplorations,
-            'nbNeronProjects' => $object->nbNeronProjects,
-            'nbResearchProjects' => $object->nbResearchProjects,
-            'nbScannedPlanets' => $object->nbScannedPlanets,
-            'titles' => implode('', array_map(static fn (string $title) => ":{$title}:", $object->titles)),
+            'character' => $object->character,
+            'dayDeath' => $object->dayDeath,
+            'cycleDeath' => $object->cycleDeath,
+            'highlights' => array_map(static fn (ShipHighlightViewModel $highlight) => $highlight->toArray(), $object->highlights),
             'triumph' => $object->playerWasMush ? \sprintf('%s :triumph_mush:', $object->triumph) : \sprintf('%s :triumph:', $object->triumph),
             'endCause' => $this->translationService->translate(
                 key: \sprintf('%s.name', $object->endCause),
@@ -50,6 +40,11 @@ final class UserShipsHistoryNormalizer implements NormalizerInterface
                 domain: 'end_cause',
                 language: $this->getLanguageFromContext($context)
             ),
+            'endCauseKey' => $object->endCause,
+            'shipEndDay' => $object->shipEndDay,
+            'shipEndCycle' => $object->shipEndCycle,
+            'shipEndCauseKey' => $object->shipEndCause,
+            'isMush' => $object->playerWasMush,
             'daedalusId' => $object->daedalusId,
         ];
     }

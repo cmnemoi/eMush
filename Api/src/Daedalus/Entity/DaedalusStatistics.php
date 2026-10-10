@@ -22,8 +22,16 @@ class DaedalusStatistics
     private int $sporesCreated = 0;
     #[ORM\Column(type: 'integer', nullable: false, options : ['default' => 0])]
     private int $mushAmount = 0;
+    #[ORM\Column(type: 'integer', nullable: false, options : ['default' => 0])]
+    private int $starmapFragmentsFound = 0;
+    #[ORM\Column(type: 'boolean', nullable: false, options : ['default' => false])]
+    private bool $treasureHuntCompleted = false;
+    #[ORM\Column(type: 'integer', nullable: false, options : ['default' => 0])]
+    private int $mankarogKillCount = 0;
+    #[ORM\Column(type: 'integer', nullable: false, options : ['default' => 0])]
+    private int $rocketLaunched = 0;
 
-    public function __construct(int $planetsFound = 0, int $explorationsStarted = 0, int $shipsDestroyed = 0, int $rebelBasesContacted = 0, int $sporesCreated = 0, int $mushAmount = 0)
+    public function __construct(int $planetsFound = 0, int $explorationsStarted = 0, int $shipsDestroyed = 0, int $rebelBasesContacted = 0, int $sporesCreated = 0, int $mushAmount = 0, int $starmapFragmentsFound = 0, bool $treasureHuntCompleted = false, int $mankarogKillCount = 0, int $rocketLaunched = 0)
     {
         $this->planetsFound = $planetsFound;
         $this->explorationsStarted = $explorationsStarted;
@@ -31,6 +39,10 @@ class DaedalusStatistics
         $this->rebelBasesContacted = $rebelBasesContacted;
         $this->sporesCreated = $sporesCreated;
         $this->mushAmount = $mushAmount;
+        $this->starmapFragmentsFound = $starmapFragmentsFound;
+        $this->treasureHuntCompleted = $treasureHuntCompleted;
+        $this->mankarogKillCount = $mankarogKillCount;
+        $this->rocketLaunched = $rocketLaunched;
     }
 
     public function getPlanetsFound(): int
@@ -125,6 +137,54 @@ class DaedalusStatistics
         }
 
         $this->mushAmount += $delta;
+
+        return $this;
+    }
+
+    public function getStarmapFragmentsFound(): int
+    {
+        return $this->starmapFragmentsFound;
+    }
+
+    public function incrementStarmapFragmentsFound(): static
+    {
+        ++$this->starmapFragmentsFound;
+
+        return $this;
+    }
+
+    public function isTreasureHuntCompleted(): bool
+    {
+        return $this->treasureHuntCompleted;
+    }
+
+    public function markTreasureHuntAsCompleted(): static
+    {
+        $this->treasureHuntCompleted = true;
+
+        return $this;
+    }
+
+    public function getMankarogKillCount(): int
+    {
+        return $this->mankarogKillCount;
+    }
+
+    public function incrementMankarogKillCount(): static
+    {
+        ++$this->mankarogKillCount;
+
+        return $this;
+    }
+
+    public function getRocketLaunched(): int
+    {
+        return $this->rocketLaunched;
+    }
+
+    public function incrementRocketLaunched(): static
+    {
+        ++$this->rocketLaunched;
 
         return $this;
     }

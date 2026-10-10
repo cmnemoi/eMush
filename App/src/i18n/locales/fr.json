@@ -203,18 +203,61 @@
 	},
 	"userProfile": {
 		"shipHistory": {
-			"character": "personnage",
-			"days": "jours",
-			"explorations": "explorations",
-			"researches": "recherches",
-			"neronProjects": "projets NERON",
-			"scannedPlanets": "planètes scannées",
-			"titles": "titres",
-			"triumph": "triomphe",
-			"endCause": "cause de fin",
-			"daedalus": "daedalus",
-			"awards": "Palmarès",
-			"trips": "Voyages"
+			"shipEnd": "Fin du vaisseau:",
+			"characterEnd": "Fin du personnage:",
+			"trips": "Voyages",
+			"highlight": {
+				"mush": {
+					"title": "Mush",
+					"description": "{count} Mush à bord."
+				},
+				"projects": {
+					"title": "Projets NERON",
+					"description": "{count} projets NERON terminés."
+				},
+				"researches": {
+					"title": "Recherches",
+					"description": "{count} recherches terminées."
+				},
+				"plasma_shield": {
+					"title": "Bouclier plasma",
+					"description": "Le bouclier plasma a été construit."
+				},
+				"pilgred": {
+					"title": "PILGRED",
+					"description": "Le PILGRED a été réparé."
+				},
+				"retro_fungal_serum": {
+					"title": "Sérum rétro-fongique",
+					"description": "Le sérum rétro-fongique a été découvert."
+				},
+				"explorations": {
+					"title": "Explorations",
+					"description": "{count} expéditions lancées."
+				},
+				"starmap_fragments": {
+					"title": "Morceaux de carte stellaire",
+					"description": "{count} morceaux de carte stellaire trouvés."
+				},
+				"mankarog_kills": {
+					"title": "Mankarog",
+					"description": "{count} Mankarogs abattus en expédition."
+				},
+				"rockets_launched": {
+					"title": "Lance-roquette",
+					"description": "{count} roquettes tirées à bord."
+				},
+				"treasure_hunt": {
+					"title": "Chasse au trésor",
+					"description": "Le trésor du Capitaine Grixar  a été ouvert."
+				}
+			}
+		},
+		"characterActivity": {
+			"title": "Activité par personnage",
+			"ships": "{count} vaisseaux",
+			"cycles": "{count} cycles",
+			"empty": "Aucun personnage joué pour le moment"
 		},
 		"pageTitle": "Fiche de {user}",
 		"iLikeToBeMushActivated": "Je veux être mush plus souvent ! (Activé)",

@@ -1,44 +1,56 @@
 <template>
     <div class="achievement-wrapper">
         <div class="crown" />
-        <div class="statistics-container">
+        <ProfilePanel class="statistics-container" :title="$t('achievements.title')">
+            <!-- Gender Selection -->
+            <template #title-actions>
+                <div class="gender-selection">
+                    <Tippy>
+                        <button
+                            class="gender-button"
+                            :class="{ active: selectedGender === 'male' }"
+                            @click="updateGender('male')"
+                        >
+                            <img :src="getImgUrl('male.png')" alt="Male" />
+                        </button>
+                        <template #content>
+                            {{ $t('achievements.gender.masculine') }}
+                        </template>
+                    </Tippy>
+                    <Tippy>
+                        <button
+                            class="gender-button"
+                            :class="{ active: selectedGender === 'female' }"
+                            @click="updateGender('female')"
+                        >
+                            <img :src="getImgUrl('female.png')" alt="Female" />
+                        </button>
+                        <template #content>
+                            {{ $t('achievements.gender.feminine') }}
+                        </template>
+                    </Tippy>
+                </div>
+            </template>
+
             <!-- Header Section with different background -->
             <div class="header-section">
-                <!-- Title Section - Full width header -->
-                <div class="title-header">
-                    <h2 class="title">{{ $t('achievements.title') }}</h2>
-                    <!-- Gender Selection -->
-                    <div class="gender-selection">
-                        <Tippy>
-                            <button
-                                class="gender-button"
-                                :class="{ active: selectedGender === 'male' }"
-                                @click="updateGender('male')"
-                            >
-                                <img :src="getImgUrl('male.png')" alt="Male" />
-                            </button>
-                            <template #content>
-                                {{ $t('achievements.gender.masculine') }}
-                            </template>
-                        </Tippy>
-                        <Tippy>
-                            <button
-                                class="gender-button"
-                                :class="{ active: selectedGender === 'female' }"
-                                @click="updateGender('female')"
-                            >
-                                <img :src="getImgUrl('female.png')" alt="Female" />
-                            </button>
-                            <template #content>
-                                {{ $t('achievements.gender.feminine') }}
-                            </template>
-                        </Tippy>
-                    </div>
-                </div>
-
                 <!-- Points Section -->
                 <div class="points-section">
                     <div class="points">{{ $t('achievements.points', { points: totalPoints }) }}</div>
+                </div>
+
+                <!-- Supernovae -->
+                <div class="supernovae">
+                    <Tippy
+                        v-for="supernova in supernovaeAwards"
+                        :key="supernova.metal"
+                        class="supernova"
+                        :class="supernova.metal"
+                    >
+                        <img :src="getImgUrl(supernova.icon)" :alt="$t(supernova.name)" />
+                        <span class="supernova-count">{{ supernova.count }}</span>
+                        <template #content>{{ $t(supernova.name) }}</template>
+                    </Tippy>
                 </div>
 
                 <!-- Main Stats Cards -->
@@ -114,7 +126,7 @@
                     </template>
                 </Tippy>
             </div>
-        </div>
+        </ProfilePanel>
     </div>
 </template>
 
@@ -123,9 +135,10 @@ import { computed, onBeforeMount, ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { Tippy } from 'vue-tippy';
 import { useStore } from 'vuex';
-import { StatisticRecords } from './enum';
-import { Achievement, Gender, Statistic } from './models';
+import { StatisticRecords } from '../../features/achievements/enum';
+import { Achievement, Gender, Statistic, Supernovae } from '../../features/achievements/models';
 import { getImgUrl } from '@/utils/getImgUrl';
+import ProfilePanel from '@/components/User/ProfilePanel.vue';
 
 const route = useRoute();
 const store = useStore();
@@ -139,6 +152,16 @@ const achievements = computed<Achievement[]>(() => store.getters['achievements/a
 const achievementCount = computed<integer>(() => store.getters['achievements/achievements'].length);
 const userId = computed<string>(() => route.params.userId as string);
 const selectedGender = computed<Gender>(() => store.getters['achievements/selectedGender']);
+const supernovae = computed<Supernovae>(() => store.getters['achievements/supernovae']);
+// From the best supernova to the worst.
+const supernovaeAwards = computed(() => [
+    { metal: 'gold', icon: 'nova/first.png', name: 'theEnd.goldSuperNova', count: supernovae.value.gold },
+    { metal: 'silver', icon: 'nova/second.png', name: 'theEnd.silverSuperNova', count: supernovae.value.silver },
+    { metal: 'bronze', icon: 'nova/third.png', name: 'theEnd.bronzeSuperNova', count: supernovae.value.bronze },
+    { metal: 'discovered', icon: 'nova/fourth.png', name: 'theEnd.discoveredSuperNova', count: supernovae.value.discovered },
+    { metal: 'special', icon: 'nova/fifth.png', name: 'theEnd.specialSuperNova', count: supernovae.value.special },
+    { metal: 'normal', icon: 'nova/sixth.png', name: 'theEnd.normalSuperNova', count: supernovae.value.normal }
+]);
 
 // Store actions
 async function fetchStatistics(payload: { userId: string; language: string; gender: Gender }) {
@@ -148,6 +171,7 @@ async function fetchAchievements(payload: { userId: string; language: string; ge
     await store.dispatch('achievements/fetchAchievements', payload);
 }
 const updateGender = async (gender: Gender) => store.dispatch('achievements/updateGender', gender);
+const fetchSupernovae = async () => store.dispatch('achievements/fetchSupernovae', { userId: userId.value });
 
 const setActiveCard = (card: string) => activeCard.value = card;
 const setActiveTab = (tab: string) => activeTab.value = tab;
@@ -156,9 +180,12 @@ const setActiveTab = (tab: string) => activeTab.value = tab;
 onBeforeMount(async () => {
     await Promise.allSettled([
         fetchStatistics({ userId: userId.value, language: language.value, gender: selectedGender.value }),
-        fetchAchievements({ userId: userId.value, language: language.value, gender: selectedGender.value })
+        fetchAchievements({ userId: userId.value, language: language.value, gender: selectedGender.value }),
+        fetchSupernovae()
     ]);
 });
+
+watch(route, () => fetchSupernovae());
 
 watch([language, selectedGender, route], async () => {
     await Promise.allSettled([
@@ -177,9 +204,8 @@ const activeTab    = ref<'stats' | string>('stats');
 
 .achievement-wrapper {
   position: relative;
+  flex: 0 0 450px;
   padding-top: 15px;
-  margin: 0 auto;
-  max-width: 400px;
 }
 
 .crown {
@@ -190,91 +216,103 @@ const activeTab    = ref<'stats' | string>('stats');
   width: 125px;
   height: 16px;
   position: absolute;
-  top: 0;
+  top: -1px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 10;
 }
 
 .statistics-container {
+  flex: 1;
   width: 100%;
-  background-color: #292C69;
   font-family: Arial, sans-serif;
   color: #ffffff;
-  padding: 0;
+  max-height: 510px;
+}
+
+// Gold frame of the achievements, which are the only panel with a border.
+.achievement-wrapper .statistics-container {
   border: 2px solid #feb500;
   box-shadow: 0 0 8px rgba(243, 156, 18, 0.3);
 }
 
 .header-section {
   background-color: #292C69;
-  padding: 20px;
-  padding-bottom: 0;
+  padding: 8px 20px 0;
   margin-bottom: 0;
   border-bottom: 2px solid #33388A;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-.title-header {
-  margin: -20px -20px 8px -20px;
+.gender-selection {
   display: flex;
   flex-direction: row;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  background-color: #20224D;
-  background-image: radial-gradient(circle at 1px 1px, #232344 1px, transparent 0);
-  background-size: 8px 8px;
-  padding: 8px 16px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
-    0 2px 4px rgba(0, 0, 0, 0.1);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  gap: 2px;
 
-  .title {
-    margin: 0;
-    font-size: 18px;
-    color: #ffffff;
-    text-align: center;
-    padding-right: 50px;
-    padding-left: 50px;
+  .gender-button {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.5;
+
+    &:hover {
+      opacity: 0.8;
+    }
+
+    &.active {
+      opacity: 1;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
   }
+}
 
-  .gender-selection {
-    position: absolute;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
+.supernovae {
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  margin-bottom: 20px;
+
+  .supernova {
+    --metal: #F0B449;
+
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: row;
-    gap: 2px;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px;
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 2px solid var(--metal);
+    border-radius: 4px;
 
-    .gender-button {
-      width: 16px;
-      height: 16px;
-      padding: 0;
-      cursor: pointer;
-      transition: all 0.3s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0.5;
+    &.silver { --metal: #C9D6E3; }
+    &.bronze { --metal: #E0915F; }
+    &.discovered { --metal: #B98CFF; }
+    &.special { --metal: #4FD8D0; }
+    &.normal { --metal: #8FD14F; }
 
-      &:hover {
-        opacity: 0.8;
-      }
+    img {
+      max-width: 24px;
+      max-height: 24px;
+      object-fit: contain;
+    }
 
-      &.active {
-        opacity: 1;
-      }
-
-      img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-      }
+    .supernova-count {
+      font-family: $font-days-one;
+      font-size: 16px;
+      color: var(--metal);
     }
   }
 }
@@ -390,9 +428,11 @@ const activeTab    = ref<'stats' | string>('stats');
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-content: flex-start;
   flex-direction: row;
   gap: 8px;
-  max-height: 300px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 12px;
   background-color: #353A8E;
@@ -459,7 +499,8 @@ const activeTab    = ref<'stats' | string>('stats');
 }
 
 .stats-list {
-  max-height: 300px;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 20px;
   padding-top: 0;

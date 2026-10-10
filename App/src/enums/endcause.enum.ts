@@ -41,16 +41,19 @@ export enum EndCauseEnum {
     NO_INFIRMERIE = 'no_infirmerie',
 }
 
-export const EndCauseConfig: {[index: string]: {img: string; short_name: string;}} = {
-    [EndCauseEnum.EDEN]: { img: getImgUrl('ending-eden.png'), short_name: 'theEnd.endCause.eden' },
-    [EndCauseEnum.EDEN_INFECTED]: { img: getImgUrl('ending-eden-infected.png'), short_name: 'theEnd.endCause.eden_infected' },
-    [EndCauseEnum.KILLED_BY_NERON]: { img: getImgUrl('ending-neron.png'), short_name: 'theEnd.endCause.killed_by_neron' },
-    [EndCauseEnum.SOL_RETURN]: { img: getImgUrl('ending-sol.png'), short_name: 'theEnd.endCause.sol_return' },
-    [EndCauseEnum.SOL_RETURN_INFECTED]: { img: getImgUrl('ending-sol-infected.png'), short_name: 'theEnd.endCause.sol_return_infected' },
-    [EndCauseEnum.DAEDALUS_DESTROYED]: { img: getImgUrl('ending-destroyed.png'), short_name: 'theEnd.endCause.destroyed' }
+
+export type EndCauseConfigEntry = { img: string; icon: string; short_name: string; cardPosition: { x: number; y: number } };
+
+export const EndCauseConfig: {[index: string]: EndCauseConfigEntry} = {
+    [EndCauseEnum.EDEN]: { img: getImgUrl('ending-eden.png'), icon: getImgUrl('ui_icons/eden1.png'), short_name: 'theEnd.endCause.eden', cardPosition: { x: 66, y: 45 } },
+    [EndCauseEnum.EDEN_INFECTED]: { img: getImgUrl('ending-eden-infected.png'), icon: getImgUrl('ui_icons/eden2.png'), short_name: 'theEnd.endCause.eden_infected', cardPosition: { x: 66, y: 45 } },
+    [EndCauseEnum.KILLED_BY_NERON]: { img: getImgUrl('ending-neron.png'), icon: getImgUrl('status/berzerk.png'), short_name: 'theEnd.endCause.killed_by_neron', cardPosition: { x: 30, y: 150 } },
+    [EndCauseEnum.SOL_RETURN]: { img: getImgUrl('ending-sol.png'), icon: getImgUrl('ui_icons/sol.png'), short_name: 'theEnd.endCause.sol_return', cardPosition: { x: 32, y: 230 } },
+    [EndCauseEnum.SOL_RETURN_INFECTED]: { img: getImgUrl('ending-sol-infected.png'), icon: getImgUrl('ui_icons/planet.png'), short_name: 'theEnd.endCause.sol_return_infected', cardPosition: { x: 32, y: 230 } },
+    [EndCauseEnum.DAEDALUS_DESTROYED]: { img: getImgUrl('ending-destroyed.png'), icon: getImgUrl('ui_icons/dead.png'), short_name: 'theEnd.endCause.destroyed', cardPosition: { x: 50, y: 140 } }
 };
 
-export function getEndCauseConfig(endCause: EndCauseEnum|null): {img: string; short_name: string} {
+export function getEndCauseConfig(endCause: EndCauseEnum|null): EndCauseConfigEntry {
     if (endCause === null) {
         return EndCauseConfig[EndCauseEnum.DAEDALUS_DESTROYED];
     }

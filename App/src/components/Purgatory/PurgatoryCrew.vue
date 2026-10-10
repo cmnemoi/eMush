@@ -17,13 +17,13 @@
             <span class="crew-info">
                 <span class="crew-info-label">{{ $t('deathpage.death') }}</span>
                 <span class="crew-info-value">
-                    <span class="date-full">{{ formatDeathDate(crewPlayer.deathDay, crewPlayer.deathCycle) }}</span>
-                    <span class="date-short">{{ formatDeathDateShort(crewPlayer.deathDay, crewPlayer.deathCycle) }}</span>
+                    <span class="date-full">{{ formatDayCycle(crewPlayer.deathDay, crewPlayer.deathCycle) }}</span>
+                    <span class="date-short">{{ formatDayCycle(crewPlayer.deathDay, crewPlayer.deathCycle, true) }}</span>
                 </span>
             </span>
             <span class="crew-info">
                 <span class="crew-info-label">{{ $t('deathpage.reason') }}</span>
-                <span class="crew-info-value">
+                <span class="crew-info-value crew-info-value--inline">
                     <img :src="crewPlayer.getEndCauseIcon()" class="end-cause-icon">
                     {{ crewPlayer.endCauseShortName }}
                 </span>
@@ -36,30 +36,14 @@
 </template>
 
 <script setup lang="ts">
-import {useI18n} from "vue-i18n";
 import {DeadPlayerInfo} from "@/entities/DeadPlayerInfo";
 import {characterEnum} from "@/enums/character";
 import {getImgUrl} from "@/utils/getImgUrl";
-
-const {t} = useI18n();
+import {formatDayCycle} from "@/utils/formatDayCycle";
 
 const props = defineProps<{ players: DeadPlayerInfo[], likedPlayers: number[] }>();
 
 const emit = defineEmits<{ toggleLike: [playerId: number] }>();
-
-function formatDeathDate(deathDay: number | null, deathCycle: number | null): string {
-    if (!deathDay || !deathCycle) {
-        return '-';
-    }
-    return `${t('game.communications.day')} ${deathDay} - ${t('game.communications.cycle')} ${deathCycle}`;
-}
-
-function formatDeathDateShort(deathDay: number | null, deathCycle: number | null): string {
-    if (!deathDay || !deathCycle) {
-        return '-';
-    }
-    return `${deathDay}-${deathCycle}`;
-}
 
 function isPlayerLiked(playerId: number): boolean {
     return props.likedPlayers.includes(playerId);
@@ -90,6 +74,8 @@ function getNumberLikes(crewPlayer: DeadPlayerInfo): number {
     }
 
     .crew-card {
+        @include high-contrast-text;
+
         position: relative;
         overflow: hidden;
         align-items: center;
@@ -175,6 +161,10 @@ function getNumberLikes(crewPlayer: DeadPlayerInfo): number {
                 .date-short {
                     display: none;
                 }
+            }
+
+            .crew-info-value--inline {
+                display: block;
             }
         }
 

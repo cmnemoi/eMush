@@ -19,6 +19,7 @@ use Mush\Daedalus\Entity\Daedalus;
 use Mush\MetaGame\Entity\SanctionEvidenceInterface;
 use Mush\Player\Enum\EndCauseEnum;
 use Mush\Player\ValueObject\PlayerHighlight;
+use Mush\Skill\Enum\SkillEnum;
 use Mush\Triumph\Enum\TriumphEnum;
 use Mush\Triumph\ValueObject\TriumphGain;
 use Mush\User\Entity\User;
@@ -111,6 +112,12 @@ class ClosedPlayer implements SanctionEvidenceInterface
 
     #[ORM\Column(type: 'array', nullable: false, options: ['default' => 'a:0:{}'])]
     private array $statisticGains = [];
+
+    #[ORM\Column(type: 'json', nullable: false, options: ['default' => '[]'])]
+    private array $humanSkills = [];
+
+    #[ORM\Column(type: 'json', nullable: false, options: ['default' => '[]'])]
+    private array $mushSkills = [];
 
     public function getId(): int
     {
@@ -374,6 +381,33 @@ class ClosedPlayer implements SanctionEvidenceInterface
         $this->triumphGains[] = (new TriumphGain($triumphKey, $quantity, 1, $this->isMush()))->toArray();
     }
 
+    public function recordSkill(SkillEnum $skill): static
+    {
+        if ($skill->isMushSkill()) {
+            $this->mushSkills = $this->withSkill($this->mushSkills, $skill);
+        } else {
+            $this->humanSkills = $this->withSkill($this->humanSkills, $skill);
+        }
+
+        return $this;
+    }
+
+    /**
+     * @return string[]
+     */
+    public function getHumanSkills(): array
+    {
+        return $this->humanSkills;
+    }
+
+    /**
+     * @return string[]
+     */
+    public function getMushSkills(): array
+    {
+        return $this->mushSkills;
+    }
+
     public function getTriumphGains(): ArrayCollection
     {
         return new ArrayCollection(
@@ -439,5 +473,15 @@ class ClosedPlayer implements SanctionEvidenceInterface
     public function getCyclesSurvived(): int
     {
         return $this->cycleDeath;
+    }
+
+    /**
+     * @param string[] $skills
+     *
+     * @return string[]
+     */
+    private function withSkill(array $skills, SkillEnum $skill): array
+    {
+        return \in_array($skill->value, $skills, true) ? $skills : [...$skills, $skill->value];
     }
 }

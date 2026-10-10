@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createStore } from "vuex";
 import { createUserProfileModule } from "./store";
+import { ShipHistory } from "./models";
 
 describe("User profile store", () => {
     it("initializes with default state", () => {
@@ -12,7 +13,8 @@ describe("User profile store", () => {
                         id: 0,
                         userId: userId,
                         username: `user_${userId}`
-                    })
+                    }),
+                    () => Promise.resolve([])
                 )
             }
         });
@@ -22,31 +24,33 @@ describe("User profile store", () => {
     });
 
     it("should load ships history", async () => {
+        const shipsHistory: ShipHistory = {
+            data: [{
+                character: "andie",
+                dayDeath: 4,
+                cycleDeath: 2,
+                highlights: [],
+                triumph: "29 :triumph:",
+                endCause: "Supernova",
+                endCauseKey: "super_nova",
+                shipEndDay: 4,
+                shipEndCycle: 2,
+                shipEndCauseKey: "super_nova",
+                isMush: false,
+                daedalusId: 1
+            }],
+            totalItems: 1
+        };
         const store = createStore({
             modules: {
                 userProfile: createUserProfileModule(
-                    (_userId: number, _page: number, _itemsPerPage: number, _language: string) => {
-                        return Promise.resolve({
-                            data: [{
-                                characterName: "andie",
-                                daysSurvived: 1,
-                                nbExplorations: 0,
-                                nbNeronProjects: 0,
-                                nbResearchProjects: 0,
-                                nbScannedPlanets: 0,
-                                titles: [],
-                                triumph: "29 :triumph:",
-                                endCause: "super_nova",
-                                daedalusId: 1
-                            }],
-                            totalItems: 1
-                        });
-                    },
+                    () => Promise.resolve(shipsHistory),
                     (userId: string) => Promise.resolve({
                         id: 0,
                         userId: userId,
                         username: `user_${userId}`
-                    })
+                    }),
+                    () => Promise.resolve([])
                 )
             }
         });
@@ -59,21 +63,7 @@ describe("User profile store", () => {
         });
 
         expect(store.state.userProfile.loading).toBe(false);
-        expect(store.state.userProfile.shipsHistory).toEqual({
-            data: [{
-                characterName: "andie",
-                daysSurvived: 1,
-                nbExplorations: 0,
-                nbNeronProjects: 0,
-                nbResearchProjects: 0,
-                nbScannedPlanets: 0,
-                titles: [],
-                triumph: "29 :triumph:",
-                endCause: "super_nova",
-                daedalusId: 1
-            }],
-            totalItems: 1
-        });
+        expect(store.state.userProfile.shipsHistory).toEqual(shipsHistory);
     });
 
     it("should load user", async () => {
@@ -85,7 +75,8 @@ describe("User profile store", () => {
                         id: 0,
                         userId: userId,
                         username: `user_${userId}`
-                    })
+                    }),
+                    () => Promise.resolve([])
                 )
             }
         });
@@ -93,5 +84,29 @@ describe("User profile store", () => {
         await store.dispatch("userProfile/loadUser", "1");
 
         expect(store.state.userProfile.user.username).toBe("user_1");
+    });
+
+    it("should load character activity", async () => {
+        const characterActivity = [
+            { character: "mush", cycles: 20, ships: 3, skills: [{ key: "saboteur", name: "Saboteur", count: 2 }] },
+            { character: "paola", cycles: 10, ships: 1, skills: [] }
+        ];
+        const store = createStore({
+            modules: {
+                userProfile: createUserProfileModule(
+                    () => Promise.resolve({ data: [], totalItems: 0 }),
+                    (userId: string) => Promise.resolve({
+                        id: 0,
+                        userId: userId,
+                        username: `user_${userId}`
+                    }),
+                    () => Promise.resolve(characterActivity)
+                )
+            }
+        });
+
+        await store.dispatch("userProfile/loadCharacterActivity", { userId: "1", language: "fr" });
+
+        expect(store.getters["userProfile/characterActivity"]).toEqual(characterActivity);
     });
 });

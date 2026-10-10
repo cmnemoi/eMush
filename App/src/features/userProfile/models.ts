@@ -1,17 +1,41 @@
+import { ShipHighlightEnum } from "@/enums/ship_highlight.enum";
+
+export type ShipHighlight = {
+    key: ShipHighlightEnum;
+    count: integer | null;
+};
+
+export type ShipHistoryEntry = {
+    character: string;
+    dayDeath: integer;
+    cycleDeath: integer;
+    highlights: ShipHighlight[];
+    triumph: `${integer} :triumph:` | `${integer} :triumph_mush:`;
+    endCause: string;
+    endCauseKey: string;
+    shipEndDay: integer;
+    shipEndCycle: integer;
+    shipEndCauseKey: string;
+    isMush: boolean;
+    daedalusId: integer;
+};
+
 export type ShipHistory = {
-    data: {
-        characterName: string;
-        daysSurvived: integer;
-        nbExplorations: integer;
-        nbNeronProjects: integer;
-        nbResearchProjects: integer;
-        nbScannedPlanets: integer;
-        titles: string[];
-        triumph: `${integer} :triumph:` | `${integer} :triumph_mush:`;
-        endCause: string;
-        daedalusId: integer;
-    }[];
+    data: ShipHistoryEntry[];
     totalItems: integer;
+};
+
+export type CharacterSkillPicks = {
+    key: string;
+    name: string;
+    count: integer;
+};
+
+export type CharacterActivity = {
+    character: string;
+    cycles: integer;
+    ships: integer;
+    skills: CharacterSkillPicks[];
 };
 
 export type User = {

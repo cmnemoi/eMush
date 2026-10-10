@@ -19,3 +19,12 @@ export type Achievement = {
 };
 
 export type Gender = 'male' | 'female';
+
+export type Supernovae = {
+    gold: integer;
+    silver: integer;
+    bronze: integer;
+    discovered: integer;
+    special: integer;
+    normal: integer;
+};

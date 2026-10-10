@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace Mush\Tests\unit\Player\Normalizer;
 
 use Mush\Game\Service\TranslationServiceInterface;
+use Mush\Player\Enum\ShipHighlightEnum;
 use Mush\Player\Normalizer\UserShipsHistoryNormalizer;
+use Mush\Player\ViewModel\ShipHighlightViewModel;
 use Mush\Player\ViewModel\UserShipsHistoryViewModel;
 use PHPUnit\Framework\TestCase;
 
@@ -23,6 +25,7 @@ final class UserShipsHistoryNormalizerTest extends TestCase
                 translations: [
                     'jin_su.name' => 'Jin Su',
                     'assassinated.name' => 'Assassiné',
+                    'daedalus_destroyed.name' => 'Daedalus détruit',
                 ]
             )
         );
@@ -32,16 +35,19 @@ final class UserShipsHistoryNormalizerTest extends TestCase
     {
         // given
         $viewModel = new UserShipsHistoryViewModel(
-            characterBody: 'jin_su',
-            characterName: 'jin_su',
-            daysSurvived: 10,
-            nbExplorations: 5,
-            nbNeronProjects: 3,
-            nbResearchProjects: 2,
-            nbScannedPlanets: 7,
-            titles: ['commander', 'neron_manager'],
+            character: 'jin_su',
+            dayDeath: 8,
+            cycleDeath: 3,
+            highlights: [
+                new ShipHighlightViewModel(ShipHighlightEnum::MUSH, 4),
+                new ShipHighlightViewModel(ShipHighlightEnum::ROCKETS_LAUNCHED, 3),
+                new ShipHighlightViewModel(ShipHighlightEnum::TREASURE_HUNT),
+            ],
             triumph: 150,
             endCause: 'assassinated',
+            shipEndDay: 12,
+            shipEndCycle: 5,
+            shipEndCause: 'daedalus_destroyed',
             daedalusId: 42,
             playerWasMush: false,
         );
@@ -51,16 +57,21 @@ final class UserShipsHistoryNormalizerTest extends TestCase
 
         // then
         self::assertEquals([
-            'characterBody' => ':jin_su:',
-            'characterName' => 'Jin Su',
-            'daysSurvived' => 10,
-            'nbExplorations' => 5,
-            'nbNeronProjects' => 3,
-            'nbResearchProjects' => 2,
-            'nbScannedPlanets' => 7,
-            'titles' => ':commander::neron_manager:',
+            'character' => 'jin_su',
+            'dayDeath' => 8,
+            'cycleDeath' => 3,
+            'highlights' => [
+                ['key' => 'mush', 'count' => 4],
+                ['key' => 'rockets_launched', 'count' => 3],
+                ['key' => 'treasure_hunt', 'count' => null],
+            ],
             'triumph' => '150 :triumph:',
             'endCause' => 'Assassiné',
+            'endCauseKey' => 'assassinated',
+            'shipEndDay' => 12,
+            'shipEndCycle' => 5,
+            'shipEndCauseKey' => 'daedalus_destroyed',
+            'isMush' => false,
             'daedalusId' => 42,
         ], $normalized);
     }
@@ -69,16 +80,19 @@ final class UserShipsHistoryNormalizerTest extends TestCase
     {
         // given
         $viewModel = new UserShipsHistoryViewModel(
-            characterBody: ':jin_su:',
-            characterName: 'jin_su',
-            daysSurvived: 10,
-            nbExplorations: 5,
-            nbNeronProjects: 3,
-            nbResearchProjects: 2,
-            nbScannedPlanets: 7,
-            titles: [],
+            character: 'jin_su',
+            dayDeath: 8,
+            cycleDeath: 3,
+            highlights: [
+                new ShipHighlightViewModel(ShipHighlightEnum::MUSH, 4),
+                new ShipHighlightViewModel(ShipHighlightEnum::ROCKETS_LAUNCHED, 3),
+                new ShipHighlightViewModel(ShipHighlightEnum::TREASURE_HUNT),
+            ],
             triumph: 150,
             endCause: 'assassinated',
+            shipEndDay: 12,
+            shipEndCycle: 5,
+            shipEndCause: 'daedalus_destroyed',
             daedalusId: 42,
             playerWasMush: true,
         );
@@ -89,16 +103,21 @@ final class UserShipsHistoryNormalizerTest extends TestCase
         // then
         self::assertEquals(
             [
-                'characterBody' => ':jin_su:',
-                'characterName' => 'Jin Su',
-                'daysSurvived' => 10,
-                'nbExplorations' => 5,
-                'nbNeronProjects' => 3,
-                'nbResearchProjects' => 2,
-                'nbScannedPlanets' => 7,
-                'titles' => '',
+                'character' => 'jin_su',
+                'dayDeath' => 8,
+                'cycleDeath' => 3,
+                'highlights' => [
+                    ['key' => 'mush', 'count' => 4],
+                    ['key' => 'rockets_launched', 'count' => 3],
+                    ['key' => 'treasure_hunt', 'count' => null],
+                ],
                 'triumph' => '150 :triumph_mush:',
                 'endCause' => 'Assassiné',
+                'endCauseKey' => 'assassinated',
+                'shipEndDay' => 12,
+                'shipEndCycle' => 5,
+                'shipEndCauseKey' => 'daedalus_destroyed',
+                'isMush' => true,
                 'daedalusId' => 42,
             ],
             $normalized

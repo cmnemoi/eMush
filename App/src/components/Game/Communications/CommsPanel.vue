@@ -18,8 +18,8 @@
             </div>
             <Tippy tag="div" class="cycle-time" :class="{ 'shrink': channels.length > 11}">
                 <img :src="getImgUrl('comms/calendar.png')">
-                <span class="normal">{{ calendar?.dayName }} {{ calendar?.day }} - {{ calendar?.cycleName }} {{ calendar?.cycle }}</span>
-                <span class="shrink">{{ calendar?.day }}-{{ calendar?.cycle }}</span>
+                <span class="normal">{{ formatDayCycle(calendar?.day, calendar?.cycle) }}</span>
+                <span class="shrink">{{ formatDayCycle(calendar?.day, calendar?.cycle, true) }}</span>
                 <template #content>
                     <h1 v-html="formatContent(calendar.name)" />
                     <p v-html="formatContent(calendar.description)" />
@@ -65,6 +65,7 @@ import { ChannelType } from "@/enums/communication.enum";
 import { Component, defineComponent } from "vue";
 import { GameCalendar } from "@/entities/GameCalendar";
 import { getImgUrl } from "@/utils/getImgUrl";
+import { formatDayCycle } from "@/utils/formatDayCycle";
 import { exportChannelToPDF, exportChannelToClipboard } from "@/services/export-channel-to-pdf.service";
 import { Tippy } from "vue-tippy";
 
@@ -134,6 +135,7 @@ export default defineComponent ({
             return this.currentChannel.isChannelWithPagination();
         },
         getImgUrl,
+        formatDayCycle,
         isChannelPirated(channel: Channel): boolean
         {
             return channel.piratedPlayer != null;

@@ -1087,7 +1087,7 @@
                         {
                          "name":"isoShiftHitboxX",
                          "type":"int",
-                         "value":-75
+                         "value":-80
                         }, 
                         {
                          "name":"isoShiftHitboxY",

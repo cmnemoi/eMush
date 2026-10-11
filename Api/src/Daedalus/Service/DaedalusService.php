@@ -407,7 +407,7 @@ class DaedalusService implements DaedalusServiceInterface
 
         switch ($variableName) {
             case DaedalusVariableEnum::HULL:
-                if ($newVariableValuePoint === 0) {
+                if ($newVariableValuePoint === 0 && $daedalus->getDaedalusInfo()->isDaedalusFinished() === false) {
                     $daedalusEvent = new DaedalusEvent(
                         $daedalus,
                         [EndCauseEnum::DAEDALUS_DESTROYED],

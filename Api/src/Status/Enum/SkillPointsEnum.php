@@ -62,7 +62,7 @@ enum SkillPointsEnum: string
             SkillEnum::NURSE => [self::TWO_HEAL_POINTS_MAX_4->value . '_default'],
             SkillEnum::IT_EXPERT => [self::TWO_COMPUTER_POINTS_MAX_4->value . '_default'],
             SkillEnum::PHYSICIST => [self::ONE_PILGRED_POINTS_MAX_2->value . '_default'],
-            SkillEnum::SHOOTER => [self::TWO_SHOOT_POINTS_MAX_4->value . '_default'],
+            SkillEnum::SHOOTER => [self::TWO_SHOOT_POINTS_MAX_4->value . '_default', self::ONE_SHOOT_POINTS_MAX_2->value . '_default'],
             SkillEnum::TECHNICIAN => [self::ONE_ENGINEER_POINTS_MAX_2->value . '_default'],
             SkillEnum::POLYMATH => [self::ONE_COMPUTER_POINTS_MAX_2->value . '_default'],
             SkillEnum::MAINTENANCE_CREW => [self::ONE_ENGINEER_POINTS_MAX_2->value . '_default', self::ONE_GARDEN_POINTS_MAX_2->value . '_default', self::ONE_COOK_POINTS_MAX_2->value . '_default'],

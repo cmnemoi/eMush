@@ -404,7 +404,7 @@
       </segment>
       <segment id="neron_only_friend.description" state="translated">
         <source>neron_only_friend.description</source>
-        <target>Lorsque vous êtes {character_gender, select, male {présent dans le} female {présente dans le} other {à bord du}} vaisseau, NERON est apaisé, ses routines tournent sans erreurs et ses performances s'en trouvent grandement améliorées.//:point: Les gains de **chaque projet NERON** sont **maximisés** pour tous.</target>
+        <target>Lorsque vous êtes {character_gender, select, male {présent dans le} female {présente dans le} other {à bord du}} vaisseau, NERON est apaisé, ses routines tournent sans erreurs et ses performances s'en trouvent grandement améliorées.//:point: Les gains de **chaque projet NERON** sont **maximisés** pour tous.//:point: Les bonus de la **Priorité CPU** sont augmentés.//:point: **+1% supplémentaire** pour les **projets** ou les **recherches** avec la priorité correspondante.//:point: **33% de chance** d'analyser un **secteur supplémentaire** avec la priorité astronavigation.//:point: Vous pouvez changer la priorité un nombre **illimité** de fois par jour.</target>
       </segment>
     </unit>
     <unit id="mycelium_spirit">

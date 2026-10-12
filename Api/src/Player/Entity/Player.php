@@ -22,7 +22,6 @@ use Mush\Action\Enum\ActionTypeEnum;
 use Mush\Chat\Entity\Message;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Entity\DaedalusInfo;
-use Mush\Daedalus\Enum\NeronCpuPriorityEnum;
 use Mush\Disease\Entity\Collection\PlayerDiseaseCollection;
 use Mush\Disease\Entity\Config\DiseaseConfig;
 use Mush\Disease\Entity\PlayerDisease;
@@ -1585,14 +1584,14 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
 
     private function getEfficiencyWithCpuPriorityBonus(int $efficiency, Project $project): int
     {
-        if ($this->daedalus->isCpuPriorityOn(NeronCpuPriorityEnum::PROJECTS) && $project->isNeronProject()) {
-            return $efficiency + Project::CPU_PRIORITY_BONUS;
-        }
-        if ($this->daedalus->isCpuPriorityOn(NeronCpuPriorityEnum::RESEARCH) && $project->isResearchProject()) {
-            return $efficiency + Project::CPU_PRIORITY_BONUS;
+        $bonus = 0;
+
+        if ($project->isAffectedByPriority($this->daedalus->getNeron()->getCpuPriority())) {
+            $neronFriends = $this->daedalus->getNeronFriends();
+            $bonus = ($neronFriends + 1) * Project::CPU_PRIORITY_BONUS;
         }
 
-        return $efficiency;
+        return $efficiency + $bonus;
     }
 
     private function getEfficiencyWithExternalItems(int $efficiency, Project $project): int

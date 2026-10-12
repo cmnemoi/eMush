@@ -481,6 +481,36 @@ final class ParticipateCest extends AbstractFunctionalTest
         $this->thenKuanTiShouldHaveEfficiency(new PlayerEfficiency(4, 4), $I);
     }
 
+    public function neronOnlyFriendShouldBoostProjectssWithThePriority(FunctionalTester $I): void
+    {
+        // given CPU priority is set in the project
+        $this->neronService->changeCpuPriority(
+            neron: $this->daedalus->getDaedalusInfo()->getNeron(),
+            cpuPriority: NeronCpuPriorityEnum::PROJECTS,
+        );
+
+        $this->givenChunIsNeronOnlyFriend($I);
+
+        $this->whenKuanTriesToParticipateInProject();
+
+        $this->thenKuanTiShouldHaveEfficiency(new PlayerEfficiency(7, 7), $I);
+    }
+
+    public function neronOnlyFriendShouldNotBoostProjectsWithoutThePriority(FunctionalTester $I): void
+    {
+        // given CPU priority is set in the project
+        $this->neronService->changeCpuPriority(
+            neron: $this->daedalus->getDaedalusInfo()->getNeron(),
+            cpuPriority: NeronCpuPriorityEnum::RESEARCH,
+        );
+
+        $this->givenChunIsNeronOnlyFriend($I);
+
+        $this->whenKuanTriesToParticipateInProject();
+
+        $this->thenKuanTiShouldHaveEfficiency(new PlayerEfficiency(4, 4), $I);
+    }
+
     public function shouldNotBeVisibleIfProjectIsNotProposed(FunctionalTester $I): void
     {
         // given project is not proposed

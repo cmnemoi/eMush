@@ -14,6 +14,7 @@ use Mush\Action\Enum\ActionRangeEnum;
 use Mush\Communications\Collection\RebelBaseCollection;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Entity\DaedalusProjectsStatistics;
+use Mush\Daedalus\Enum\NeronCpuPriorityEnum;
 use Mush\Equipment\Entity\Config\ReplaceEquipmentConfig;
 use Mush\Equipment\Entity\Config\SpawnEquipmentConfig;
 use Mush\Modifier\Entity\ModifierProviderInterface;
@@ -420,6 +421,15 @@ class Project implements LogParameterInterface, ActionHolderInterface, ModifierP
     public function hasCrossedProgressStepForThreshold(int $threshold): bool
     {
         return $this->getNumberOfProgressStepsCrossedForThreshold($threshold) > 0;
+    }
+
+    public function isAffectedByPriority(string $priority): bool
+    {
+        return match ($priority) {
+            NeronCpuPriorityEnum::RESEARCH => $this->isResearchProject(),
+            NeronCpuPriorityEnum::PROJECTS => $this->isNeronProject(),
+            default => false
+        };
     }
 
     private function equals(self $project): bool

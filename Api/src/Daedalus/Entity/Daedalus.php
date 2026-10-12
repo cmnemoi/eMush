@@ -48,6 +48,7 @@ use Mush\Project\Entity\ProjectHolderInterface;
 use Mush\Project\Enum\ProjectName;
 use Mush\Project\Trait\ProjectHolderTrait;
 use Mush\Skill\Entity\SkillConfigCollection;
+use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Entity\Status;
 use Mush\Status\Entity\StatusHolderInterface;
 use Mush\Status\Entity\StatusTarget;
@@ -834,6 +835,11 @@ class Daedalus implements ModifierHolderInterface, GameVariableHolderInterface, 
     public function getUpdatedAt(): ?\DateTime
     {
         return $this->updatedAt;
+    }
+
+    public function getNeronFriends(): int
+    {
+        return $this->getAlivePlayers()->getPlayersWithSkill(SkillEnum::NERON_ONLY_FRIEND)->count();
     }
 
     private function getCreatedAtOrThrow(): \DateTime

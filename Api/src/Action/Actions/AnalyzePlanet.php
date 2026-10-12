@@ -13,11 +13,13 @@ use Mush\Action\Validator\AllPlanetSectorsRevealed;
 use Mush\Action\Validator\HasEquipment;
 use Mush\Action\Validator\HasStatus;
 use Mush\Action\Validator\Reach;
+use Mush\Daedalus\Enum\NeronCpuPriorityEnum;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\ReachEnum;
 use Mush\Exploration\Entity\Planet;
 use Mush\Exploration\Service\PlanetServiceInterface;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Game\Service\RandomServiceInterface;
 use Mush\RoomLog\Entity\LogParameterInterface;
 use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
@@ -34,6 +36,7 @@ final class AnalyzePlanet extends AbstractAction
         ActionServiceInterface $actionService,
         ValidatorInterface $validator,
         PlanetServiceInterface $planetService,
+        private RandomServiceInterface $randomService,
     ) {
         parent::__construct($eventService, $actionService, $validator);
         $this->planetService = $planetService;
@@ -75,6 +78,24 @@ final class AnalyzePlanet extends AbstractAction
     public function support(?LogParameterInterface $target, array $parameters): bool
     {
         return $target instanceof Planet;
+    }
+
+    public function getOutputQuantity(): int
+    {
+        $quantity = parent::getOutputQuantity();
+        $daedlus = $this->player->getDaedalus();
+
+        if ($daedlus->isCpuPriorityOn(NeronCpuPriorityEnum::ASTRONAVIGATION)) {
+            $neronFriends = $daedlus->getNeronFriends();
+
+            for ($i = 0; $i < $neronFriends; ++$i) {
+                if ($this->randomService->isSuccessful(33)) {
+                    ++$quantity;
+                }
+            }
+        }
+
+        return $quantity;
     }
 
     protected function checkResult(): ActionResult

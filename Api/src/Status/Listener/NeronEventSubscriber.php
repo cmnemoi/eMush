@@ -6,6 +6,7 @@ namespace Mush\Status\Listener;
 
 use Mush\Daedalus\Enum\NeronCpuPriorityEnum;
 use Mush\Daedalus\Event\NeronEvent;
+use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Service\StatusServiceInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
@@ -32,7 +33,7 @@ final class NeronEventSubscriber implements EventSubscriberInterface
         $this->createNewCpuPriorityStatus($event);
 
         $author = $event->getAuthor();
-        if ($author !== null) {
+        if ($author !== null && !$author->hasSkill(SkillEnum::NERON_ONLY_FRIEND)) {
             $this->statusService->createStatusFromName(
                 statusName: PlayerStatusEnum::CHANGED_CPU_PRIORITY,
                 holder: $author,

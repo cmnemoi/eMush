@@ -398,7 +398,7 @@
       </segment>
       <segment id="neron_only_friend.description" state="translated">
         <source>neron_only_friend.description</source>
-        <target>As soon as you are aboard the ship, NERON is content, its programs run without a hitch and its performance is noticeably improved.//:point: The rewards from **all NERON projects** are **maximized** for everyone.</target>
+        <target>As soon as you are aboard the ship, NERON is content, its programs run without a hitch and its performance is noticeably improved.//:point: The rewards from **all NERON projects** are **maximized** for everyone.//:point: The bonus from the **CPU Priority** are increased.//:point: An **additional +1%** when relaying a **research** or a **project** with the corresponding priority.//:point: **33%** of analyzing an **additional sector** with the priority on astronavigation.//:point: You can change the priority an unlimited amount of time each day.</target>
       </segment>
     </unit>
     <unit id="mycelium_spirit">

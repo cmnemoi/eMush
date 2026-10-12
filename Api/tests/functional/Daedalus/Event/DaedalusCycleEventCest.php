@@ -313,7 +313,7 @@ final class DaedalusCycleEventCest extends AbstractFunctionalTest
 
         // then titleHolderList has correct values
         $I->assertEquals($this->daedalus->getDaedalusInfo()->getTitleHolders(), [
-            TitleEnum::COMMANDER => ['jin_su', 'kuan_ti'],
+            TitleEnum::COMMANDER => ['jin_su', 'kuan_ti', 'jin_su'],
             TitleEnum::NERON_MANAGER => ['janice', 'eleesha'],
             TitleEnum::COM_MANAGER => ['eleesha'],
         ]);

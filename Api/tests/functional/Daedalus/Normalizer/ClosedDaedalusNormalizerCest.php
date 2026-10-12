@@ -149,6 +149,9 @@ final class ClosedDaedalusNormalizerCest extends AbstractFunctionalTest
         // given title holder registers Chun as comms manager
         $this->daedalus->getDaedalusInfo()->addTitleHolder(TitleEnum::COM_MANAGER, $this->chun->getLogName());
 
+        // given title holder registers Kuan Ti as comms manager again showing twice in list
+        $this->daedalus->getDaedalusInfo()->addTitleHolder(TitleEnum::COM_MANAGER, $this->kuanTi->getLogName());
+
         // given the daedalus is destroyed
         $closedDaedalus = $this->daedalusService->endDaedalus($this->daedalus, 'super_nova', new \DateTime());
 
@@ -167,7 +170,7 @@ final class ClosedDaedalusNormalizerCest extends AbstractFunctionalTest
                 ],
                 'com_manager' => [
                     'title' => 'Les Responsables des Communications',
-                    'characterKeys' => ['kuan_ti', 'chun'],
+                    'characterKeys' => ['kuan_ti', 'chun', 'kuan_ti'],
                 ],
             ],
             actual: $normalizedDaedalus['titleHolders']

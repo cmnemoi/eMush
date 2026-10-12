@@ -237,7 +237,7 @@ class DaedalusInfo
     {
         if (!isset($this->titleHolders[$title])) {
             $this->titleHolders[$title] = [$characterName];
-        } elseif (!\in_array($characterName, $this->titleHolders[$title], true)) {
+        } elseif (array_last($this->titleHolders[$title]) !== $characterName) {
             $this->titleHolders[$title][] = $characterName;
         }
 

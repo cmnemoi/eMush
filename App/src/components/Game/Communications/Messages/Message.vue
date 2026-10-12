@@ -14,7 +14,8 @@
     <div
         v-if="isRoot && !isSystemMessage"
         ref="messageElement"
-        :class="isNeronMessage ? 'message main-message neron' : 'message main-message'"
+        class="message main-message"
+        :class="{moderation: isModerationMessage, neron: isNeronMessage}"
         @click="$emit('reply')"
         @mouseover="read(message);mouseOver = true"
         @mouseleave="mouseOver = false"
@@ -119,6 +120,9 @@ const characterPortrait = computed((): string | null => {
 });
 const isNeronMessage = computed((): boolean => {
     return props.message.character.key === CharacterEnum.NERON;
+});
+const isModerationMessage = computed((): boolean => {
+    return props.message.isModeration;
 });
 const isSystemMessage = computed((): boolean => {
     return props.message.character.key === null;
@@ -425,6 +429,39 @@ defineExpose({
     &.child-message {
         .text::before {
             border-color: #74cbf3;
+        }
+    }
+}
+
+.moderation { // Moderation messages styling
+
+    .character-body {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        margin: 4px 6px;
+    }
+
+    .author {
+        color: inherit;
+    }
+
+    .text {
+        background: #f37474;
+        font-variant: small-caps;
+    }
+
+    &.main-message {
+        .text {
+            padding-left: 52px;
+            &::before { content: none; } // removes the bubble triangle
+        }
+    }
+
+    &.child-message {
+        .text::before {
+            border-color: #f37474;
         }
     }
 }

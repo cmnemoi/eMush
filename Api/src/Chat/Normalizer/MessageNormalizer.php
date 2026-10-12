@@ -45,6 +45,7 @@ class MessageNormalizer implements NormalizerInterface
             'date' => $this->translatedMessageDate($message->getCreatedAtOrThrow(), $language),
             'child' => $childMessages,
             'isUnread' => $message->isUnreadBy($currentPlayer),
+            'isModeration' => $message->isAModerationMessage(),
         ];
     }
 

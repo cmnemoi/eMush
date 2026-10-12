@@ -87,6 +87,9 @@ class Message implements TimestampableCancelInterface, SanctionEvidenceInterface
     #[ORM\Column(type: 'integer', nullable: false, options: ['default' => 0])]
     private int $cycle = 0;
 
+    #[ORM\Column(type: 'boolean', nullable: false, options: ['default' => false])]
+    private bool $moderation = false;
+
     public function __construct()
     {
         $this->child = new ArrayCollection();
@@ -332,5 +335,17 @@ class Message implements TimestampableCancelInterface, SanctionEvidenceInterface
     public function isSystemMessage(): bool
     {
         return $this->author === null && $this->neron === null;
+    }
+
+    public function isAModerationMessage(): bool
+    {
+        return $this->moderation;
+    }
+
+    public function setAsModerationMessage(bool $moderation): self
+    {
+        $this->moderation = $moderation;
+
+        return $this;
     }
 }

@@ -118,6 +118,7 @@ final class MessageNormalizerTest extends TestCase
             'date' => 'translated date',
             'child' => [],
             'isUnread' => true,
+            'isModeration' => false,
         ], $normalizedData);
     }
 
@@ -179,6 +180,7 @@ final class MessageNormalizerTest extends TestCase
             'date' => 'translated date',
             'child' => [],
             'isUnread' => true,
+            'isModeration' => false,
         ], $normalizedData);
     }
 
@@ -261,8 +263,10 @@ final class MessageNormalizerTest extends TestCase
                 'date' => 'translated date',
                 'child' => [],
                 'isUnread' => true,
+                'isModeration' => false,
             ]],
             'isUnread' => true,
+            'isModeration' => false,
         ], $normalizedData);
     }
 
@@ -329,6 +333,7 @@ final class MessageNormalizerTest extends TestCase
             'date' => 'translated date',
             'child' => [],
             'isUnread' => true,
+            'isModeration' => false,
         ], $normalizedData);
     }
 
@@ -377,6 +382,7 @@ final class MessageNormalizerTest extends TestCase
             'date' => 'à l\'instant',
             'child' => [],
             'isUnread' => true,
+            'isModeration' => false,
         ], $normalizedData);
     }
 
@@ -425,6 +431,7 @@ final class MessageNormalizerTest extends TestCase
             'date' => 'à l\'instant',
             'child' => [],
             'isUnread' => true,
+            'isModeration' => false,
         ], $normalizedData);
     }
 }

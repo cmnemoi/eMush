@@ -320,7 +320,8 @@ class AdminController extends AbstractController
                 messageKey: $announcement,
                 daedalus: $daedalus,
                 parameters: [],
-                dateTime: new \DateTime()
+                dateTime: new \DateTime(),
+                isModerationMessage: true
             );
         }
 
@@ -344,7 +345,7 @@ class AdminController extends AbstractController
             return $this->json('Ship Id is missing', Response::HTTP_BAD_REQUEST);
         }
 
-        $shipId = $requestContent['shipId'];
+        $shipId = (int) $requestContent['shipId'];
         $daedalus = $this->daedalusService->findById($shipId);
 
         if ($daedalus === null) {
@@ -357,7 +358,8 @@ class AdminController extends AbstractController
             messageKey: $announcement,
             daedalus: $daedalus,
             parameters: [],
-            dateTime: new \DateTime()
+            dateTime: new \DateTime(),
+            isModerationMessage: true,
         );
 
         return $this->json([

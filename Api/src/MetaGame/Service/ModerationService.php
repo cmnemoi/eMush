@@ -222,7 +222,8 @@ final class ModerationService implements ModerationServiceInterface
         $message
             ->setAuthor(null)
             ->setNeron($message->getChannel()->getDaedalusInfo()->getNeron())
-            ->setMessage('edited_by_neron');
+            ->setMessage('edited_by_neron')
+            ->setAsModerationMessage(true);
 
         $this->entityManager->persist($message);
         $this->entityManager->flush();

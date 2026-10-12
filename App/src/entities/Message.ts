@@ -7,6 +7,7 @@ type MessageData = {
     child: Array<Parameters<Message["load"]>[0]>;
     date?: string;
     isUnread?: boolean;
+    isModeration?: boolean;
 };
 
 export class Message {
@@ -18,6 +19,7 @@ export class Message {
     public isUnread!: boolean;
     public isHidden = false;
     public nbChildrenToDisplay = 2;
+    public isModeration = false;
 
     constructor() {
         this.message = "";
@@ -39,6 +41,7 @@ export class Message {
             this.hideFirstChildren();
             this.date = object.date;
             this.isUnread = object.isUnread;
+            this.isModeration = object.isModeration;
         }
         return this;
     }

@@ -42,7 +42,8 @@ final class NeronMessageService implements NeronMessageServiceInterface
         Daedalus $daedalus,
         array $parameters,
         \DateTime $dateTime,
-        ?Message $parent = null
+        ?Message $parent = null,
+        bool $isModerationMessage = false,
     ): Message {
         $publicChannel = $this->channelRepository->findDaedalusPublicChannelOrThrow($daedalus);
 
@@ -65,7 +66,8 @@ final class NeronMessageService implements NeronMessageServiceInterface
             ->setUpdatedAt($dateTime)
             ->setParent($parent)
             ->setCycle($daedalus->getCycle())
-            ->setDay($daedalus->getDay());
+            ->setDay($daedalus->getDay())
+            ->setAsModerationMessage($isModerationMessage);
 
         $this->messageRepository->save($message);
 

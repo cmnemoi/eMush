@@ -60,6 +60,18 @@ final class ShipHighlightViewModelTest extends TestCase
         ], $highlights);
     }
 
+    public function testShouldNotHighlightMushAmountWhenThereWasNoMush(): void
+    {
+        // given a ship without Mush
+        $row = $this->givenShipRow(['mush_amount' => 0]);
+
+        // when building its highlights
+        $highlights = ShipHighlightViewModel::listFromQueryRow($row);
+
+        // then nothing is highlighted
+        self::assertEmpty($highlights);
+    }
+
     public function testShouldNormalizeAnUncountedHighlightWithANullCount(): void
     {
         // given an uncounted highlight

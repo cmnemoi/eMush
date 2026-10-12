@@ -87,7 +87,6 @@ final class UserShipsHistoryQueryHandlerCest extends AbstractFunctionalTest
                         dayDeath: 0,
                         cycleDeath: 0,
                         highlights: [
-                            new ShipHighlightViewModel(ShipHighlightEnum::MUSH, 0),
                             new ShipHighlightViewModel(ShipHighlightEnum::PROJECTS, 1),
                             new ShipHighlightViewModel(ShipHighlightEnum::RESEARCHES, 1),
                             new ShipHighlightViewModel(ShipHighlightEnum::EXPLORATIONS, 1),

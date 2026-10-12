@@ -63,9 +63,7 @@ final readonly class UserShipsHistoryControllerCest
         $I->seeResponseContainsJson([
             'data' => [
                 'character' => 'andie',
-                'highlights' => [
-                    ['key' => 'mush', 'count' => 0],
-                ],
+                'highlights' => [],
                 'triumph' => '0 :triumph:',
                 'endCause' => 'Daedalus détruit',
                 'shipEndCauseKey' => 'daedalus_destroyed',

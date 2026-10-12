@@ -21,7 +21,7 @@ final readonly class ShipHighlightViewModel
     public static function listFromQueryRow(array $row): array
     {
         return array_values(array_filter([
-            new self(ShipHighlightEnum::MUSH, (int) $row['mush_amount']),
+            self::countedIfPositive(ShipHighlightEnum::MUSH, (int) $row['mush_amount']),
             self::countedIfPositive(ShipHighlightEnum::PROJECTS, (int) $row['nb_projects']),
             self::countedIfPositive(ShipHighlightEnum::RESEARCHES, (int) $row['nb_researches']),
             self::countedIfPositive(ShipHighlightEnum::EXPLORATIONS, (int) $row['nb_explorations']),

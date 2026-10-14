@@ -1018,13 +1018,30 @@ const placePlayersInRoom = (room: Minimap): PlayersPoints[] => {
     return playersPointsArray;
 };
 
+const randomCoordinateBetweenWalls = (start: number, end: number, size: number): number => {
+    // Should be equal to the `stroke-width` attribute of svg#room
+    const WALL_INSET = 2;
+    const min = start + WALL_INSET;
+    const max = end - WALL_INSET - size;
+    if (max < min) {
+        return Math.round((start + end - size) / 2);
+    }
+    return min + Math.round(Math.random() * (max - min));
+};
+
+const randomPositionInRoom = (roomCoord: (typeof RoomsEnum)[string], size: number): {left: number, top: number} => {
+    return {
+        left: randomCoordinateBetweenWalls(roomCoord.A.x, roomCoord.B.x, size),
+        top: randomCoordinateBetweenWalls(roomCoord.A.y, roomCoord.C.y, size)
+    };
+};
+
 const findNonOverlappingPosition = (roomCoord: (typeof RoomsEnum)[string], existingPositions: {left: number, top: number}[], size: number): {left: number, top: number} => {
     let attempts = 0;
     let placed = false;
     let left = 0, top = 0;
     while (!placed && attempts < 10) {
-        left = roomCoord.A.x + Math.round(Math.random() * (roomCoord.B.x - size - roomCoord.A.x));
-        top = roomCoord.A.y + Math.round(Math.random() * (roomCoord.C.y - size - roomCoord.B.y));
+        ({ left, top } = randomPositionInRoom(roomCoord, size));
         let tooClose = false;
         for (const pos of existingPositions) {
             const dx = left - pos.left;
@@ -1041,8 +1058,7 @@ const findNonOverlappingPosition = (roomCoord: (typeof RoomsEnum)[string], exist
         attempts++;
     }
     if (!placed) {
-        left = roomCoord.A.x + Math.round(Math.random() * (roomCoord.B.x - size - roomCoord.A.x));
-        top = roomCoord.A.y + Math.round(Math.random() * (roomCoord.C.y - size - roomCoord.B.y));
+        ({ left, top } = randomPositionInRoom(roomCoord, size));
     }
     return { left, top };
 };

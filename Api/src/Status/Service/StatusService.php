@@ -30,6 +30,7 @@ use Mush\Status\Entity\Status;
 use Mush\Status\Entity\StatusHolderInterface;
 use Mush\Status\Entity\StatusTarget;
 use Mush\Status\Enum\EquipmentStatusEnum;
+use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Enum\StatusEnum;
 use Mush\Status\Event\ChargeStatusEvent;
 use Mush\Status\Event\StatusCycleEvent;
@@ -285,6 +286,7 @@ class StatusService implements StatusServiceInterface
 
         if ($result instanceof Success) {
             $this->handleAttemptOnSuccess($attempt);
+            $this->handleAttemptOnSuccessForDetached($holder);
         } else {
             $this->handleAttemptOnFailure($attempt, $holder, $actionName, $tags, $time);
         }
@@ -508,6 +510,15 @@ class StatusService implements StatusServiceInterface
     {
         if ($attempt !== null) {
             $this->delete($attempt);
+        }
+    }
+
+    private function handleAttemptOnSuccessForDetached(StatusHolderInterface $holder): void
+    {
+        /** @var ?ChargeStatus $attemptDetached */
+        $attemptDetached = $holder->getStatusByName(PlayerStatusEnum::ATTEMPT_DETACHED);
+        if ($attemptDetached !== null) {
+            $attemptDetached->setCharge(0);
         }
     }
 

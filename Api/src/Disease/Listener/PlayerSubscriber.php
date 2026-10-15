@@ -22,7 +22,6 @@ use Mush\Player\Event\PlayerEvent;
 use Mush\Player\Event\PlayerVariableEvent;
 use Mush\RoomLog\Enum\LogEnum;
 use Mush\RoomLog\Service\RoomLogServiceInterface;
-use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -169,7 +168,6 @@ final class PlayerSubscriber implements EventSubscriberInterface
             $this->randomService->isSuccessful(self::TRAUMA_AUTHOR_PROBABILTY)
             && $author?->isHuman()
             && $author->getPlace()->equals($deadPlayer->getPlace())
-            && $author->doesNotHaveSkill(SkillEnum::DETACHED_CREWMEMBER)
         ) {
             $this->roomLogService->createLog(
                 logKey: LogEnum::TRAUMA_DISEASE,
@@ -195,7 +193,7 @@ final class PlayerSubscriber implements EventSubscriberInterface
         foreach ($playersInRoom as $player) {
             if (
                 $this->randomService->isSuccessful(self::TRAUMA_WITNESS_PROBABILTY)
-                && $player->isHuman() && $player->doesNotHaveSkill(SkillEnum::DETACHED_CREWMEMBER)
+                && $player->isHuman()
             ) {
                 $this->roomLogService->createLog(
                     logKey: LogEnum::TRAUMA_DISEASE,

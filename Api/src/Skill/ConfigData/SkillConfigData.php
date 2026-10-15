@@ -9,6 +9,7 @@ use Mush\Equipment\ConfigData\SpawnEquipmentConfigData;
 use Mush\Modifier\Enum\ModifierNameEnum;
 use Mush\Skill\Dto\SkillConfigDto;
 use Mush\Skill\Enum\SkillEnum;
+use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Enum\SkillPointsEnum;
 
 /**
@@ -103,9 +104,7 @@ abstract class SkillConfigData
             ),
             new SkillConfigDto(
                 name: SkillEnum::DETACHED_CREWMEMBER,
-                modifierConfigs: [
-                    ModifierNameEnum::PLAYER_SET_0_MORALE_POINT_ON_DEATH,
-                ]
+                statusConfigs: [PlayerStatusEnum::ATTEMPT_DETACHED . '_default'],
             ),
             new SkillConfigDto(
                 name: SkillEnum::DEVOTION,

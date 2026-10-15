@@ -586,9 +586,9 @@
         <source>detached_crewmember.name</source>
         <target>{character_gender, select, male {Détaché} female {Détachée} other {Détaché·e}}</target>
       </segment>
-      <segment id="detached_crewmember.description" state="translated">
+      <segment id="detached_crewmember.description" state="initial">
         <source>detached_crewmember.description</source>
-        <target>Le détaché est froid, dur, imperméable. Il n'est pas affecté par la mort de ses camarades.//:point: Vous ne **perdez pas de Points de Moral (:pmo:) lorsqu'un équipier meurt**.//:point: Pas de risque de maladies psy si vous êtes témoin d'un décès.</target>
+        <target>detached_crewmember.description</target>
       </segment>
     </unit>
     <unit id="expert">

@@ -15,6 +15,8 @@ use Mush\Modifier\Entity\GameModifier;
 use Mush\Modifier\Enum\ModifierPriorityEnum;
 use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Entity\Attempt;
+use Mush\Status\Entity\ChargeStatus;
+use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Enum\StatusEnum;
 
 class EventModifierService implements EventModifierServiceInterface
@@ -130,11 +132,16 @@ class EventModifierService implements EventModifierServiceInterface
 
             /** @var ?Attempt $attemptStatus */
             $attemptStatus = $player->getStatusByName(StatusEnum::ATTEMPT);
+            $attemptDetachedStatus = $player->getStatusByName(PlayerStatusEnum::ATTEMPT_DETACHED);
 
             if ($attemptStatus === null || $attemptStatus->getAction() !== $event->getActionConfig()->getActionName()->value) {
                 $attemptNumber = 0;
             } else {
                 $attemptNumber = $attemptStatus->getCharge();
+            }
+
+            if ($attemptDetachedStatus instanceof ChargeStatus) {
+                $attemptNumber += $attemptDetachedStatus->getCharge();
             }
 
             $attemptIncrease = $player->hasSkill(SkillEnum::DETERMINED) ? self::ATTEMPT_INCREASE_FOR_DETERMINED : self::ATTEMPT_INCREASE;

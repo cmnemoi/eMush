@@ -580,9 +580,9 @@
         <source>detached_crewmember.name</source>
         <target>Detached Crewmember</target>
       </segment>
-      <segment id="detached_crewmember.description" state="translated">
+      <segment id="detached_crewmember.description" state="initial">
         <source>detached_crewmember.description</source>
-        <target>The unconcerned crewmember is cold, hard, and unfeeling. They are unaffected by deaths of teammates.//:point: You **lose no Moral Points (:pmo:) when a crewmate dies**.//:point: Zero risk of psychological illness if you witness a death.</target>
+        <target>detached_crewmember.description</target>
       </segment>
     </unit>
     <unit id="expert">

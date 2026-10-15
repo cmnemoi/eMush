@@ -103,6 +103,7 @@ abstract class PlayerStatusEnum
     public const string BODYGUARD_VIP = 'bodyguard_vip';
     public const string SPORE_SUCKER_USED = 'spore_sucker_used';
     public const string PROTECTED_BY_PET = 'protected_by_pet';
+    public const string ATTEMPT_DETACHED = 'attempt_detached';
 
     public const array MUSH_SKILL_STATUSES_SWAPPED_BY_TRANSFER = [
         self::HAS_ADAPTED_EPIGENETICS,

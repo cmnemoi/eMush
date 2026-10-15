@@ -79,6 +79,8 @@ final class PlayerSubscriber implements EventSubscriberInterface
 
     public function onPlayerChangedPlace(PlayerChangedPlaceEvent $event): void
     {
+        $this->tryToResetAttemptDetachedStatus($event);
+
         $oldRoom = $event->getOldPlace();
         if ($oldRoom->isNotARoom()) {
             return;
@@ -153,6 +155,24 @@ final class PlayerSubscriber implements EventSubscriberInterface
             status: $event->getPlayer()->getStatusByNameOrThrow(PlayerStatusEnum::PREVIOUS_ROOM),
             target: $event->getOldPlace(),
         );
+    }
+
+    private function tryToResetAttemptDetachedStatus(PlayerChangedPlaceEvent $event): void
+    {
+        $players = $event->getPlace()->getAlivePlayers();
+
+        // If the player is alone in the new room, do nothing
+        if ($players->count() < 2) {
+            return;
+        }
+
+        $detachedPlayers = $players->filter(static fn ($player) => $player->hasStatus(PlayerStatusEnum::ATTEMPT_DETACHED));
+
+        foreach ($detachedPlayers as $detachedPlayer) {
+            $detachedPlayer
+                ->getChargeStatusByNameOrThrow(PlayerStatusEnum::ATTEMPT_DETACHED)
+                ->setCharge(0);
+        }
     }
 
     private function removeGuardianStatus(PlayerChangedPlaceEvent $event): void

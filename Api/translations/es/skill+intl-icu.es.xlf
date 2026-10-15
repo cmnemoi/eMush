@@ -647,12 +647,9 @@
         <source>detached_crewmember.name</source>
         <target>Indolente</target>
       </segment>
-      <segment id="detached_crewmember.description" state="translated">
+      <segment id="detached_crewmember.description" state="initial">
         <source>detached_crewmember.description</source>
-        <target>{character_gender, select,
-        female {La indolente es fría e indiferente.}
-        other {El indolente es frío e indiferente.}} No le afecta ver morir a un camarada.//:point: **No pierdes Puntos de Ánimo (:pmo:) cuando un compañero muere**.//
-:point: No tienes riesgo de trastornos psicológicos si eres testigo de una muerte.</target>
+        <target>detached_crewmember.description</target>
       </segment>
     </unit>
     <unit id="expert">

@@ -21,8 +21,6 @@ use Mush\Player\Enum\EndCauseEnum;
 use Mush\Player\Event\PlayerEvent;
 use Mush\Player\Factory\PlayerFactory;
 use Mush\RoomLog\Service\RoomLogServiceInterface;
-use Mush\Skill\Entity\Skill;
-use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Factory\StatusFactory;
 use Mush\User\Entity\User;
@@ -127,31 +125,6 @@ final class PlayerSubscriberTest extends TestCase
 
         // then no trauma is created
         $this->randomService->shouldReceive('isSuccessful')->never();
-        $this->diseaseCauseService->shouldNotHaveReceived('handleDiseaseForCause');
-        $this->roomLogService->shouldNotHaveReceived('createLog');
-    }
-
-    public function testShouldNotCreateTraumaIfPlayerIsDetachedCrewmember(): void
-    {
-        $daedalus = DaedalusFactory::createDaedalus();
-
-        // given a detached crewmember player
-        $player = PlayerFactory::createPlayerWithDaedalus($daedalus);
-        Skill::createByNameForPlayer(SkillEnum::DETACHED_CREWMEMBER, $player);
-
-        // given some player who will die
-        $deadPlayer = PlayerFactory::createPlayerWithDaedalus($daedalus);
-
-        // given universe state should make that detached crewmember player should have author trauma, but witness trauma is never tested since author is excluded
-        $this->randomService->shouldReceive('isSuccessful')->once()->with(PlayerSubscriber::TRAUMA_AUTHOR_PROBABILTY)->andReturn(true);
-        // Author should NOT be tested for witness trauma since they are excluded from witnesses
-
-        // when the dead player dies
-        $playerEvent = new PlayerEvent($deadPlayer, [], new \DateTime());
-        $playerEvent->setAuthor($player);
-        $this->playerSubscriber->onDeathPlayer($playerEvent);
-
-        // then no trauma is created because player has DETACHED_CREWMEMBER skill
         $this->diseaseCauseService->shouldNotHaveReceived('handleDiseaseForCause');
         $this->roomLogService->shouldNotHaveReceived('createLog');
     }

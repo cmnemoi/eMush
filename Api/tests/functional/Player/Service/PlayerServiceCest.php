@@ -10,6 +10,7 @@ use Mush\Equipment\Entity\Config\EquipmentConfig;
 use Mush\Equipment\Entity\Config\ItemConfig;
 use Mush\Equipment\Entity\GameItem;
 use Mush\Equipment\Enum\GameRationEnum;
+use Mush\Equipment\Enum\ItemEnum;
 use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Enum\GameConfigEnum;
 use Mush\Game\Enum\GameStatusEnum;
@@ -260,11 +261,12 @@ final class PlayerServiceCest extends AbstractFunctionalTest
         $this->thenPlayerShouldHaveBeginnerStatus($I, $player);
     }
 
-    public function quarantineShouldSpawnOrganicWaste(FunctionalTester $I): void
+    public function quarantineShouldSpawnOrganicWasteAndStrawman(FunctionalTester $I): void
     {
         $this->whenPlayerIsKilledWithEndCause($this->player, EndCauseEnum::QUARANTINE);
 
         $this->thenPlaceShouldHaveEquipmentByName($I, GameRationEnum::ORGANIC_WASTE);
+        $this->thenPlaceShouldHaveEquipmentByName($I, ItemEnum::STRAWMAN);
     }
 
     public function createPlayerShouldCreateStartingItems(FunctionalTester $I): void

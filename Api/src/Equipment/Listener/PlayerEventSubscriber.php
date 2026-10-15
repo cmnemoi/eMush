@@ -6,6 +6,7 @@ namespace Mush\Equipment\Listener;
 
 use Mush\Equipment\Criteria\GameEquipmentCriteria;
 use Mush\Equipment\Enum\GameRationEnum;
+use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Event\NPCMovedEvent;
 use Mush\Equipment\Repository\GameEquipmentRepository;
 use Mush\Equipment\Service\DeleteEquipmentServiceInterface;
@@ -143,6 +144,13 @@ final class PlayerEventSubscriber implements EventSubscriberInterface
             reasons: [EndCauseEnum::QUARANTINE],
             time: $event->getTime(),
             quantity: $this->getRandomInteger->execute(self::NB_ORGANIC_WASTE_MIN, self::NB_ORGANIC_WASTE_MAX),
+        );
+
+        $this->gameEquipmentService->createGameEquipmentFromName(
+            equipmentName: ItemEnum::STRAWMAN,
+            equipmentHolder: $place,
+            reasons: [EndCauseEnum::QUARANTINE],
+            time: $event->getTime(),
         );
     }
 

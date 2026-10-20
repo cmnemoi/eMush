@@ -35,7 +35,6 @@ class SkinEnum
     public const string KITCHEN_APERO = 'kitchen_apero';
     public const string CALL_OF_DIRTY = 'call_of_dirty';
     public const string CHIPSET_ACCELERATION = 'chipset_acceleration';
-    public const string ANTENNA_SPATIAL_WAVE = 'antenna_spatial_waves';
     public const string TURRET_TESLA = 'turret_tesla';
     public const string TURRET_CHARGE = 'turret_charge';
     public const string TARGETING_ASSIST = 'targeting_assist';
@@ -118,9 +117,6 @@ class SkinEnum
         return [
             EquipmentEnum::KITCHEN => [
                 ProjectName::APERO_KITCHEN->value => self::KITCHEN_APERO,
-            ],
-            EquipmentEnum::ANTENNA => [
-                ProjectName::RADAR_TRANS_VOID->value => self::ANTENNA_SPATIAL_WAVE,
             ],
             EquipmentEnum::TURRET_COMMAND => [
                 ProjectName::TESLA_SUP2X->value => self::TURRET_TESLA,

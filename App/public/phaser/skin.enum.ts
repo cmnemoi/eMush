@@ -51,7 +51,6 @@ export enum SkinEnum {
   GARDEN_LAMPS = "garden_lamps",
   LADYBUGS = "garden_ladybugs",
   NERON_PARTICIPATION = "neron_participation",
-  ANTENNA_SPATIAL_WAVES = "antenna_spatial_waves",
   TURRET_TESLA = "turret_tesla",
   TURRET_CHARGE = "turret_charge",
   TARGETING_ASSIST = "targeting_assist",
@@ -259,25 +258,6 @@ export const skinMap: { [index: string]: SkinInfo } = {
         initialFrame: "table",
         newFrame: "table-apero",
         animationChange: undefined,
-      },
-    },
-  },
-  [SkinEnum.ANTENNA_SPATIAL_WAVES]: {
-    key: "antenna_spatial_waves",
-    type: SkinEnum.TYPE_REPLACE,
-    frameChanges: {
-      ["antenna"]: {
-        initialFrame: "antenna",
-        newFrame: "antenna-spatial_waves",
-        animationChange: [
-          { duration: 100, tileid: 0 },
-          { duration: 100, tileid: 1 },
-          { duration: 100, tileid: 2 },
-          { duration: 100, tileid: 3 },
-          { duration: 100, tileid: 4 },
-          { duration: 100, tileid: 5 },
-          { duration: 100, tileid: 6 },
-        ],
       },
     },
   },

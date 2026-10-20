@@ -4,15 +4,15 @@
  "layers":[
         {
          "data":[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 260, 258, 258, 258, 258, 258, 258, 0, 0,
-            0, 0, 0, 0, 259, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 260, 258, 258, 257, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 259, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 259, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 259, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 259, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 259, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 259, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 0, 0, 0, 256, 254, 254, 254, 254, 254, 254, 0, 0,
+            0, 0, 0, 0, 255, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 256, 254, 254, 253, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+            0, 255, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
          "height":12,
@@ -34,8 +34,8 @@
         {
          "data":[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 0, 0, 0, 271, 271, 271, 271, 271, 271, 0, 0,
-            0, 0, 0, 0, 0, 271, 271, 271, 271, 271, 271, 0, 0,
+            0, 0, 0, 0, 0, 267, 267, 267, 267, 267, 267, 0, 0,
+            0, 0, 0, 0, 0, 267, 267, 267, 267, 267, 267, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -70,12 +70,12 @@
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-            0, 0, 271, 271, 271, 271, 271, 271, 271, 271, 271, 0, 0,
-            0, 0, 271, 271, 271, 271, 271, 271, 271, 271, 271, 0, 0,
-            0, 0, 271, 271, 271, 271, 271, 271, 271, 271, 271, 0, 0,
-            0, 0, 271, 273, 272, 272, 272, 272, 272, 272, 272, 0, 0,
-            0, 0, 271, 272, 272, 272, 272, 272, 272, 272, 272, 0, 0,
-            0, 0, 271, 272, 272, 271, 271, 271, 271, 271, 271, 0, 0,
+            0, 0, 267, 267, 267, 267, 267, 267, 267, 267, 267, 0, 0,
+            0, 0, 267, 267, 267, 267, 267, 267, 267, 267, 267, 0, 0,
+            0, 0, 267, 267, 267, 267, 267, 267, 267, 267, 267, 0, 0,
+            0, 0, 267, 269, 268, 268, 268, 268, 268, 268, 268, 0, 0,
+            0, 0, 267, 268, 268, 268, 268, 268, 268, 268, 268, 0, 0,
+            0, 0, 267, 268, 268, 267, 267, 267, 267, 267, 267, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
             0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
          "height":12,
@@ -286,6 +286,40 @@
                  "y":91
                 }, 
                 {
+                 "gid":300,
+                 "height":32,
+                 "id":23,
+                 "name":"oxy_more",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"isoSizeX",
+                         "type":"int",
+                         "value":10
+                        }, 
+                        {
+                         "name":"isoSizeY",
+                         "type":"int",
+                         "value":10
+                        }, 
+                        {
+                         "name":"skin",
+                         "type":"string",
+                         "value":"oxy_more"
+                        }],
+                 "rotation":0,
+                 "type":"decoration",
+                 "visible":true,
+                 "width":41,
+                 "x":120.363636363636,
+                 "y":121.454545454545
+                }, 
+                {
                  "gid":242,
                  "height":60,
                  "id":6,
@@ -345,8 +379,8 @@
                  "type":"shelf",
                  "visible":true,
                  "width":33,
-                 "x":136.25,
-                 "y":135.75
+                 "x":150.477272727273,
+                 "y":133.886363636364
                 }, 
                 {
                  "gid":235,
@@ -537,7 +571,8 @@
                  "width":25,
                  "x":-7.75,
                  "y":112.75
-                }, 
+                },
+            
                 {
                  "gid":7,
                  "height":58,
@@ -601,8 +636,7 @@
                  "width":66,
                  "x":148.5,
                  "y":33.5
-                },
-            
+                }, 
                 {
                  "gid":6,
                  "height":58,
@@ -732,9 +766,101 @@
                  "y":34
                 }, 
                 {
-                 "gid":2147483901,
+                 "gid":251,
+                 "height":31,
+                 "id":21,
+                 "name":"jukebox",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"gameEquipment",
+                         "type":"string",
+                         "value":"jukebox"
+                        }, 
+                        {
+                         "name":"isoSizeX",
+                         "type":"int",
+                         "value":16
+                        }, 
+                        {
+                         "name":"isoSizeY",
+                         "type":"int",
+                         "value":16
+                        }],
+                 "rotation":0,
+                 "type":"equipment",
+                 "visible":true,
+                 "width":20,
+                 "x":22.7899612361126,
+                 "y":138.516210098019
+                }, 
+                {
+                 "gid":299,
+                 "height":13,
+                 "id":22,
+                 "name":"antispore_gas",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"depth",
+                         "type":"int",
+                         "value":8
+                        }, 
+                        {
+                         "name":"skin",
+                         "type":"string",
+                         "value":"antispore_gas"
+                        }],
+                 "rotation":0,
+                 "type":"decoration",
+                 "visible":true,
+                 "width":10,
+                 "x":49.5,
+                 "y":-4.5
+                }, 
+                {
+                 "gid":310,
+                 "height":15,
+                 "id":24,
+                 "name":"mushicide_soap",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":false
+                        }, 
+                        {
+                         "name":"depth",
+                         "type":"int",
+                         "value":5
+                        }, 
+                        {
+                         "name":"skin",
+                         "type":"string",
+                         "value":"mushicide_soap"
+                        }],
+                 "rotation":0,
+                 "type":"decoration",
+                 "visible":true,
+                 "width":6,
+                 "x":26.5,
+                 "y":82.5
+                }, 
+                {
+                 "gid":316,
                  "height":47,
-                 "id":19,
+                 "id":26,
                  "name":"sofa",
                  "opacity":1,
                  "properties":[
@@ -744,19 +870,19 @@
                          "value":true
                         }, 
                         {
+                         "name":"depth",
+                         "type":"int",
+                         "value":4
+                        }, 
+                        {
                          "name":"flipX",
                          "type":"bool",
-                         "value":true
+                         "value":false
                         }, 
                         {
                          "name":"gameEquipment",
                          "type":"string",
                          "value":"swedish_sofa"
-                        }, 
-                        {
-                         "name":"grouped",
-                         "type":"bool",
-                         "value":true
                         }, 
                         {
                          "name":"isoShiftHitboxX",
@@ -801,200 +927,20 @@
                         {
                          "name":"sitX",
                          "type":"float",
-                         "value":0
+                         "value":-3
                         },
                     
                         {
                          "name":"sitY",
                          "type":"float",
-                         "value":-3
+                         "value":-7
                         }],
                  "rotation":0,
                  "type":"equipment",
                  "visible":true,
                  "width":62,
-                 "x":103,
-                 "y":138
-                }, 
-                {
-                 "gid":2147483902,
-                 "height":47,
-                 "id":20,
-                 "name":"sofa",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"collides",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"flipX",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"gameEquipment",
-                         "type":"string",
-                         "value":"swedish_sofa"
-                        }, 
-                        {
-                         "name":"grouped",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"isoShiftHitboxX",
-                         "type":"int",
-                         "value":-2
-                        }, 
-                        {
-                         "name":"isoShiftHitboxY",
-                         "type":"int",
-                         "value":0
-                        }, 
-                        {
-                         "name":"isoSizeX",
-                         "type":"int",
-                         "value":48
-                        }, 
-                        {
-                         "name":"isoSizeY",
-                         "type":"int",
-                         "value":12
-                        }],
-                 "rotation":0,
-                 "type":"equipment",
-                 "visible":true,
-                 "width":62,
-                 "x":103,
-                 "y":138
-                }, 
-                {
-                 "gid":255,
-                 "height":31,
-                 "id":21,
-                 "name":"jukebox",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"collides",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"gameEquipment",
-                         "type":"string",
-                         "value":"jukebox"
-                        }, 
-                        {
-                         "name":"isoSizeX",
-                         "type":"int",
-                         "value":16
-                        }, 
-                        {
-                         "name":"isoSizeY",
-                         "type":"int",
-                         "value":16
-                        }],
-                 "rotation":0,
-                 "type":"equipment",
-                 "visible":true,
-                 "width":20,
-                 "x":22.7899612361126,
-                 "y":138.516210098019
-                }, 
-                {
-                 "gid":303,
-                 "height":13,
-                 "id":22,
-                 "name":"antispore_gas",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"collides",
-                         "type":"bool",
-                         "value":false
-                        }, 
-                        {
-                         "name":"depth",
-                         "type":"int",
-                         "value":8
-                        }, 
-                        {
-                         "name":"skin",
-                         "type":"string",
-                         "value":"antispore_gas"
-                        }],
-                 "rotation":0,
-                 "type":"decoration",
-                 "visible":true,
-                 "width":10,
-                 "x":49.5,
-                 "y":-4.5
-                }, 
-                {
-                 "gid":304,
-                 "height":32,
-                 "id":23,
-                 "name":"oxy_more",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"collides",
-                         "type":"bool",
-                         "value":true
-                        }, 
-                        {
-                         "name":"isoSizeX",
-                         "type":"int",
-                         "value":10
-                        }, 
-                        {
-                         "name":"isoSizeY",
-                         "type":"int",
-                         "value":10
-                        }, 
-                        {
-                         "name":"skin",
-                         "type":"string",
-                         "value":"oxy_more"
-                        }],
-                 "rotation":0,
-                 "type":"decoration",
-                 "visible":true,
-                 "width":41,
-                 "x":136,
-                 "y":88
-                }, 
-                {
-                 "gid":314,
-                 "height":15,
-                 "id":24,
-                 "name":"mushicide_soap",
-                 "opacity":1,
-                 "properties":[
-                        {
-                         "name":"collides",
-                         "type":"bool",
-                         "value":false
-                        }, 
-                        {
-                         "name":"depth",
-                         "type":"int",
-                         "value":5
-                        }, 
-                        {
-                         "name":"skin",
-                         "type":"string",
-                         "value":"mushicide_soap"
-                        }],
-                 "rotation":0,
-                 "type":"decoration",
-                 "visible":true,
-                 "width":6,
-                 "x":26.5,
-                 "y":82.5
+                 "x":92.375,
+                 "y":138.375
                 }],
          "opacity":1,
          "type":"objectgroup",
@@ -1003,10 +949,10 @@
          "y":0
         }],
  "nextlayerid":6,
- "nextobjectid":25,
+ "nextobjectid":27,
  "orientation":"isometric",
  "renderorder":"right-down",
- "tiledversion":"1.12.1-8-g449813058",
+ "tiledversion":"1.12.0",
  "tileheight":16,
  "tilesets":[
         {
@@ -2242,23 +2188,8 @@
          "tilewidth":95
         }, 
         {
-         "columns":1,
-         "firstgid":251,
-         "image":"tilesets\/sofa_asset.png",
-         "imageheight":188,
-         "imagewidth":62,
-         "margin":0,
-         "name":"sofa_asset",
-         "objectalignment":"center",
-         "spacing":0,
-         "tilecount":4,
-         "tileheight":47,
-         "tilewidth":62
-        },
-    
-        {
          "columns":2,
-         "firstgid":255,
+         "firstgid":251,
          "image":"tilesets\/jukebox.png",
          "imageheight":31,
          "imagewidth":40,
@@ -2269,10 +2200,11 @@
          "tilecount":2,
          "tileheight":31,
          "tilewidth":20
-        }, 
+        },
+    
         {
          "columns":15,
-         "firstgid":257,
+         "firstgid":253,
          "grid":
             {
              "height":72,
@@ -2292,7 +2224,7 @@
         }, 
         {
          "columns":2,
-         "firstgid":302,
+         "firstgid":298,
          "image":"tilesets\/antispore_gas.png",
          "imageheight":13,
          "imagewidth":20,
@@ -2306,7 +2238,7 @@
         }, 
         {
          "columns":10,
-         "firstgid":304,
+         "firstgid":300,
          "image":"tilesets\/oxy_more.png",
          "imageheight":32,
          "imagewidth":410,
@@ -2369,7 +2301,7 @@
         }, 
         {
          "columns":1,
-         "firstgid":314,
+         "firstgid":310,
          "image":"tilesets\/mushicide_soap.png",
          "imageheight":15,
          "imagewidth":6,
@@ -2380,6 +2312,20 @@
          "tilecount":1,
          "tileheight":15,
          "tilewidth":6
+        }, 
+        {
+         "columns":4,
+         "firstgid":311,
+         "image":"tilesets\/sofa.png",
+         "imageheight":94,
+         "imagewidth":248,
+         "margin":0,
+         "name":"swedish_sofa",
+         "spacing":0,
+         "tilecount":8,
+         "tileheight":47,
+         "tilewidth":62,
+         "objectalignment":"center"
         }],
  "tilewidth":32,
  "type":"map",

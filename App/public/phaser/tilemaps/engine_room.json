@@ -1384,6 +1384,40 @@
                  "y":9.25
                 }, 
                 {
+                 "gid":386,
+                 "height":68,
+                 "id":49,
+                 "name":"radar_trans_void_antenna",
+                 "opacity":1,
+                 "properties":[
+                        {
+                         "name":"collides",
+                         "type":"bool",
+                         "value":true
+                        }, 
+                        {
+                         "name":"gameEquipment",
+                         "type":"string",
+                         "value":"radar_trans_void_antenna"
+                        }, 
+                        {
+                         "name":"isoSizeX",
+                         "type":"int",
+                         "value":32
+                        }, 
+                        {
+                         "name":"isoSizeY",
+                         "type":"int",
+                         "value":16
+                        }],
+                 "rotation":0,
+                 "type":"equipment",
+                 "visible":true,
+                 "width":51,
+                 "x":164.75,
+                 "y":9.25
+                }, 
+                {
                  "gid":272,
                  "height":133,
                  "id":27,
@@ -1615,7 +1649,8 @@
                  "width":25,
                  "x":80.75,
                  "y":-7.75
-                }, 
+                },
+            
                 {
                  "gid":273,
                  "height":60,
@@ -1649,8 +1684,7 @@
                  "width":67,
                  "x":180.833333333333,
                  "y":386.333333333333
-                },
-            
+                }, 
                 {
                  "gid":279,
                  "height":31,
@@ -1965,10 +1999,10 @@
          "y":0
         }],
  "nextlayerid":20,
- "nextobjectid":49,
+ "nextobjectid":50,
  "orientation":"isometric",
  "renderorder":"right-down",
- "tiledversion":"1.12.2-2-geb83ddb9",
+ "tiledversion":"1.12.0",
  "tileheight":16,
  "tilesets":[
         {
@@ -3764,6 +3798,52 @@
          "tilecount":2,
          "tileheight":13,
          "tilewidth":10
+        }, 
+        {
+         "columns":7,
+         "firstgid":386,
+         "image":"tilesets\/radar_trans_void.png",
+         "imageheight":68,
+         "imagewidth":357,
+         "margin":0,
+         "name":"radar_trans_void",
+         "spacing":0,
+         "tilecount":7,
+         "tileheight":68,
+         "tiles":[
+                {
+                 "animation":[
+                        {
+                         "duration":100,
+                         "tileid":0
+                        }, 
+                        {
+                         "duration":100,
+                         "tileid":1
+                        }, 
+                        {
+                         "duration":100,
+                         "tileid":2
+                        }, 
+                        {
+                         "duration":100,
+                         "tileid":3
+                        }, 
+                        {
+                         "duration":100,
+                         "tileid":4
+                        }, 
+                        {
+                         "duration":100,
+                         "tileid":5
+                        }, 
+                        {
+                         "duration":100,
+                         "tileid":6
+                        }],
+                 "id":0
+                }],
+         "tilewidth":51
         }],
  "tilewidth":32,
  "type":"map",

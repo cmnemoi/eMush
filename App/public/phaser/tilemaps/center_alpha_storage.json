@@ -249,6 +249,11 @@
                          "value":true
                         }, 
                         {
+                         "name":"depth",
+                         "type":"int",
+                         "value":5
+                        }, 
+                        {
                          "name":"gameEquipment",
                          "type":"string",
                          "value":"oxygen_tank"
@@ -970,6 +975,11 @@
                          "value":true
                         }, 
                         {
+                         "name":"depth",
+                         "type":"int",
+                         "value":6
+                        }, 
+                        {
                          "name":"isoShiftHitboxX",
                          "type":"int",
                          "value":-6
@@ -1011,7 +1021,7 @@
  "nextobjectid":31,
  "orientation":"isometric",
  "renderorder":"right-down",
- "tiledversion":"1.12.1-8-g449813058",
+ "tiledversion":"1.12.0",
  "tileheight":16,
  "tilesets":[
         {

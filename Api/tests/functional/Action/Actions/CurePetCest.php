@@ -200,7 +200,7 @@ final class CurePetCest extends AbstractFunctionalTest
     {
         $this->cureCat->loadParameters(
             actionConfig: $this->actionConfig,
-            actionProvider: $this->serum,
+            actionProvider: $this->schrodinger,
             player: $this->kuanTi,
             target: $this->schrodinger
         );

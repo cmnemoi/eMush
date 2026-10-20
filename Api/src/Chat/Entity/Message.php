@@ -90,6 +90,9 @@ class Message implements TimestampableCancelInterface, SanctionEvidenceInterface
     #[ORM\Column(type: 'boolean', nullable: false, options: ['default' => false])]
     private bool $moderation = false;
 
+    #[ORM\Column(type: 'boolean', nullable: false, options: ['default' => false])]
+    private bool $ghost = false;
+
     public function __construct()
     {
         $this->child = new ArrayCollection();
@@ -345,6 +348,18 @@ class Message implements TimestampableCancelInterface, SanctionEvidenceInterface
     public function setAsModerationMessage(bool $moderation): self
     {
         $this->moderation = $moderation;
+
+        return $this;
+    }
+
+    public function isAGhostMessage(): bool
+    {
+        return $this->ghost;
+    }
+
+    public function setAsGhostMessage(bool $ghost): self
+    {
+        $this->ghost = $ghost;
 
         return $this;
     }

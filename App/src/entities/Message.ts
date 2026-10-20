@@ -8,6 +8,7 @@ type MessageData = {
     date?: string;
     isUnread?: boolean;
     isModeration?: boolean;
+    isGhost?: boolean;
 };
 
 export class Message {
@@ -20,6 +21,7 @@ export class Message {
     public isHidden = false;
     public nbChildrenToDisplay = 2;
     public isModeration = false;
+    public isGhost = false;
 
     constructor() {
         this.message = "";
@@ -42,6 +44,7 @@ export class Message {
             this.date = object.date;
             this.isUnread = object.isUnread;
             this.isModeration = object.isModeration;
+            this.isGhost = object.isGhost;
         }
         return this;
     }

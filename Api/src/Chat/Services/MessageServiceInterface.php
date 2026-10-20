@@ -16,7 +16,7 @@ interface MessageServiceInterface
 
     public function getMessageById(int $messageId): ?Message;
 
-    public function createPlayerMessage(Player $player, CreateMessage $createMessage): Message;
+    public function createPlayerMessage(Player $player, CreateMessage $createMessage, bool $ghost = false): Message;
 
     public function createSystemMessage(
         string $messageKey,

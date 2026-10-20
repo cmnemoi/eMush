@@ -144,7 +144,7 @@ class PlayerStatisticsSubscriber implements EventSubscriberInterface
     {
         $player = $event->getAuthor();
 
-        if (!$player instanceof Player || !$event->getChannel()->isPublic()) {
+        if (!$player instanceof Player || !$event->getChannel()->isPublic() || $event->getMessage()->isAGhostMessage()) {
             return;
         }
 

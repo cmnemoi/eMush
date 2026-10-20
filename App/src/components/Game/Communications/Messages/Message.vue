@@ -15,7 +15,7 @@
         v-if="isRoot && !isSystemMessage"
         ref="messageElement"
         class="message main-message"
-        :class="{moderation: isModerationMessage, neron: isNeronMessage}"
+        :class="{moderation: isModerationMessage, neron: isNeronMessage, ghost: isGhostMessage}"
         @click="$emit('reply')"
         @mouseover="read(message);mouseOver = true"
         @mouseleave="mouseOver = false"
@@ -54,7 +54,8 @@
     <div
         v-else-if="!isRoot"
         ref="messageElement"
-        :class="isHidden ? 'message child-message hidden' : 'message child-message'"
+        class="message child-message"
+        :class="{hidden: isHidden, moderation: isModerationMessage, ghost: isGhostMessage}"
         @click="$emit('reply')"
         @mouseover="read(message);mouseOver = true"
         @mouseleave="mouseOver = false"
@@ -123,6 +124,9 @@ const isNeronMessage = computed((): boolean => {
 });
 const isModerationMessage = computed((): boolean => {
     return props.message.isModeration;
+});
+const isGhostMessage = computed((): boolean => {
+    return props.message.isGhost;
 });
 const isSystemMessage = computed((): boolean => {
     return props.message.character.key === null;
@@ -462,6 +466,34 @@ defineExpose({
     &.child-message {
         .text::before {
             border-color: #f37474;
+        }
+    }
+}
+
+.ghost { // Ghost messages styling
+
+    .character-body {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 2;
+        margin: 4px 6px;
+    }
+
+    .author {
+        color:#8d0505;
+    }
+
+    .text {
+        //background: #613996;
+        color:#580909;
+        font-variant: small-caps;
+    }
+
+    &.main-message {
+        .text {
+            padding-left: 52px;
+            &::before { content: none; } // removes the bubble triangle
         }
     }
 }

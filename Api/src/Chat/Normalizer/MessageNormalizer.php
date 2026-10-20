@@ -46,6 +46,7 @@ class MessageNormalizer implements NormalizerInterface
             'child' => $childMessages,
             'isUnread' => $message->isUnreadBy($currentPlayer),
             'isModeration' => $message->isAModerationMessage(),
+            'isGhost' => $message->isAGhostMessage(),
         ];
     }
 

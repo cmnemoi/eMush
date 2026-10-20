@@ -23,6 +23,7 @@ abstract class LogDeclinationEnum
     public const string BALLS_COPROLALIA = 'balls';
     public const string PARANOIA_VERSION_4 = 'paranoia_version_4';
     public const string PARANOIA_VERSION_6 = 'paranoia_version_6';
+    public const int GHOST_TALK_VERSION_29 = 29;
 
     public static function getVersionNumber(): array
     {

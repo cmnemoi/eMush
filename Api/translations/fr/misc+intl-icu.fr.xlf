@@ -149,5 +149,41 @@
         <target>{character_gender, select, male {Inactif} female {Inactive} other {Inactif·ve}}</target>
       </segment>
     </unit>
+    <unit id="ghost_talk">
+      <segment id="ghost_talk" state="translated">
+        <source>ghost_talk</source>
+        <target>{version, select,
+                  0 {J'arrive à minuit, l'heure de la fête.}
+                  1 {J'entends des hurlements... Pas vous ?}
+                  2 {C'EST LE SIGNE POUR LE SACRIFICE}
+                  3 {C'est pas grave si je meurs honnêtement.}
+                  4 {Je crois que je viens de me mettre au chômage. Bientôt la retraite.}
+                  5 {Vous avez l'air un peu pendu, j'ai l'impression.}
+                  6 {Hum . Ben s’il y avait des spores, c’était tout pour ma tronche miam.}
+                  7 {C'est bon je suis libre comme l'air.}
+                  8 {Je veux bien des câlins.}
+                  9 {Et mourrez pas sinon je meurs enfaite donc non !}
+                  10 {J’ai été {character_gender, select, female {mise} male {mis} other {mis.e}} au chômage technique…}
+                  11 {Vous me semblez tous bien silencieux. Tout va bien ?}
+                  12 {Prenez le temps de réfléchir, j'en ai pour des heures de rituels.}
+                  13 {J’espère que vous êtes sûrs de votre coup pour les prochains...}
+                  14 {Wooohooo ! J'ai de nouveau 20 ans !}
+                  15 {C'est donc mes derniers mots... drôle d'épitaphe.}
+                  16 {Je sens un complot contre mon illustre personne.}
+                  17 {Je pars m’allonger à l’infirmerie, attendre la mort paisiblement.}
+                  18 {Ouhouh!!! Les copaings !!! Vous m'avez oublié !!!}
+                  19 {J'AI DIT QU'ON ENTENDAIT RIEN LA DEDANS !!!}
+                  20 {Ah ouais on s'endort 1h et c'est l'apocalypse, ici.}
+                  21 {C'est dégoûtant de tuer les gens comme ça.}
+                  22 {Ou alors on envoie un SACRIFICE en patrouilleur.}
+                  23 {Ma présence est-elle nécessaire?}
+                  24 {Hehehehehehehehhehehehehehehehehe}
+                  25 {On attend un autre passager.}
+                  26 {Faites attention vous m'avez marché dessus en sortant.}
+                  27 {J'en ai touché un, mais ces saletées sont plutôt rapides....}
+                  28 {Si quelqu'un demande je ne suis pas {character_gender, select, female {morte} male {mort} other {mort.e}} de rire.}
+                  other {Bon je reviens, ça peut être mortel.}}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

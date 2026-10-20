@@ -30,7 +30,7 @@ final class MessageService implements MessageServiceInterface
         $this->messageRepository->save($message);
     }
 
-    public function createPlayerMessage(Player $player, CreateMessage $createMessage): Message
+    public function createPlayerMessage(Player $player, CreateMessage $createMessage, bool $ghost = false): Message
     {
         $channel = $createMessage->getChannel();
         if ($channel->isPrivate() && !$channel->isPlayerParticipant($player->getPlayerInfo())) {
@@ -53,6 +53,8 @@ final class MessageService implements MessageServiceInterface
         }
 
         $this->updateRootMessageTimestamp($createMessage->getParent());
+
+        $message->setAsGhostMessage($ghost);
 
         $message = $this->modifyMessage($message, $player, $channel);
 

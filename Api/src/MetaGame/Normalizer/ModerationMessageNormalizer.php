@@ -99,6 +99,9 @@ final readonly class ModerationMessageNormalizer implements NormalizerInterface
 
     private function getMessageAuthor(Message $message, ?string $translatedAuthor, ?string $translatedPirateAuthor): string
     {
+        if ($message->isAGhostMessage()) {
+            return ' (Ghost)';
+        }
         if ($translatedPirateAuthor) {
             return " ({$translatedPirateAuthor})";
         }

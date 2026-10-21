@@ -58,9 +58,9 @@ class DaedalusController extends AbstractGameController
         /** @var User $user */
         $user = $this->getUser();
 
-        $this->denyAccessUnlessGranted(UserVoter::NOT_IN_GAME, message: 'You are already in game!');
-        $this->denyAccessUnlessGranted(UserVoter::HAS_ACCEPTED_RULES, message: 'You must accept the rules to play!');
-        $this->denyAccessUnlessGranted(UserVoter::IS_NOT_BANNED, message: 'You have been banned!');
+        $this->denyAccessUnlessGranted(UserVoter::NOT_IN_GAME, message: 'alreadyInGame');
+        $this->denyAccessUnlessGranted(UserVoter::HAS_ACCEPTED_RULES, message: 'mustAcceptRules');
+        $this->denyAccessUnlessGranted(UserVoter::IS_NOT_BANNED, message: 'banned');
 
         $language = $request->query->getString('language');
 
@@ -157,7 +157,7 @@ class DaedalusController extends AbstractGameController
             return $this->json(['error' => 'Daedalus is already finished'], 400);
         }
         if ($daedalus->isDaedalusOrExplorationChangingCycle()) {
-            throw new HttpException(Response::HTTP_CONFLICT, 'Daedalus changing cycle');
+            throw new HttpException(Response::HTTP_CONFLICT, 'daedalusChangingCycle');
         }
 
         $this->daedalusService->endDaedalus(
@@ -216,7 +216,7 @@ class DaedalusController extends AbstractGameController
             return $this->json(['error' => 'Daedalus is finished'], 400);
         }
         if ($daedalus->isDaedalusOrExplorationChangingCycle()) {
-            throw new HttpException(Response::HTTP_CONFLICT, 'Daedalus changing cycle');
+            throw new HttpException(Response::HTTP_CONFLICT, 'daedalusChangingCycle');
         }
         $this->cycleService->handleDaedalusAndExplorationCycleChanges(new \DateTime(), $daedalus);
 

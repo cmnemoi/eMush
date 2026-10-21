@@ -11,5 +11,5 @@ class FullDaedalus extends Constraint
 {
     public const FULL_DAEDALUS_ERROR = 'full_daedalus_error';
 
-    public string $message = 'This daedalus is full';
+    public string $message = 'daedalusFull';
 }

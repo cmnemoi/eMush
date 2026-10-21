@@ -52,7 +52,7 @@ final class FullDaedalusTest extends TestCase
         $constraint = new FullDaedalus();
         $daedalus = DaedalusFactory::createDaedalus();
         $daedalus->getDaedalusConfig()->setPlayerCount(1);
-        $this->initValidator('This daedalus is full');
+        $this->initValidator('daedalusFull');
 
         $player = PlayerFactory::createPlayerWithDaedalus($daedalus);
 

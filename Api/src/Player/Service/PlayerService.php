@@ -27,6 +27,8 @@ use Mush\Player\Enum\PlayerVariableEnum;
 use Mush\Player\Event\PlayerChangedPlaceEvent;
 use Mush\Player\Event\PlayerEvent;
 use Mush\Player\Event\PlayerVariableEvent;
+use Mush\Player\Exception\DaedalusAlreadyFilledException;
+use Mush\Player\Exception\UserTooRecentToPlayException;
 use Mush\Player\Repository\ClosedPlayerRepositoryInterface;
 use Mush\Player\Repository\PlayerInfoRepositoryInterface;
 use Mush\Player\Repository\PlayerRepositoryInterface;
@@ -137,7 +139,7 @@ final class PlayerService implements PlayerServiceInterface
         try {
             $this->playerRepository->startTransaction();
             if ($ignoreAntispam === false && $this->adminService->isAntiSpamActivated() && $user->getCreatedAt() > new \DateTime('24 hours ago')) {
-                throw new \RuntimeException('Temporary measure against malicious users : Need to wait 24h to play.');
+                throw new UserTooRecentToPlayException();
             }
 
             // Lock Daedalus to prevent concurrent player creation
@@ -145,7 +147,7 @@ final class PlayerService implements PlayerServiceInterface
 
             // Check if daedalus is not filled
             if (!$daedalus->isFilling()) {
-                throw new \RuntimeException('Cannot join a Daedalus already filled');
+                throw new DaedalusAlreadyFilledException();
             }
 
             // Check if player already exists

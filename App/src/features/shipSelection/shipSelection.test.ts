@@ -102,13 +102,13 @@ describe.each([
     });
 
     it('explains a refused boarding and leaves the player among the ships', async () => {
-        selection.givenBoardingIsRefusedBecause({ reason: 'You are already in game!' });
+        selection.givenBoardingIsRefusedBecause({ reason: 'alreadyInGame' });
         await selection.givenThePlayerIsLookingAtTheShips();
 
         await selection.whenThePlayerBoards({ ship: 'fr' });
 
         selection
-            .thenTheRefusalIsExplained({ reason: 'You are already in game!' })
+            .thenTheRefusalIsExplained({ reason: 'alreadyInGame' })
             .thenTheShipsAreOfferedAgain();
     });
 });

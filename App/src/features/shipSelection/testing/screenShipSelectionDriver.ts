@@ -12,6 +12,13 @@ import { StubHttpClient } from "./stubHttpClient";
 
 const CREW_ABOARD = /(\d+)\/(\d+)/;
 const SEATS_LEFT = /(\d+)/;
+const REFUSALS: Record<string, unknown> = messages.fr.errors;
+
+const refusalExplainedBy = (explanation: string): string => {
+    const reason = Object.keys(REFUSALS).find((key) => REFUSALS[key] === explanation);
+
+    return reason ?? explanation.replace(/^errors\./, '');
+};
 
 export function screenDriver(): ShipSelectionDriver {
     const http = new StubHttpClient();
@@ -98,7 +105,7 @@ export function screenDriver(): ShipSelectionDriver {
         refusalShown: () => {
             const failure = shown().find('.error');
 
-            return failure.exists() ? failure.text().replace(/^errors\./, '') : null;
+            return failure.exists() ? refusalExplainedBy(failure.text()) : null;
         },
 
         gameStarted: () => gameStarted,

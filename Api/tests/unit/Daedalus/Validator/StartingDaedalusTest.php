@@ -69,7 +69,7 @@ final class StartingDaedalusTest extends TestCase
     {
         $constraint = new StartingDaedalus();
         $daedalus = new Daedalus();
-        $this->initValidator('This daedalus cannot accept new players');
+        $this->initValidator('daedalusNotAcceptingNewPlayers');
 
         $daedalusInfo = new DaedalusInfo($daedalus, new GameConfig(), new LocalizationConfig());
 

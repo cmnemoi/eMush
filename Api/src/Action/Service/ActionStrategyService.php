@@ -11,10 +11,10 @@ use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Entity\ActionProviderInterface;
 use Mush\Action\Entity\ActionResult\ActionResult;
 use Mush\Action\Enum\ActionEnum;
+use Mush\Action\Exception\ConcurrentActionException;
 use Mush\Player\Entity\Player;
 use Mush\RoomLog\Entity\LogParameterInterface;
 use Psr\Log\LoggerInterface;
-use Symfony\Component\HttpKernel\Exception\ConflictHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class ActionStrategyService implements ActionStrategyServiceInterface
@@ -63,7 +63,7 @@ class ActionStrategyService implements ActionStrategyServiceInterface
             $this->entityManager->rollback();
             $this->entityManager->close();
 
-            throw new ConflictHttpException('Could not execute action due to concurrent modification : try again.');
+            throw new ConcurrentActionException($error);
         } catch (\Throwable $error) {
             $this->logger->error('Error while executing action', [
                 'player' => $player->getId(),

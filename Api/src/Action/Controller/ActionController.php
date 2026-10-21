@@ -6,6 +6,7 @@ namespace Mush\Action\Controller;
 
 use Mush\Action\Entity\ActionResult\Error;
 use Mush\Action\Entity\Dto\ActionRequest;
+use Mush\Action\Exception\ConcurrentActionException;
 use Mush\Action\Service\ActionStrategyServiceInterface;
 use Mush\Game\Controller\AbstractGameController;
 use Mush\Game\Service\CycleServiceInterface;
@@ -15,7 +16,6 @@ use Mush\User\Entity\User;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapRequestPayload;
-use Symfony\Component\HttpKernel\Exception\HttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 
@@ -56,7 +56,7 @@ class ActionController extends AbstractGameController
         }
         $daedalus = $player->getDaedalus();
         if ($daedalus->isDaedalusOrExplorationChangingCycle()) {
-            throw new HttpException(Response::HTTP_CONFLICT, 'Daedalus changing cycle');
+            return $this->json(['detail' => 'daedalusChangingCycle'], Response::HTTP_CONFLICT);
         }
         $this->cycleService->handleDaedalusAndExplorationCycleChanges(new \DateTime(), $daedalus);
 
@@ -68,6 +68,8 @@ class ActionController extends AbstractGameController
             );
         } catch (\InvalidArgumentException $exception) {
             return $this->json(['error' => $exception->getMessage()], 422);
+        } catch (ConcurrentActionException) {
+            return $this->json(['detail' => 'concurrentAction'], Response::HTTP_CONFLICT);
         }
 
         if ($result instanceof Error) {

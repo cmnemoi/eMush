@@ -880,7 +880,7 @@
 		"badGateway": "El proxy ha recibido una respuesta inválida. Este error es muy probablemente debido a la sincronización del servidor: ¡Reintenta más tarde!",
 		"cannotAccessExploration": "No tienes permitido ver esta expedición. Es una nave privada, ¿no te da vergüenza?",
 		"consultCommunity": "Si el error persiste, por favor consulta con la comunidad en <a href='https://discord.gg/Jb8Nwjck6r'>Discord</a> o el <a href='https://eternaltwin.org/forum/sections/b5ddc792-0738-4289-9818-c2f1f029c8b1'>Foro</a>.",
-		"Daedalus changing cycle": "El Daedalus está cambiando de ciclo.",
+    "daedalusChangingCycle": "El Daedalus está cambiando de ciclo.",
 		"gameInMaintenance": "¡El juego está en mantenimiento, por favor vuelve luego!",
 		"neronMessage": "<strong>NERON</strong>: Mil disculpas. Mi artífice me programó con amor, pero nadie es perfecto. Se ha producido <strong>un error mientras trataba de acceder a esta página</strong>... Si el sitio no está disponible, por favor vuelve a intentarlo en unos minutos.",
 		"Not Found": "El recurso solicitado no ha sido encontrado.",
@@ -888,7 +888,7 @@
 		"problem": "Hubo un problema procesando tu solicitud.",
 		"reportToDevs": "Por favor reporta este error a los desarrolladores, con detalles de cómo sucedió.",
 		"title": "ERROR",
-		"You have been banned!": "A la luz de tus acciones, un moderador te ha baneado.<br><br>Si crees que se trata de un error, por favor abre un ticket en el <a href='https://discord.gg/Jb8Nwjck6r', target='_blank', rel='noopener noreferrer'>Discord de Eternaltwin</a>.",
+		"banned": "A la luz de tus acciones, un moderador te ha baneado.<br><br>Si crees que se trata de un error, por favor abre un ticket en el <a href='https://discord.gg/Jb8Nwjck6r', target='_blank', rel='noopener noreferrer'>Discord de Eternaltwin</a>.",
 		"notFound": "La página que buscas no se puede encontrar. Debe de ser materia oscura, un Mush u otra explicación descabellada... Lo sentimos :)"
 	},
 	"metaSeo": {

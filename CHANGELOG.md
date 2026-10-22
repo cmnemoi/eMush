@@ -1,3 +1,29 @@
+# [0.38.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.37.3...0.38.0) (2026-10-22)
+
+
+### Bug Fixes
+
+* bravo reactor has the correct hitbox ([cd73d34](https://gitlab.com/eternaltwin/mush/mush/commit/cd73d34a7f496fe4ae91e5374031a17ba6abeb43))
+* Character do not overlap wall anymore in minimap ([58712cb](https://gitlab.com/eternaltwin/mush/mush/commit/58712cb2d61ccf8e1634b72d2c95fde9591e6375))
+* Do not display mush highlight if 0 ([205d26d](https://gitlab.com/eternaltwin/mush/mush/commit/205d26db942f86bba497a5e6abbe0a73a07284e7))
+* finish daedalus event triggered multiple times by hunters ([a39136b](https://gitlab.com/eternaltwin/mush/mush/commit/a39136b7f9bfb875484a8c0bc0502ae046c9f13c))
+* fixed various graphicals bugs ([367409e](https://gitlab.com/eternaltwin/mush/mush/commit/367409e0b488bcd3e86b98e168a11273d492ad8f))
+* infantryman shooter points not removed when skill is lost ([331e8ee](https://gitlab.com/eternaltwin/mush/mush/commit/331e8eeefe885e03d996c79d2c9e0a0305cae8f4))
+* Janice use the correct sleeping animation ([fd41f79](https://gitlab.com/eternaltwin/mush/mush/commit/fd41f79d26e7d31f6131ca22b92042c78a582eb4))
+* messages from the  moderation now have a different color ([d7558d2](https://gitlab.com/eternaltwin/mush/mush/commit/d7558d2942280b5ca558b48dca63169618309e58))
+* new Crowdin translations ([ea155c9](https://gitlab.com/eternaltwin/mush/mush/commit/ea155c9d8e51c78da81faccc7d0eb715353e6386))
+* The API now return a translation key to display proper error to user in prod ([2138ec3](https://gitlab.com/eternaltwin/mush/mush/commit/2138ec3e03464f88c53c5cc5b81be0b650a959e5))
+
+
+### Features
+
+* dead characters will sometime respond to others for halloween ([a258945](https://gitlab.com/eternaltwin/mush/mush/commit/a258945d971153008657210c207276b1ddbe412d))
+* Detached Crewmember skill overhaul ([3aa01f0](https://gitlab.com/eternaltwin/mush/mush/commit/3aa01f059c1dc0fe432181b2c9a948d23938e1b0))
+* neron only friend boost the priority currently used ([4a1acf5](https://gitlab.com/eternaltwin/mush/mush/commit/4a1acf5bc5fd53495dbd27b6f58b3b52665c0375))
+* **profile:** Add nova, characters stats, and redesign the history ([125cf96](https://gitlab.com/eternaltwin/mush/mush/commit/125cf96c4123f71b4a0f2b1e0b0f632eb0e5f22b))
+* Show full title history ([85ed521](https://gitlab.com/eternaltwin/mush/mush/commit/85ed5214e350bdeb6f70488deb3ded61201ab53c))
+* spawn a strawman when someone is put in quarantine ([b3abcdb](https://gitlab.com/eternaltwin/mush/mush/commit/b3abcdb87af7e58af9f2b8b304a9bb5bcdb8d003))
+
 ## [0.37.3](https://gitlab.com/eternaltwin/mush/mush/compare/0.37.2...0.37.3) (2026-10-09)
 
 

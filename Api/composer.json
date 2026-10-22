@@ -287,5 +287,5 @@
     "minimum-stability": "dev",
     "prefer-stable": true
   },
-  "version": "0.37.3"
+  "version": "0.38.0"
 }

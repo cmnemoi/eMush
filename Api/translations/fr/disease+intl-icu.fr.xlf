@@ -48,7 +48,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>black_bite.description</source>
-        <target>Relativement bénin mais persistant, la Morsure Noire est un syndrome récent que personne ne connaît.</target>
+        <target>Relativement bénin mais persistant, la morsure noire est un syndrome récent que personne ne connaît.</target>
       </segment>
     </unit>
     <unit id="cat_allergy">
@@ -408,7 +408,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>broken_leg.description</source>
-        <target>Votre jambe a subi de multiples fractures qui l'handicapent...</target>
+        <target>Votre jambe a subi de multiples fractures qui la handicapent...</target>
       </segment>
     </unit>
     <unit id="broken_ribs">

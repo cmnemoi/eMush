@@ -32,7 +32,7 @@
       </segment>
       <segment id="teamObjectives.mushTutorialLink" state="translated">
         <source>tips.teamObjectives.mushTutorialLink</source>
-        <target>https://www.mushpedia.com/wiki/Mush_Play</target>
+        <target>https://en.emushpedia.com/wiki/Home</target>
       </segment>
       <segment id="characterObjectives.title" state="translated">
         <source>tips.characterObjectives.title</source>

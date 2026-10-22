@@ -117,7 +117,7 @@ Os ofrecemos a cambio tecnología que podría ser útil.</target>
     <unit id="pilgred">
       <segment id="pilgred" state="translated">
         <source>pilgred</source>
-        <target>{quantity} PILGRED</target>
+        <target>{quantity, plural, one {# reparación del PILGRED} other {# reparaciones de los PILGRED}}</target>
       </segment>
     </unit>
     <unit id="random_project">

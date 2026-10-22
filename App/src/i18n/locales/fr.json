@@ -203,21 +203,21 @@
 	},
 	"userProfile": {
 		"shipHistory": {
-			"shipEnd": "Fin du vaisseau:",
-			"characterEnd": "Fin du personnage:",
+			"shipEnd": "Fin du vaisseau :",
+			"characterEnd": "Fin du personnage :",
 			"trips": "Voyages",
 			"highlight": {
 				"mush": {
 					"title": "Mush",
-					"description": "{count} Mush à bord."
+					"description": "{count} Mush à bord"
 				},
 				"projects": {
 					"title": "Projets NERON",
-					"description": "{count} projets NERON terminés."
+					"description": "{count} projets NERON terminés"
 				},
 				"researches": {
 					"title": "Recherches",
-					"description": "{count} recherches terminées."
+					"description": "{count} recherches terminées"
 				},
 				"plasma_shield": {
 					"title": "Bouclier plasma",
@@ -233,19 +233,19 @@
 				},
 				"explorations": {
 					"title": "Explorations",
-					"description": "{count} expéditions lancées."
+					"description": "{count} expéditions lancées"
 				},
 				"starmap_fragments": {
 					"title": "Morceaux de carte stellaire",
-					"description": "{count} morceaux de carte stellaire trouvés."
+					"description": "{count} morceaux de carte stellaire trouvés"
 				},
 				"mankarog_kills": {
 					"title": "Mankarog",
-					"description": "{count} Mankarogs abattus en expédition."
+					"description": "{count} Mankarogs abattus en expédition"
 				},
 				"rockets_launched": {
 					"title": "Lance-roquette",
-					"description": "{count} roquettes tirées à bord."
+					"description": "{count} roquettes tirées à bord"
 				},
 				"treasure_hunt": {
 					"title": "Chasse au trésor",
@@ -754,7 +754,7 @@
 		"youCantChoose": ":{characterKey}: **{characterName}** a déjà été sélectionné.e par un autre joueur",
 		"traits": "Traits",
 		"skills": "Compétences",
-		"moreInfo": "Cliquez sur un membre d'équipage pour en savoir plus sur celui-ci."
+		"moreInfo": "Clique sur un membre d'équipage pour plus de détails."
 	},
 	"game": {
 		"communications": {

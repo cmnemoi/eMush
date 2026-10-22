@@ -202,6 +202,63 @@
 		}
 	},
 	"userProfile": {
+		"shipHistory": {
+			"shipEnd": "Final de la nave:",
+			"characterEnd": "Final del personaje:",
+			"trips": "Viajes",
+			"highlight": {
+				"mush": {
+					"title": "Mush",
+					"description": "{count} Mush abordo"
+				},
+				"projects": {
+					"title": "Proyectos NERON",
+					"description": "{count} proyectos NERON completados"
+				},
+				"researches": {
+					"title": "Investigaciones",
+					"description": "{count} proyectos de investigación completados"
+				},
+				"plasma_shield": {
+					"title": "Escudo plasma",
+					"description": "El escudo plasma fue construido."
+				},
+				"pilgred": {
+					"title": "PILGRED",
+					"description": "El PILGRED fue reparado."
+				},
+				"retro_fungal_serum": {
+					"title": "Antídoto Retrofúngico",
+					"description": "El antídoto retrofúngico fue descubierto."
+				},
+				"explorations": {
+					"title": "Expediciones",
+					"description": "{count} expediciones lanzadas"
+				},
+				"starmap_fragments": {
+					"title": "Trozos de mapa estelar",
+					"description": "{count} trozos de mapa estelar encontrados"
+				},
+				"mankarog_kills": {
+					"title": "Mankarog",
+					"description": "{count} mankarogs derrotados durante expediciones"
+				},
+				"rockets_launched": {
+					"title": "Lanzacohetes",
+					"description": "{count} cohetes lanzados abordo"
+				},
+				"treasure_hunt": {
+					"title": "Búsqueda del tesoro",
+					"description": "El tesoro de verano fue abierto."
+				}
+			}
+		},
+		"characterActivity": {
+			"title": "Actividad del personaje",
+			"ships": "{count} naves",
+			"cycles": "{count} ciclos",
+			"empty": "Ningún personaje jugado todavía"
+		},
 		"pageTitle": "Ficha de {user}",
 		"iLikeToBeMushActivated": "¡Quiero ser Mush más a menudo! (Activado)",
 		"iLikeToBeMushDeactivated": "¡Quiero ser Mush más a menudo! (Desactivado)",

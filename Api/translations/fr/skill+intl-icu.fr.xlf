@@ -584,11 +584,11 @@
     <unit id="detached_crewmember">
       <segment id="detached_crewmember.name" state="translated">
         <source>detached_crewmember.name</source>
-        <target>{character_gender, select, male {Détaché} female {Détachée} other {Détaché·e}}</target>
+        <target>{character_gender, select, male {Indépendant} female {Indépendante} other {Indépendant·e}}</target>
       </segment>
       <segment id="detached_crewmember.description" state="initial">
         <source>detached_crewmember.description</source>
-        <target>detached_crewmember.description</target>
+        <target>Enfin {character_gender, select, male {seul} female {seule} other {seul·e}} ! Un peu de silence et de tranquillité, c'est tout ce dont vous avez besoin pour être plus {character_gender, select, male {productif} female {productive} other {productif·ive}}.//:point: Chaque cycle {character_gender, select, male {seul} female {seule} other {seul·e}} augmente vos chances de réussite sur votre prochaine action. Perdu immédiatement si vous êtes dans la même pièce que quelqu'un d'autre.</target>
       </segment>
     </unit>
     <unit id="expert">
@@ -970,7 +970,7 @@
       </segment>
       <segment id="ninja.description" state="translated">
         <source>ninja.description</source>
-        <target>Grâce à votre myéline survoltée, votre vitesse de déplacement est incroyable.//:point: Débloque l'action "Devenir un ninja".//:point: Quand vous agissez comme un ninja, vos actions **Publiques** sont anonymes. Vos actions **Discrètes** et **Furtives** révéleront votre identité par contre...</target>
+        <target>Grâce à votre myéline survoltée, votre vitesse de déplacement est incroyable.//:point: Débloque l'action "Devenir un ninja".//:point: Quand vous agissez comme un ninja, vos actions sont **anonymes**.</target>
       </segment>
     </unit>
     <unit id="neron_depression">

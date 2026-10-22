@@ -146,7 +146,7 @@
         <source>plant_diseased.name</source>
         <target>Enferma</target>
       </segment>
-      <segment id="description" state="initial">
+      <segment id="description" state="translated">
         <source>plant_diseased.description</source>
         <target>Esta planta está **Enferma**, si no es tratada, morirá en {charge} ciclos.</target>
       </segment>

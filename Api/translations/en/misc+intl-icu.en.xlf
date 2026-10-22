@@ -147,5 +147,41 @@
         <target>Inactive</target>
       </segment>
     </unit>
+    <unit id="ghost_talk">
+      <segment id="ghost_talk" state="translated">
+        <source>ghost_talk</source>
+        <target>{version, select,
+                  0 {It's midnight. I'm coming, since it's party time.}
+                  1 {I hear... screams... and you don't ...?}
+                  2 {THIS IS OUR SIGN. LET'S START THE RITUAL.}
+                  3 {It's okay if I die honestly.}
+                  4 {Looks like I'm fired. Well, retirement is soon enough.}
+                  5 {You all look a bit paler.}
+                  6 {Hum. Well, if there was spores, they were all for me. Yummy.}
+                  7 {All good now, I'm free!}
+                  8 {I'd like a hug, please.}
+                  9 {don't die pls or else i die so no pls}
+                  10 {Technically unemployed now.}
+                  11 {You are all very quite. Is everything okay?}
+                  12 {Take your time to think, I have hours of ritual coming up.}
+                  13 {Next time will be the one. I hope.}
+                  14 {Wooooohoooooo! I'm 20 years old again!}
+                  15 {So, those are my last words... weird epitaph.}
+                  16 {I FEEL THERE IS A PLOT AGAINST ME!!}
+                  17 {I'm lying down in Medlab to wait for Death to come. Oh sweet, peaceful wait.}
+                  18 {Heyyyy!!! Friemds!!! You forgot about me!!!}
+                  19 {I TOLD YOU WE DON'T HEAR ANYTHING HERE!!!}
+                  20 {Ah ok, I sleep 1 hour and everything becomes a wreck.}
+                  21 {Nasty kill. Cheers.}
+                  22 {Oooor... we send a SACRIFICE in a patrol ship.}
+                  23 {Am I still needed here?}
+                  24 {Huhuhuhuhuhuhuhuhuhuhuhuhuhuhuhu}
+                  25 {We're waiting for another crewmate.}
+                  26 {Careful, you walked on me when you left the room.}
+                  27 {I've hit one, but those piece of filth are quite fast... }
+                  28 {If someone's asking, I did not die of laugher.}
+                  other {Well I'm coming back, this could get deadly.}}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

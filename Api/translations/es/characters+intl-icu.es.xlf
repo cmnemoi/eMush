@@ -882,7 +882,7 @@
       </segment>
       <segment id="tips" state="translated">
         <source>raluca.tips</source>
-        <target>**Participa en la reparación del PILGRED** en la Sala de Máquinas para regresar a Sol.//**Participa en proyectos de NERON** usando el núcleo de NERON en el Nexus para mejorar la nave.//**Repara equipo vital** de la nave.</target>
+        <target>**Participa en la reparación del PILGRED** en la Sala de Motores para regresar a Sol.//**Participa en proyectos de NERON** usando el núcleo de NERON en el Nexus para mejorar la nave.//**Repara equipo vital** de la nave.</target>
       </segment>
       <segment id="tutorial" state="translated">
         <source>raluca.tutorial</source>

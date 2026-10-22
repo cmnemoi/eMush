@@ -405,7 +405,7 @@ Sea lo que sea de lo que estén hechas, sin importar su densidad o condición, u
       <segment id="examine" state="translated">
         <source>emergency_reactor.examine</source>
         <target>Hace avanzar al Daedalus si falla el PILGRED.//
-Hay tecnologías que se resisten a morir. Cada reactor consume 2 unidades de combustible por viaje.</target>
+Hay tecnologías que se resisten a morir. En cualquier caso, es la única manera de hacer mover el Daedalus. Cada reactor es capaz de consumir 2 unidades de combustible por viaje.</target>
       </segment>
     </unit>
     <unit id="fuel_tank">
@@ -973,7 +973,7 @@ Reserva de oxígeno del Daedalus, manipular con precaución. NO VACIARLO.</targe
       </segment>
       <segment id="examine" state="translated">
         <source>pilgred.examine</source>
-        <target>El reactor PILGRED es el único artefacto conocido que permite viajar más rápido que la luz. Su reparación puede ayudar al Daedalus a volver al Sistema Solar.
+        <target>El reactor PILGRED es el único artefacto conocido que permite viajar más rápido que la luz. Su reparación puede ayudar al Daedalus a volver al Sistema Sol.
 Rompe los límites del tiempo y el espacio con toda seguridad.</target>
       </segment>
     </unit>

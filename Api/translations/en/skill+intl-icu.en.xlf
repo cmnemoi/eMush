@@ -6,7 +6,7 @@
         <source>botanist.name</source>
         <target>Botanist</target>
       </segment>
-      <segment id="botanist.description" state="initial">
+      <segment id="botanist.description" state="translated">
         <source>botanist.description</source>
         <target>Capable of distinguishing the characteristics of the various plants and fruits. They are also equally effective when maintaining the garden.//
 :point: Can read the **fruit nutrition information**.//
@@ -578,11 +578,11 @@
     <unit id="detached_crewmember">
       <segment id="detached_crewmember.name" state="translated">
         <source>detached_crewmember.name</source>
-        <target>Detached Crewmember</target>
+        <target>Independent</target>
       </segment>
       <segment id="detached_crewmember.description" state="initial">
         <source>detached_crewmember.description</source>
-        <target>detached_crewmember.description</target>
+        <target>Alone, at last! Some peace and quiet is all that you need to be more productive.//:point: Every cycle alone make you more likely to succeed on your next action. Lost immediatlly if you are in the same room as someone else.</target>
       </segment>
     </unit>
     <unit id="expert">
@@ -964,7 +964,7 @@
       </segment>
       <segment id="ninja.description" state="translated">
         <source>ninja.description</source>
-        <target>Thanks to your overcharged myelin, your speed of movement is incredible.//:point: Unlock the action "Becoming a ninja".//:point: When you are a ninja, your **Public** actions are anonymous. Your **Secret** and **Covert** actions are going to reveal your true identity, on the other hand...</target>
+        <target>Thanks to your overcharged myelin, your speed of movement is incredible.//:point: Unlock the action "Becoming a ninja".//:point: When you are a ninja, your actions are **anonymous**.</target>
       </segment>
     </unit>
     <unit id="neron_depression">

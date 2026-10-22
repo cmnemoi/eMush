@@ -80,7 +80,7 @@
       </segment>
     </unit>
     <unit id="newke">
-      <segment id="name" state="translated">
+      <segment id="name" state="final">
         <source>newke.name</source>
         <target>Japiyú</target>
       </segment>

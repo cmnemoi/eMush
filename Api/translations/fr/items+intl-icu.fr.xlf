@@ -2167,7 +2167,7 @@ La Myco-Alarme détecte les fortes concentrations de mycotoxine. Si le Mush déc
       <segment id="examine" state="translated">
         <source>starmap_fragment.examine</source>
         <target>Un éclat de carte stellaire qui pourrait peut-être vous conduire vers un nouvel Eden.
-Les extra-terrestres qui ont laissé ça là devaient s'en servir pour quelque chose... Peut-être qu'en les analysant vous pourrez en apprendre plus sur eux...</target>
+Les extraterrestres qui ont laissé ça là devaient s'en servir pour quelque chose... Peut-être qu'en les analysant vous pourrez en apprendre plus sur eux...</target>
       </segment>
     </unit>
     <unit id="water_stick">

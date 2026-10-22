@@ -141,7 +141,7 @@
 			"sol_return": "The Daedalus returned to Sol!",
 			"sol_return_infected": "The Daedalus returned to Sol... with some Mush in tow.",
 			"eden": "The Daedalus has settled on Eden!",
-			"eden_infected": "Le Mush a infecté Eden !",
+			"eden_infected": "The Mush infected Eden!",
 			"daedalus_destroyed": "Your corpse is floating amongst the debris of the pulverized Daedalus!",
 			"killed_by_neron": "On the way to the infinite void!",
 			"super_nova": "Death by impish administrator!",
@@ -209,15 +209,15 @@
 			"highlight": {
 				"mush": {
 					"title": "Mush",
-					"description": "{count} Mush aboard."
+					"description": "{count} Mush aboard"
 				},
 				"projects": {
 					"title": "NERON projects",
-					"description": "{count} NERON projects completed."
+					"description": "{count} NERON projects completed"
 				},
 				"researches": {
 					"title": "Research",
-					"description": "{count} research projects completed."
+					"description": "{count} research projects completed"
 				},
 				"plasma_shield": {
 					"title": "Plasma Shield",
@@ -232,20 +232,20 @@
 					"description": "The Retro-Fungal Serum was researched."
 				},
 				"explorations": {
-					"title": "Explorations",
-					"description": "{count} expeditions launched."
+					"title": "Expeditions",
+					"description": "{count} expeditions launched"
 				},
 				"starmap_fragments": {
 					"title": "Starmap Fragments",
-					"description": "{count} Starmap Fragments found."
+					"description": "{count} Starmap Fragments found"
 				},
 				"mankarog_kills": {
 					"title": "Mankarog",
-					"description": "{count} Mankarogs killed during expeditions."
+					"description": "{count} Mankarogs killed during expeditions"
 				},
 				"rockets_launched": {
 					"title": "Rocket Launcher",
-					"description": "{count} rockets launched aboard."
+					"description": "{count} rockets launched aboard"
 				},
 				"treasure_hunt": {
 					"title": "Treasure hunt",

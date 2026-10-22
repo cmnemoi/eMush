@@ -149,5 +149,41 @@
         <target>{character_gender, select, male {Inactivo} female {Inactiva} other {Inactivo}}</target>
       </segment>
     </unit>
+    <unit id="ghost_talk">
+      <segment id="ghost_talk" state="translated">
+        <source>ghost_talk</source>
+        <target>{version, select,
+                  0 {Llego a medianoche, la hora de la fiesta.}
+                  1 {Oigo aullidos... ¿Ustedes no?}
+                  2 {ES LA SEÑAL PARA EL SACRIFICIO}
+                  3 {No pasa nada si muero.}
+                  4 {Creo que me acabo de quedar sin trabajo. Pronto llegará la jubilación.}
+                  5 {Todos se ven un poquito pálidos.}
+                  6 {Mmm... Bueno, si había esporas, me las he tragado todas. ¡Ñam!.}
+                  7 {¡Por fin soy libre! ¡Adiós deudas!}
+                  8 {Me vendrían bien unos abrazos.}
+                  9 {¡Y no se mueran! ¡Ya somos suficientes por acá!}
+                  10 {Iré a espantar al gato…}
+                  11 {Se ven muy callados. ¿Todo bien?}
+                  12 {Tomense su tiempo para reflexionar; a mí me quedan horas de rituales.}
+                  13 {Espero que estén preparados para lo que viene...}
+                  14 {Y los muertos aquí la pasamos muy bien entre floooreees de coloooreees.}
+                  15 {Así que estas son mis últimas palabras... vaya epitafio.}
+                  16 {Siento que hay una conspiración contra mi ilustre persona.}
+                  17 {Me voy a tumbar a la enfermería, a esperar la muerte tranquilamente.}
+                  18 {¡¡¡Eh, eh!!! ¡¡¡Se olvidaron de mí!!!}
+                  19 {¡¡¡DIJE QUE AQUÍ DENTRO NO SE OYE NADA!!!}
+                  20 {Vaya, uno se duerme una hora y aquí se desata el apocalipsis.}
+                  21 {Es repugnante matar a la gente así.}
+                  22 {O si no, enviamos un SACRIFICIO en el patrullero.}
+                  23 {¿Es necesaria mi presencia?}
+                  24 {Jejejejejejejejejejejejejejejeje}
+                  25 {Estamos esperando a otro pasajero.}
+                  26 {¡Con cuidado! Me han pisado al salir.}
+                  27 {He alcanzado a uno, pero estas porquerías son bastante rápidas...}
+                  28 {Si alguien pregunta, no me he muerto de risa.}
+                  other {Bueno, vuelvo enseguida; iré a revolver las cosas en las estanterías.}}</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -450,7 +450,7 @@
       </segment>
       <segment id="neron_only_friend.description" state="translated">
         <source>neron_only_friend.description</source>
-        <target>Cuando estás en la nave, NERON se estabiliza, sus rutinas no presentan errores y su rendimiento mejora enormemente.//:point: La eficacia de **cada proyecto del NEXUS** es **maximizada** para todos.</target>
+        <target>Cuando estás en la nave, NERON se estabiliza, sus rutinas no presentan errores y su rendimiento mejora enormemente.//:point: La eficacia de **cada proyecto del NEXUS** es **maximizada** para todos.//:point: Aumenta la bonificación de la **Prioridad de CPU**.//:point: Se obtiene un **+1% adicional** al participar en una **investigación** o un **proyecto** con la prioridad correspondiente.//:point: Existe un **33%** de probabilidad de analizar un **sector adicional** si la prioridad está establecida en astronavegación.//:point: Puedes cambiar la prioridad del CPU un número ilimitado de veces al día.</target>
       </segment>
     </unit>
     <unit id="mycelium_spirit">
@@ -645,11 +645,11 @@
     <unit id="detached_crewmember">
       <segment id="detached_crewmember.name" state="translated">
         <source>detached_crewmember.name</source>
-        <target>Indolente</target>
+        <target>Independiente</target>
       </segment>
       <segment id="detached_crewmember.description" state="initial">
         <source>detached_crewmember.description</source>
-        <target>detached_crewmember.description</target>
+        <target>¡Por fin en soledad! Un poco de paz y silencio es todo lo que necesitas para ser más {character_gender, select, male {productivo} female {productiva} other {productiva}}.//:point: Cada ciclo que en el que te encuentres {character_gender, select, male {solo} female {sola} other {sola}} aumenta tus probabilidades de tener éxito en tu próxima acción. Se pierde inmediatamente si te encuentras en una sala con alguien más.</target>
       </segment>
     </unit>
     <unit id="expert">
@@ -1068,7 +1068,7 @@
       </segment>
       <segment id="ninja.description" state="translated">
         <source>ninja.description</source>
-        <target>Tus desplazamientos son veloces y discretos.//:point: Desbloquea la acción "Convertirte en un ninja".//:point: Cuando eres un ninja, tus acciones **Públicas** se convierten en anónimas. Tus acciones **Discretas** y **Furtivas**, sin embargo, revelarán tu identidad...</target>
+        <target>Gracias a tu mielina sobrecargada, tu velocidad de movimiento es increíble.//:point: Desbloquea la acción "Convertirte en un ninja".//:point: Cuando eres un ninja, tus acciones se vuelven **anónimas**.</target>
       </segment>
     </unit>
     <unit id="neron_depression">

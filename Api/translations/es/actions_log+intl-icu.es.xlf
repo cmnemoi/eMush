@@ -763,7 +763,7 @@ Blouzorg aparece en la pantalla, parece orgulloso y no se entiende nada de lo qu
     <unit id="repair_pilgred_success">
       <segment id="repair_pilgred_success" state="translated">
         <source>repair_pilgred_success</source>
-        <target>**{character}** ha hecho progresar la reparación de PILGRED.</target>
+        <target>**{character}** ha hecho progresar la reparación del PILGRED.</target>
       </segment>
     </unit>
     <unit id="participate_success">

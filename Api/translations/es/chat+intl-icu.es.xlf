@@ -29,7 +29,7 @@ other {**Elimina a los Mush abordo**.//**Repara el PILGRED** para volver a Sol./
       </segment>
       <segment id="teamObjectives.mushTutorialLink" state="translated">
         <source>tips.teamObjectives.mushTutorialLink</source>
-        <target>https://www.mushpedia.com/wiki/Mush_Play</target>
+        <target>https://es.emushpedia.com/wiki/Inicio</target>
       </segment>
       <segment id="characterObjectives.title" state="translated">
         <source>tips.characterObjectives.title</source>

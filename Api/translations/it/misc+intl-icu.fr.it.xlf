@@ -147,5 +147,11 @@
         <target>inactive</target>
       </segment>
     </unit>
+    <unit id="ghost_talk">
+      <segment id="ghost_talk" state="initial">
+        <source>ghost_talk</source>
+        <target>ghost_talk</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

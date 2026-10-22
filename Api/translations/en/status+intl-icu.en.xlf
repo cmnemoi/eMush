@@ -149,7 +149,7 @@ other{Charges are the number of times you can use an object. **Charged** objects
         <source>plant_diseased.name</source>
         <target>Diseased</target>
       </segment>
-      <segment id="description" state="initial">
+      <segment id="description" state="translated">
         <source>plant_diseased.description</source>
         <target>This plant is **Diseased**, if it isn't treated, it will die in {charge} cycles.</target>
       </segment>

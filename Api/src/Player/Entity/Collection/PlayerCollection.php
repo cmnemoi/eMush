@@ -231,7 +231,7 @@ class PlayerCollection extends ArrayCollection
     {
         $criteria = Criteria::create()->orderBy([$criteria => $order]);
 
-        return new self($this->matching($criteria)->toArray());
+        return new self($this->matching($criteria)->getValues());
     }
 
     public function toPlayerNames(): string

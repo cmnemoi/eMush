@@ -1,3 +1,11 @@
+## [0.38.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.38.0...0.38.1) (2026-10-23)
+
+
+### Bug Fixes
+
+* camera and jukebox are no longer sofa in tilemaps ([ce36836](https://gitlab.com/eternaltwin/mush/mush/commit/ce3683698abc29075d3bf333d3a852da660e5381))
+* Jukebox now plays the songs it predicted instead of reshuffling them every cycle ([891672a](https://gitlab.com/eternaltwin/mush/mush/commit/891672abc07193a7e2a470bf2be15192021e4f2e))
+
 # [0.38.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.37.3...0.38.0) (2026-10-22)
 
 

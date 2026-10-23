@@ -1392,7 +1392,7 @@
                         {
                          "name":"gameEquipment",
                          "type":"string",
-                         "value":"swedish_sofa"
+                         "value":"jukebox"
                         }, 
                         {
                          "name":"isoSizeX",

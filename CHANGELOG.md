@@ -1,3 +1,10 @@
+## [0.38.2](https://gitlab.com/eternaltwin/mush/mush/compare/0.38.1...0.38.2) (2026-10-24)
+
+
+### Bug Fixes
+
+* neron messages for beginning events do not put tags into translation parameters ([38c0550](https://gitlab.com/eternaltwin/mush/mush/commit/38c055079023c4134d87a86cbe5faf27a0faaba4))
+
 ## [0.38.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.38.0...0.38.1) (2026-10-23)
 
 

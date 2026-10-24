@@ -21,6 +21,7 @@ final readonly class ShipHighlightViewModel
     public static function listFromQueryRow(array $row): array
     {
         return array_values(array_filter([
+            self::dayReached((int) $row['ship_end_day']),
             self::countedIfPositive(ShipHighlightEnum::MUSH, (int) $row['mush_amount']),
             self::countedIfPositive(ShipHighlightEnum::PROJECTS, (int) $row['nb_projects']),
             self::countedIfPositive(ShipHighlightEnum::RESEARCHES, (int) $row['nb_researches']),
@@ -51,5 +52,12 @@ final readonly class ShipHighlightViewModel
     private static function uncountedIf(ShipHighlightEnum $key, bool $condition): ?self
     {
         return $condition ? new self($key) : null;
+    }
+
+    private static function dayReached(int $day): ?self
+    {
+        $key = ShipHighlightEnum::fromDayReached($day);
+
+        return $key === null ? null : new self($key);
     }
 }

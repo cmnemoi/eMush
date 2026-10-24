@@ -43,7 +43,7 @@
             <div class="card-info">
                 <img :src="getImgUrl('comms/calendar.png')">
                 <span>{{ $t('userProfile.shipHistory.characterEnd') }}</span>
-                <span>{{ formatDayCycle(entry.dayDeath, entry.cycleDeath, true) }}</span>
+                <span class="nowrap">{{ formatDayCycle(entry.dayDeath, entry.cycleDeath, true) }}</span>
             </div>
 
             <div class="card-info hanging">
@@ -91,6 +91,10 @@ const bandStyle = computed(() => ({
     filter: drop-shadow(0 0 0.2px #000) drop-shadow(0 0 0.2px #000);
 }
 
+.nowrap {
+    white-space: nowrap;
+}
+
 .ship-card {
     @include high-contrast-text;
 
@@ -115,7 +119,7 @@ const bandStyle = computed(() => ({
         width: 170px;
     }
     @media screen and (max-width: $breakpoint-mobile-l) {
-        width: 146px;
+        height: 265px;
         gap: 0.4em;
     }
 
@@ -209,6 +213,10 @@ const bandStyle = computed(() => ({
         overflow: hidden;
         border-top: 1px solid rgba(255, 255, 255, .1);
         background: #1b2256;
+
+        @media screen and (max-width: $breakpoint-mobile-l) {
+            height: 90px;
+        }
 
         &::before {
             content: "";

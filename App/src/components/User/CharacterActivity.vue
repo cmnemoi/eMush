@@ -83,8 +83,11 @@ watch(route, () => loadData());
     flex: 0 0 450px;
     padding-top: 15px;
 
+    @media screen and (max-width: $breakpoint-desktop-m) {
+        flex: 0 0 100%;
+    }
+
     .character-activity {
-        flex: 0 0 450px;
         max-width: 100%;
         max-height: 510px;
 

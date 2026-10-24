@@ -41,6 +41,17 @@ export enum EndCauseEnum {
     NO_INFIRMERIE = 'no_infirmerie',
 }
 
+export const SHIP_END_CAUSES: EndCauseEnum[] = [
+    EndCauseEnum.SOL_RETURN,
+    EndCauseEnum.SOL_RETURN_INFECTED,
+    EndCauseEnum.EDEN,
+    EndCauseEnum.EDEN_INFECTED,
+    EndCauseEnum.DAEDALUS_DESTROYED,
+    EndCauseEnum.KILLED_BY_NERON,
+    EndCauseEnum.SUPER_NOVA
+];
+
+export const PLAYER_END_CAUSES: EndCauseEnum[] = Object.values(EndCauseEnum).filter(endCause => endCause !== EndCauseEnum.STILL_LIVING);
 
 export type EndCauseConfigEntry = { img: string; icon: string; short_name: string; cardPosition: { x: number; y: number } };
 

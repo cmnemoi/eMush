@@ -68,7 +68,8 @@ export default createStore({
                 const UserService = (await import("@/services/user.service")).default;
                 return UserService.loadUser(userId);
             },
-            userProfileGateway.loadCharacterActivity
+            userProfileGateway.loadCharacterActivity,
+            userProfileGateway.loadShipsHistoryFilterOptions
         ),
         biography: createCharacterBiographyModule(
             BiographyService.loadCharacterBiography

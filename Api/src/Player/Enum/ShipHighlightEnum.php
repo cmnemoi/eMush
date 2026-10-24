@@ -17,4 +17,46 @@ enum ShipHighlightEnum: string
     case MANKAROG_KILLS = 'mankarog_kills';
     case ROCKETS_LAUNCHED = 'rockets_launched';
     case TREASURE_HUNT = 'treasure_hunt';
+    case DAY_15_REACHED = 'day_15_reached';
+    case DAY_20_REACHED = 'day_20_reached';
+    case DAY_30_REACHED = 'day_30_reached';
+
+    public static function fromDayReached(int $day): ?self
+    {
+        return match (true) {
+            $day >= 30 => self::DAY_30_REACHED,
+            $day >= 20 => self::DAY_20_REACHED,
+            $day >= 15 => self::DAY_15_REACHED,
+            default => null,
+        };
+    }
+
+    /**
+     * @return self[]
+     */
+    public static function getCounted(): array
+    {
+        return [
+            self::MUSH,
+            self::PROJECTS,
+            self::RESEARCHES,
+            self::EXPLORATIONS,
+            self::STARMAP_FRAGMENTS,
+            self::MANKAROG_KILLS,
+            self::ROCKETS_LAUNCHED,
+        ];
+    }
+
+    /**
+     * @return self[]
+     */
+    public static function getUncounted(): array
+    {
+        return [
+            self::PLASMA_SHIELD,
+            self::PILGRED,
+            self::RETRO_FUNGAL_SERUM,
+            self::TREASURE_HUNT,
+        ];
+    }
 }

@@ -49,6 +49,15 @@ final class UserShipsHistoryController extends AbstractController
         required: true,
         example: LanguageEnum::ENGLISH,
     )]
+    #[OA\Parameter(name: 'shipDays', description: 'Ship end day filter, as operator (gte, lte, eq) and value', in: 'query', required: false, style: 'deepObject')]
+    #[OA\Parameter(name: 'playerDays', description: 'Character end day filter, as operator (gte, lte, eq) and value', in: 'query', required: false, style: 'deepObject')]
+    #[OA\Parameter(name: 'shipEndCause', description: 'Ship end cause', in: 'query', required: false)]
+    #[OA\Parameter(name: 'playerEndCause', description: 'Character end cause', in: 'query', required: false)]
+    #[OA\Parameter(name: 'wasMush', description: 'true for ships where the character was Mush, false for ships where they were human', in: 'query', required: false)]
+    #[OA\Parameter(name: 'triumph', description: 'Character triumph filter, as operator (gte, lte, eq) and value', in: 'query', required: false, style: 'deepObject')]
+    #[OA\Parameter(name: 'highlightCounts', description: 'Counted highlight filters, as highlight, operator (gte, lte, eq) and value', in: 'query', required: false, style: 'deepObject')]
+    #[OA\Parameter(name: 'achievedHighlights', description: 'Uncounted highlights the ship must have', in: 'query', required: false)]
+    #[OA\Parameter(name: 'missedHighlights', description: 'Uncounted highlights the ship must not have', in: 'query', required: false)]
     #[Route('/players/ships-history', methods: ['GET'])]
     public function __invoke(#[MapQueryString] UserShipsHistoryQuery $userShipsHistoryQuery): JsonResponse
     {

@@ -4,6 +4,10 @@ declare(strict_types=1);
 
 namespace Mush\Player\Query;
 
+use Mush\Player\Enum\EndCauseEnum;
+use Mush\Player\Enum\ShipHighlightEnum;
+use Symfony\Component\Validator\Constraints as Assert;
+
 final readonly class UserShipsHistoryQuery
 {
     public function __construct(
@@ -11,5 +15,25 @@ final readonly class UserShipsHistoryQuery
         public int $page,
         public int $itemsPerPage,
         public string $language,
+        #[Assert\Valid]
+        public ?NumberFilter $shipDays = null,
+        #[Assert\Valid]
+        public ?NumberFilter $playerDays = null,
+        #[Assert\Choice(callback: [EndCauseEnum::class, 'getAll'])]
+        public ?string $shipEndCause = null,
+        #[Assert\Choice(callback: [EndCauseEnum::class, 'getAll'])]
+        public ?string $playerEndCause = null,
+        public ?bool $wasMush = null,
+        #[Assert\Valid]
+        public ?NumberFilter $triumph = null,
+        /** @var HighlightCountFilter[] $highlightCounts */
+        #[Assert\Valid]
+        public array $highlightCounts = [],
+        /** @var ShipHighlightEnum[] $achievedHighlights */
+        #[Assert\All([new Assert\Choice(callback: [ShipHighlightEnum::class, 'getUncounted'])])]
+        public array $achievedHighlights = [],
+        /** @var ShipHighlightEnum[] $missedHighlights */
+        #[Assert\All([new Assert\Choice(callback: [ShipHighlightEnum::class, 'getUncounted'])])]
+        public array $missedHighlights = [],
     ) {}
 }

@@ -67,6 +67,25 @@ $face-position: //for the chars portraits, defines the position of the face in r
     text-shadow: 0 0 3px black, 0 0 3px black, 0 1px 2px black;
 }
 
+/* Input field or dropdown in the style of the admin panel forms. */
+@mixin form-field {
+    color: white;
+    background: #222b6b;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 1px;
+    outline: none;
+
+    &:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, .15);
+    }
+
+    option {
+        background: #222b6b;
+        color: white;
+    }
+}
+
 /* Small outlined count overlapping the bottom right corner of an icon. The parent must be positioned. */
 @mixin icon-count($right: -0.1em, $bottom: -0.3em) {
     position: absolute;

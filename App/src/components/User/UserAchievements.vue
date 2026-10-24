@@ -206,6 +206,10 @@ const activeTab    = ref<'stats' | string>('stats');
   position: relative;
   flex: 0 0 450px;
   padding-top: 15px;
+
+  @media screen and (max-width: $breakpoint-desktop-m) {
+    flex: 0 0 100%;
+  }
 }
 
 .crown {
@@ -277,20 +281,23 @@ const activeTab    = ref<'stats' | string>('stats');
 }
 
 .supernovae {
-  display: flex;
-  flex-direction: row;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
   gap: 6px;
   margin-bottom: 20px;
+
+  @media screen and (max-width: $breakpoint-desktop-s) {
+    grid-template-columns: repeat(3, 1fr);
+  }
 
   .supernova {
     --metal: #F0B449;
 
-    flex: 1;
-    min-width: 0;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    height: 36px;
     gap: 4px;
     padding: 4px;
     background-color: rgba(0, 0, 0, 0.2);

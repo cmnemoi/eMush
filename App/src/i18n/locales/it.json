@@ -116,7 +116,9 @@
       "eden": "Daedalus s'est installé sur Eden",
       "daedalus_destroyed": "Daedalus détruit",
       "killed_by_neron": "Équipage contaminé assassiné par NERON",
-      "super_nova": "Supernova"
+      "super_nova": "Supernova",
+      "eden_infected": "Eden infecté par le Mush",
+      "sol_return_infected": "Mush retourné sur Sol"
     },
     "category": "Catégorie",
     "timeSurvived": "Jours survécus",
@@ -173,7 +175,8 @@
       "mankarog": "Tué par un Mankarog chafouin !",
       "no_infirmerie": "Mort perdu dans l'espace infini !",
       "suicide": "Suicidé avec panache !",
-      "patrol_ship_explosion": "Manœuvre ratée !"
+      "patrol_ship_explosion": "Manœuvre ratée !",
+      "baby_skinner_bite": "Achevé par une créature un peu trop nerveuse !"
     },
     "explorations": "Explorations",
     "titles": "Titres",
@@ -203,21 +206,35 @@
   },
   "userProfile": {
     "shipHistory": {
-      "shipEnd": "Fin du vaisseau:",
-      "characterEnd": "Fin du personnage:",
+      "shipEnd": "Fin du vaisseau :",
+      "characterEnd": "Fin du personnage :",
       "trips": "Voyages",
+      "noShip": "Aucun voyage à afficher.",
+      "filters": {
+        "title": "Filtres",
+        "ship": "Vaisseau",
+        "character": "Personnage",
+        "days": "Jours",
+        "endCause": "Fin",
+        "anyEndCause": "Toutes",
+        "triumph": "Triomphe",
+        "anyRole": "Tous les rôles",
+        "wasHuman": "Humain",
+        "wasMush": "Mush",
+        "reset": "Réinitialiser"
+      },
       "highlight": {
         "mush": {
           "title": "Mush",
-          "description": "{count} Mush à bord."
+          "description": "{count} Mush à bord"
         },
         "projects": {
           "title": "Projets NERON",
-          "description": "{count} projets NERON terminés."
+          "description": "{count} projets NERON terminés"
         },
         "researches": {
           "title": "Recherches",
-          "description": "{count} recherches terminées."
+          "description": "{count} recherches terminées"
         },
         "plasma_shield": {
           "title": "Bouclier plasma",
@@ -233,23 +250,35 @@
         },
         "explorations": {
           "title": "Explorations",
-          "description": "{count} expéditions lancées."
+          "description": "{count} expéditions lancées"
         },
         "starmap_fragments": {
           "title": "Morceaux de carte stellaire",
-          "description": "{count} morceaux de carte stellaire trouvés."
+          "description": "{count} morceaux de carte stellaire trouvés"
         },
         "mankarog_kills": {
           "title": "Mankarog",
-          "description": "{count} Mankarogs abattus en expédition."
+          "description": "{count} Mankarogs abattus en expédition"
         },
         "rockets_launched": {
           "title": "Lance-roquette",
-          "description": "{count} roquettes tirées à bord."
+          "description": "{count} roquettes tirées à bord"
         },
         "treasure_hunt": {
           "title": "Chasse au trésor",
           "description": "Le trésor du Capitaine Grixar  a été ouvert."
+        },
+        "day_15_reached": {
+          "title": "Jour 15 atteint",
+          "description": "Le vaisseau a atteint le jour 15."
+        },
+        "day_20_reached": {
+          "title": "Jour 20 atteint",
+          "description": "Le vaisseau a atteint le jour 20."
+        },
+        "day_30_reached": {
+          "title": "Jour 30 atteint",
+          "description": "Le vaisseau a atteint le jour 30."
         }
       }
     },
@@ -754,7 +783,7 @@
     "youCantChoose": ":{characterKey}: **{characterName}** a déjà été sélectionné.e par un autre joueur",
     "traits": "Traits",
     "skills": "Compétences",
-    "moreInfo": "Cliquez sur un membre d'équipage pour en savoir plus sur celui-ci."
+    "moreInfo": "Clique sur un membre d'équipage pour plus de détails."
   },
   "game": {
     "communications": {

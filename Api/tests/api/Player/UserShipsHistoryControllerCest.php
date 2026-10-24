@@ -15,7 +15,7 @@ use Mush\Player\Service\PlayerServiceInterface;
 use Mush\Tests\ApiTester;
 use Mush\User\Entity\User;
 
-final readonly class UserShipsHistoryControllerCest
+final class UserShipsHistoryControllerCest
 {
     private DaedalusServiceInterface $daedalusService;
     private PlayerServiceInterface $playerService;
@@ -40,6 +40,60 @@ final readonly class UserShipsHistoryControllerCest
         $this->thenResponseShouldContainShipsHistoryData($I);
     }
 
+    public function shouldReturnShipsMatchingQueryStringFilters(ApiTester $I): void
+    {
+        $this->givenDaedalusIsCreatedWithPlayerAndEnded();
+
+        $this->whenIRequestUserShipsHistoryWithFilters($I, [
+            'shipDays' => ['operator' => 'gte', 'value' => '0'],
+            'shipEndCause' => EndCauseEnum::DAEDALUS_DESTROYED,
+            'wasMush' => 'false',
+            'highlightCounts' => [['highlight' => 'mush', 'operator' => 'eq', 'value' => '0']],
+        ]);
+
+        $I->seeResponseCodeIs(200);
+        $I->seeResponseContainsJson(['totalItems' => 1]);
+    }
+
+    public function shouldNotReturnShipsNotMatchingQueryStringFilters(ApiTester $I): void
+    {
+        $this->givenDaedalusIsCreatedWithPlayerAndEnded();
+
+        $this->whenIRequestUserShipsHistoryWithFilters($I, [
+            'achievedHighlights' => ['pilgred'],
+        ]);
+
+        $I->seeResponseCodeIs(200);
+        $I->seeResponseContainsJson(['data' => [], 'totalItems' => 0]);
+    }
+
+    public function shouldRejectCountFilterOnUncountedHighlight(ApiTester $I): void
+    {
+        $this->whenIRequestUserShipsHistoryWithFilters($I, [
+            'highlightCounts' => [['highlight' => 'pilgred', 'operator' => 'gte', 'value' => '1']],
+        ]);
+
+        $I->seeResponseCodeIs(404);
+    }
+
+    public function shouldRejectNegativeNumberFilter(ApiTester $I): void
+    {
+        $this->whenIRequestUserShipsHistoryWithFilters($I, [
+            'triumph' => ['operator' => 'gte', 'value' => '-1'],
+        ]);
+
+        $I->seeResponseCodeIs(404);
+    }
+
+    public function shouldRejectNumberFilterAboveMaximum(ApiTester $I): void
+    {
+        $this->whenIRequestUserShipsHistoryWithFilters($I, [
+            'highlightCounts' => [['highlight' => 'mush', 'operator' => 'gte', 'value' => '1000000']],
+        ]);
+
+        $I->seeResponseCodeIs(404);
+    }
+
     private function givenDaedalusIsCreatedWithPlayerAndEnded(): void
     {
         $this->daedalus = $this->daedalusService->createDaedalus($this->gameConfig, 'my_daedalus', LanguageEnum::FRENCH);
@@ -54,6 +108,17 @@ final readonly class UserShipsHistoryControllerCest
             'page' => 1,
             'itemsPerPage' => 10,
             'language' => LanguageEnum::FRENCH,
+        ]);
+    }
+
+    private function whenIRequestUserShipsHistoryWithFilters(ApiTester $I, array $filters): void
+    {
+        $I->sendGetRequest('/players/ships-history', [
+            'userId' => $this->user->getUserId(),
+            'page' => 1,
+            'itemsPerPage' => 10,
+            'language' => LanguageEnum::FRENCH,
+            ...$filters,
         ]);
     }
 

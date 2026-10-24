@@ -1,4 +1,5 @@
-import { ShipHighlightEnum } from "@/enums/ship_highlight.enum";
+import { EndCauseEnum } from "@/enums/endcause.enum";
+import { COUNTED_SHIP_HIGHLIGHTS, ShipHighlightEnum } from "@/enums/ship_highlight.enum";
 
 export type ShipHighlight = {
     key: ShipHighlightEnum;
@@ -23,6 +24,84 @@ export type ShipHistoryEntry = {
 export type ShipHistory = {
     data: ShipHistoryEntry[];
     totalItems: integer;
+};
+
+export enum ComparisonOperator {
+    GREATER_OR_EQUAL = 'gte',
+    LESS_OR_EQUAL = 'lte',
+    EQUAL = 'eq'
+}
+
+export const COMPARISON_OPERATOR_SYMBOLS: Record<ComparisonOperator, string> = {
+    [ComparisonOperator.GREATER_OR_EQUAL]: '≥',
+    [ComparisonOperator.LESS_OR_EQUAL]: '≤',
+    [ComparisonOperator.EQUAL]: '='
+};
+
+export type NumberFilter = {
+    operator: ComparisonOperator;
+    value: integer | null;
+};
+
+export type ToggleableNumberFilter = {
+    enabled: boolean;
+    count: NumberFilter;
+};
+
+export type HighlightCountFilter = ToggleableNumberFilter & {
+    highlight: ShipHighlightEnum;
+};
+
+export type ShipHistoryFilters = {
+    shipDays: NumberFilter;
+    playerDays: NumberFilter;
+    shipEndCause: EndCauseEnum | null;
+    playerEndCause: EndCauseEnum | null;
+    wasMush: boolean | null;
+    triumph: ToggleableNumberFilter;
+    highlightCounts: HighlightCountFilter[];
+    achievedHighlights: ShipHighlightEnum[];
+    missedHighlights: ShipHighlightEnum[];
+};
+
+function emptyNumberFilter(): NumberFilter {
+    return { operator: ComparisonOperator.GREATER_OR_EQUAL, value: null };
+}
+
+export function atLeastOneNumberFilter(): NumberFilter {
+    return { operator: ComparisonOperator.GREATER_OR_EQUAL, value: 1 };
+}
+
+function disabledToggleableNumberFilter(): ToggleableNumberFilter {
+    return { enabled: false, count: atLeastOneNumberFilter() };
+}
+
+// Cycles a presence filter: not filtered (null) -> present (true) -> absent (false) -> not filtered.
+export function nextPresence(presence: boolean | null): boolean | null {
+    if (presence === null) {
+        return true;
+    }
+    return presence ? false : null;
+}
+
+export function emptyShipHistoryFilters(): ShipHistoryFilters {
+    return {
+        shipDays: emptyNumberFilter(),
+        playerDays: emptyNumberFilter(),
+        shipEndCause: null,
+        playerEndCause: null,
+        wasMush: null,
+        triumph: disabledToggleableNumberFilter(),
+        highlightCounts: COUNTED_SHIP_HIGHLIGHTS.map(highlight => ({ highlight, ...disabledToggleableNumberFilter() })),
+        achievedHighlights: [],
+        missedHighlights: []
+    };
+}
+
+export type ShipHistoryFilterOptions = {
+    shipEndCauses: string[];
+    playerEndCauses: string[];
+    highlights: string[];
 };
 
 export type CharacterSkillPicks = {

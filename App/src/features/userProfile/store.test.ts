@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createStore } from "vuex";
 import { createUserProfileModule } from "./store";
-import { ShipHistory } from "./models";
+import { emptyShipHistoryFilters, ShipHistory } from "./models";
 
 describe("User profile store", () => {
     it("initializes with default state", () => {
@@ -14,7 +14,8 @@ describe("User profile store", () => {
                         userId: userId,
                         username: `user_${userId}`
                     }),
-                    () => Promise.resolve([])
+                    () => Promise.resolve([]),
+                    () => Promise.resolve({ shipEndCauses: [], playerEndCauses: [], highlights: [] })
                 )
             }
         });
@@ -50,16 +51,18 @@ describe("User profile store", () => {
                         userId: userId,
                         username: `user_${userId}`
                     }),
-                    () => Promise.resolve([])
+                    () => Promise.resolve([]),
+                    () => Promise.resolve({ shipEndCauses: [], playerEndCauses: [], highlights: [] })
                 )
             }
         });
 
         await store.dispatch("userProfile/loadShipsHistory", {
-            userId: 1,
+            userId: "1",
             page: 1,
             itemsPerPage: 10,
-            language: "fr"
+            language: "fr",
+            filters: emptyShipHistoryFilters()
         });
 
         expect(store.state.userProfile.loading).toBe(false);
@@ -76,7 +79,8 @@ describe("User profile store", () => {
                         userId: userId,
                         username: `user_${userId}`
                     }),
-                    () => Promise.resolve([])
+                    () => Promise.resolve([]),
+                    () => Promise.resolve({ shipEndCauses: [], playerEndCauses: [], highlights: [] })
                 )
             }
         });
@@ -100,7 +104,8 @@ describe("User profile store", () => {
                         userId: userId,
                         username: `user_${userId}`
                     }),
-                    () => Promise.resolve(characterActivity)
+                    () => Promise.resolve(characterActivity),
+                    () => Promise.resolve({ shipEndCauses: [], playerEndCauses: [], highlights: [] })
                 )
             }
         });
@@ -108,5 +113,62 @@ describe("User profile store", () => {
         await store.dispatch("userProfile/loadCharacterActivity", { userId: "1", language: "fr" });
 
         expect(store.getters["userProfile/characterActivity"]).toEqual(characterActivity);
+    });
+
+    it("should load the filter options of the ships history", async () => {
+        const filterOptions = { shipEndCauses: ["sol_return"], playerEndCauses: ["abandoned", "sol_return"], highlights: ["mush", "pilgred"] };
+        const store = createStore({
+            modules: {
+                userProfile: createUserProfileModule(
+                    () => Promise.resolve({ data: [], totalItems: 0 }),
+                    (userId: string) => Promise.resolve({
+                        id: 0,
+                        userId: userId,
+                        username: `user_${userId}`
+                    }),
+                    () => Promise.resolve([]),
+                    () => Promise.resolve(filterOptions)
+                )
+            }
+        });
+
+        await store.dispatch("userProfile/loadShipsHistoryFilterOptions", "1");
+
+        expect(store.getters["userProfile/shipsHistoryFilterOptions"]).toEqual(filterOptions);
+    });
+
+    it("should keep the latest ships history when an older load answers last", async () => {
+        const answers: ((shipsHistory: ShipHistory) => void)[] = [];
+        const store = createStore({
+            modules: {
+                userProfile: createUserProfileModule(
+                    () => new Promise(resolve => answers.push(resolve)),
+                    (userId: string) => Promise.resolve({
+                        id: 0,
+                        userId: userId,
+                        username: `user_${userId}`
+                    }),
+                    () => Promise.resolve([]),
+                    () => Promise.resolve({ shipEndCauses: [], playerEndCauses: [], highlights: [] })
+                )
+            }
+        });
+        const load = () => store.dispatch("userProfile/loadShipsHistory", {
+            userId: "1",
+            page: 1,
+            itemsPerPage: 10,
+            language: "fr",
+            filters: emptyShipHistoryFilters()
+        });
+
+        const olderLoad = load();
+        const latestLoad = load();
+        answers[1]({ data: [], totalItems: 2 });
+        await latestLoad;
+        answers[0]({ data: [], totalItems: 1 });
+        await olderLoad;
+
+        expect(store.state.userProfile.shipsHistory.totalItems).toBe(2);
+        expect(store.state.userProfile.loading).toBe(false);
     });
 });

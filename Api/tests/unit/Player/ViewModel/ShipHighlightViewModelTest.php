@@ -29,6 +29,7 @@ final class ShipHighlightViewModelTest extends TestCase
     {
         // given a ship where everything happened
         $row = $this->givenShipRow([
+            'ship_end_day' => 16,
             'nb_projects' => 3,
             'nb_researches' => 2,
             'nb_explorations' => 6,
@@ -46,6 +47,7 @@ final class ShipHighlightViewModelTest extends TestCase
 
         // then every highlight is present, counted ones with their count
         self::assertEquals([
+            new ShipHighlightViewModel(ShipHighlightEnum::DAY_15_REACHED),
             new ShipHighlightViewModel(ShipHighlightEnum::MUSH, 2),
             new ShipHighlightViewModel(ShipHighlightEnum::PROJECTS, 3),
             new ShipHighlightViewModel(ShipHighlightEnum::RESEARCHES, 2),
@@ -72,6 +74,35 @@ final class ShipHighlightViewModelTest extends TestCase
         self::assertEmpty($highlights);
     }
 
+    /**
+     * @dataProvider provideShouldOnlyHighlightTheHighestDayReachedCases
+     */
+    public function testShouldOnlyHighlightTheHighestDayReached(int $shipEndDay, ?ShipHighlightEnum $expected): void
+    {
+        // given a ship without Mush which ended on a given day
+        $row = $this->givenShipRow(['mush_amount' => 0, 'ship_end_day' => $shipEndDay]);
+
+        // when building its highlights
+        $highlights = ShipHighlightViewModel::listFromQueryRow($row);
+
+        // then only the highest day milestone reached is highlighted
+        self::assertEquals($expected === null ? [] : [new ShipHighlightViewModel($expected)], $highlights);
+    }
+
+    public static function provideShouldOnlyHighlightTheHighestDayReachedCases(): iterable
+    {
+        return [
+            'day 5' => [5, null],
+            'day 14' => [14, null],
+            'day 15' => [15, ShipHighlightEnum::DAY_15_REACHED],
+            'day 19' => [19, ShipHighlightEnum::DAY_15_REACHED],
+            'day 20' => [20, ShipHighlightEnum::DAY_20_REACHED],
+            'day 29' => [29, ShipHighlightEnum::DAY_20_REACHED],
+            'day 30' => [30, ShipHighlightEnum::DAY_30_REACHED],
+            'day 42' => [42, ShipHighlightEnum::DAY_30_REACHED],
+        ];
+    }
+
     public function testShouldNormalizeAnUncountedHighlightWithANullCount(): void
     {
         // given an uncounted highlight
@@ -87,6 +118,7 @@ final class ShipHighlightViewModelTest extends TestCase
     private function givenShipRow(array $overrides = []): array
     {
         return array_merge([
+            'ship_end_day' => 0,
             'mush_amount' => 2,
             'nb_projects' => 0,
             'nb_researches' => 0,

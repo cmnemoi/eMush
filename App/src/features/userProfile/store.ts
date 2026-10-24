@@ -1,23 +1,29 @@
 import { Module } from "vuex";
-import { CharacterActivity, ShipHistory, User } from "./models";
+import { CharacterActivity, ShipHistory, ShipHistoryFilterOptions, ShipHistoryFilters, User } from "./models";
 
 export type UserProfileState = {
     loading: boolean;
     user: User,
     shipsHistory: ShipHistory,
+    shipsHistoryFilterOptions: ShipHistoryFilterOptions,
     characterActivity: CharacterActivity[],
 };
 
 export function createUserProfileModule(
-    loadShipsHistory: (userId: string, page: number, itemsPerPage: number, language: string) => Promise<ShipHistory>,
+    loadShipsHistory: (userId: string, page: number, itemsPerPage: number, language: string, filters: ShipHistoryFilters) => Promise<ShipHistory>,
     loadUserById: (userId: string) => Promise<User>,
-    loadCharacterActivity: (userId: string, language: string) => Promise<CharacterActivity[]>
+    loadCharacterActivity: (userId: string, language: string) => Promise<CharacterActivity[]>,
+    loadShipsHistoryFilterOptions: (userId: string) => Promise<ShipHistoryFilterOptions>
 ): Module<UserProfileState, UserProfileState> {
+    // Used to prevent an older request overwriting a newer one if it arrives later
+    let latestShipsHistoryLoad = 0;
+
     return {
         namespaced: true,
         state: (): UserProfileState => ({
             loading: false,
             shipsHistory: { data: [], totalItems: 0 },
+            shipsHistoryFilterOptions: { shipEndCauses: [], playerEndCauses: [], highlights: [] },
             characterActivity: [],
             user: {
                 id: 0,
@@ -33,6 +39,9 @@ export function createUserProfileModule(
             setShipsHistory(state: UserProfileState, shipsHistory: ShipHistory) {
                 state.shipsHistory = shipsHistory;
             },
+            setShipsHistoryFilterOptions(state: UserProfileState, shipsHistoryFilterOptions: ShipHistoryFilterOptions) {
+                state.shipsHistoryFilterOptions = shipsHistoryFilterOptions;
+            },
             setUser(state: UserProfileState, user: User) {
                 state.user = user;
             },
@@ -43,20 +52,34 @@ export function createUserProfileModule(
         getters: {
             loading: (state: UserProfileState): boolean => state.loading,
             shipsHistory: (state: UserProfileState): ShipHistory => state.shipsHistory,
+            shipsHistoryFilterOptions: (state: UserProfileState): ShipHistoryFilterOptions => state.shipsHistoryFilterOptions,
             user: (state: UserProfileState): User => state.user,
             characterActivity: (state: UserProfileState): CharacterActivity[] => state.characterActivity
         },
         actions: {
-            async loadShipsHistory({ commit }, { userId, page, itemsPerPage, language }: { userId: number; page: number; itemsPerPage: number; language: string }) {
+            async loadShipsHistory({ commit }, { userId, page, itemsPerPage, language, filters }: { userId: string; page: number; itemsPerPage: number; language: string; filters: ShipHistoryFilters }) {
+                const load = ++latestShipsHistoryLoad;
                 commit('setLoading', true);
                 try {
-                    const shipsHistory = await loadShipsHistory(userId, page, itemsPerPage, language);
-                    commit('setShipsHistory', shipsHistory);
+                    const shipsHistory = await loadShipsHistory(userId, page, itemsPerPage, language, filters);
+                    if (load === latestShipsHistoryLoad) {
+                        commit('setShipsHistory', shipsHistory);
+                    }
                 } catch (error) {
                     console.error(error);
                     throw error;
                 } finally {
-                    commit('setLoading', false);
+                    if (load === latestShipsHistoryLoad) {
+                        commit('setLoading', false);
+                    }
+                }
+            },
+            async loadShipsHistoryFilterOptions({ commit }, userId: string) {
+                try {
+                    commit('setShipsHistoryFilterOptions', await loadShipsHistoryFilterOptions(userId));
+                } catch (error) {
+                    console.error(error);
+                    throw error;
                 }
             },
             async loadCharacterActivity({ commit }, { userId, language }: { userId: string; language: string }) {

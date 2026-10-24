@@ -116,7 +116,9 @@
 			"eden": "Daedalus has settled on Eden",
 			"daedalus_destroyed": "Daedalus destroyed",
 			"killed_by_neron": "Contaminated crew assassinated by NERON",
-			"super_nova": "Supernova"
+			"super_nova": "Supernova",
+			"eden_infected": "Eden infected by the Mush",
+			"sol_return_infected": "Mush returned to Sol"
 		},
 		"category": "Category",
 		"timeSurvived": "Survived days",
@@ -173,7 +175,8 @@
 			"mankarog": "Killed by a crafty Mankarog!",
 			"no_infirmerie": "Death lost in infinite space!",
 			"suicide": "Suicide with panache!",
-			"patrol_ship_explosion": "A failed maneuver!"
+			"patrol_ship_explosion": "A failed maneuver!",
+			"baby_skinner_bite": "Finished off by a creature that was a bit too jumpy!"
 		},
 		"explorations": "Expeditions",
 		"titles": "Titles",
@@ -206,6 +209,20 @@
 			"shipEnd": "Ship end:",
 			"characterEnd": "Character end:",
 			"trips": "Trips",
+			"noShip": "No trip to display.",
+			"filters": {
+				"title": "Filters",
+				"ship": "Ship",
+				"character": "Character",
+				"days": "Days",
+				"endCause": "End",
+				"anyEndCause": "All",
+				"triumph": "Triumph",
+				"anyRole": "All roles",
+				"wasHuman": "Human",
+				"wasMush": "Mush",
+				"reset": "Reset"
+			},
 			"highlight": {
 				"mush": {
 					"title": "Mush",
@@ -250,6 +267,18 @@
 				"treasure_hunt": {
 					"title": "Treasure hunt",
 					"description": "The summer treasure was opened."
+				},
+				"day_15_reached": {
+					"title": "Day 15 reached",
+					"description": "The ship reached day 15."
+				},
+				"day_20_reached": {
+					"title": "Day 20 reached",
+					"description": "The ship reached day 20."
+				},
+				"day_30_reached": {
+					"title": "Day 30 reached",
+					"description": "The ship reached day 30."
 				}
 			}
 		},

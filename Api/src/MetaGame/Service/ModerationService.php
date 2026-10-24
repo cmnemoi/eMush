@@ -206,24 +206,23 @@ final class ModerationService implements ModerationServiceInterface
         ?string $adminMessage = null
     ): void {
         $messageAuthor = $message->getAuthor();
-        if ($messageAuthor === null) {
-            return;
+        if ($messageAuthor !== null) {
+            $this->addSanctionEntity(
+                user: $messageAuthor->getUser(),
+                player: $messageAuthor,
+                author: $author,
+                sanctionType: ModerationSanctionEnum::DELETE_MESSAGE,
+                reason: $reason,
+                message: $adminMessage
+            );
         }
-
-        $this->addSanctionEntity(
-            user: $messageAuthor->getUser(),
-            player: $messageAuthor,
-            author: $author,
-            sanctionType: ModerationSanctionEnum::DELETE_MESSAGE,
-            reason: $reason,
-            message: $adminMessage
-        );
 
         $message
             ->setAuthor(null)
             ->setNeron($message->getChannel()->getDaedalusInfo()->getNeron())
             ->setMessage('edited_by_neron')
-            ->setAsModerationMessage(true);
+            ->setAsModerationMessage(true)
+            ->setTranslationParameters([]);
 
         $this->entityManager->persist($message);
         $this->entityManager->flush();

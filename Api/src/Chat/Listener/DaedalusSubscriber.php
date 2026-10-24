@@ -88,14 +88,13 @@ class DaedalusSubscriber implements EventSubscriberInterface
     {
         $daedalus = $event->getDaedalus();
         $holiday = $this->getHolidayForDaedalusService->execute($daedalus);
-        $tags = $event->getTags();
         $time = $event->getTime();
 
         match ($holiday) {
-            HolidayEnum::ANNIVERSARY => $this->neronMessageService->createNeronMessage(NeronMessageEnum::ANNIVERSARY_BEGIN, $daedalus, $tags, $time),
-            HolidayEnum::HALLOWEEN => $this->neronMessageService->createNeronMessage(NeronMessageEnum::HALLOWEEN_BEGIN, $daedalus, $tags, $time),
+            HolidayEnum::ANNIVERSARY => $this->neronMessageService->createNeronMessage(NeronMessageEnum::ANNIVERSARY_BEGIN, $daedalus, [], $time),
+            HolidayEnum::HALLOWEEN => $this->neronMessageService->createNeronMessage(NeronMessageEnum::HALLOWEEN_BEGIN, $daedalus, [], $time),
             default => null,
-            HolidayEnum::APRIL_FOOLS => $this->neronMessageService->createNeronMessage(NeronMessageEnum::APRIL_FOOLS_BEGIN, $daedalus, $tags, $time),
+            HolidayEnum::APRIL_FOOLS => $this->neronMessageService->createNeronMessage(NeronMessageEnum::APRIL_FOOLS_BEGIN, $daedalus, [], $time),
         };
     }
 }

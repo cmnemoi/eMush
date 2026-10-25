@@ -13,6 +13,10 @@
                         :title="$t(button.title)"
                         @click="executeRichEditorAction(button)"
                     />
+                    <RichTextEditorItemButton
+                        :item = "getSelectedItem"
+                        @click="shareItem(getSelectedItem)"
+                    />
                 </div>
                 <div class="toolbar-dialog-buttons">
                     <button
@@ -52,14 +56,19 @@
 </template>
 
 <script lang="ts">
+import { mapGetters } from "vuex";
 import { defineComponent } from "vue";
 import { getImgUrl } from "@/utils/getImgUrl";
 import { formatText } from "@/utils/formatText";
 import RichTextEditorFormattingButton from "./RichTextEditorFormattingButton.vue";
+import RichTextEditorItemButton from"./RichTextEditorItemButton.vue";
+import { Item } from "@/entities/Item.js";
+
 import {
     RichTextEditorFormattingButtonConfig,
     FormattingType,
-    richTextEditorFormattingButtons
+    richTextEditorFormattingButtons,
+
 } from "./RichTextEditorConfig";
 import {
     applySelectedTextFormatting,
@@ -75,7 +84,8 @@ export default defineComponent({
     name: "RichTextEditor",
     components: {
         EmotePicker,
-        RichTextEditorFormattingButton
+        RichTextEditorFormattingButton,
+        RichTextEditorItemButton,
     },
     props: {
         initialText: {
@@ -103,6 +113,16 @@ export default defineComponent({
     },
     emits: ['cancel', 'send'],
     computed: {
+        ...mapGetters({
+            selectedTargetRoom: 'room/selectedTarget',
+            selectedTargetPlayer: 'player/selectedItem'
+        }),
+        getSelectedItem(): Item | undefined
+        {
+            if (this.selectedTargetPlayer instanceof Item) { return this.selectedTargetPlayer;}
+            if (this.selectedTargetRoom instanceof Item) { return this.selectedTargetRoom;}
+            return undefined;
+        },
         formattedPreview(): string {
             // Conversion des marqueurs markdown en HTML pour la prévisualisation
             return formatText(this.editedText.replace(/\n/g, "//"));
@@ -255,6 +275,19 @@ export default defineComponent({
                 element.focus();
                 element.selectionStart = element.selectionEnd = position;
             });
+        },
+
+        shareItem(item: Item) {
+            const element = this.$refs.textEditor as HTMLTextAreaElement;
+            const cursorPosition = element.selectionStart;
+
+            try {
+                const itemText = item.toString();
+                this.editedText = insertTextAtPositionLogic(this.editedText, cursorPosition, itemText);
+                this.updateCursorPosition(element, cursorPosition + itemText.length);
+            } catch (error) {
+                console.error('Error inserting emote:', error);
+            }
         }
     }
 });

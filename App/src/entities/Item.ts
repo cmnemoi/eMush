@@ -29,4 +29,12 @@ export class Item extends Equipment {
         }
         return this;
     }
+
+    public toString(): string {
+        if(this.effects.length === 0)
+        {
+            return `${this.name}, `;
+        }
+        return `**${this.name}** : \n*${this.effects}*\n`;
+    }
 }

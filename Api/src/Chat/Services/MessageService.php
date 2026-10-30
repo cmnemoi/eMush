@@ -126,8 +126,8 @@ final class MessageService implements MessageServiceInterface
             return false;
         }
 
-        if ($channel->isMushChannel() && $player->isMush()) {
-            return true;
+        if ($channel->isMushChannel()) {
+            return $player->isMush();
         }
 
         $dummyMessage = new Message();

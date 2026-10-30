@@ -41,9 +41,9 @@ final class ChannelVoter extends Voter
         if ($player->isDead()) {
             return false;
         }
-        // all Mush players can post in mush channel, whatever the conditions
-        if ($channel->isMushChannel() && $player->isMush()) {
-            return true;
+        // all and only Mush players can post in mush channel, whatever the conditions
+        if ($channel->isMushChannel()) {
+            return $player->isMush();
         }
 
         $cannotPostInPrivateChannel = !$this->messageService->canPlayerPostMessage($player, $channel)

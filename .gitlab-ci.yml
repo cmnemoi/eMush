@@ -45,7 +45,7 @@ stages:
     - chmod go+r config/jwt/private.pem
 
 .node_template: &node_template
-  image: node:lts-slim
+  image: node:24-slim
   cache:
     paths:
       - node_modules/
@@ -72,7 +72,7 @@ build-front:
     - yarn build
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      changes: ["App/**/*.vue", "App/**/*.ts", "App/**/*.scss", "App/**/*.css"]
+      changes: ["App/**/*.vue", "App/**/*.ts", "App/**/*.scss", "App/**/*.css", "App/package.json", "App/yarn.lock", ".gitlab-ci.yml"]
     - if: '$CI_COMMIT_BRANCH == "main"'
 
 api-test:
@@ -142,7 +142,7 @@ front-lint:
     - yarn lint --no-fix
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      changes: ["App/**/*.vue", "App/**/*.ts", "App/**/*.scss", "App/**/*.css"]
+      changes: ["App/**/*.vue", "App/**/*.ts", "App/**/*.scss", "App/**/*.css", "App/package.json", "App/yarn.lock", ".gitlab-ci.yml"]
     
 front-test:
   <<: *node_template
@@ -156,7 +156,7 @@ front-test:
     - yarn test-ci
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
-      changes: ["App/**/*.vue", "App/**/*.ts", "App/**/*.scss", "App/**/*.css"]
+      changes: ["App/**/*.vue", "App/**/*.ts", "App/**/*.scss", "App/**/*.css", "App/package.json", "App/yarn.lock", ".gitlab-ci.yml"]
     - if: '$CI_COMMIT_BRANCH == "main" && $CI_COMMIT_MESSAGE !~ /^chore\(release\)/'
       when: always
     

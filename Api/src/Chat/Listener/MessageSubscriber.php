@@ -9,8 +9,11 @@ use Mush\Chat\Event\MessageEvent;
 use Mush\Chat\Services\MessageServiceInterface;
 use Mush\Daedalus\Service\GetHolidayForDaedalusService;
 use Mush\Game\Enum\HolidayEnum;
-use Mush\Game\Service\RandomServiceInterface;
+use Mush\Game\Service\Random\D100RollServiceInterface;
+use Mush\Game\Service\Random\GetRandomElementsFromArrayServiceInterface;
+use Mush\Game\Service\Random\GetRandomIntegerServiceInterface;
 use Mush\Game\Service\TranslationServiceInterface;
+use Mush\Player\Entity\Player;
 use Mush\RoomLog\Enum\LogDeclinationEnum;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -20,7 +23,9 @@ final class MessageSubscriber implements EventSubscriberInterface
 
     public function __construct(
         private GetHolidayForDaedalusService $getHolidayForDaedalusService,
-        private RandomServiceInterface $randomService,
+        private D100RollServiceInterface $d100Roll,
+        private GetRandomElementsFromArrayServiceInterface $getRandomElementsFromArray,
+        private GetRandomIntegerServiceInterface $getRandomInteger,
         private MessageServiceInterface $messageService,
         private TranslationServiceInterface $translationService,
     ) {}
@@ -40,21 +45,26 @@ final class MessageSubscriber implements EventSubscriberInterface
             return;
         }
 
-        if ($this->getHolidayForDaedalusService->execute($daedalus) === HolidayEnum::HALLOWEEN && !$eventMessage->isNeronMessage() && !$eventMessage->isAGhostMessage() && $this->randomService->isSuccessful(self::GHOST_TALK_CHANCE)) {
-            $ghosts = $daedalus->getPlayers()->getPlayerDead();
+        if ($this->getHolidayForDaedalusService->execute($daedalus) === HolidayEnum::HALLOWEEN && !$eventMessage->isNeronMessage() && !$eventMessage->isAGhostMessage() && $this->d100Roll->isSuccessful(self::GHOST_TALK_CHANCE)) {
+            $channel = $eventMessage->getChannel();
+            $ghosts = $daedalus->getPlayers()->getPlayerDead()->filter(static fn (Player $ghost) => match (true) {
+                $channel->isPublic() => true,
+                $channel->isMushChannel() => $ghost->isMush(),
+                default => $channel->isPlayerParticipant($ghost->getPlayerInfo()),
+            });
             if ($ghosts->isEmpty()) {
                 return;
             }
 
-            $speaker = $this->randomService->getRandomPlayer($ghosts);
-            $version = $this->randomService->random(0, LogDeclinationEnum::GHOST_TALK_VERSION_29);
+            $speaker = $this->getRandomElementsFromArray->execute($ghosts->toArray(), 1)->first();
+            $version = $this->getRandomInteger->execute(0, LogDeclinationEnum::GHOST_TALK_VERSION_29);
             $message = $this->translationService->translate('ghost_talk', ['character' => $speaker->getName(), 'version' => $version], 'misc', $daedalus->getLanguage());
 
             $messageDto = new CreateMessage()
                 ->setPlayerId($speaker->getId())
                 ->setParent($eventMessage->getParent())
                 ->setMessage($message)
-                ->setChannel($eventMessage->getChannel());
+                ->setChannel($channel);
 
             $this->messageService->createPlayerMessage($speaker, $messageDto, true);
         }

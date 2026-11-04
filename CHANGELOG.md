@@ -1,3 +1,20 @@
+# [0.39.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.38.2...0.39.0) (2026-11-04)
+
+
+### Bug Fixes
+
+* Detached attempt no longer resets on guaranteed actions ([d4dbf89](https://gitlab.com/eternaltwin/mush/mush/commit/d4dbf890b8316b8337d36f32f0efb9b833a859d2))
+* Ghosts no longer post in channels they can't access during Halloween ([cda7f79](https://gitlab.com/eternaltwin/mush/mush/commit/cda7f794798717af023012dbdc85b4ffc9242537))
+* Humans can't talk in Mush channel ([908d268](https://gitlab.com/eternaltwin/mush/mush/commit/908d2682d46e48157e273bd3188781e2ea56251b))
+* new Crowdin translations ([c0f808f](https://gitlab.com/eternaltwin/mush/mush/commit/c0f808ffcc3a46da28008032fab419f9a53d15e6))
+
+
+### Features
+
+* Add filters to player's ship history ([ed49da5](https://gitlab.com/eternaltwin/mush/mush/commit/ed49da5e6c75e7de1e11745674f1ff26831dbd5e))
+* **comms:** Add RP elements to communications ([ea83fd4](https://gitlab.com/eternaltwin/mush/mush/commit/ea83fd4d23fcb581aea23de9e8b2ccf3826ceb53))
+* new item button in the text editor that write selected item's name and effects ([53f74fb](https://gitlab.com/eternaltwin/mush/mush/commit/53f74fb1f90a571eb4800d52196dd699de284cc1))
+
 ## [0.38.2](https://gitlab.com/eternaltwin/mush/mush/compare/0.38.1...0.38.2) (2026-10-24)
 
 

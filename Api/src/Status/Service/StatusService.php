@@ -286,7 +286,6 @@ class StatusService implements StatusServiceInterface
 
         if ($result instanceof Success) {
             $this->handleAttemptOnSuccess($attempt);
-            $this->handleAttemptOnSuccessForDetached($holder);
         } else {
             $this->handleAttemptOnFailure($attempt, $holder, $actionName, $tags, $time);
         }

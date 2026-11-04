@@ -66,6 +66,11 @@ final readonly class ActionSubscriber implements EventSubscriberInterface
                 time: $event->getTime()
             );
         }
+
+        if (($attemptDetached = $event->shouldTriggerAttemptDetachedHandling())
+            && $event->getActionResultOrThrow()->isASuccess()) {
+            $attemptDetached->setCharge(0);
+        }
     }
 
     public function onPostAction(ActionEvent $event): void

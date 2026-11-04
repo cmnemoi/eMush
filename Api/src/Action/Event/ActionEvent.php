@@ -24,6 +24,7 @@ use Mush\Player\ValueObject\PlayerHighlightTargetInterface;
 use Mush\RoomLog\Entity\LogParameterInterface;
 use Mush\Skill\Entity\Skill;
 use Mush\Skill\Enum\SkillEnum;
+use Mush\Status\Entity\ChargeStatus;
 use Mush\Status\Enum\PlaceStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Triumph\Enum\TriumphTarget;
@@ -237,6 +238,15 @@ class ActionEvent extends AbstractGameEvent implements TriumphSourceEventInterfa
     public function shouldTriggerAttemptHandling(): bool
     {
         return $this->getActionConfig()->getSuccessRate() < 100 || $this->getActionConfig()->getActionCost() > 0;
+    }
+
+    public function shouldTriggerAttemptDetachedHandling(): ?ChargeStatus
+    {
+        if ($this->getActionConfig()->getSuccessRate() < 100) {
+            return $this->getAuthor()->getChargeStatusByName(PlayerStatusEnum::ATTEMPT_DETACHED);
+        }
+
+        return null;
     }
 
     /** @param array<ActionEnum> $actions */

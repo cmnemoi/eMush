@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Mush\tests\functional\Skill;
 
+use Mush\Action\Actions\AbstractAction;
 use Mush\Action\Actions\AttemptAction;
+use Mush\Action\Actions\Bond;
 use Mush\Action\Actions\Hit;
 use Mush\Action\Actions\Move;
 use Mush\Action\Entity\ActionConfig;
@@ -138,6 +140,16 @@ final class DetachedCrewmemberCest extends AbstractFunctionalTest
         $this->thenAttemptDetachedStatusShouldHaveCharges(0, $I);
     }
 
+    public function shouldNotResetOnGuaranteedAction(FunctionalTester $I): void
+    {
+        $action = $this->givenGuaranteedAction($I);
+        $this->givenAttemptDetachedStatusWithCharges(3);
+
+        $this->whenPerformingAction($action, $I);
+
+        $this->thenAttemptDetachedStatusShouldHaveCharges(3, $I);
+    }
+
     public function shouldNotResetStatusOnFailedAttempt(FunctionalTester $I): void
     {
         $attemptAction = $this->givenAttemptAction($I);
@@ -218,6 +230,21 @@ final class DetachedCrewmemberCest extends AbstractFunctionalTest
         return $hit;
     }
 
+    private function givenGuaranteedAction(FunctionalTester $I): AbstractAction
+    {
+        $bondActionConfig = $I->grabEntityFromRepository(ActionConfig::class, ['name' => ActionEnum::BOND]);
+        $bond = $I->grabService(Bond::class);
+
+        $bond->loadParameters(
+            actionConfig: $bondActionConfig,
+            actionProvider: $this->detachedCrewmember,
+            player: $this->detachedCrewmember,
+            target: $this->otherCrewmember,
+        );
+
+        return $bond;
+    }
+
     private function givenBaseSuccessRateSetAt(int $successRate, AttemptAction $action): void
     {
         $action->getActionConfig()->setSuccessRate($successRate);
@@ -280,6 +307,12 @@ final class DetachedCrewmemberCest extends AbstractFunctionalTest
             tags: $resultActionEvent->getTags(),
             time: $resultActionEvent->getTime()
         );
+    }
+
+    private function whenPerformingAction(AbstractAction $action, FunctionalTester $I): void
+    {
+        $I->assertNull($action->cannotExecuteReason());
+        $action->execute();
     }
 
     private function whenAttemptActionFails(AttemptAction $action, FunctionalTester $I): void

@@ -12,6 +12,7 @@ use Mush\Chat\Event\MessageEvent;
 use Mush\Chat\Listener\MessageSubscriber;
 use Mush\Chat\Repository\InMemoryMessageRepository;
 use Mush\Chat\Services\MessageService;
+use Mush\Chat\Services\ResolveRandomChatElementsService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Factory\DaedalusFactory;
 use Mush\Daedalus\Service\GetHolidayForDaedalusService;
@@ -42,13 +43,15 @@ final class MessageSubscriberTest extends TestCase
      */
     protected function setUp(): void
     {
+        $fakeIntegerService = new FakeGetRandomIntegerService(result: 0);
+
         $this->messageRepository = new InMemoryMessageRepository();
         $this->subscriber = new MessageSubscriber(
             new GetHolidayForDaedalusService(),
             new FakeD100RollService(isSuccessful: true),
             new FakeGetRandomElementsFromArrayService(),
-            new FakeGetRandomIntegerService(result: 0),
-            new MessageService(new PassThroughEventService(), $this->messageRepository),
+            $fakeIntegerService,
+            new MessageService(new PassThroughEventService(), $this->messageRepository, new ResolveRandomChatElementsService($fakeIntegerService, new FakeGetRandomElementsFromArrayService())),
             new FakeTranslationService(),
         );
 

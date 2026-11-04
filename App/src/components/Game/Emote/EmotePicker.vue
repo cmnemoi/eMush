@@ -19,14 +19,14 @@
             </div>
             <ul class="emote-tabs">
                 <EmoteTab
-                    v-for="(button, i) in EmoteTabs"
+                    v-for="(button, i) in tabs"
                     :key="i"
                     :config="button"
                     :selected="selectedEmoteTab == i"
                     @select="selectedEmoteTab = i"
                 />
             </ul>
-            <EmoteGrid :config="EmoteTabs[selectedEmoteTab]"  @emote="$emit('emote', $event)"/>
+            <EmoteGrid :config="tabs[selectedEmoteTab]" @emote="selectEmote"/>
         </div>
     </div>
 </template>
@@ -35,13 +35,13 @@
 <script setup lang="ts">
 import EmoteTab from "@/components/Game/Emote/EmoteTab.vue";
 import EmoteGrid from "@/components/Game/Emote/EmoteGrid.vue";
-import { EmoteTabs } from "@/components/Game/Emote/EmoteConfig";
-import { ref } from "vue";
+import { EmoteTabs, RandomElementsTab } from "@/components/Game/Emote/EmoteConfig";
+import { computed, ref } from "vue";
 import { getImgUrl } from "@/utils/getImgUrl";
 
 const selectedEmoteTab = ref(0);
 
-defineProps({
+const props = defineProps({
     popup: {
         type: Boolean,
         default: false
@@ -66,10 +66,25 @@ defineProps({
     offsetRight: {
         type: Number,
         default: null
+    },
+    withRandomElements: {
+        type: Boolean,
+        default: false
+    },
+    text: {
+        type: String,
+        default: ''
     }
 });
 
-defineEmits(['emote', 'close']);
+const emit = defineEmits(['emote', 'insert', 'close']);
+
+const tabs = computed(() => props.withRandomElements ? [...EmoteTabs, RandomElementsTab] : EmoteTabs);
+
+function selectEmote(emote: string): void {
+    emit('emote', emote);
+    emit('insert', tabs.value[selectedEmoteTab.value].format(emote, props.text));
+}
 </script>
 
 <style scoped lang="scss">

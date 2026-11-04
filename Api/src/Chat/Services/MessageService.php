@@ -23,6 +23,7 @@ final class MessageService implements MessageServiceInterface
     public function __construct(
         private EventServiceInterface $eventService,
         private MessageRepositoryInterface $messageRepository,
+        private ResolveRandomChatElementsService $resolveRandomChatElements,
     ) {}
 
     public function save(Message $message): void
@@ -37,7 +38,7 @@ final class MessageService implements MessageServiceInterface
             throw new \InvalidArgumentException('Cannot post in private channel if not inside');
         }
 
-        $messageContent = trim($createMessage->getMessage());
+        $messageContent = $this->resolveRandomChatElements->execute(trim($createMessage->getMessage()), $player->getDaedalus());
         $pirateVictim = $player->getPirateVictim();
 
         if ($createMessage->isPirated() && $pirateVictim) {

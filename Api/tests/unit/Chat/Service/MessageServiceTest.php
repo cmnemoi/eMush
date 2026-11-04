@@ -12,14 +12,18 @@ use Mush\Chat\Event\MessageEvent;
 use Mush\Chat\Repository\InMemoryMessageRepository;
 use Mush\Chat\Services\MessageService;
 use Mush\Chat\Services\MessageServiceInterface;
+use Mush\Chat\Services\ResolveRandomChatElementsService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Entity\DaedalusInfo;
 use Mush\Daedalus\Factory\DaedalusFactory;
 use Mush\Game\Entity\Collection\EventChain;
 use Mush\Game\Entity\GameConfig;
 use Mush\Game\Entity\LocalizationConfig;
+use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Enum\GameStatusEnum;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Game\Service\Random\FakeGetRandomElementsFromArrayService;
+use Mush\Game\Service\Random\FakeGetRandomIntegerService;
 use Mush\Player\Entity\Config\CharacterConfig;
 use Mush\Player\Entity\Player;
 use Mush\Player\Entity\PlayerInfo;
@@ -48,6 +52,7 @@ final class MessageServiceTest extends TestCase
         $this->service = new MessageService(
             $this->eventService,
             $this->messageRepository,
+            new ResolveRandomChatElementsService(new FakeGetRandomIntegerService(0), new FakeGetRandomElementsFromArrayService()),
         );
     }
 
@@ -279,7 +284,7 @@ final class MessageServiceTest extends TestCase
     {
         $player = new Player();
         $daedalus = new Daedalus();
-        $playerInfo = new PlayerInfo($player, new User(), new CharacterConfig());
+        $playerInfo = new PlayerInfo($player, new User(), new CharacterConfig()->setCharacterName(CharacterEnum::NULL));
         $player->setDaedalus($daedalus)->setPlayerInfo($playerInfo);
 
         return $player;

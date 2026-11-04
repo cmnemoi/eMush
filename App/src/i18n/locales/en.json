@@ -818,6 +818,31 @@
 			"emoteTwinoidTab": "Twinoid",
 			"emoteMuxxuTab": "Muxxu",
 			"emoteEternalTwinTab": "EternalTwin",
+			"emoteRandomElementsTab": "Random",
+			"randomElements": {
+				"d2": {
+					"heads": "Heads",
+					"tails": "Tails"
+				},
+				"rps": {
+					"rock": "Rock",
+					"paper": "Paper",
+					"scissors": "Scissors"
+				},
+				"card": "{rank} of {suit}",
+				"cardRanks": {
+					"ace": "Ace",
+					"jack": "Jack",
+					"queen": "Queen",
+					"king": "King"
+				},
+				"cardSuits": {
+					"spades": "Spades",
+					"hearts": "Hearts",
+					"diamonds": "Diamonds",
+					"clubs": "Clubs"
+				}
+			},
 			"bookmark": "Favorite",
 			"bookmarkDescription": "Bookmark this thread.",
 			"invite": "Invite",

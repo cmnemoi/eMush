@@ -50,7 +50,7 @@
                 </div>
             </div>
 
-            <EmotePicker @emote="insertEmote"/>
+            <EmotePicker with-random-elements :text="editedText" @insert="insertEmote"/>
         </div>
     </div>
 </template>
@@ -60,6 +60,7 @@ import { mapGetters } from "vuex";
 import { defineComponent } from "vue";
 import { getImgUrl } from "@/utils/getImgUrl";
 import { formatText } from "@/utils/formatText";
+import { formatRandomElementsPreview } from "@/utils/formatRandomElements";
 import RichTextEditorFormattingButton from "./RichTextEditorFormattingButton.vue";
 import RichTextEditorItemButton from"./RichTextEditorItemButton.vue";
 import { Item } from "@/entities/Item.js";
@@ -74,7 +75,6 @@ import {
     applySelectedTextFormatting,
     clearSelectedTextFormattingLogic,
     insertTextAtPositionLogic,
-    formatEmote,
     TextSelection,
     getFormattingLengthForType
 } from "@/utils/richTextFormatter";
@@ -125,7 +125,7 @@ export default defineComponent({
         },
         formattedPreview(): string {
             // Conversion des marqueurs markdown en HTML pour la prévisualisation
-            return formatText(this.editedText.replace(/\n/g, "//"));
+            return formatRandomElementsPreview(formatText(this.editedText.replace(/\n/g, "//")));
         },
         editedTextLength(): number {
             return this.editedText ? this.editedText.length + this.editedText.split('\n').length - 1 : 0;
@@ -205,14 +205,13 @@ export default defineComponent({
             }
         },
 
-        insertEmote(emote: string): void {
+        insertEmote(formattedEmote: string): void {
             const element = this.$refs.textEditor as HTMLTextAreaElement;
             const cursorPosition = element.selectionStart;
 
             try {
-                const formattedCharacter = formatEmote(emote);
-                this.editedText = insertTextAtPositionLogic(this.editedText, cursorPosition, formattedCharacter);
-                this.updateCursorPosition(element, cursorPosition + formattedCharacter.length);
+                this.editedText = insertTextAtPositionLogic(this.editedText, cursorPosition, formattedEmote);
+                this.updateCursorPosition(element, cursorPosition + formattedEmote.length);
             } catch (error) {
                 console.error('Error inserting emote:', error);
             }

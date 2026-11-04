@@ -24,7 +24,7 @@
             <img :src="characterPortrait" alt="Character image">
         </div>
         <p :class="['text', { unread: message.isUnread, read: !message.isUnread }]">
-            <span class="author">{{ message.character.name }} :</span><span v-html="formatText(message.message.toString())" />
+            <span class="author">{{ message.character.name }} :</span><span v-html="formattedMessage" />
             <span class="timestamp">{{ message.date }}</span>
         </p>
         <div class="actions" @click.stop>
@@ -47,7 +47,7 @@
         @mouseover="read(message)"
     >
         <p :class="['text', { unread: message.isUnread }]">
-            <span v-html="formatText(message.message.toString())" />
+            <span v-html="formattedMessage" />
             <span class="timestamp">{{ message.date }}</span>
         </p>
     </div>
@@ -62,7 +62,7 @@
     >
         <p :class="['text', { unread: message.isUnread }]">
             <img class="character-head" :src="characterPortrait" alt="Character portrait">
-            <span class="author">{{ message.character.name }} :</span><span v-html="formatText(message.message.toString())" />
+            <span class="author">{{ message.character.name }} :</span><span v-html="formattedMessage" />
             <span class="timestamp">{{ message.date }}</span>
         </p>
         <div class="actions" @click.stop>
@@ -87,7 +87,9 @@ import { Message } from "@/entities/Message";
 import { CharacterEnum, characterEnum } from "@/enums/character";
 import ModerationService from "@/services/moderation.service";
 import { formatText } from "@/utils/formatText";
+import { formatRandomElements } from "@/utils/formatRandomElements";
 import { computed, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { useStore } from "vuex";
 import { useReportHandlers } from "@/utils/moderation/useReportHandlers";
 
@@ -105,6 +107,7 @@ const props = withDefaults(defineProps<{
 defineEmits<{ click: [],  report: [], reply: [] }>();
 
 const store = useStore();
+const { t } = useI18n();
 const messageElement = ref<HTMLElement | null>(null);
 const mouseOver = ref(false);
 
@@ -118,6 +121,9 @@ const characterPortrait = computed((): string | null => {
         return props.isRoot ? images.body : images.head;
     }
     return null;
+});
+const formattedMessage = computed((): string => {
+    return formatRandomElements(formatText(props.message.message.toString()), t);
 });
 const isNeronMessage = computed((): boolean => {
     return props.message.character.key === CharacterEnum.NERON;

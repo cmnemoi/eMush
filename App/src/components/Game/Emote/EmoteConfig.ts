@@ -14,6 +14,8 @@ import { EmoteEternalTwinAliases, EmoteEternalTwinEnum, EmoteEternalTwinIcons } 
 import { EmoteIconAliases, EmoteIconEnum, EmoteIconIcons } from "@/enums/emotes/icons.enum";
 import { EmoteMuxxuAliases, EmoteMuxxuEnum, EmoteMuxxuIcons } from "@/enums/emotes/muxxu.enum";
 import { EmoteTwinoidAliases, EmoteTwinoidEnum, EmoteTwinoidIcons } from "@/enums/emotes/twinoid.enum";
+import { RandomElementAliases, RandomElementEnum, RandomElementIcons } from "@/enums/emotes/randomElements.enum";
+import { formatEmote, formatRandomElement } from "@/utils/richTextFormatter";
 
 export interface EmoteTabConfig {
     icon: string,
@@ -21,9 +23,10 @@ export interface EmoteTabConfig {
     emoteEnum: Record<string, string>;
     aliasesEnum: Record<string, string>;
     iconEnum: { [index: string]: Record<string, string> };
+    format: (emote: string, text: string) => string;
 }
 
-export const EmoteTabs: EmoteTabConfig[] = [
+const emoteTabs: Omit<EmoteTabConfig, 'format'>[] = [
     {
         icon: EmoteCharacterIcons[EmoteCharacterEnum.ELEESHA].img,
         tooltip: 'game.communications.emoteCharactersTab',
@@ -95,3 +98,14 @@ export const EmoteTabs: EmoteTabConfig[] = [
         iconEnum: EmoteEternalTwinIcons
     }
 ];
+
+export const EmoteTabs: EmoteTabConfig[] = emoteTabs.map(tab => ({ ...tab, format: formatEmote }));
+
+export const RandomElementsTab: EmoteTabConfig = {
+    icon: RandomElementIcons[RandomElementEnum.D6].img,
+    tooltip: 'game.communications.emoteRandomElementsTab',
+    emoteEnum: RandomElementEnum,
+    aliasesEnum: RandomElementAliases,
+    iconEnum: RandomElementIcons,
+    format: formatRandomElement
+};

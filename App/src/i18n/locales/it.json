@@ -818,6 +818,31 @@
       "emoteTwinoidTab": "Twinoid",
       "emoteMuxxuTab": "Muxxu",
       "emoteEternalTwinTab": "EternalTwin",
+      "emoteRandomElementsTab": "Aléatoire",
+      "randomElements": {
+        "d2": {
+          "heads": "Face",
+          "tails": "Pile"
+        },
+        "rps": {
+          "rock": "Pierre",
+          "paper": "Feuille",
+          "scissors": "Ciseaux"
+        },
+        "card": "{rank} de {suit}",
+        "cardRanks": {
+          "ace": "As",
+          "jack": "Valet",
+          "queen": "Dame",
+          "king": "Roi"
+        },
+        "cardSuits": {
+          "spades": "Pique",
+          "hearts": "Coeur",
+          "diamonds": "Carreau",
+          "clubs": "Trèfle"
+        }
+      },
       "bookmark": "Favori",
       "bookmarkDescription": "Mettre ce fil de discussion en favori.",
       "invite": "Inviter",

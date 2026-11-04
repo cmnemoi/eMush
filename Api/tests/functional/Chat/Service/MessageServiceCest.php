@@ -125,6 +125,20 @@ final class MessageServiceCest extends AbstractFunctionalTest
         });
     }
 
+    public function shouldRollRandomElementsOfPlayerMessage(FunctionalTester $I): void
+    {
+        $message = $this->whenPlayerTalksInPublicChannel('I roll {d6} and {d2:heads}');
+
+        $this->thenMessageShouldMatch($I, $message, '/^I roll \{d6:[1-6]\} and \{d2:(heads|tails)\}$/');
+    }
+
+    public function shouldPickRandomCharactersAmongDaedalusCrew(FunctionalTester $I): void
+    {
+        $message = $this->whenPlayerTalksInPublicChannel('{char:1} and {char:2}');
+
+        $this->thenMessageShouldMatch($I, $message, '/^\{char:chun\} and \{char:kuan_ti\}$|^\{char:kuan_ti\} and \{char:chun\}$/');
+    }
+
     private function givenPlayerHasTornTongue(): void
     {
         $this->playerDiseaseService->createDiseaseFromName(
@@ -172,6 +186,19 @@ final class MessageServiceCest extends AbstractFunctionalTest
             player: $this->player,
             createMessage: $messageDto
         );
+    }
+
+    private function whenPlayerTalksInPublicChannel(string $message): Message
+    {
+        return $this->messageService->createPlayerMessage(
+            player: $this->player,
+            createMessage: new CreateMessage()->setChannel($this->publicChannel)->setMessage($message),
+        );
+    }
+
+    private function thenMessageShouldMatch(FunctionalTester $I, Message $message, string $pattern): void
+    {
+        $I->assertMatchesRegularExpression($pattern, $message->getMessage());
     }
 
     private function thenMessageShouldBeCreatedInMushChannel(FunctionalTester $I): void

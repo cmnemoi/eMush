@@ -310,3 +310,23 @@ button.action-button {
         }
     }
 }
+
+.random-element {
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
+    gap: 1px;
+    margin: 0 1px;
+    padding: 0 2px 0 1px;
+    border-radius: 3px;
+    background-color: #008ee5;
+    color: white;
+    font-style: normal;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+
+    img {
+        max-height: 1.2em;
+    }
+}

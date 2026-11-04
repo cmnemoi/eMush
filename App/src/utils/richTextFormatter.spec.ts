@@ -3,6 +3,7 @@ import {
     cleanExistingFormatting,
     applyFormattingForType,
     formatEmote,
+    formatRandomElement,
     applySelectedTextFormatting,
     clearSelectedTextFormattingLogic,
     insertTextAtPositionLogic,
@@ -140,6 +141,23 @@ describe('richTextFormatter', () => {
         it('should handle empty string', () => {
             const result = formatEmote('');
             expect(result).toBe('::');
+        });
+    });
+
+    describe('formatRandomElement', () => {
+        it('should wrap random element name with braces', () => {
+            const result = formatRandomElement('d6', '{d6} {char:1}');
+            expect(result).toBe('{d6}');
+        });
+
+        it('should give the first identifier to a character when there is none in the text', () => {
+            const result = formatRandomElement('char', 'hello {char}');
+            expect(result).toBe('{char:1}');
+        });
+
+        it('should give the next identifier to a character', () => {
+            const result = formatRandomElement('char', '{char:1} {CHAR:4} {char:a} {char:2}');
+            expect(result).toBe('{char:5}');
         });
     });
 

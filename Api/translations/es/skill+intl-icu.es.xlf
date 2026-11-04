@@ -647,7 +647,7 @@
         <source>detached_crewmember.name</source>
         <target>Independiente</target>
       </segment>
-      <segment id="detached_crewmember.description" state="initial">
+      <segment id="detached_crewmember.description" state="translated">
         <source>detached_crewmember.description</source>
         <target>¡Por fin en soledad! Un poco de paz y silencio es todo lo que necesitas para ser más {character_gender, select, male {productivo} female {productiva} other {productiva}}.//:point: Cada ciclo que en el que te encuentres {character_gender, select, male {solo} female {sola} other {sola}} aumenta tus probabilidades de tener éxito en tu próxima acción. Se pierde inmediatamente si te encuentras en una sala con alguien más.</target>
       </segment>

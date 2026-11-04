@@ -757,7 +757,7 @@ Todas tus acciones se vuelven más difíciles.</target>
       </segment>
       <segment id="description" state="translated">
         <source>spore_sucker_used.description</source>
-        <target>Tu cuello sigue frágil después de usar este horrible dispositivo. Te será imposible volver a usarlo o recostarte {charge, select, 1 {durante el siguiente ciclo.} other {durante los siguientes {charges} ciclos.}}</target>
+        <target>Tu cuello sigue frágil después de usar este horrible dispositivo. Te será imposible volver a usarlo o recostarte {charge, select, 1 {hasta el siguiente ciclo.} other {durante los siguientes {charge} ciclos.}}</target>
       </segment>
     </unit>
     <unit id="baby_skinner_infected">

@@ -60,7 +60,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>andie.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Andie_Graham</target>
+        <target>https://es.emushpedia.com/wiki/Andie_Graham</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>andie.song_name</source>
@@ -121,7 +121,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>chao.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Wang_Chao</target>
+        <target>https://es.emushpedia.com/wiki/Wang_Chao</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>chao.song_name</source>
@@ -168,7 +168,7 @@
       <segment id="biography" state="translated">
         <source>chun.biography</source>
         <target>- 3110: Nace en Vladivostok, China.
-- 3129:  Zhong Chun se une al cuerpo misionero auxiliar de enfermeros y viaja en un convoy intergaláctico para ***participar en la gran colonización de Tau Ceti***. 6 meses antes de irse, completó un curso intensivo de enfermería.
+- 3129: Zhong Chun se une al cuerpo misionero de auxiliares de enfermería y parte en un convoy intergaláctico para ***participar en la gran colonización de Tau Ceti***. 6 meses antes de irse, completó un curso intensivo de enfermería.
 - 3131: Chun es asignada al equipo de apoyo de la expedición de Tamina. Este lujoso planeta tiene una abundancia de vida animal y vegetal, pero debido a la importancia de los depósitos de Boxylium, esto no despierta mucho interés inicial por parte de ***Kim Jin-Su***.
 - 3132: La súbita enfermedad de dos exploradores después de unas expediciones de superficie de rutina obliga a la nave a redirigirse a ***Antemis en Tau Ceti III***. Durante el viaje, el ***joven explorador Daryn Williams*** muere ante los ojos de Chun. El segundo estaba aún vivo cuando ingresó a la sala de operaciones. Lo que pasa a continuación es una pesadilla. En plena operación, dos de los asistentes empiezan a vomitar violentamente. La alarma de cuarentena es lanzada y todo el sector médico es sellado. Chun va de un paciente a otro, pero ***en menos de 36 horas todos los médicos, asistentes y expedicionarios fallecen por lo que parece ser una apraxia fúngica altamente contagiosa***. Chun es ***la única superviviente del equipo***.
 - 3132: En estado de shock, Chun es enviada a la Tierra. A su llegada, es sometida a una criogenización forzada por tiempo indeterminado por el gobierno. Oficialmente, no hubo sobrevivientes en el desastre de Tamina.
@@ -188,7 +188,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>chun.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Zhong_Chun</target>
+        <target>https://es.emushpedia.com/wiki/Zhong_Chun</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>chun.song_name</source>
@@ -250,7 +250,7 @@
       </segment>
       <segment id="tips" state="translated">
         <source>derek.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Derek_Hogan</target>
+        <target>https://es.emushpedia.com/wiki/Derek_Hogan</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>derek.song_name</source>
@@ -319,7 +319,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>eleesha.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Eleesha_Williams</target>
+        <target>https://es.emushpedia.com/wiki/Eleesha_Williams</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>eleesha.song_name</source>
@@ -382,7 +382,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>finola.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Finola_Keegan</target>
+        <target>https://es.emushpedia.com/wiki/Finola_Keegan</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>finola.song_name</source>
@@ -446,7 +446,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>frieda.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Frieda_Bergmann</target>
+        <target>https://es.emushpedia.com/wiki/Frieda_Bergmann</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>frieda.song_name</source>
@@ -508,7 +508,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>gioele.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Gioele_Rinaldo</target>
+        <target>https://es.emushpedia.com/wiki/Gioele_Rinaldo</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>gioele.song_name</source>
@@ -570,7 +570,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>hua.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Jiang_Hua</target>
+        <target>https://es.emushpedia.com/wiki/Jiang_Hua</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>hua.song_name</source>
@@ -634,7 +634,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>ian.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Ian_Soulton</target>
+        <target>https://es.emushpedia.com/wiki/Ian_Soulton</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>ian.song_name</source>
@@ -697,7 +697,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>jin_su.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Kim_Jin_Su</target>
+        <target>https://es.emushpedia.com/wiki/Kim_Jin_Su</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>jin_su.song_name</source>
@@ -759,7 +759,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>kuan_ti.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Lai_Kuan_Ti</target>
+        <target>https://es.emushpedia.com/wiki/Lai_Kuan_Ti</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>kuan_ti.song_name</source>
@@ -820,7 +820,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>paola.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Paola_Rinaldo</target>
+        <target>https://es.emushpedia.com/wiki/Paola_Rinaldo</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>paola.song_name</source>
@@ -948,7 +948,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>roland.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Roland_Zuccali</target>
+        <target>https://es.emushpedia.com/wiki/Roland_Zuccali</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>roland.song_name</source>
@@ -1015,7 +1015,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>stephen.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Stephen_Seagull</target>
+        <target>https://es.emushpedia.com/wiki/Stephen_Seagull</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>stephen.song_name</source>
@@ -1079,7 +1079,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>terrence.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Terrence_Archer</target>
+        <target>https://es.emushpedia.com/wiki/Terrence_Archer</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>terrence.song_name</source>
@@ -1142,7 +1142,7 @@
       </segment>
       <segment id="tutorial" state="translated">
         <source>janice.tutorial</source>
-        <target>https://www.mushpedia.com/wiki/Janice_Kent</target>
+        <target>https://es.emushpedia.com/wiki/Janice_Kent</target>
       </segment>
       <segment id="song_name" state="translated">
         <source>janice.song_name</source>

@@ -155,9 +155,9 @@
         <target>{version, select,
                   0 {Llego a medianoche, la hora de la fiesta.}
                   1 {Oigo aullidos... ¿Ustedes no?}
-                  2 {ES LA SEÑAL PARA EL SACRIFICIO}
-                  3 {No pasa nada si muero.}
-                  4 {Creo que me acabo de quedar sin trabajo. Pronto llegará la jubilación.}
+                  2 {ES LA SEÑAL PARA EL SACRIFICIO.}
+                  3 {No sé como diablos sigo aquí.}
+                  4 {Que aburrido ¿Y si mejor se ponen a pelear?.}
                   5 {Todos se ven un poquito pálidos.}
                   6 {Mmm... Bueno, si había esporas, me las he tragado todas. ¡Ñam!.}
                   7 {¡Por fin soy libre! ¡Adiós deudas!}
@@ -175,12 +175,12 @@
                   19 {¡¡¡DIJE QUE AQUÍ DENTRO NO SE OYE NADA!!!}
                   20 {Vaya, uno se duerme una hora y aquí se desata el apocalipsis.}
                   21 {Es repugnante matar a la gente así.}
-                  22 {O si no, enviamos un SACRIFICIO en el patrullero.}
+                  22 {De todas maneras ni me caían bien.}
                   23 {¿Es necesaria mi presencia?}
                   24 {Jejejejejejejejejejejejejejejeje}
                   25 {Estamos esperando a otro pasajero.}
                   26 {¡Con cuidado! Me han pisado al salir.}
-                  27 {He alcanzado a uno, pero estas porquerías son bastante rápidas...}
+                  27 {¿Que hice para merecer esto?}
                   28 {Si alguien pregunta, no me he muerto de risa.}
                   other {Bueno, vuelvo enseguida; iré a revolver las cosas en las estanterías.}}</target>
       </segment>

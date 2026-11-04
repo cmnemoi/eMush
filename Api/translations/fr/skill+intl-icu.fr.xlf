@@ -586,7 +586,7 @@
         <source>detached_crewmember.name</source>
         <target>{character_gender, select, male {Indépendant} female {Indépendante} other {Indépendant·e}}</target>
       </segment>
-      <segment id="detached_crewmember.description" state="initial">
+      <segment id="detached_crewmember.description" state="translated">
         <source>detached_crewmember.description</source>
         <target>Enfin {character_gender, select, male {seul} female {seule} other {seul·e}} ! Un peu de silence et de tranquillité, c'est tout ce dont vous avez besoin pour être plus {character_gender, select, male {productif} female {productive} other {productif·ive}}.//:point: Chaque cycle {character_gender, select, male {seul} female {seule} other {seul·e}} augmente vos chances de réussite sur votre prochaine action. Perdu immédiatement si vous êtes dans la même pièce que quelqu'un d'autre.</target>
       </segment>

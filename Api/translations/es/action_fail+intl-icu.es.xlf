@@ -262,7 +262,7 @@
     <unit id="infect_daily_limit">
       <segment id="description" state="translated">
         <source>infect_daily_limit.description</source>
-        <target>Ya no puedes efectuar esta accíon hoy.</target>
+        <target>Ya no puedes efectuar esta acción hoy.</target>
       </segment>
     </unit>
     <unit id="infect_cooldown">

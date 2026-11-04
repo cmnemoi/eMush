@@ -116,7 +116,9 @@
 			"eden": "El Daedalus aterrizó en Edén",
 			"daedalus_destroyed": "Daedalus destruido",
 			"killed_by_neron": "Tripulación contaminada asesinada por NERON",
-			"super_nova": "Supernova"
+			"super_nova": "Supernova",
+			"eden_infected": "Edén infectado por el Mush",
+			"sol_return_infected": "El Mush regresó a Sol"
 		},
 		"category": "Categoría",
 		"timeSurvived": "Días sobrevividos",
@@ -173,7 +175,8 @@
 			"mankarog": "¡Muerto por un Mankarog molesto!",
 			"no_infirmerie": "¡Muerto perdido en el espacio infinito!",
 			"suicide": "¡Suicidio con estilo!",
-			"patrol_ship_explosion": "¡Una maniobra fallida!"
+			"patrol_ship_explosion": "¡Una maniobra fallida!",
+			"baby_skinner_bite": "¡Asesinado por una criatura muy nerviosa!"
 		},
 		"explorations": "Expediciones",
 		"titles": "Títulos",
@@ -206,6 +209,20 @@
 			"shipEnd": "Final de la nave:",
 			"characterEnd": "Final del personaje:",
 			"trips": "Viajes",
+			"noShip": "Ninguna nave que mostrar.",
+			"filters": {
+				"title": "Filtros",
+				"ship": "Nave",
+				"character": "Personaje",
+				"days": "Días",
+				"endCause": "Fin",
+				"anyEndCause": "Todos",
+				"triumph": "Gloria",
+				"anyRole": "Todos los roles",
+				"wasHuman": "Humano",
+				"wasMush": "Mush",
+				"reset": "Reiniciar"
+			},
 			"highlight": {
 				"mush": {
 					"title": "Mush",
@@ -240,7 +257,7 @@
 					"description": "{count} trozos de mapa estelar encontrados"
 				},
 				"mankarog_kills": {
-					"title": "Mankarog",
+					"title": "Mankarogs derrotados",
 					"description": "{count} mankarogs derrotados durante expediciones"
 				},
 				"rockets_launched": {
@@ -250,6 +267,18 @@
 				"treasure_hunt": {
 					"title": "Búsqueda del tesoro",
 					"description": "El tesoro de verano fue abierto."
+				},
+				"day_15_reached": {
+					"title": "Día 15 alcanzado",
+					"description": "La nave alcanzó el día 15"
+				},
+				"day_20_reached": {
+					"title": "Día 20 alcanzado",
+					"description": "La nave alcanzó el día 20"
+				},
+				"day_30_reached": {
+					"title": "Día 30 alcanzado",
+					"description": "La nave alcanzó el día 30"
 				}
 			}
 		},
@@ -754,7 +783,7 @@
 		"youCantChoose": ":{characterKey}: **{characterName}** ya ha sido elegido por otro jugador.",
 		"traits": "Rasgos",
 		"skills": "Habilidades",
-		"moreInfo": "Haz clic en un personaje para saber más sobre él."
+		"moreInfo": "Haz clic en un tripulante para saber más detalles"
 	},
 	"game": {
 		"communications": {
@@ -774,6 +803,7 @@
 			"boldItalicButtonDescription": "Negrilla e Itálica",
 			"eraseButtonTitle": "🧹",
 			"eraseButtonDescription": "Eliminar el formato del texto seleccionado",
+			"itemButtonDescription": "Nombre y efectos del objeto seleccionado",
 			"strikeButtonTitle": "T",
 			"strikeButtonDescription": "Tachado",
 			"charactersButtonTitle": "👤",
@@ -789,6 +819,31 @@
 			"emoteTwinoidTab": "Twinoid",
 			"emoteMuxxuTab": "Muxxu",
 			"emoteEternalTwinTab": "EternalTwin",
+			"emoteRandomElementsTab": "Aleatorio",
+			"randomElements": {
+				"d2": {
+					"heads": "Cara",
+					"tails": "Cruz"
+				},
+				"rps": {
+					"rock": "Piedra",
+					"paper": "Papel",
+					"scissors": "Tijeras"
+				},
+				"card": "{rank} de {suit}",
+				"cardRanks": {
+					"ace": "As",
+					"jack": "Sota",
+					"queen": "Reina",
+					"king": "Rey"
+				},
+				"cardSuits": {
+					"spades": "Picas",
+					"hearts": "Corazones",
+					"diamonds": "Diamantes",
+					"clubs": "Tréboles"
+				}
+			},
 			"bookmark": "Favorito",
 			"bookmarkDescription": "Marca este hilo para que aparezca en el canal de favoritos.",
 			"invite": "Invitar",
@@ -937,7 +992,7 @@
 		"badGateway": "El proxy ha recibido una respuesta inválida. Este error es muy probablemente debido a la sincronización del servidor: ¡Reintenta más tarde!",
 		"cannotAccessExploration": "No tienes permitido ver esta expedición. Es una nave privada, ¿no te da vergüenza?",
 		"consultCommunity": "Si el error persiste, por favor consulta con la comunidad en <a href='https://discord.gg/Jb8Nwjck6r'>Discord</a> o el <a href='https://eternaltwin.org/forum/sections/b5ddc792-0738-4289-9818-c2f1f029c8b1'>Foro</a>.",
-    "daedalusChangingCycle": "El Daedalus está cambiando de ciclo.",
+		"daedalusChangingCycle": "El Daedalus está cambiando de ciclo.",
 		"gameInMaintenance": "¡El juego está en mantenimiento, por favor vuelve luego!",
 		"neronMessage": "<strong>NERON</strong>: Mil disculpas. Mi artífice me programó con amor, pero nadie es perfecto. Se ha producido <strong>un error mientras trataba de acceder a esta página</strong>... Si el sitio no está disponible, por favor vuelve a intentarlo en unos minutos.",
 		"Not Found": "El recurso solicitado no ha sido encontrado.",
@@ -945,7 +1000,17 @@
 		"problem": "Hubo un problema procesando tu solicitud.",
 		"reportToDevs": "Por favor reporta este error a los desarrolladores, con detalles de cómo sucedió.",
 		"title": "ERROR",
-		"banned": "A la luz de tus acciones, un moderador te ha baneado.<br><br>Si crees que se trata de un error, por favor abre un ticket en el <a href='https://discord.gg/Jb8Nwjck6r', target='_blank', rel='noopener noreferrer'>Discord de Eternaltwin</a>.",
+		"alreadyInGame": "¡Ya estás en el juego!",
+		"mustAcceptRules": "¡Debes de validar las reglas para poder jugar!",
+		"daedalusFull": "Este Daedalus está lleno ¡elige otro!",
+		"daedalusNotAcceptingNewPlayers": "Este Daedalus no acepta más jugadores nuevos; ¡elige otro!",
+		"daedalusAlreadyFinished": "Este Daedalus ya ha terminado su viaje.",
+		"invalidParameters": "La solicitud enviada no es válida.",
+		"unknown": "Se ha producido un error inesperado. Por favor, inténtelo de nuevo más tarde.",
+		"daedalusNotFound": "Este Daedalus no se puede encontrar.",
+		"concurrentAction": "Alguien ha realizado una acción al mismo tiempo que tú: por favor, vuelve a intentarlo.",
+		"accountTooRecentToPlay": "Medida temporal contra usuarios malintencionados: tu cuenta debe tener más de 24 horas de antigüedad para poder jugar. ¡Vuelve más tarde!",
+		"banned": "Debido a tus acciones, has sido baneado/a por la moderación.<br><br>Si crees que se trata de un error, por favor abre un ticket en el <a href='https://discord.gg/Jb8Nwjck6r', target='_blank', rel='noopener noreferrer'>Discord de Eternaltwin</a>.",
 		"notFound": "La página que buscas no se puede encontrar. Debe de ser materia oscura, un Mush u otra explicación descabellada... Lo sentimos :)"
 	},
 	"metaSeo": {

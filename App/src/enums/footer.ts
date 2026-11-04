@@ -32,15 +32,15 @@ export const team: (Contributor)[] = [
     { name: 'Dżanek', role: 'developer', coreTeam: true },
     { name: 'Golfy038', role: 'developer', coreTeam: false },
     { name: 'Noctis', role: 'admin', coreTeam: true },
-    { name: 'Valedres', role: 'developer', coreTeam: false },
-    { name: 'Shadowombat', role: 'helper', coreTeam: true },
+    { name: 'Valedres', role: 'moderator', coreTeam: false },
+    { name: 'Shadowombat', role: 'moderator', coreTeam: false },
     { name: 'Brute Epaisse', role: 'helper', coreTeam: false },
     { name: 'Monoxyd', role: 'developer', coreTeam: false },
     { name: 'Peanutz', role: 'moderator', coreTeam: false },
     { name: 'Aderach', role: 'moderator', coreTeam: true },
     { name: 'Nickboom', role: 'helper', coreTeam: false },
     { name: 'S3d1n', role: 'developer', coreTeam: false },
-    { name: 'Aeon PSR', role: 'developer', coreTeam: true },
+    { name: 'Aeon PSR', role: 'developer', coreTeam: false },
     { name: 'Septembre', role: 'artist', coreTeam: false },
     { name: 'Aymericla', role: 'helper', coreTeam: true },
     { name: 'Sephiran', role: 'helper', coreTeam: true },
@@ -48,7 +48,12 @@ export const team: (Contributor)[] = [
     { name: 'Celarent', role: 'moderator', coreTeam: true },
     { name: 'Guilherande', role: 'moderator', coreTeam: false },
     { name: 'Scoubidoubidou', role: 'artist', coreTeam: false },
-    { name: 'Hapon', role: 'developer', coreTeam: false }
+    { name: 'Hapon', role: 'developer', coreTeam: false },
+    { name: 'Echo Solaris', role: 'helper', coreTeam: true },
+    { name: 'Murse', role: 'helper', coreTeam: false },
+    { name: 'Panadrame', role: 'helper', coreTeam: false },
+    { name: 'Jyn', role: 'helper', coreTeam: false }
+
 ];
 
 export const crowdin = "https://eternaltwin.crowdin.com/multilingual/c9f4ef84da7d855637e201101992f6ed/all?languages=fr,es,en&filter=basic&value=0";

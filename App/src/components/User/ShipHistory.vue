@@ -19,6 +19,7 @@
             v-show="filtersOpen"
             :key="userId"
             :options="filterOptions"
+            :can-filter-shared-ships="canFilterSharedShips"
             @apply="applyFilters"
         />
         <div class="ship-history-cards">
@@ -67,6 +68,9 @@ const route = useRoute();
 const store = useStore();
 
 const userId = computed((): string => route.params.userId as string);
+const viewerUserId = computed((): string | null => store.getters['auth/userId']);
+// Every ship of one's own history is shared with oneself.
+const canFilterSharedShips = computed((): boolean => viewerUserId.value !== null && viewerUserId.value !== userId.value);
 const language = computed((): string => store.getters['locale/currentLocale']);
 const shipsHistory = computed((): ShipHistory => store.getters['userProfile/shipsHistory']);
 const filterOptions = computed((): ShipHistoryFilterOptions => store.getters['userProfile/shipsHistoryFilterOptions']);

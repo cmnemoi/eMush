@@ -26,6 +26,7 @@ final class UserShipsHistoryWhereClause
         $whereClause->addHighlightCountFilters($query->highlightCounts);
         $whereClause->addHighlightPresenceFilters($query->achievedHighlights, true);
         $whereClause->addHighlightPresenceFilters($query->missedHighlights, false);
+        $whereClause->addViewerAboardFilter($query->sharedWithViewer, $query->viewerUserId);
 
         return $whereClause;
     }
@@ -85,6 +86,16 @@ final class UserShipsHistoryWhereClause
         foreach ($highlights as $highlight) {
             $this->addBooleanFilter(UserShipsHistorySql::highlightColumn($highlight), $present);
         }
+    }
+
+    private function addViewerAboardFilter(?bool $expected, ?string $viewerUserId): void
+    {
+        if ($expected === null) {
+            return;
+        }
+
+        $this->conditions[] = \sprintf('%s%s', $expected ? '' : 'NOT ', UserShipsHistorySql::VIEWER_ABOARD);
+        $this->params['viewer_user_id'] = $viewerUserId;
     }
 
     private function addCondition(string $column, string $sqlOperator, int|string $value): void

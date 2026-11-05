@@ -7,6 +7,7 @@ namespace Mush\Player\Controller;
 use Mush\Game\Enum\LanguageEnum;
 use Mush\Player\Query\UserShipsHistoryQuery;
 use Mush\Player\Query\UserShipsHistoryQueryHandler;
+use Mush\User\Entity\User;
 use OpenApi\Attributes as OA;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -58,10 +59,13 @@ final class UserShipsHistoryController extends AbstractController
     #[OA\Parameter(name: 'highlightCounts', description: 'Counted highlight filters, as highlight, operator (gte, lte, eq) and value', in: 'query', required: false, style: 'deepObject')]
     #[OA\Parameter(name: 'achievedHighlights', description: 'Uncounted highlights the ship must have', in: 'query', required: false)]
     #[OA\Parameter(name: 'missedHighlights', description: 'Uncounted highlights the ship must not have', in: 'query', required: false)]
+    #[OA\Parameter(name: 'sharedWithViewer', description: 'true for ships the authenticated user was also aboard, false for ships they were not', in: 'query', required: false)]
     #[Route('/players/ships-history', methods: ['GET'])]
     public function __invoke(#[MapQueryString] UserShipsHistoryQuery $userShipsHistoryQuery): JsonResponse
     {
-        $results = $this->queryHandler->execute($userShipsHistoryQuery);
+        /** @var ?User $viewer */
+        $viewer = $this->getUser();
+        $results = $this->queryHandler->execute($userShipsHistoryQuery->withViewerUserId($viewer?->getUserId()));
 
         return $this->json($results, context: ['language' => $userShipsHistoryQuery->language]);
     }

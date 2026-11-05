@@ -221,6 +221,9 @@
 				"anyRole": "All roles",
 				"wasHuman": "Human",
 				"wasMush": "Mush",
+				"anySharing": "All ships",
+				"sharedWithViewer": "Ships I was aboard",
+				"notSharedWithViewer": "Ships I was not aboard",
 				"reset": "Reset"
 			},
 			"highlight": {

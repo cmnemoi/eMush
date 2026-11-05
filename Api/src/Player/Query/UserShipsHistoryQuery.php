@@ -35,5 +35,17 @@ final readonly class UserShipsHistoryQuery
         /** @var ShipHighlightEnum[] $missedHighlights */
         #[Assert\All([new Assert\Choice(callback: [ShipHighlightEnum::class, 'getUncounted'])])]
         public array $missedHighlights = [],
+        /** true for ships the viewer was also aboard, false for ships they were not. */
+        public ?bool $sharedWithViewer = null,
+        /** User browsing the history: overridden with the authenticated user, never trusted from the query string. */
+        public ?string $viewerUserId = null,
     ) {}
+
+    /**
+     * @psalm-suppress MoreSpecificReturnType, LessSpecificReturnStatement
+     */
+    public function withViewerUserId(?string $viewerUserId): self
+    {
+        return clone ($this, ['viewerUserId' => $viewerUserId]);
+    }
 }

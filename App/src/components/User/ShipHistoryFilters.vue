@@ -14,6 +14,15 @@
                 :aria-pressed="draft.wasMush !== null"
                 @click="draft.wasMush = nextPresence(draft.wasMush)"
             />
+            <FilterToggleIcon
+                v-if="canFilterSharedShips"
+                :img="getImgUrl('ready.png')"
+                :title="$t(SHARED_WITH_VIEWER_LABELS[String(draft.sharedWithViewer)])"
+                :active="draft.sharedWithViewer !== null"
+                :crossed="draft.sharedWithViewer === false"
+                :aria-pressed="draft.sharedWithViewer !== null"
+                @click="draft.sharedWithViewer = nextPresence(draft.sharedWithViewer)"
+            />
             <span v-if="hasHighlightOptions" class="separator" role="separator" />
             <template v-for="(highlightCount, index) in draft.highlightCounts" :key="highlightCount.highlight">
                 <CountFilterToggle
@@ -107,7 +116,13 @@ const WAS_MUSH_LABELS: Record<string, string> = {
     false: 'userProfile.shipHistory.filters.wasHuman'
 };
 
-const props = defineProps<{ options: ShipHistoryFilterOptions; }>();
+const SHARED_WITH_VIEWER_LABELS: Record<string, string> = {
+    null: 'userProfile.shipHistory.filters.anySharing',
+    true: 'userProfile.shipHistory.filters.sharedWithViewer',
+    false: 'userProfile.shipHistory.filters.notSharedWithViewer'
+};
+
+const props = defineProps<{ options: ShipHistoryFilterOptions; canFilterSharedShips: boolean; }>();
 
 const emit = defineEmits<{ apply: [filters: ShipHistoryFilters] }>();
 

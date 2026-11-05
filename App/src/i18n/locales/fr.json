@@ -221,6 +221,9 @@
 				"anyRole": "Tous les rôles",
 				"wasHuman": "Humain",
 				"wasMush": "Mush",
+				"anySharing": "Tous les vaisseaux",
+				"sharedWithViewer": "Vaisseaux où j'étais à bord",
+				"notSharedWithViewer": "Vaisseaux où je n'étais pas à bord",
 				"reset": "Réinitialiser"
 			},
 			"highlight": {

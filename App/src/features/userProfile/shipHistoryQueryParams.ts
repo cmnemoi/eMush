@@ -15,7 +15,8 @@ export function toShipHistoryQueryParams(filters: ShipHistoryFilters): Record<st
         triumph: toToggleableNumberFilterParam(filters.triumph),
         highlightCounts: toHighlightCountParams(filters.highlightCounts),
         achievedHighlights: filters.achievedHighlights,
-        missedHighlights: filters.missedHighlights
+        missedHighlights: filters.missedHighlights,
+        sharedWithViewer: filters.sharedWithViewer ?? undefined
     };
 }
 

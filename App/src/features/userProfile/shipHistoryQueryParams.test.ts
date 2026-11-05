@@ -25,6 +25,7 @@ describe("Ships history query params", () => {
         ];
         filters.achievedHighlights = [ShipHighlightEnum.PILGRED];
         filters.missedHighlights = [ShipHighlightEnum.TREASURE_HUNT];
+        filters.sharedWithViewer = true;
 
         const params = toShipHistoryQueryParams(filters);
 
@@ -35,7 +36,8 @@ describe("Ships history query params", () => {
             triumph: { operator: "eq", value: "0" },
             highlightCounts: [{ highlight: "projects", operator: "lte", value: "3" }],
             achievedHighlights: ["pilgred"],
-            missedHighlights: ["treasure_hunt"]
+            missedHighlights: ["treasure_hunt"],
+            sharedWithViewer: "true"
         });
     });
 });

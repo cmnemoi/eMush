@@ -1,1428 +1,1431 @@
 {
-	"title": {
-		"endOfAdventure": "eMush - Fin de l'aventure ! | ({count}) eMush - Fin de l'aventure ! | ({count})  eMush - Fin de l'aventure !",
-		"headline": "eMush - Jeu multijoueur de coopération : trahisons et survie dans l'espace ! | ({count}) eMush - Jeu multijoueur de coopération : trahisons et survie dans l'espace ! | ({count}) eMush - Jeu multijoueur de coopération : trahisons et survie dans l'espace !",
-		"youAreDead": "eMush - Vous êtes mort ! | ({count}) eMush - Vous êtes mort ! | ({count}) eMush - Vous êtes mort !"
-	},
-	"alpha": {
-		"homepage": "<em>eMush</em> n'est actuellement pas ouvert au public car le jeu n'est pas terminé et est infesté de <em class='red'>Mushs</em> <em>!!!</em><br><br>Si vous êtes intéressé par le projet, n'hésitez pas à nous rejoindre sur <a href='https://discord.gg/ERc3svy'>Discord</a> et sur les <a href='https://eternal-twin.net/forum'>forums d'Eternaltwin</a>. Toutes les informations sont disponibles sur <a href='https://eternal-twin.net'>Eternaltwin</a>.<br><br>Concernant eMush alpha, des vaisseaux privés sont lancés régulièrement avec des volontaires sur <a href='https://discord.gg/ERc3svy'>Discord</a>. Pour faire partie d'un vaisseau alpha, vous aurez besoin d'un compte <a href='https://eternal-twin.net/'>Eternaltwin</a> et de rejoindre la liste de volontaires sur <a href='https://discord.gg/ERc3svy'>Discord</a>.<br><br><em>Si vous n'êtes pas sélectionné pour un vaisseau alpha , pas d'inquiétude !</em> La liste des personnes sélectionnées change pour chaque vaisseau afin de fournir une chance à tous.",
-		"valide": "Valider",
-		"passphrase": "Mot de passe de l'alpha",
-		"description": "Ceci est une alpha réservée aux testeurs",
-		"doors": "Portes",
-		"inventory": "Inventaire",
-		"inventoryDescription": "Cliquez ici pour ouvrir l'inventaire de la pièce.",
-		"equipment": "Équipement",
-		"player": "Joueurs",
-		"issue": "Merci de signaler les bugs rencontrés sur",
-		"issue2": "ou le"
-	},
-	"footer": {
-		"alphaVersion": "Version Alpha",
-		"betaVersion": "Version Bêta",
-		"crowdin": "Vous pouvez nous aider à traduire le jeu sur ",
-		"developers": "Développement",
-		"coreTeam": "L'équipe d'eMush :",
-		"contributors": "Merci à nos contributeurs :",
-		"translatorsAndAlphaTesters": "à nos traducteurs et tous les bêta testeurs :)",
-		"emush": "eMush",
-		"eternaltwin": "eMush est un site web non-commercial géré par des bénévoles. Il fait partie du projet <a href={eternaltwinUrl}>Eternaltwin</a> dont le but est de préserver les jeux de Motion Twin, c'est-à-dire les garder accessibles même en cas de fermeture du site officiel. <strong>Nous ne sommes pas liés à Motion Twin</strong>.",
-		"legal": "Mentions légales",
-		"report": "Signaler un comportement inapproprié",
-		"otherGames": "Découvrez les autres jeux d'Eternaltwin",
-		"eternaltwinGames": {
-			"alphabounce": {
-				"name": "AlphaBounce",
-				"description": "AlphaBounce est un jeu de casse-briques dans lequel vous incarnez un prisonnier condamné à miner dans l'espace pour l'éternité. Mais peut-être arriverez-vous à rentrer chez vous ?"
-			},
-			"dinocard": {
-				"name": "Dinocard",
-				"description": "Dinocard Rebirth est une nouvelle version de Dinocard. Il y a déjà 150 cartes jouables !"
-			},
-			"dinorpg": {
-				"name": "DinoRPG",
-				"description": "Élevez vos dinoz dans un jeu d'aventure extraordinaire !"
-			},
-			"directquiz": {
-				"name": "Directquiz",
-				"description": "Mettez votre culture à rude épreuve dans Direct Quiz, le jeu de quiz le plus déjanté du web !"
-			},
-			"epopotamo": {
-				"name": "ePopotamo",
-				"description": "Le jeu de mots relax jouable en toute situation !"
-			},
-			"eternalfest": {
-				"name": "Eternalfest",
-				"description": "Plus de 200 niveaux ! Une grande variété d'ennemis très très méchants !"
-			},
-			"kingdom": {
-				"name": "Eternal Kingdom",
-				"description": "Faites prospérer votre capitale. Recrutez des soldats et devenez... Empereur !"
-			},
-			"mybrute": {
-				"name": "LaBrute",
-				"description": "Règle tes comptes dans l'arène !"
-			},
-			"myhordes": {
-				"name": "MyHordes",
-				"description": "Le premier jeu de survie zombie gratuit se déroulant dans un monde hostile peuplé de morts-vivants !"
-			},
-			"neoparc": {
-				"name": "Neoparc",
-				"description": "Combattez d'autres Dinoz et gagnez ainsi petit à petit de l'expérience lors de combats sans merci !"
-			},
-			"pioupiouz": {
-				"name": "PiouPiouZ",
-				"description": "Ils se \"plurtchent\", ils explosent, ils se dilatent, ils se transforment, ils avancent tout droit sans réfléchir et seul vous pouvez les amener à la sortie salvatrice !"
-			},
-			"croquemonster": {
-				"name": "CroqueMonster",
-				"description": "Devenez le directeur d'une agence de monstres et terrifiez les enfants du monde entier !"
-			}
-		}
-	},
-	"util": {
-		"prev": "Page précédente",
-		"next": "Page suivante",
-		"goBack": "Retour",
-		"exit": "Quitter"
-	},
-	"banner": {
-		"ranking": "Classements",
-		"user": "Mon Compte",
-		"news": "News",
-		"forum": "Forum",
-		"admin": "Admin",
-		"moderation": "Modération",
-		"rules": "Règlement",
-		"discord": "Discord",
-		"wiki": "Wiki"
-	},
-	"ranking": {
-		"ship_end_cause": "Cause de la destruction",
-		"daysSurvived": "Jours survécus",
-		"cyclesSurvived": "Cycles survécus",
-		"playerRankingSubMenu": "Joueurs",
-		"shipRankingSubMenu": "Daedalus",
-		"linkToTheEnd": "Daedalus",
-		"goToTheEnd": "Palmarès",
-		"languages": "Langue du Daedalus",
-		"all": "Tous les vaisseaux",
-		"french": "Vaisseaux français",
-		"english": "Vaisseaux anglais",
-		"spanish": "Vaisseaux espagnols",
-		"endCause": {
-			"sol_return": "Daedalus rentré sur Sol",
-			"eden": "Daedalus s'est installé sur Eden",
-			"daedalus_destroyed": "Daedalus détruit",
-			"killed_by_neron": "Équipage contaminé assassiné par NERON",
-			"super_nova": "Super Nova",
-			"eden_infected": "Eden infecté par le Mush",
-			"sol_return_infected": "Mush retourné sur Sol"
-		},
-		"category": "Catégorie",
-		"timeSurvived": "Jours survécus",
-		"mushTriumph": "Mush triumph",
-		"triumphSum": "Somme du triomphe",
-		"highestTriumph": "Plus haut triomphe",
-		"humanTriumph": "Triomphe humain"
-	},
-	"theEnd": {
-		"headliner": "Tête d'affiche :",
-		"mainRoles": "Dans les rôles principaux :",
-		"extraPlayers": "Avec la participation de :",
-		"goldSuperNova": "Prix Super Nova d'Or",
-		"silverSuperNova": "Prix Super Nova d'Excellence",
-		"bronzeSuperNova": "Prix Super Nova d'Honneur",
-		"discoveredSuperNova": "Prix Super Nova Révélée",
-		"specialSuperNova": "Prix Nova Spécial",
-		"normalSuperNova": "Prix Nova",
-		"numberOfHuntersKilled": "Hunters abattus",
-		"amountOfMushPlayers": "Nombre de Mushs",
-		"endCause": {
-			"sol_return": "Le Daedalus est rentré sur Sol !",
-			"sol_return_infected": "Le Daedalus est rentré sur Sol... avec des mush !",
-			"eden": "Le Daedalus s'est installé sur Eden !",
-			"eden_infected": "Le Mush a infecté Eden !",
-			"daedalus_destroyed": "Votre cadavre flotte parmi les débris du Daedalus pulvérisé !",
-			"killed_by_neron": "En route vers le vide infini !",
-			"super_nova": "Mort à cause d'un Administrateur Taquin !",
-			"alien_abducted": "Vous avez été enlevé.",
-			"assassinated": "Assassiné par un équipier !",
-			"depression": "Vous avez mis fin à vos jours...",
-			"asphyxia": "Mort sur le Daedalus par manque d'oxygène !",
-			"abandoned": "Abandonné à votre pauvre sort par le Daedalus !",
-			"allergy": "Câlin avec un allergène!",
-			"self_extracted": "Vos tripes avaient besoin de prendre l'air !",
-			"exploration": "Tué par un accident dans un monde alien !",
-			"exploration_combat": "Pulvérisé par un alien mal réveillé !",
-			"exploration_lost": "Quelque chose vous a trouvé avant vos coéquipiers !",
-			"electrocuted": "Électrocuté par ce vieux tas de ferraille !",
-			"injury": "Blessé à mort !",
-			"burnt": "Calciné par un incendie inopportun !",
-			"clumsiness": "Tellement mal en point qu'un rien vous a achevé...",
-			"clumsiness_cat": "Achevé par un matou mal léché",
-			"space_battle": "Mort dans l'explosion de votre vaisseau suite à des tirs ennemis!",
-			"space_asphyxiated": "Mort abandonné dans l'espace intersidéral !",
-			"beheaded": "Décapité par un fâcheux !",
-			"starvation": "Mort de faim !",
-			"quarantine": "Mis en quarantaine par NERON",
-			"black_bite": "Succombé à une maladie extra-terrestre !",
-			"metal_plate": "Victime de cette vieille bicoque !",
-			"rocketed": "Éparpillé par un missile inquisiteur !",
-			"bled": "Vidé de votre sang !",
-			"infection": "Succombé à une infection massive !",
-			"mankarog": "Tué par un Mankarog chafouin !",
-			"no_infirmerie": "Mort perdu dans l'espace infini !",
-			"suicide": "Suicidé avec panache !",
-			"patrol_ship_explosion": "Manœuvre ratée !",
-			"baby_skinner_bite": "Achevé par une créature un peu trop nerveuse !"
-		},
-		"explorations": "Explorations",
-		"titles": "Titres",
-		"funFacts": "Faits Marquants",
-		"statistics": "Statistiques",
-		"statisticsDescription": "Cliquez ici pour connaître les statistiques de **{character}**.",
-		"triumph": "Triomphe",
-		"triumphDescription": "Cliquez ici pour connaître le triomphe de **{character}**.",
-		"highlights": "Grands Moments",
-		"highlightsDescription": "Cliquez ici pour connaître les grands moments de **{character}**.",
-		"cheaterMessage": "Ce vaisseau a enfreint le règlement de eMush. Il a donc été exclu du classement par un administrateur."
-	},
-	"userBanner": {
-		"userShips": "Fiche"
-	},
-	"achievements": {
-		"title": "Statistiques",
-		"points": "{points} points",
-		"tabs": {
-			"statistics": "Statistiques",
-			"gains": "Gains ({count})"
-		},
-		"gender": {
-			"masculine": "Masculin",
-			"feminine": "Féminin"
-		}
-	},
-	"userProfile": {
-		"shipHistory": {
-			"shipEnd": "Fin du vaisseau :",
-			"characterEnd": "Fin du personnage :",
-			"trips": "Voyages",
-			"noShip": "Aucun voyage à afficher.",
-			"filters": {
-				"title": "Filtres",
-				"ship": "Vaisseau",
-				"character": "Personnage",
-				"days": "Jours",
-				"endCause": "Fin",
-				"anyEndCause": "Toutes",
-				"triumph": "Triomphe",
-				"anyRole": "Tous les rôles",
-				"wasHuman": "Humain",
-				"wasMush": "Mush",
-				"reset": "Réinitialiser"
-			},
-			"highlight": {
-				"mush": {
-					"title": "Mush",
-					"description": "{count} Mush à bord"
-				},
-				"projects": {
-					"title": "Projets NERON",
-					"description": "{count} projets NERON terminés"
-				},
-				"researches": {
-					"title": "Recherches",
-					"description": "{count} recherches terminées"
-				},
-				"plasma_shield": {
-					"title": "Bouclier plasma",
-					"description": "Le bouclier plasma a été construit."
-				},
-				"pilgred": {
-					"title": "PILGRED",
-					"description": "Le PILGRED a été réparé."
-				},
-				"retro_fungal_serum": {
-					"title": "Sérum rétro-fongique",
-					"description": "Le sérum rétro-fongique a été découvert."
-				},
-				"explorations": {
-					"title": "Explorations",
-					"description": "{count} expéditions lancées"
-				},
-				"starmap_fragments": {
-					"title": "Morceaux de carte stellaire",
-					"description": "{count} morceaux de carte stellaire trouvés"
-				},
-				"mankarog_kills": {
-					"title": "Mankarog",
-					"description": "{count} Mankarogs abattus en expédition"
-				},
-				"rockets_launched": {
-					"title": "Lance-roquette",
-					"description": "{count} roquettes tirées à bord"
-				},
-				"treasure_hunt": {
-					"title": "Chasse au trésor",
-					"description": "Le trésor du Capitaine Grixar  a été ouvert."
-				},
-				"day_15_reached": {
-					"title": "Jour 15 atteint",
-					"description": "Le vaisseau a atteint le jour 15."
-				},
-				"day_20_reached": {
-					"title": "Jour 20 atteint",
-					"description": "Le vaisseau a atteint le jour 20."
-				},
-				"day_30_reached": {
-					"title": "Jour 30 atteint",
-					"description": "Le vaisseau a atteint le jour 30."
-				}
-			}
-		},
-		"characterActivity": {
-			"title": "Activité par personnage",
-			"ships": "{count} vaisseaux",
-			"cycles": "{count} cycles",
-			"empty": "Aucun personnage joué pour le moment"
-		},
-		"pageTitle": "Fiche de ",
-		"iLikeToBeMushActivated": "Je veux être mush plus souvent ! (Activé)",
-		"iLikeToBeMushDeactivated": "Je veux être mush plus souvent ! (Désactivé)",
-		"iLikeToBeMushButtonName": "Je veux être mush plus souvent !",
-		"iLikeToBeMushButtonDescription": "Le système s'assure que tout les joueurs jouent régulièrement le rôle de Mush. Mais certains veulent l'être un peu plus souvent que d'autres et cette option est là pour eux.//***Pour le bon fonctionnement du jeu, il est interdit de partager votre choix à l'intérieur ou à l'extérieur du jeu. Merci.***"
-	},
-	"login": "Connexion",
-	"logout": "Déconnexion",
-	"deathpage": {
-		"name": "Nom",
-		"death": "Fin de la partie",
-		"reason": "Cause",
-		"like": "J'aime",
-		"notyet": "Vous serez notifié quand le classement de fin de partie sera publié.",
-		"endgame": "Valider et continuer",
-		"epitaphPlaceholder": "Laissez vos impressions sur la partie ici !",
-		"highlights": ":ic_note: Grands Moments",
-		"triumph": ":triumph: Triomphe",
-		"statistics": ":ic_favorite: Statistiques",
-		"statisticsEndHint": "Ces statistiques n'apparaitrons sur votre profil qu'une fois le vaisseau terminé.",
-		"readMore": "Voir plus...",
-		"readLess": "Voir moins..."
-	},
-	"alerts": "Alertes :",
-	"downloading": "Téléchargement...",
-	"loading": "Chargement...",
-	"room": {
-		"bridge": "Pont",
-		"alphaBay": "Baie Alpha",
-		"bravoBay": "Baie Beta",
-		"alphaBay2": "Baie Alpha 2",
-		"nexus": "Nexus",
-		"medlab": "Infirmerie",
-		"laboratory": "Laboratoire",
-		"refectory": "Réfectoire",
-		"hydroponicGarden": "Jardin Hydroponique",
-		"engineRoom": "Salle des moteurs",
-		"frontAlphaTurret": "Tourelle Alpha Avant",
-		"centreAlphaTurret": "Tourelle Alpha Centre",
-		"rearAlphaTurret": "Tourelle Alpha Arrière",
-		"frontBravoTurret": "Tourelle Beta Avant",
-		"centreBravoTurret": "Tourelle Beta Centre",
-		"rearBravoTurret": "Tourelle Beta Arrière",
-		"frontCorridor": "Couloir Avant",
-		"centralCorridor": "Couloir Central",
-		"rearCorridor": "Couloir Arrière",
-		"icarusBay": "Baie Icarus",
-		"alphaDorm": "Dortoir Alpha",
-		"bravoDorm": "Dortoir Beta",
-		"frontStorage": "Stockage avant",
-		"centerAlphaStorage": "Stockage Alpha Centre",
-		"centerBravoStorage": "Stockage Beta Centre",
-		"rearAlphaStorage": "Stockage Alpha Arrière",
-		"rearBravoStorage": "Stockage Beta Arrière"
-	},
-	"personalNotes": {
-		"tooltipTitle": "Notes personnelles",
-		"tooltipDescription": "Accédez à vos notes personnelles sur votre talkie. Elles restent avec votre corps en cas de transfert.",
-		"title": "Notes personnelles",
-		"iconPicker": "Choisissez une icône",
-		"editTabIconTooltip": "Éditer l'icône de cet onglet",
-		"editTabIconTitle": "Modifier l'icône",
-		"deleteTabTooltip": "Supprimer cet onglet",
-		"deleteTabTitle": "Voulez-vous vraiment supprimer cet onglet ?"
-	},
-	"admin": {
-		"actions": {
-			"equipment": {
-				"title": "Équipement",
-				"create": "Créer de l'équipement pour les vaisseaux en cours",
-				"name": "Nom de l'équipement",
-				"quantity": "Quantité",
-				"place": "Salle où créer l'équipement",
-				"daedalus": "Identifiant du Daedalus",
-				"createForDaedalus": "Créer de l'équipement pour le Daedalus"
-			},
-			"projects": {
-				"title": "Projets",
-				"create": "Créer les projets pour les Daedalus en cours",
-				"propose": "Proposer des projets pour les Daedalus en cours"
-			},
-			"statuses": {
-				"title": "Status",
-				"createAllPlayersInitStatuses": "Créer les status de départ pour tous les joueurs",
-				"deleteAllByName": "Supprimer tous les status portant ce nom",
-				"name": "Nom"
-			},
-			"skills": {
-				"title": "Compétences",
-				"deleteAllByName": "Supprimer toutes les compétences portant ce nom",
-				"name": "Nom"
-			},
-			"rules": {
-				"title": "Règles",
-				"resetAcceptance": "Réinitialiser l'acceptation des règles pour tous les utilisateurs"
-			},
-			"title": "Actions administratives"
-		},
-		"banner": {
-			"actions": "Actions"
-		},
-		"user": {
-			"username": "Pseudonyme",
-			"roles": "Rôles"
-		},
-		"gameConfig": {
-			"name": "Nom",
-			"daedalusConfig": "Configuration du Daedalus",
-			"difficultyConfig": "Configuration de la difficulté",
-			"characterConfigs": "Personnages",
-			"statusConfigs": "Statuts",
-			"equipmentConfigs": "Équipement",
-			"triumphConfigs": "Sources de triomphe",
-			"diseaseCauseConfigs": "Configuration des causes de maladie",
-			"diseaseConfigs": "Configurations de maladie",
-			"consumableDiseaseConfigs": "Configuration des maladies des consommables",
-			"specialOptions": {
-				"title": "Options de jeu",
-				"randomSpores": "option_random_spore"
-			}
-		},
-		"modifierConfig": {
-			"name": "Nom",
-			"delta": "Delta",
-			"targetVariable": "Variable cible",
-			"targetEvent": "Évènement déclencheur",
-			"modifierHolderClass": "Entité porteuse du modificateur",
-			"mode": "Mode de calcul",
-			"variableModifier": "Modificateur de variables",
-			"triggerEventModifier": "Déclencheurs d'événements",
-			"preventEventModifier": "Bloqueur d'événements",
-			"modifierRequirement": "Conditions d'activation",
-			"triggeredEvent": "Événement déclenché",
-			"replaceEvent": "Remplace l'événement initial",
-			"applyOnActionParameter": "Application uniquement sur cible d'action",
-			"modifierRange": "Portée du modificateur",
-			"revertOnRemove": "Inverser lors de la suppression",
-			"tagConstraints": "Condition sur les tags de l'événement",
-			"directModifier": "Modificateur direct",
-			"modifierName": "Nom du modificateur",
-			"eventModifier": "Tous les modificateurs d'événements",
-			"priority": "Ordre d'application",
-			"modifierStrategy": "Stratégie du modificateur"
-		},
-		"eventConfig": {
-			"name": "Nom",
-			"eventName": "Nom de l'événement",
-			"quantity": "Quantité",
-			"targetVariable": "Variable cible",
-			"variableHolderClass": "Entité porteuse de la variable"
-		},
-		"modifierActivationRequirement": {
-			"name": "Nom",
-			"activationRequirementName": "Type de condition de déclenchement",
-			"activationRequirement": "Condition",
-			"value": "Probabilité de déclenchement"
-		},
-		"statusConfig": {
-			"name": "Nom",
-			"visibility": "Visibilité",
-			"chargeVisibility": "Visibilité des charges",
-			"chargeStrategy": "Mode de chargement",
-			"dischargeStrategies": "Modes de décharge",
-			"maxCharge": "Nombre de charges maximum",
-			"startCharge": "Nombre de charges initiales"
-		},
-		"actionConfig": {
-			"name": "Nom complet",
-			"actionName": "Nom",
-			"target": "Cible",
-			"types": "Types",
-			"scope": "Portée",
-			"successRate": "Taux de succès",
-			"injuryRate": "Taux de maladresse",
-			"dirtyRate": "Taux de salissure",
-			"actionPoint": "Coût en points d'action",
-			"movementPoint": "Coût en points de mouvement",
-			"moralPoint": "Coût en points de moral",
-			"percentageSuccess": "Pourcentage de succès",
-			"percentageCritical": "Pourcentage de succès critique",
-			"percentageInjury": "Pourcentage de maladresse",
-			"percentageDirtiness": "Pourcentage de salissure",
-			"isSuperDirty": "Est super salissant",
-			"isNotSuperDirty": "N'est pas super salissant"
-		},
-		"daedalus": {
-			"addNewRooms": "Ajouter des pièces",
-			"deleteDuplicatedAlertElements": "Supprimer les reports d'alertes",
-			"destroy": "Détruire",
-			"destroyAllDaedaluses": "Détruire tous les Daedalus",
-			"unlock": "Débloquer le changement de cycle",
-			"createDaedalus": "Créer un Daedalus",
-			"name": "Nom du Daedalus :",
-			"create": "Créer un Daedalus",
-			"config": "Configuration du Daedalus",
-			"language": "Langue du Daedalus",
-			"maintenanceOn": "Mettre le jeu en maintenance",
-			"maintenanceOff": "Retirer le jeu de la maintenance",
-			"antiSpamOn": "Activer l'anti spam",
-			"antiSpamoff": "Retirer l'anti spam",
-			"createAPlanet": "Créer une planète",
-			"markAsCheater": "Marquer le Daedalus comme tricheurs",
-			"deliverStats": "Delivrer les pictos"
-		},
-		"save": "Sauvegarder",
-		"show": "Montrer",
-		"search": "Rechercher",
-		"edit": "Modifier",
-		"updatedAt": "Mis à jour le",
-		"class": "Type d'entité",
-		"daedalusConfig": {
-			"name": "Nom",
-			"initOxygen": "Oxygène de départ",
-			"initFuel": "Fuel de départ",
-			"initHull": "Armure de départ",
-			"initShield": "Bouclier de départ",
-			"dailySporeNb": "Nombre de spores quotidiennes",
-			"maxOxygen": "Oxygène maximal",
-			"maxFuel": "Fuel maximal",
-			"maxHull": "Armure maximale",
-			"maxShield": "Bouclier maximal",
-			"nbMush": "Nombre de Mushs de départ",
-			"cyclePerGameDay": "Nombre de cycles par jour",
-			"cycleLength": "Durée du cycle (en minutes)",
-			"placeConfigs": "Salles"
-		},
-		"difficultyConfig": {
-			"name": "Nom",
-			"equipmentBreakRate": "Probabilité de casse spontanée des équipements",
-			"doorBreakRate": "Probabilité de casse spontanée des portes",
-			"equipmentFireBreakRate": "Probabilité de casse des équipements par les incendies",
-			"startingFireRate": "Probabilité d'incendies spontanés",
-			"propagatingFireRate": "Probabilité de propagation des incendies",
-			"hullFireDamageRate": "Probabilité de dégâts à la coque par les incendies",
-			"tremorRate": "Probabilité de secousses",
-			"electricArcRate": "Probabilité de décharges électriques",
-			"metalPlateRate": "Probabilité de plaques de métal",
-			"panicCrisisRate": "Probabilité de crises de panique",
-			"plantDiseaseRate": "Probabilité de maladies spontanées (plantes)",
-			"cycleDiseaseRate": "Probabilité de maladies spontanées (joueurs)",
-			"firePlayerDamage": "Dégâts des incendies sur les joueurs (dégâts => probabilité)",
-			"fireHullDamage": "Dégâts des incendies à la coque (dégâts => probabilité)",
-			"electricArcPlayerDamage": "Dégâts des décharges électriques sur les joueurs (dégâts => probabilité)",
-			"tremorPlayerDamage": "Dégâts des secousses sur les joueurs (dégâts => probabilité)",
-			"metalPlatePlayerDamage": "Dégâts des plaques de métal sur les joueurs (dégâts => probabilité)",
-			"panicCrisisPlayerDamage": "Dégâts des crises de panique sur les joueurs (dégâts => probabilité)",
-			"difficultyModes": "Modes de difficulté (nom => jour de déclenchement)",
-			"hunterSpawnRate": "Taux d'apparition des hunters au changement de cycle",
-			"hunterSafeCycles": "Cycles où les hunters ne peuvent apparaître",
-			"startingHuntersTruceCycles": "Nombre de cycles avant l'apparition de nouveaux hunters au début de la partie",
-			"randomSpores": "Nombre de spores distribués en début de partie si l'option est active"
-		},
-		"characterConfig": {
-			"name": "Nom",
-			"characterName": "Nom du personnage",
-			"maxNumberPrivateChannel": "Nombre maximum de canaux privés",
-			"initHealthPoint": "Points de Vie de départ",
-			"initMovementPoint": "Points de Mouvement de départ",
-			"initMoralPoint": "Points de Moral de départ",
-			"initActionPoint": "Points d'Action de départ",
-			"initSatiety": "Satiété de départ",
-			"maxActionPoint": "Points d'Action maximum",
-			"maxMovementPoint": "Points de Mouvement maximum",
-			"maxMoralPoint": "Points de Moral maximum",
-			"maxHealthPoint": "Points de Vie maximum",
-			"maxItemInInventory": "Nombre maximum d'objets en inventaire",
-			"initStatuses": "Statuts de départ",
-			"actions": "Actions",
-			"skills": "Compétences",
-			"startingItems": "Objets de départ",
-			"initDiseases": "Maladies de départ"
-		},
-		"diseaseConfig": {
-			"pageTitle": "Modification de la maladie ",
-			"name": "Nom complet",
-			"diseaseName": "Nom de la maladie",
-			"type": "Type",
-			"resistance": "Résistance",
-			"delayMin": "Nombre de cycles avant activation",
-			"delayLength": "Nombre de cycles d'incubation",
-			"diseasePointMin": "Points de maladie minimum",
-			"diseasePointLength": "Points de maladie maximum",
-			"override": "Maladies remplacées",
-			"overrideDiseaseToAdd": "Nom de la maladie à ajouter : ",
-			"modifierConfigs": "Modificateurs",
-			"symptomConfigs": "Symptômes"
-		},
-		"symptomConfig": {
-			"pageTitle": "Modification du symptôme ",
-			"name": "Nom",
-			"symptomName": "Nom du symptôme",
-			"trigger": "Déclencheur",
-			"visibility": "Visibilité",
-			"symptomActivationRequirements": "Conditions de déclenchement"
-		},
-		"symptomActivationRequirement": {
-			"pageTitle": "Modification de la condition de déclenchement ",
-			"activationRequirementName": "Type de condition de déclenchement",
-			"name": "Nom complet",
-			"activationRequirement": "Condition",
-			"value": "Probabilité de déclenchement"
-		},
-		"equipmentConfig": {
-			"pageTitle": "Modification de l'équipement ",
-			"name": "Nom",
-			"equipmentName": "Nom de l'équipement",
-			"breakableType": "Type de cassable",
-			"none": "Non cassable",
-			"breakable": "Cassable",
-			"destroyOnBreak": "Détruire en cas de casse",
-			"isPersonal": "Personnel",
-			"isNotPersonal": "Non personnel",
-			"dismountedProducts": "Produits du démontage",
-			"addDismountedProducts": "Ajouter un produit :",
-			"isStackable": "Empilable",
-			"isNotStackable": "Non empilable",
-			"actions": "Actions",
-			"initStatuses": "Statuts",
-			"mechanics": "Mécaniques"
-		},
-		"placeConfig": {
-			"pageTitle": "Modification de la salle ",
-			"name": "Nom complet",
-			"placeName": "Nom de la salle",
-			"type": "Type de salle",
-			"doors": "Portes",
-			"equipments": "Équipements",
-			"items": "Objets"
-		},
-		"randomItemPlaces": {
-			"pageTitle": "Modification de la répartition aléatoire des objets dans les salles ",
-			"name": "Nom",
-			"items": "Objets",
-			"places": "Salles"
-		},
-		"mechanics": {
-			"pageTitle": "Modification de la mécanique ",
-			"name": "Nom",
-			"mechanics": "Mécaniques",
-			"mechanicsType": "Type de mécanique",
-			"actions": "Actions",
-			"maturationTime": "Temps de maturation (nombre de cycles => probabilité qu'il soit choisi)",
-			"addMaturationTime": "Supprimer un temps de maturation :",
-			"maturationTimeIndexToAdd": "Temps de maturation (en cycles) à ajouter :",
-			"maturationTimeValueToAdd": "Probabilité du temps de maturation :",
-			"oxygen": "Oxygène donné par jour (oxygène => probabilité)",
-			"baseAccuracy": "Probabilité de toucher",
-			"baseDamageRange": "Dégâts (nombre de points de vie retirés => probabilité)",
-			"expeditionBonus": "Bonus en expédition",
-			"criticalSuccessRate": "Probabilité de réussite critique",
-			"criticalFailRate": "Probabilité d'échec critique",
-			"oneShotRate": "Probabilité de tuer en un coup",
-			"ingredients": "Ingrédients",
-			"addIngredients": "Ajouter un ingrédient :",
-			"isPerishable": "Périssable",
-			"isNotPerishable": "Non périssable",
-			"satiety": "Satiété",
-			"actionPoints": "Points d'action gagnés (points => probabilité)",
-			"moralPoints": "Points de moral gagnés (points => probabilité)",
-			"healthPoints": "Points de vie gagnés (points => probabilité)",
-			"movementPoints": "Points de mouvement gagnés (points => probabilité)",
-			"extraEffects": "Effets supplémentaires",
-			"skill": "Compétence apprise",
-			"content": "Contenu",
-			"isTranslated": "Est traduit",
-			"isNotTranslated": "N'est pas traduit",
-			"canShred": "Peut être déchiré",
-			"cannotShred": "Ne peut pas être déchiré",
-			"modifierConfigs": "Modificateurs",
-			"equipment": "Équipement assemblé",
-			"blueprint": "Plans de construction",
-			"dockingPlace": "Pièce d'amarrage",
-			"collectScrapNumber": "Nombre de débris ramassés à chaque action Récolter (nombre => probabilité)",
-			"collectScrapPatrolShipDamage": "Dégâts infligés au patrouilleur à chaque action Récolter (nombre => probabilité)",
-			"collectScrapPlayerDamage": "Dégâts infligés au joueur à chaque action Récolter (nombre => probabilité)",
-			"failedManoeuvreDaedalusDamage": "Dégâts infligés au Daedalus en cas d'échec de la manoeuvre (nombre => probabilité)",
-			"failedManoeuvrePatrolShipDamage": "Dégâts infligés au patrouilleur en cas d'échec de la manoeuvre (nombre => probabilité)",
-			"failedManoeuvrePlayerDamage": "Dégâts infligés au joueur en cas d'échec de la manoeuvre (nombre => probabilité)",
-			"book": "Apprentrons",
-			"document": "Documents",
-			"drug": "Médicaments",
-			"fruit": "Fruits",
-			"gear": "Outils",
-			"plant": "Plantes",
-			"ration": "Nourriture",
-			"weapon": "Armes"
-		},
-		"buttons": {
-			"add": "Ajouter",
-			"delete": "Supprimer",
-			"updateConfig": "Mettre à jour la configuration",
-			"createNewConfig": "Créer une nouvelle configuration"
-		},
-		"childManager": {
-			"idToAdd": "ID à ajouter : "
-		},
-		"childCollectionManager": {
-			"idToAdd": "ID à ajouter : "
-		},
-		"mapManager": {
-			"indexToDelete": "Clé à supprimer :",
-			"mapIndexToAdd": "Clé à ajouter : ",
-			"mapValueToAdd": "Valeur à ajouter :"
-		},
-		"stringArrayManager": {
-			"elementToAdd": "Élément à ajouter : "
-		},
-		"consumableDiseaseConfig": {
-			"pageTitle": "Modification de la configuration des maladies de la nourriture ",
-			"curesName": "Maladies guéries par la nourriture (maladie => probabilité qu'elle soit choisie)",
-			"diseasesName": "Maladies provoquées par la nourriture (maladie => probabilité qu'elle soit choisie)",
-			"diseasesChances": "Probabilité de contracter une maladie (probabilité => probabilité qu'elle soit choisie)",
-			"curesChances": "Probabilité de guérir d'une maladie (probabilité => probabilité qu'elle soit choisie)",
-			"diseasesDelayMin": "Nombre de cycles avant effet (nombre de cycles => probabilité qu'il soit choisi)",
-			"diseasesDelayLength": "Nombre de cycles d'incubation (nombre de cycles => probabilité qu'il soit choisi)",
-			"effectNumber": "Nombre d'effets (nombre d'effets => probabilité qu'il soit choisi)"
-		},
-		"triumphConfig": {
-			"pageTitle": "Modification du triomphe ",
-			"name": "Nom",
-			"triumph": "Points de triomphe gagnés",
-			"isAllCrew": "Gagné par tout l'équipage",
-			"isNotAllCrew": "Non gagné par tout l'équipage",
-			"team": "Équipe"
-		},
-		"newsList": {
-			"create": "Écrire une news",
-			"newsTitle": "Titre",
-			"updatedAt": "Dernière date de modification",
-			"publicationDate": "Publié le"
-		},
-		"newsWrite": {
-			"frenchTitle": "Titre français",
-			"frenchContent": "Contenu français",
-			"englishContent": "Contenu anglais",
-			"englishTitle": "Titre anglais",
-			"spanishTitle": "Titre espagnol",
-			"spanishContent": "Contenu espagnol",
-			"publicationDate": "Date de publication",
-			"isPinned": "Mettre en avant",
-			"newPoll": "Ajouter un vote",
-			"removePollOption": "Retirer l'option",
-			"newPollOption": "Ajouter une option",
-			"maxVotes": "Nombre de vote par utilisateur :"
-		},
-		"hunterConfig": {
-			"name": "Nom complet",
-			"hunterName": "Nom",
-			"initialHealth": "Vie initiale",
-			"damageRange": "Dégâts (PV retirés => probabilité)",
-			"hitChance": "Probabilité de toucher",
-			"dodgeChance": "Probabilité d'esquiver",
-			"drawCost": "Coût à tirer",
-			"maxPerWave": "Nombre maximum par vague (vide = infini)",
-			"drawWeight": "Probabilité (poids) d'être tiré à chaque vague",
-			"initialStatuses": "Status de départ",
-			"scrapDropTable": "Table des débris laissés à la mort (débris => probabilité)",
-			"spawnDifficulty": "Jour d'apparition",
-			"numberOfDroppedScrap": "Nombre de débris laissés à la mort (nombre => probabilité)",
-			"bonusAfterFailedShot": "Bonus pour toucher après un tir raté",
-			"numberOfActionsPerCycle": "Nombre d'actions par cycle"
-		},
-		"playerList": {
-			"closeAllPlayers": "Fermer (archiver) tous les joueurs",
-			"closePlayer": "Fermer (archiver) ce joueur",
-			"quarantine": "Mettre en quarantaine"
-		},
-		"neronAnnouncement": {
-			"destroyAndUpdate": "Destruction et mise à jour",
-			"destroyAndUpdateContent": "**Alerte** : Le Daedalus est condamné à une destruction imminente. En effet, les développeurs tout-puissants ont prévu une **mise à jour** majeure du jeu. *Préparez-vous pour de nouvelles façons créatives de rencontrer votre fin !*",
-			"maintenance": "Maintenance",
-			"maintenanceContent": "Cher équipage, préparez-vous pour une **maintenance du jeu** dans *1 cycle*. Profitez de ce temps pour contempler le vide existentiel ou réfléchir à vos choix de vie : *le plaisir continuera après la pause technique... Ou pas*.",
-			"frenchAnnouncement": "Annonce française",
-			"englishAnnouncement": "Annonce anglaise",
-			"spanishAnnouncement": "Annonce espagnole",
-			"targetedAnnouncement": "Annonce ciblée",
-			"sendNeronAnnouncement": "Envoyer une annonce NERON",
-			"sendNeronAnnouncementToAllDaedaluses": "Envoyer une annonce NERON à tous les Daedalus",
-			"sendNeronAnnouncementToSinglelDaedalus": "Envoyer une annonce NERON à un seul Daedalus"
-		}
-	},
-	"charSelection": {
-		"selectShip": "Choisissez votre vaisseau",
-		"shipColumn": "Vaisseaux disponibles",
-		"crewColumn": "Équipage",
-		"freeSeats": "{count} place libre | {count} places libres",
-		"newShip": "Nouveau vaisseau",
-		"join": "Rejoindre",
-		"backToShips": "Retour aux vaisseaux",
-		"shipNotFound": "Aucun vaisseau n'a été trouvé. Un nouveau devrait être créé dans l'heure !",
-		"startGame": "Démarrer la partie",
-		"youChoose": "Vous avez choisi :{characterKey}: **{characterName}**",
-		"youCantChoose": ":{characterKey}: **{characterName}** a déjà été sélectionné.e par un autre joueur",
-		"traits": "Traits",
-		"skills": "Compétences",
-		"moreInfo": "Clique sur un membre d'équipage pour plus de détails."
-	},
-	"game": {
-		"communications": {
-			"day": "Jour",
-			"cycle": "Cycle",
-			"showMessageChildren": "Afficher {count} réponse | Afficher {count} réponses",
-			"hideMessageChildren": "Cacher {count} réponse | Cacher {count} réponses",
-			"newCycle": "Nouveau cycle",
-			"myMessageHere": "Mon message ici !",
-			"messageInputAdvanced": "Éditeur avancé",
-			"messageInputAdvancedDescription": "Utilise un éditeur avancé pour la mise en forme de vos messages",
-			"boldButtonTitle": "G",
-			"boldButtonDescription": "Gras",
-			"italicButtonTitle": "I",
-			"italicButtonDescription": "Italique",
-			"boldItalicButtonTitle": "G+I",
-			"boldItalicButtonDescription": "Gras et italique",
-			"eraseButtonTitle": "🧹",
-			"eraseButtonDescription": "Supprimer la mise en forme",
-			"itemButtonDescription": "Nom et effets de l'objet sélectionné",
-			"strikeButtonTitle": "B",
-			"strikeButtonDescription": "Barré",
-			"charactersButtonTitle": "👤",
-			"charactersButtonDescription": "Personnages",
-			"buttonValidateAdvEditor": "Valider et envoyer le message",
-			"emoteCharactersTab": "Personnages",
-			"emoteResourcesTab": "Ressources",
-			"emoteIconsTab": "Icônes",
-			"emoteStatusesTab": "Statuts",
-			"emoteHumanSkillsTab": "Compétences Humaines",
-			"emoteMushSkillsTab": "Compétences Mush",
-			"emoteAstroTab": "Secteurs",
-			"emoteTwinoidTab": "Twinoid",
-			"emoteMuxxuTab": "Muxxu",
-			"emoteEternalTwinTab": "EternalTwin",
-			"emoteRandomElementsTab": "Aléatoire",
-			"randomElements": {
-				"d2": {
-					"heads": "Face",
-					"tails": "Pile"
-				},
-				"rps": {
-					"rock": "Pierre",
-					"paper": "Feuille",
-					"scissors": "Ciseaux"
-				},
-				"card": "{rank} de {suit}",
-				"cardRanks": {
-					"ace": "As",
-					"jack": "Valet",
-					"queen": "Dame",
-					"king": "Roi"
-				},
-				"cardSuits": {
-					"spades": "Pique",
-					"hearts": "Coeur",
-					"diamonds": "Carreau",
-					"clubs": "Trèfle"
-				}
-			},
-			"bookmark": "Favori",
-			"bookmarkDescription": "Mettre ce fil de discussion en favori.",
-			"invite": "Inviter",
-			"inviteDescription": "Inviter des joueurs dans ce canal.",
-			"leave": "Quitter",
-			"leaveDescription": "Quitter le canal.",
-			"refresh": "Rafr.",
-			"refreshDescription": "Rafraîchir le canal.",
-			"reply": "Répondre",
-			"replyDescription": "Répondre à ce message.",
-			"report": "Plainte",
-			"loadMoreMessages": "Charger plus de messages",
-			"markChannelAsRead": "Marquer le canal comme lu",
-			"exportChannelAsClipboard": "Presse-papier 📋",
-			"exportChannelAsClipboardDescription": "Copie la discussion dans le presse-papier.",
-			"exportChannelAsPDF": "Fichier PDF 🖨️",
-			"exportChannelAsPDFDescription": "Créé un fichier PDF contenant la discussion.",
-			"unbookmark": "Plus favori",
-			"unbookmarkDescription": "Retirer ce fil de discussion de vos favoris."
-		},
-		"exploration": {
-			"newStep": "Nouvelle étape"
-		},
-		"commanderOrderPanel": {
-			"title": "Mission",
-			"tips": "Vous êtes le *Commandant* du vaisseau et vous avez le pouvoir de *commander des missions* à vos camarades. Vous pourrez choisir à qui envoyer la mission que vous aurez librement décidée et il recevra des :pa: s'il l'accepte. Mais, personne ne vous garantit que votre camarade respectera vos ordres..."
-		},
-		"ComManagerAnnouncementPanel": {
-			"title": "Annonce Générale",
-			"tips": "En tant que *Resp. Communications* vous pouvez réaliser une annonce générale. //// Tous vos camarades seront **notifiés** et l'annonce restera dans l'onglet :tip: **Conseils**. Chaque nouvelle annonce remplace la précédente."
-		},
-		"popUp": {
-			"close": "Fermer",
-			"ok": "D'accord",
-			"goThere": "Y aller",
-			"newNews": "Une nouvelle news a été publiée !"
-		}
-	},
-	"newsPage": {
-		"publishedAt": "Publié le ",
-		"updatedAt": "Mis à jour le "
-	},
-	"poll": {
-		"vote": "Confirmer le vote",
-		"cancel": "Annuler",
-		"close": "Cloturer",
-		"canNotVote": "Vous ne pouvez pas voter."
-	},
-	"homePage": {
-		"joinUs": "Rejoindre l'équipage",
-		"play": "Jouer",
-		"followUs": "La communauté",
-		"latestNews": "Actualités",
-		"seeAllNews": "Toutes les actualités",
-		"pegiAlt": "Classification PEGI",
-		"hero": {
-			"title": "Vous vous réveillez avec quinze autres personnes à bord du Daedalus.",
-			"titleTwist": "Deux d'entre elles sont des traîtres.",
-			"subtitle": "La Terre est perdue. Une flotte ennemie vous poursuit, le vaisseau tombe en morceaux, et à bord un champignon parasite (le {mushIcon} Mush) a déjà infecté deux personnes. Vous avez plusieurs jours pour découvrir lesquelles.",
-			"awardAlt": "Jeu le plus original — European Indie Game Days",
-			"note": "La reprise libre et communautaire de <em>Mush</em>, le jeu récompensé de Motion Twin. C'est gratuit, ça se joue sur téléphone comme sur ordinateur, et une partie dure plusieurs jours."
-		},
-		"persistence": {
-			"title": "Le Daedalus va s'installer dans votre semaine.",
-			"time1": "Jeudi — 08:00",
-			"beat1": "Vous vous reconnectez. Le laboratoire a brûlé et la caméra du Nexus a disparu.",
-			"time2": "Vendredi — 12:00",
-			"beat2": "L'expédition attend toujours un pilote.",
-			"time3": "Samedi — 18:00",
-			"beat3": "Eleesha accuse Chao. Chao jure qu'Eleesha est Mush.",
-			"time4": "Dimanche — 23:00",
-			"beat4": "Deux points d'action. Les plantes ont soif. L'oxygène fuit. Il va falloir choisir.",
-			"body1": "Certains jours, vous jetez un œil deux minutes depuis votre téléphone, le temps d'arroser les plantes et de voir qui est mort ; d'autres soirs vous restez une heure à relire les logs et à comparer les versions de chacun avec trois personnes différentes. Le vaisseau, lui, avance d'un cycle toutes les trois heures, que vous soyez là ou non.",
-			"body2": "Au bout de quelques jours, vous connaissez l'équipage. Vous savez qui répare sans qu'on le demande, qui parle beaucoup et qui disparaît toujours au mauvais moment. À moins que ce ne soit ce commandant bien trop parfait qui vous mène sur de fausses pistes.",
-			"galleryLabel": "Aperçus du jeu",
-			"openScreenshot": "Agrandir : {screenshot}",
-			"closeScreenshot": "Fermer l'aperçu",
-			"participateCaption": "Participer à une recherche",
-			"participateAlt": "Terrence interagit avec un tablier dans le laboratoire.",
-			"storageCaption": "Fouiller une étagère",
-			"storageAlt": "Terrence fouille une étagère du laboratoire.",
-			"channelsCaption": "Discuter avec l'équipage",
-			"channelsAlt": "Le canal du laboratoire affiche les discussions récentes de l'équipage."
-		},
-		"crew": {
-			"title": "Dix-huit personnages à incarner.",
-			"subtitle": "Le commandant Kim Jin-Su a posé le pied sur des mondes que personne n'avait vus avant lui. Frieda Bergmann est née au 21e siècle. En mille ans, personne n'a mieux connu le ciel qu'elle. La Fédération est donc allée la réveiller. Stephen Seagull a été groom, esclave, sénateur, mercenaire spatial, percepteur de taxes et condamné à mort. Aujourd'hui, il est cuisinier à bord.",
-			"readBiography": "Lire la biographie",
-			"selectCharacter": "Afficher le dossier de {character}",
-			"more": "Et il y en a quinze autres."
-		},
-		"ship": {
-			"title": "eMush, c'est quoi ?",
-			"surviveTitle": "De la survie !",
-			"surviveText": "Personne n'a assez de points d'action pour tout faire, il faut donc se répartir le travail et se faire confiance. Pendant que Finola mène des recherches contre l'infection, Paola contacte les réseaux rebelles et Hua prépare l'Icarus pour la prochaine expédition.",
-			"investigateTitle": "De l'enquête !",
-			"investigateText": "Quelque part à bord, les infectés contaminent, mentent et attendent que vous accusiez un innocent. Il suffit qu'un objet ou des logs disparaissent pour que tout le monde ait une théorie.",
-			"roleplayTitle": "Un jeu de rôle !",
-			"roleplayText": "Votre personnage arrive avec un passé, mais vous êtes libre de choisir comment le jouer. Au fil des discussions, des alliances et des soupçons, l'équipage finit par construire sa propre histoire."
-		},
-		"counters": {
-			"title": "NERON garde les comptes.",
-			"daedaluses": "Daedalus en cours",
-			"mush": "Mushs éliminés",
-			"messages": "messages envoyés",
-			"expeditions": "expéditions lancées"
-		},
-		"voices": {
-			"title": "Souvenirs de partie",
-			"one": {
-				"text": "",
-				"author": ""
-			},
-			"two": {
-				"text": "",
-				"author": ""
-			},
-			"three": {
-				"text": "",
-				"author": ""
-			}
-		},
-		"finalCta": {
-			"title": "Votre histoire commence à votre réveil.",
-			"subtitle": "Dans quelques jours, vous aurez peut-être sauvé l'Humanité, condamné un innocent ou réparé un réservoir de fuel pendant que le vaisseau explosait."
-		}
-	},
-	"errors": {
-		"details": {
-			"class": "Classe :",
-			"details": "Détails :",
-			"method": "Méthode :",
-			"params": "Paramètres :",
-			"url": "URL :"
-		},
-		"status": {
-			"401": "401 Non autorisé",
-			"403": "403 Interdit",
-			"404": "404 Ressource non trouvée",
-			"409": "409 Conflit",
-			"422": "422 Entité non traitable",
-			"500": "500 Erreur interne du serveur",
-			"502": "502 Bad Gateway",
-			"503": "503 Service indisponible"
-		},
-		"badGateway": "Le proxy a reçu une réponse invalide. Cette erreur est très probablement due à la synchronisation du serveur : réessayez plus tard !",
-		"cannotAccessExploration": "Vous ne pouvez pas accéder à cette expédition. C'est privé un vaisseau, vous n'avez pas honte ?",
-		"consultCommunity": "En cas d'erreurs répétées, consultez la communauté sur <a href='https://discord.gg/Jb8Nwjck6r'>Discord</a> ou le <a href='https://eternaltwin.org/forum/sections/b5ddc792-0738-4289-9818-c2f1f029c8b1'>forum</a>.",
-		"daedalusChangingCycle": "Le Daedalus est en train de changer de cycle.",
-		"gameInMaintenance": "Le jeu est en maintenance, merci de revenir plus tard !",
-		"neronMessage": "<strong>NERON</strong> : Toutes mes excuses. Mon concepteur m'a programmé avec amour mais je ne suis pas parfait. Une <strong>erreur s'est produite</strong> lors de l'accès à la page demandée... Si le site est indisponible, merci de revenir dans quelques minutes.",
-		"Not Found": "La ressource demandée n'a pas été trouvée.",
-		"player cannot reach parameter": "Vous ne pouvez pas atteindre la cible de l'action (est-elle toujours dans la pièce ?).",
-		"problem": "Il y a eu un problème lors du traitement de votre requête.",
-		"reportToDevs": "Merci de rapporter cette erreur aux développeurs, avec des détails sur comment elle est apparue.",
-		"title": "ERREUR",
-		"alreadyInGame": "Vous êtes déjà en jeu !",
-		"mustAcceptRules": "Vous devez accepter les règles pour jouer !",
-		"daedalusFull": "Ce Daedalus est complet, choisissez-en un autre !",
-		"daedalusNotAcceptingNewPlayers": "Ce Daedalus n'accepte plus de nouveaux joueurs, choisissez-en un autre !",
-		"daedalusAlreadyFinished": "Ce Daedalus a déjà terminé son voyage.",
-		"invalidParameters": "La requête envoyée est invalide.",
-		"unknown": "Une erreur inattendue s'est produite. Merci de réessayer plus tard.",
-		"daedalusNotFound": "Ce Daedalus est introuvable.",
-		"concurrentAction": "Quelqu'un a agi en même temps que vous : merci de réessayer votre action.",
-		"accountTooRecentToPlay": "Mesure temporaire contre les utilisateurs malveillants : votre compte doit avoir plus de 24h pour pouvoir jouer. Merci de revenir plus tard !",
-		"banned": "Suite à vos agissements, vous avez été banni(e) par la modération.<br><br>Si vous pensez qu'il s'agit d'une erreur, veuillez ouvrir un ticket sur le <a href='https://discord.gg/Jb8Nwjck6r', target='_blank', rel='noopener noreferrer'>Discord d'Eternaltwin</a>.",
-		"notFound": "La page que vous cherchez est introuvable. Encore un coup de la matière noire, du Mush ou toute autre explication farfelue générique... Désolé :)"
-	},
-	"metaSeo": {
-		"description": "eMush est une reprise de Mush, le jeu de survie et d'enquête récompensé de Motion Twin (Twinoid). Plongez maintenant dans un space opera palpitant qui mêle la survie, la déduction sociale et le jeu de rôle dans une expérience multijoueur unique !",
-		"og:title": "eMush - Jeu multijoueur de coopération : trahisons et survie dans l'espace !",
-		"og:description": "eMush est une reprise de Mush, le jeu de survie et d'enquête récompensé de Motion Twin (Twinoid). Plongez maintenant dans un space opera palpitant qui mêle la survie, la déduction sociale et le jeu de rôle dans une expérience multijoueur unique !"
-	},
-	"moderation": {
-		"banner": {
-			"players": "Joueurs",
-			"users": "Utilisateurs",
-			"banAllUsers": "Bannir plusieurs utilisateurs"
-		},
-		"banAllUsers": {
-			"title": "Bannir plusieurs utilisateurs",
-			"description": "Vous pouvez bannir plusieurs utilisateurs en une seule fois en copiant leurs identifiants dans la zone de texte ci-dessous.",
-			"uuidsLabel": "Identifiants des utilisateurs",
-			"uuidsPlaceholder": "Coller les identifiants des utilisateurs (un par ligne ou séparés par des virgules)",
-			"uuidsHelp": "Coller les identifiants des utilisateurs à bannir, un par ligne ou séparés par des virgules.",
-			"reasonLabel": "Motif",
-			"messageLabel": "Message",
-			"messagePlaceholder": "Message explicatif pour les utilisateurs",
-			"durationLabel": "Durée (en jours)",
-			"submit": "Bannir les utilisateurs",
-			"submitting": "Bannissement en cours...",
-			"success": "{count} utilisateur(s) banni(s) avec succès",
-			"error": "Erreur lors du bannissement des utilisateurs",
-			"noUuidsError": "Aucun identifiant valide trouvé"
-		},
-		"filters": {
-			"cycle": "Cycle",
-			"day": "Jour",
-			"endDate": "Date de fin",
-			"date": "Date",
-			"logContent": "Log",
-			"logContentDescription": "Nom du log à chercher. Pour le moment, vous devez rentrer le code du log (donné entre parenthèses). Dans le futur, des filtres pré-sélectionnés (actions agressives, actions mush...) seront disponibles.",
-			"messageAuthor": "Auteur du message",
-			"messageContent": "Contenu du message",
-			"room": "Pièce",
-			"roomDescription": "Pièce du log à chercher. Pour le moment, vous devez rentrer le code de la pièce (indiqué entre parenthèses).",
-			"startDate": "Date de début"
-		},
-		"player": {
-			"playedBy": "Joué par",
-			"mush": "Mush",
-			"human": "Humain",
-			"banned": "Banni",
-			"notBanned": "Non banni",
-			"alive": "Vivant",
-			"dead": "Mort",
-			"inGame": "En jeu",
-			"notInGame": "Pas en jeu"
-		},
-		"theEndPage": {
-			"editMessage": "Éditer",
-			"editMessageDescription": "Remplacer ce message par un avertissement de NERON.",
-			"hideMessage": "Masquer",
-			"hideMessageDescription": "Masquer ce message : il ne sera visible que pour son auteur et les modérateurs.",
-			"messageIsHidden": "Masqué",
-			"messageIsHiddenDescription": "Ce message est masqué. Il n'est visible que par son auteur et les modérateurs."
-		},
-		"playerList": {
-			"gameStatuses": {
-				"all": "Sans distinction",
-				"in_game": "En jeu",
-				"finished": "Mort non validée",
-				"closed": "Mort validée"
-			},
-			"id": "Identifiant du joueur",
-			"gameStatus": "Status du joueur",
-			"daedalusId": "Identifiant du Daedalus",
-			"characterName": "Personnage incarné",
-			"user": "Utilisateur"
-		},
-		"userList": {
-			"userId": "Identifiant de l'utilisateur",
-			"roles": "Rôles",
-			"createdAt": "Date de création"
-		},
-		"sanction": {
-			"id": "Numéro",
-			"author": "Auteur",
-			"reason": "Motif",
-			"date": "Date",
-			"actions": "Actions",
-			"delete": "Supprimer",
-			"ban_user": "Bannir",
-			"banDescription": "Bannir cet utilisateur afin qu'il ne puisse plus rejoindre de vaisseaux. (vous pourrez le débannir à tout moment).",
-			"quarantineAndBan": "Mettre en quarantaine et bannir",
-			"quarantineAndBanDescription": "Mettre ce joueur en quarantaine et le bannir. Il quittera la partie et ne pourra pas en rejoindre d'autres.",
-			"quarantine_player": "Mettre en quarantaine",
-			"quarantineDescription": "Mettre en quarantaine ce joueur, qui quittera la partie.",
-			"warning": "Avertissement",
-			"warningDescription": "Donner un avertissement à cet utilisateur.",
-			"delete_message": "Supprimer le message",
-			"deleteDescription": "Cette action supprime le message et le remplace par un message de NERON",
-			"delete_end_message": "Supprimer le message de fin",
-			"hide_end_message": "Cacher le message de fin",
-			"allTypes": "Toutes les sanctions",
-			"until": "jusqu'au",
-			"banned": "Banni",
-			"report": "Plainte",
-			"report_abusive": "Plainte abusive",
-			"report_processed": "Plainte traitée",
-			"alive": "EN VIE",
-			"showMore": "Afficher"
-		},
-		"type": {
-			"report": "Plainte",
-			"report_abusive": "Plainte (abusive)",
-			"report_processed": "Plainte (archivée)",
-			"ban_user": "Bannissement",
-			"ban_user_pending": "Bannissement (en attente)",
-			"quarantine_player": "Mise en quarantaine",
-			"warning": "Avertissement",
-			"delete_message": "Suppression de message",
-			"delete_end_message": "Suppression de message de fin",
-			"hide_end_message": "Masquage de message de fin"
-		},
-		"reason": {
-			"multi_account": "Multicompte",
-			"mush_play_against_team": "Anti-jeu Mush",
-			"killing_spree": "Massacre",
-			"foul_play": "Anti-jeu Humain",
-			"suicide": "Suicides",
-			"hate_speech": "Insultes",
-			"flood": "Flood",
-			"wrong_language": "Langue étrangère",
-			"exploit": "Exploitation de bugs",
-			"exploit_incentive": "Incitation à exploiter des bugs",
-			"leaking_private_information": "Diffusion d'info personnelles",
-			"allReasons": "Toutes les raisons"
-		},
-		"context": {
-			"commanderMission": "Mission du commandant",
-			"comManagerAnnouncement": "Annonce générale",
-			"message": "Message de discussion",
-			"roomLog": "Événement de salle",
-			"closedPlayer": "Fin de vaisseau"
-		},
-		"durations": {
-			"permanent": "Permanent",
-			"1_day": "1 jour",
-			"2_day": "2 jours",
-			"3_day": "3 jours",
-			"1_week": "1 semaine",
-			"2_week": "2 semaines",
-			"3_week": "3 semaines",
-			"1_month": "1 mois",
-			"2_month": "2 mois",
-			"3_month": "3 mois"
-		},
-		"sanctionDetail": {
-			"sanction": {
-				"title": "Détails de la sanction",
-				"author": "Modérateur",
-				"message": "Message du modérateur :",
-				"startDate": "Début de la sanction :",
-				"endDate": "Fin de la sanction :"
-			},
-			"report": {
-				"title": "Détails de la plainte",
-				"author": "Plaignant",
-				"message": "Message du plaignant :",
-				"startDate": "Date de la plainte :"
-			},
-			"user": "Utilisateur",
-			"username": "Nom d'utilisateur :",
-			"player": "Personnage joué :",
-			"sanctionType": "Type de sanction :",
-			"reason": "Raison :",
-			"context": "Contexte :",
-			"date": "Date :",
-			"evidence": "Message plainté :",
-			"today": "Aujourd'hui",
-			"yesterday": "Hier",
-			"to": "à"
-		},
-		"table": {
-			"moderator": "Modérateur",
-			"complainant": "Plaignant",
-			"target": "Cible",
-			"reason": "Raison",
-			"reporterMessage": "Message du plaignant",
-			"moderatorMessage": "Message du modérateur",
-			"evidence": "Message signalé",
-			"context": "Contexte",
-			"reportDate": "Date",
-			"sanctionStartDate": "Début",
-			"sanctionEndDate": "Fin",
-			"actions": "Actions",
-			"type": "Sanction"
-		},
-		"report": {
-			"name": "Plainte",
-			"popUpTitle": "Formulaire de signalement",
-			"description": "Faire remonter un comportement problématique à la modération.",
-			"submit": "Déposer la plainte",
-			"choosePlayer": "Sélectionner le coéquipier",
-			"playerMessage": "Description de la situation :",
-			"player": "Joueur visé par la plainte",
-			"seeContext": "Contexte",
-			"message": "Si vous pensez qu'un coéquipier enfreint le règlement de eMush, merci de vous assurer d'avoir sélectionné un message illustrant le problème et d'expliquer en détail le motif de votre plainte.",
-			"commanderMission": "Mission du commandant",
-			"comManagerAnnouncement": "Annonce générale"
-		},
-		"actions": {
-			"suspend": "Suspendre la sanction",
-			"delete": "Supprimer la sanction",
-			"archive": "Archiver la plainte",
-			"archiveDescription": "Archiver la plainte et marquer comme traitée",
-			"close": "Plainte abusive",
-			"closeDescription": "Fermer la plainte et marquer comme abusif"
-		},
-		"reportToAddress": "Plaintes à traiter",
-		"shipList": "Liste des vaisseaux",
-		"shipView": "Voir les détails",
-		"playerShipView": "Voir le vaisseau",
-		"seeAllTransfers": "Voir les transferts",
-		"reduce": "Réduire",
-		"showAll": "Montrer toutes les sanctions",
-		"sanctionsFor": "Liste des sanctions de {username}",
-		"reportsFor": "Liste des plaintes envoyées contre {username}",
-		"isSanctionActive": "Sanctions en cours",
-		"sanctionType": "Type de sanction",
-		"sanctionReason": "Raison",
-		"sanctionId": "Numéro",
-		"adminMessage": "Message de la modération",
-		"startDate": "Date de début",
-		"endDate": "Date de fin",
-		"duration": "Durée",
-		"sanctionList": "Liste des sanctions",
-		"confirmSanction": "Confirmer",
-		"chooseReason": "Choisir une raison",
-		"alivePlayersFilter": "Status du joueur :",
-		"mushPlayersFilter": "Afficher uniquement les joueurs Mush",
-		"generalChannel": "Canal général",
-		"goToPlayerDetails": "Voir les détails du joueur",
-		"goToUserProfile": "Voir le profil de l'utilisateur",
-		"loadMushChannel": "Charger le canal Mush",
-		"loadPrivateChannels": "Charger les canaux privés",
-		"loadPublicChannel": "Charger le canal public",
-		"logs": "Logs",
-		"ignoreNoise": "Ignorer le bruit",
-		"mushChannel": "Canal Mush",
-		"nothingToDisplay": "Rien à afficher.",
-		"privateChannel": "Canal privé",
-		"unban": "Débannir",
-		"unbanDescription": "Débannir cet utilisateur afin qu'il puisse rejoindre de nouveau un vaisseau.",
-		"reloadData": "Recharger les données",
-		"reloadDataDescription": "Recharger les données de la page. Note : il est inutile d'utiliser ce bouton dans la plupart des cas. En effet les données sont automatiquement rechargées à chaque fois qu'un filtre change.",
-		"searchByCharacter": "Rechercher un personnage :",
-		"searchByDaedalusId": "Rechercher un Daedalus par ID :",
-		"searchByUsername": "Rechercher un utilisateur :",
-		"suspendSanction": "Suspendre la sanction",
-		"suspendSanctionDescription": "Suspendre la sanction. La date de fin est définie à la date courante. La sanction reste dans l'historique de l'utilisateur",
-		"removeSanction": "Supprimer la sanction",
-		"removeSanctionDescription": "Supprimer la sanction. La sanction est complétement supprimée de l'historique de l'utilisateur",
-		"byIp": "Bannir par IPs",
-		"openAllMessage": "Ouvrir tout les messages"
-	},
-	"rules": {
-		"title": "Règlement de eMush",
-		"introduction": {
-			"textIntro": "eMush est un jeu communautaire présentant de nombreuses façons de communiquer et de se comporter. L’objectif de ce règlement est de permettre le bon déroulement des parties et d’assurer une expérience de jeu agréable pour tous les joueurs. Les règles énoncées ne se veulent pas exhaustives et sont amenées à évoluer au fur et à mesure du développement du jeu. Les joueurs seront informés lors de toute mise à jour par une notification sur le serveur Discord d’Eternaltwin.",
-			"alphaLeeway": "Les règles signalées par cette icône indiquent qu’une tolérance durant la période d’alpha ouverte s’applique (voir dernier paragraphe).",
-			"lastUpdated": "<em>Dernière mise à jour : 16 novembre 2025</em>"
-		},
-		"communication": {
-			"title": "Communication",
-			"introText": "Les règles concernant la communication s’appliquent à tous les espaces permettant au joueur de s’exprimer par messages : canal général, canaux privés, canal Mush, missions, annonces générales, messages de fin de jeu. Ces messages peuvent tous faire l’objet d’une modération a posteriori à la discrétion des administrateurs et modérateurs du jeu selon les lignes directrices qui suivent.",
-			"mandatoryCommunication": "<strong>Communication</strong> : La communication est un pilier fondamental du jeu. Afin d'atteindre l'objectif de votre camp, il est indispensable de partager des informations avec vos coéquipiers afin de vous organiser et de vous concerter.",
-			"courtesy": "<strong>Courtoisie</strong> : La communication étant le pilier majeur du jeu, les joueurs bénéficient d’une grande tolérance quant aux propos tenus et il n’est pas l’objectif de faire ici une liste exhaustive des propos interdits. Cependant, afin de garantir une atmosphère de jeu saine et inclusive pour tous les joueurs, toute forme de propos vulgaires, d’intolérance, de haine, de discrimination, d’harcèlement, ou de violence, est strictement interdite.",
-			"spokenLanguage": "<strong>Langue parlée</strong> : Le joueur doit pouvoir communiquer facilement dans la langue du serveur.",
-			"flood": "<strong>Flood</strong> : Le joueur ne doit pas abuser des systèmes mis à sa disposition pour communiquer. En particulier, le flood est interdit et il est souhaitable de porter une attention particulière à l’orthographe et à la syntaxe. Toute publicité pour un site ou service externe à Eternaltwin est interdite.",
-			"metagaming": "<strong>Métajeu</strong> : Il est interdit de partager en dehors du jeu des informations relatives à la confrontation entre les Mushs et les humains telles que celles liées à son rôle - quel qu'il soit - ou toute autre information pouvant concerner l'enquête. Une tolérance est admise pour les vaisseaux dans lesquels l'élimination totale du camp Mush, réelle ou non, fait l'objet d'un consensus. Cette règle s'applique notamment aux échanges pouvant avoir lieu sur le Discord officiel Eternaltwin."
-		},
-		"behaviour": {
-			"title": "Comportement",
-			"introText": "Cette section n’a pas vocation à constituer une liste exhaustive des comportements tolérés ou interdits, mais donne une idée des comportements contraires à l’esprit du jeu.",
-			"multiAccounts": "<strong>Multicompte</strong> : Il est interdit de posséder plus d’un compte par personne sur le jeu eMush. Le prêt, don ou partage de compte est également interdit.",
-			"spoilingHuman": "<strong>Anti-jeu Humain</strong> : En tant qu’humain, il est interdit de nuire gravement à l’expérience de jeu des autres joueurs en effectuant volontairement et en pleine conscience des actions menaçant l’atteinte de l’objectif du camp humain.",
-			"spoilingMush": "<strong>Anti-jeu Mush</strong> : En tant que Mush, il est interdit de nuire volontairement à son camp. Cela inclut, sans s’y limiter, de dévoiler son appartenance au camp Mush ou de divulguer l’identité des autres Mushs. Une tolérance s’applique dans le cas d’un Mush redevenu humain grâce à l’utilisation du sérum mais il convient de faire preuve de bon sens.",
-			"mushCooperation": "<strong>Coopération entre Mushs et humains</strong> : Il est interdit de coopérer avec les humains en tant que Mush, et inversement. Les Mushs et les humains doivent respecter leur rôle et leurs objectifs.",
-			"suicide": "<strong>Suicide</strong> : Il est interdit de quitter volontairement une partie ou d'y mettre fin de manière prématurée. Cela inclut :<br>- Causer volontairement la mort de son personnage, que ce soit activement ou passivement, sans qu'il n'y ait de bénéfice à cette action pour son camp.<br>- Pour un joueur humain, laisser volontairement le vaisseau être détruit, ou le faire rentrer sur Sol/voyager vers Eden tout en sachant qu'il reste des Mush vivants, ou qui doivent encore être désignés. <br>- Pour un joueur humain, rentrer sur Sol/voyager vers Eden subitement et sans l'accord de l'équipage, ceci même si les Mush sont éliminés. Une tolérance est néanmoins admise en cas d'urgence grave et imminente.<br><br>En plus de cela, l'inactivité, lorsqu'elle est volontaire et/ou répétée, peut également faire l'objet de sanctions."
-		},
-		"sanctionsAppeal": {
-			"title": "Sanctions et appel",
-			"sanctionText": "Tous les manquements au présent règlement concernant la communication ou le comportement peuvent faire l’objet d’une sanction allant d’un avertissement à un bannissement du jeu avec effet immédiat, pendant une durée temporaire ou non.",
-			"appealText": "Les joueurs sont notifiés de leur sanction via un message sur la page principale du jeu. Dès lors, ils ont la possibilité de faire appel de leur sanction en ouvrant un billet sur le <a href='https://discord.gg/ERc3svy'>serveur Discord Eternaltwin</a> et en expliquant leur cas. Les modérateurs disposent d’outils particuliers et d’un accès à tous les messages et détails des parties.",
-			"allPlatformText": "En cas de récidive ou de comportement jugé suffisamment grave, les sanctions peuvent s’appliquer à l’ensemble des jeux et fonctionnalités du réseau Eternaltwin."
-		},
-		"alphaRules": {
-			"title": "Règles spécifiques à la phase de bêta-test",
-			"introText": "Dans le but de contribuer activement au développement et au test du jeu, des tolérances s'appliquent et sont expliquées par les points ci-dessous. Ces tolérances sont valables jusqu’à la sortie du jeu dans une nouvelle phase, et les joueurs seront notifiés de tout changement.",
-			"tests": "<strong>Bon déroulement des tests</strong> : Le but de cette période de bêta-test est d’impliquer la communauté dans le développement du jeu, d’obtenir des retours d’expérience ainsi que des rapports de bugs. À cet effet, tout bug doit être reporté immédiatement à l’équipe de développement sans être exploité.",
-			"spokenLanguage": "<strong>Tolérance sur la langue parlée</strong> : Durant les phases de développement, la fréquentation des différents serveurs peut être inégale. Dans ce contexte, il est toléré que les joueurs n’ayant pas une bonne maîtrise du français rejoignent les parties du serveur français. Il est alors recommandé de le signaler et de faire des efforts particuliers pour communiquer avec les équipiers.",
-			"cooperation": "<strong>Tolérance sur la coopération entre les humains et les mushs</strong> : À des fins de tests des fonctionnalités, il n’est pas attendu que la partie “enquête” du jeu Mush soit respectée. En particulier, il est toléré pour les mushs et les humains de collaborer pour tester les mécaniques du jeu.",
-			"endText": "Notez que toutes les règles non marquées par une icône restent pleinement applicables durant la période de l’alpha."
-		},
-		"newRulesPopUp": {
-			"title": "Information",
-			"message": "Le règlement du jeu a été mis à jour : veuillez l'accepter pour continuer à jouer.",
-			"ok": "J'ai compris !"
-		},
-		"iHaveReadRules": "Je confirme avoir pris connaissance du règlement",
-		"accept": "Accepter le règlement",
-		"thanks": "Merci d'avoir accepté le règlement de eMush !"
-	},
-	"apiResponse": {
-		"Complaint sent successfully": "Votre plainte a été envoyée avec succès."
-	},
-	"charPanel": {
-		"apprenticeship": "Apprentissage",
-		"availableSlot": "Emplacement disponible",
-		"chooseNewSkill": "Cliquez ici pour choisir une **nouvelle compétence** pour {character} !",
-		"skillChoiceTitle": "Choix de Compétences",
-		"skillChoiceDescription": "Choisissez **une compétence** à acquérir :",
-		"mushGenome": "Génome Mush",
-		"displayYourHumanSkills": "Cliquez ici pour afficher vos **compétences humaines**.",
-		"displayYourMushSkills": "Cliquez ici pour afficher vos **compétences Mush**."
-	},
-	"hud": {
-		"userMenu": {
-			"account": "Mon compte",
-			"rankings": "Classements",
-			"news": "News",
-			"rules": "Règlement",
-			"daedalus": "Daedalus",
-			"logout": "Déconnexion",
-			"admin": "Admin",
-			"moderation": "Modération",
-			"discord": "Discord",
-			"forum": "Forum",
-			"wiki": "Wiki",
-			"statistics": "Statistiques",
-			"notifications": {
-				"title": "Notifications",
-				"empty": "Plus rien à voir ici !",
-				"initialNotification": "Vous pourrez retrouver ici vos paramètres ainsi que vos notifications, en les activant ci-dessous."
-			},
-			"readAll": "Tout marquer comme lu",
-			"soon": "Bientôt disponible",
-			"ok": "OK",
-			"settings": {
-				"name": "Paramètres",
-				"subscribeToNotifications": "S'abonner aux notifications",
-				"notifications": "Notifications",
-				"actionTabs": "Séparer les actions Mush et humaines",
-				"doubleTap": "Double clic pour les actions",
-				"hideStatusesOnItem": "Cacher les statuts sur les images d'objets",
-				"lessPopups": "Moins de popups en jeu"
-			}
-		},
-		"topBar": {
-			"login": "Se connecter",
-			"notifications": "{count} notification | {count} notifications",
-			"register": "Créer un compte",
-			"searchUser": "Rechercher un utilisateur"
-		}
-	},
-	"fakeAdmin": {
-		"title": "Console administrateur NERON — Accès contrôlé",
-		"subtitle": "Bonjour {user}. Session ouverte en mode restreint. Lancez une opération pour initialiser la vérification des accréditations.",
-		"buttons": {
-			"teleportToEden": "Se téléporter sur Eden",
-			"revealMush": "Révéler les Mushs",
-			"advanceTime50Days": "Avancer le temps de 50 jours",
-			"makeChunMush": "Rendre Chun Mush",
-			"get999AP": "Obtenir 999 PA",
-			"repairFuelTanks": "Réparer les réservoirs de fuel"
-		},
-		"alerts": {
-			"teleportToEden": "Téléportation vers Eden impossible: météo solaire capricieuse. Restez bien au chaud.",
-			"revealMush": "Révélation des Mushs en cours... Erreur: tous les humains ont l'air suspects.",
-			"advanceTime50Days": "Avance temporelle refusée: paradoxe détecté. Merci de respecter la ligne temporelle.",
-			"makeChunMush": "Chun refuse poliment. Enfin, poliment... c'est vite dit.",
-			"get999AP": "Crédit PA annulé: 'tricher' n'est pas une compétence reconnue par NERON.",
-			"repairFuelTanks": "Réparation des réservoirs de fuel en cours... Erreur: vous êtes attaqué par Capucine."
-		},
-		"hint": "Astuce: pour utiliser ces fonctionnalités, il faut des accréditations valides. Ou un très bon sens de l'humour."
-	},
-	"toast": {
-		"notification": {
-			"subscribeSuccess": "Vous êtes maintenant abonné aux notifications !",
-			"subscribeError": "Une erreur s'est produite lors de l'abonnement aux notifications.",
-			"unsubscribeSuccess": "Vous vous êtes désabonné aux notifications.",
-			"unsubscribeError": "Une erreur s'est produite lors du désabonnement aux notifications."
-		},
-		"newVersion": "Une nouvelle version du jeu est disponible, veuillez vider votre cache."
-	},
-	"actionTabs": {
-		"human": {
-			"name": "Actions humaines",
-			"description": "Affichez vos actions humaines."
-		},
-		"mush": {
-			"name": "Actions Mush",
-			"description": "Affichez vos actions Mush."
-		},
-		"admin": {
-			"name": "Actions admin",
-			"description": "Affichez vos actions admin."
-		}
-	},
-	"biography": {
-		"readCharacterBiography": "Lire la biographie de {characterName}",
-		"pageTitle": "Biographie détaillée :"
-	},
-	"confirmPopOver": {
-		"title": "Êtes-vous sûr ?",
-		"yes": "Oui",
-		"no": "Non"
-	}
+  "title": {
+    "endOfAdventure": "eMush - Fin de l'aventure ! | ({count}) eMush - Fin de l'aventure ! | ({count})  eMush - Fin de l'aventure !",
+    "headline": "eMush - Jeu multijoueur de coopération : trahisons et survie dans l'espace ! | ({count}) eMush - Jeu multijoueur de coopération : trahisons et survie dans l'espace ! | ({count}) eMush - Jeu multijoueur de coopération : trahisons et survie dans l'espace !",
+    "youAreDead": "eMush - Vous êtes mort ! | ({count}) eMush - Vous êtes mort ! | ({count}) eMush - Vous êtes mort !"
+  },
+  "alpha": {
+    "homepage": "<em>eMush</em> n'est actuellement pas ouvert au public car le jeu n'est pas terminé et est infesté de <em class='red'>Mushs</em> <em>!!!</em><br><br>Si vous êtes intéressé par le projet, n'hésitez pas à nous rejoindre sur <a href='https://discord.gg/ERc3svy'>Discord</a> et sur les <a href='https://eternal-twin.net/forum'>forums d'Eternaltwin</a>. Toutes les informations sont disponibles sur <a href='https://eternal-twin.net'>Eternaltwin</a>.<br><br>Concernant eMush alpha, des vaisseaux privés sont lancés régulièrement avec des volontaires sur <a href='https://discord.gg/ERc3svy'>Discord</a>. Pour faire partie d'un vaisseau alpha, vous aurez besoin d'un compte <a href='https://eternal-twin.net/'>Eternaltwin</a> et de rejoindre la liste de volontaires sur <a href='https://discord.gg/ERc3svy'>Discord</a>.<br><br><em>Si vous n'êtes pas sélectionné pour un vaisseau alpha , pas d'inquiétude !</em> La liste des personnes sélectionnées change pour chaque vaisseau afin de fournir une chance à tous.",
+    "valide": "Valider",
+    "passphrase": "Mot de passe de l'alpha",
+    "description": "Ceci est une alpha réservée aux testeurs",
+    "doors": "Portes",
+    "inventory": "Inventaire",
+    "inventoryDescription": "Cliquez ici pour ouvrir l'inventaire de la pièce.",
+    "equipment": "Équipement",
+    "player": "Joueurs",
+    "issue": "Merci de signaler les bugs rencontrés sur",
+    "issue2": "ou le"
+  },
+  "footer": {
+    "alphaVersion": "Version Alpha",
+    "betaVersion": "Version Bêta",
+    "crowdin": "Vous pouvez nous aider à traduire le jeu sur ",
+    "developers": "Développement",
+    "coreTeam": "L'équipe d'eMush :",
+    "contributors": "Merci à nos contributeurs :",
+    "translatorsAndAlphaTesters": "à nos traducteurs et tous les bêta testeurs :)",
+    "emush": "eMush",
+    "eternaltwin": "eMush est un site web non-commercial géré par des bénévoles. Il fait partie du projet <a href={eternaltwinUrl}>Eternaltwin</a> dont le but est de préserver les jeux de Motion Twin, c'est-à-dire les garder accessibles même en cas de fermeture du site officiel. <strong>Nous ne sommes pas liés à Motion Twin</strong>.",
+    "legal": "Mentions légales",
+    "report": "Signaler un comportement inapproprié",
+    "otherGames": "Découvrez les autres jeux d'Eternaltwin",
+    "eternaltwinGames": {
+      "alphabounce": {
+        "name": "AlphaBounce",
+        "description": "AlphaBounce est un jeu de casse-briques dans lequel vous incarnez un prisonnier condamné à miner dans l'espace pour l'éternité. Mais peut-être arriverez-vous à rentrer chez vous ?"
+      },
+      "dinocard": {
+        "name": "Dinocard",
+        "description": "Dinocard Rebirth est une nouvelle version de Dinocard. Il y a déjà 150 cartes jouables !"
+      },
+      "dinorpg": {
+        "name": "DinoRPG",
+        "description": "Élevez vos dinoz dans un jeu d'aventure extraordinaire !"
+      },
+      "directquiz": {
+        "name": "Directquiz",
+        "description": "Mettez votre culture à rude épreuve dans Direct Quiz, le jeu de quiz le plus déjanté du web !"
+      },
+      "epopotamo": {
+        "name": "ePopotamo",
+        "description": "Le jeu de mots relax jouable en toute situation !"
+      },
+      "eternalfest": {
+        "name": "Eternalfest",
+        "description": "Plus de 200 niveaux ! Une grande variété d'ennemis très très méchants !"
+      },
+      "kingdom": {
+        "name": "Eternal Kingdom",
+        "description": "Faites prospérer votre capitale. Recrutez des soldats et devenez... Empereur !"
+      },
+      "mybrute": {
+        "name": "LaBrute",
+        "description": "Règle tes comptes dans l'arène !"
+      },
+      "myhordes": {
+        "name": "MyHordes",
+        "description": "Le premier jeu de survie zombie gratuit se déroulant dans un monde hostile peuplé de morts-vivants !"
+      },
+      "neoparc": {
+        "name": "Neoparc",
+        "description": "Combattez d'autres Dinoz et gagnez ainsi petit à petit de l'expérience lors de combats sans merci !"
+      },
+      "pioupiouz": {
+        "name": "PiouPiouZ",
+        "description": "Ils se \"plurtchent\", ils explosent, ils se dilatent, ils se transforment, ils avancent tout droit sans réfléchir et seul vous pouvez les amener à la sortie salvatrice !"
+      },
+      "croquemonster": {
+        "name": "CroqueMonster",
+        "description": "Devenez le directeur d'une agence de monstres et terrifiez les enfants du monde entier !"
+      }
+    }
+  },
+  "util": {
+    "prev": "Page précédente",
+    "next": "Page suivante",
+    "goBack": "Retour",
+    "exit": "Quitter"
+  },
+  "banner": {
+    "ranking": "Classements",
+    "user": "Mon Compte",
+    "news": "News",
+    "forum": "Forum",
+    "admin": "Admin",
+    "moderation": "Modération",
+    "rules": "Règlement",
+    "discord": "Discord",
+    "wiki": "Wiki"
+  },
+  "ranking": {
+    "ship_end_cause": "Cause de la destruction",
+    "daysSurvived": "Jours survécus",
+    "cyclesSurvived": "Cycles survécus",
+    "playerRankingSubMenu": "Joueurs",
+    "shipRankingSubMenu": "Daedalus",
+    "linkToTheEnd": "Daedalus",
+    "goToTheEnd": "Palmarès",
+    "languages": "Langue du Daedalus",
+    "all": "Tous les vaisseaux",
+    "french": "Vaisseaux français",
+    "english": "Vaisseaux anglais",
+    "spanish": "Vaisseaux espagnols",
+    "endCause": {
+      "sol_return": "Daedalus rentré sur Sol",
+      "eden": "Daedalus s'est installé sur Eden",
+      "daedalus_destroyed": "Daedalus détruit",
+      "killed_by_neron": "Équipage contaminé assassiné par NERON",
+      "super_nova": "Supernova",
+      "eden_infected": "Eden infecté par le Mush",
+      "sol_return_infected": "Mush retourné sur Sol"
+    },
+    "category": "Catégorie",
+    "timeSurvived": "Jours survécus",
+    "mushTriumph": "Triomphe Mush",
+    "triumphSum": "Somme du triomphe",
+    "highestTriumph": "Plus haut triomphe",
+    "humanTriumph": "Triomphe humain"
+  },
+  "theEnd": {
+    "headliner": "Tête d'affiche :",
+    "mainRoles": "Dans les rôles principaux :",
+    "extraPlayers": "Avec la participation de :",
+    "goldSuperNova": "Prix Supernova d'Or",
+    "silverSuperNova": "Prix Supernova d'Excellence",
+    "bronzeSuperNova": "Prix Supernova d'Honneur",
+    "discoveredSuperNova": "Prix Supernova Révélée",
+    "specialSuperNova": "Prix Nova Spécial",
+    "normalSuperNova": "Prix Nova",
+    "numberOfHuntersKilled": "Hunters abattus",
+    "amountOfMushPlayers": "Nombre de Mushs",
+    "endCause": {
+      "sol_return": "Le Daedalus est rentré sur Sol !",
+      "sol_return_infected": "Le Daedalus est rentré sur Sol... avec des mush !",
+      "eden": "Le Daedalus s'est installé sur Eden !",
+      "eden_infected": "Le Mush a infecté Eden !",
+      "daedalus_destroyed": "Votre cadavre flotte parmi les débris du Daedalus pulvérisé !",
+      "killed_by_neron": "En route vers le vide infini !",
+      "super_nova": "Mort à cause d'un Administrateur Taquin !",
+      "alien_abducted": "Vous avez été enlevé.",
+      "assassinated": "Assassiné par un équipier !",
+      "depression": "Vous avez mis fin à vos jours...",
+      "asphyxia": "Mort sur le Daedalus par manque d'oxygène !",
+      "abandoned": "Abandonné à votre pauvre sort par le Daedalus !",
+      "allergy": "Câlin avec un allergène!",
+      "self_extracted": "Vos tripes avaient besoin de prendre l'air !",
+      "exploration": "Tué par un accident dans un monde alien !",
+      "exploration_combat": "Pulvérisé par un alien mal réveillé !",
+      "exploration_lost": "Quelque chose vous a trouvé avant vos coéquipiers !",
+      "electrocuted": "Électrocuté par ce vieux tas de ferraille !",
+      "injury": "Blessé à mort !",
+      "burnt": "Calciné par un incendie inopportun !",
+      "clumsiness": "Tellement mal en point qu'un rien vous a achevé...",
+      "clumsiness_cat": "Achevé par un matou mal léché",
+      "space_battle": "Mort dans l'explosion de votre vaisseau suite à des tirs ennemis!",
+      "space_asphyxiated": "Mort abandonné dans l'espace intersidéral !",
+      "beheaded": "Décapité par un fâcheux !",
+      "starvation": "Mort de faim !",
+      "quarantine": "Mis en quarantaine par NERON",
+      "black_bite": "Succombé à une maladie extra-terrestre !",
+      "metal_plate": "Victime de cette vieille bicoque !",
+      "rocketed": "Éparpillé par un missile inquisiteur !",
+      "bled": "Vidé de votre sang !",
+      "infection": "Succombé à une infection massive !",
+      "mankarog": "Tué par un Mankarog chafouin !",
+      "no_infirmerie": "Mort perdu dans l'espace infini !",
+      "suicide": "Suicidé avec panache !",
+      "patrol_ship_explosion": "Manœuvre ratée !",
+      "baby_skinner_bite": "Achevé par une créature un peu trop nerveuse !"
+    },
+    "explorations": "Explorations",
+    "titles": "Titres",
+    "funFacts": "Faits Marquants",
+    "statistics": "Statistiques",
+    "statisticsDescription": "Cliquez ici pour connaître les statistiques de **{character}**.",
+    "triumph": "Triomphe",
+    "triumphDescription": "Cliquez ici pour connaître le triomphe de **{character}**.",
+    "highlights": "Grands Moments",
+    "highlightsDescription": "Cliquez ici pour connaître les grands moments de **{character}**.",
+    "cheaterMessage": "Ce vaisseau a enfreint le règlement de eMush. Il a donc été exclu du classement par un administrateur."
+  },
+  "userBanner": {
+    "userShips": "Fiche"
+  },
+  "achievements": {
+    "title": "Statistiques",
+    "points": "{points} points",
+    "tabs": {
+      "statistics": "Statistiques",
+      "gains": "Gains ({count})"
+    },
+    "gender": {
+      "masculine": "Masculin",
+      "feminine": "Féminin"
+    }
+  },
+  "userProfile": {
+    "shipHistory": {
+      "shipEnd": "Fin du vaisseau :",
+      "characterEnd": "Fin du personnage :",
+      "trips": "Voyages",
+      "noShip": "Aucun voyage à afficher.",
+      "filters": {
+        "title": "Filtres",
+        "ship": "Vaisseau",
+        "character": "Personnage",
+        "days": "Jours",
+        "endCause": "Fin",
+        "anyEndCause": "Toutes",
+        "triumph": "Triomphe",
+        "anyRole": "Tous les rôles",
+        "wasHuman": "Humain",
+        "wasMush": "Mush",
+        "anySharing": "Tous les vaisseaux",
+        "sharedWithViewer": "Vaisseaux où j'étais à bord",
+        "notSharedWithViewer": "Vaisseaux où je n'étais pas à bord",
+        "reset": "Réinitialiser"
+      },
+      "highlight": {
+        "mush": {
+          "title": "Mush",
+          "description": "{count} Mush à bord"
+        },
+        "projects": {
+          "title": "Projets NERON",
+          "description": "{count} projets NERON terminés"
+        },
+        "researches": {
+          "title": "Recherches",
+          "description": "{count} recherches terminées"
+        },
+        "plasma_shield": {
+          "title": "Bouclier plasma",
+          "description": "Le bouclier plasma a été construit."
+        },
+        "pilgred": {
+          "title": "PILGRED",
+          "description": "Le PILGRED a été réparé."
+        },
+        "retro_fungal_serum": {
+          "title": "Sérum rétro-fongique",
+          "description": "Le sérum rétro-fongique a été découvert."
+        },
+        "explorations": {
+          "title": "Explorations",
+          "description": "{count} expéditions lancées"
+        },
+        "starmap_fragments": {
+          "title": "Morceaux de carte stellaire",
+          "description": "{count} morceaux de carte stellaire trouvés"
+        },
+        "mankarog_kills": {
+          "title": "Mankarog",
+          "description": "{count} Mankarogs abattus en expédition"
+        },
+        "rockets_launched": {
+          "title": "Lance-roquette",
+          "description": "{count} roquettes tirées à bord"
+        },
+        "treasure_hunt": {
+          "title": "Chasse au trésor",
+          "description": "Le trésor du Capitaine Grixar  a été ouvert."
+        },
+        "day_15_reached": {
+          "title": "Jour 15 atteint",
+          "description": "Le vaisseau a atteint le jour 15."
+        },
+        "day_20_reached": {
+          "title": "Jour 20 atteint",
+          "description": "Le vaisseau a atteint le jour 20."
+        },
+        "day_30_reached": {
+          "title": "Jour 30 atteint",
+          "description": "Le vaisseau a atteint le jour 30."
+        }
+      }
+    },
+    "characterActivity": {
+      "title": "Activité par personnage",
+      "ships": "{count} vaisseaux",
+      "cycles": "{count} cycles",
+      "empty": "Aucun personnage joué pour le moment"
+    },
+    "pageTitle": "Fiche de {user}",
+    "iLikeToBeMushActivated": "Je veux être mush plus souvent ! (Activé)",
+    "iLikeToBeMushDeactivated": "Je veux être Mush plus souvent ! (Désactivé)",
+    "iLikeToBeMushButtonName": "Je veux être mush plus souvent !",
+    "iLikeToBeMushButtonDescription": "Le système s'assure que tout les joueurs jouent régulièrement le rôle de Mush. Mais certains veulent l'être un peu plus souvent que d'autres et cette option est là pour eux.//***Pour le bon fonctionnement du jeu, il est interdit de partager votre choix à l'intérieur ou à l'extérieur du jeu. Merci.***"
+  },
+  "login": "Connexion",
+  "logout": "Déconnexion",
+  "deathpage": {
+    "name": "Nom",
+    "death": "Fin de la partie",
+    "reason": "Cause",
+    "like": "J'aime",
+    "notyet": "Vous serez notifié quand le classement de fin de partie sera publié.",
+    "endgame": "Valider et continuer",
+    "epitaphPlaceholder": "Laissez vos impressions sur la partie ici !",
+    "highlights": ":ic_note: Grands Moments",
+    "triumph": ":triumph: Triomphe",
+    "statistics": ":ic_favorite: Statistiques",
+    "statisticsEndHint": "Ces statistiques n'apparaitront sur votre profil qu'une fois le vaisseau terminé.",
+    "readMore": "Voir plus...",
+    "readLess": "Voir moins..."
+  },
+  "alerts": "Alertes :",
+  "downloading": "Téléchargement...",
+  "loading": "Chargement...",
+  "room": {
+    "bridge": "Pont",
+    "alphaBay": "Baie Alpha",
+    "bravoBay": "Baie Beta",
+    "alphaBay2": "Baie Alpha 2",
+    "nexus": "Nexus",
+    "medlab": "Infirmerie",
+    "laboratory": "Laboratoire",
+    "refectory": "Réfectoire",
+    "hydroponicGarden": "Jardin Hydroponique",
+    "engineRoom": "Salle des moteurs",
+    "frontAlphaTurret": "Tourelle Alpha Avant",
+    "centreAlphaTurret": "Tourelle Alpha Centre",
+    "rearAlphaTurret": "Tourelle Alpha Arrière",
+    "frontBravoTurret": "Tourelle Beta Avant",
+    "centreBravoTurret": "Tourelle Beta Centre",
+    "rearBravoTurret": "Tourelle Beta Arrière",
+    "frontCorridor": "Couloir Avant",
+    "centralCorridor": "Couloir Central",
+    "rearCorridor": "Couloir Arrière",
+    "icarusBay": "Baie Icarus",
+    "alphaDorm": "Dortoir Alpha",
+    "bravoDorm": "Dortoir Beta",
+    "frontStorage": "Stockage avant",
+    "centerAlphaStorage": "Stockage Alpha Centre",
+    "centerBravoStorage": "Stockage Beta Centre",
+    "rearAlphaStorage": "Stockage Alpha Arrière",
+    "rearBravoStorage": "Stockage Beta Arrière"
+  },
+  "personalNotes": {
+    "tooltipTitle": "Notes personnelles",
+    "tooltipDescription": "Accédez à vos notes personnelles sur votre talkie. Elles restent avec votre corps en cas de transfert.",
+    "title": "Notes personnelles",
+    "iconPicker": "Choisissez une icône",
+    "editTabIconTooltip": "Éditer l'icône de cet onglet",
+    "editTabIconTitle": "Modifier l'icône",
+    "deleteTabTooltip": "Supprimer cet onglet",
+    "deleteTabTitle": "Voulez-vous vraiment supprimer cet onglet ?"
+  },
+  "admin": {
+    "actions": {
+      "equipment": {
+        "title": "Équipement",
+        "create": "Créer de l'équipement pour les vaisseaux en cours",
+        "name": "Nom de l'équipement",
+        "quantity": "Quantité",
+        "place": "Salle où créer l'équipement",
+        "daedalus": "Identifiant du Daedalus",
+        "createForDaedalus": "Créer de l'équipement pour le Daedalus"
+      },
+      "projects": {
+        "title": "Projets",
+        "create": "Créer les projets pour les Daedalus en cours",
+        "propose": "Proposer des projets pour les Daedalus en cours"
+      },
+      "statuses": {
+        "title": "Status",
+        "createAllPlayersInitStatuses": "Créer les status de départ pour tous les joueurs",
+        "deleteAllByName": "Supprimer tous les status portant ce nom",
+        "name": "Nom"
+      },
+      "skills": {
+        "title": "Compétences",
+        "deleteAllByName": "Supprimer toutes les compétences portant ce nom",
+        "name": "Nom"
+      },
+      "rules": {
+        "title": "Règles",
+        "resetAcceptance": "Réinitialiser l'acceptation des règles pour tous les utilisateurs"
+      },
+      "title": "Actions administratives"
+    },
+    "banner": {
+      "actions": "Actions"
+    },
+    "user": {
+      "username": "Pseudonyme",
+      "roles": "Rôles"
+    },
+    "gameConfig": {
+      "name": "Nom",
+      "daedalusConfig": "Configuration du Daedalus",
+      "difficultyConfig": "Configuration de la difficulté",
+      "characterConfigs": "Personnages",
+      "statusConfigs": "Statuts",
+      "equipmentConfigs": "Équipement",
+      "triumphConfigs": "Sources de triomphe",
+      "diseaseCauseConfigs": "Configuration des causes de maladie",
+      "diseaseConfigs": "Configurations de maladie",
+      "consumableDiseaseConfigs": "Configuration des maladies des consommables",
+      "specialOptions": {
+        "title": "Options de jeu",
+        "randomSpores": "option_random_spore"
+      }
+    },
+    "modifierConfig": {
+      "name": "Nom",
+      "delta": "Delta",
+      "targetVariable": "Variable cible",
+      "targetEvent": "Évènement déclencheur",
+      "modifierHolderClass": "Entité porteuse du modificateur",
+      "mode": "Mode de calcul",
+      "variableModifier": "Modificateur de variables",
+      "triggerEventModifier": "Déclencheurs d'événements",
+      "preventEventModifier": "Bloqueur d'événements",
+      "modifierRequirement": "Conditions d'activation",
+      "triggeredEvent": "Événement déclenché",
+      "replaceEvent": "Remplace l'événement initial",
+      "applyOnActionParameter": "Application uniquement sur cible d'action",
+      "modifierRange": "Portée du modificateur",
+      "revertOnRemove": "Inverser lors de la suppression",
+      "tagConstraints": "Condition sur les tags de l'événement",
+      "directModifier": "Modificateur direct",
+      "modifierName": "Nom du modificateur",
+      "eventModifier": "Tous les modificateurs d'événements",
+      "priority": "Ordre d'application",
+      "modifierStrategy": "Stratégie du modificateur"
+    },
+    "eventConfig": {
+      "name": "Nom",
+      "eventName": "Nom de l'événement",
+      "quantity": "Quantité",
+      "targetVariable": "Variable cible",
+      "variableHolderClass": "Entité porteuse de la variable"
+    },
+    "modifierActivationRequirement": {
+      "name": "Nom",
+      "activationRequirementName": "Type de condition de déclenchement",
+      "activationRequirement": "Condition",
+      "value": "Probabilité de déclenchement"
+    },
+    "statusConfig": {
+      "name": "Nom",
+      "visibility": "Visibilité",
+      "chargeVisibility": "Visibilité des charges",
+      "chargeStrategy": "Mode de chargement",
+      "dischargeStrategies": "Modes de décharge",
+      "maxCharge": "Nombre de charges maximum",
+      "startCharge": "Nombre de charges initiales"
+    },
+    "actionConfig": {
+      "name": "Nom complet",
+      "actionName": "Nom",
+      "target": "Cible",
+      "types": "Types",
+      "scope": "Portée",
+      "successRate": "Taux de succès",
+      "injuryRate": "Taux de maladresse",
+      "dirtyRate": "Taux de salissure",
+      "actionPoint": "Coût en points d'action",
+      "movementPoint": "Coût en points de mouvement",
+      "moralPoint": "Coût en points de moral",
+      "percentageSuccess": "Pourcentage de succès",
+      "percentageCritical": "Pourcentage de succès critique",
+      "percentageInjury": "Pourcentage de maladresse",
+      "percentageDirtiness": "Pourcentage de salissure",
+      "isSuperDirty": "Est super salissant",
+      "isNotSuperDirty": "N'est pas super salissant"
+    },
+    "daedalus": {
+      "addNewRooms": "Ajouter des pièces",
+      "deleteDuplicatedAlertElements": "Supprimer les reports d'alertes",
+      "destroy": "Détruire",
+      "destroyAllDaedaluses": "Détruire tous les Daedalus",
+      "unlock": "Débloquer le changement de cycle",
+      "createDaedalus": "Créer un Daedalus",
+      "name": "Nom du Daedalus :",
+      "create": "Créer un Daedalus",
+      "config": "Configuration du Daedalus",
+      "language": "Langue du Daedalus",
+      "maintenanceOn": "Mettre le jeu en maintenance",
+      "maintenanceOff": "Retirer le jeu de la maintenance",
+      "antiSpamOn": "Activer l'anti-spam",
+      "antiSpamoff": "Retirer l'anti-spam",
+      "createAPlanet": "Créer une planète",
+      "markAsCheater": "Marquer le Daedalus comme tricheurs",
+      "deliverStats": "Délivrer les pictos"
+    },
+    "save": "Sauvegarder",
+    "show": "Montrer",
+    "search": "Rechercher",
+    "edit": "Modifier",
+    "updatedAt": "Mis à jour le",
+    "class": "Type d'entité",
+    "daedalusConfig": {
+      "name": "Nom",
+      "initOxygen": "Oxygène de départ",
+      "initFuel": "Fuel de départ",
+      "initHull": "Armure de départ",
+      "initShield": "Bouclier de départ",
+      "dailySporeNb": "Nombre de spores quotidiennes",
+      "maxOxygen": "Oxygène maximal",
+      "maxFuel": "Fuel maximal",
+      "maxHull": "Armure maximale",
+      "maxShield": "Bouclier maximal",
+      "nbMush": "Nombre de Mushs de départ",
+      "cyclePerGameDay": "Nombre de cycles par jour",
+      "cycleLength": "Durée du cycle (en minutes)",
+      "placeConfigs": "Salles"
+    },
+    "difficultyConfig": {
+      "name": "Nom",
+      "equipmentBreakRate": "Probabilité de casse spontanée des équipements",
+      "doorBreakRate": "Probabilité de casse spontanée des portes",
+      "equipmentFireBreakRate": "Probabilité de casse des équipements par les incendies",
+      "startingFireRate": "Probabilité d'incendies spontanés",
+      "propagatingFireRate": "Probabilité de propagation des incendies",
+      "hullFireDamageRate": "Probabilité de dégâts à la coque par les incendies",
+      "tremorRate": "Probabilité de secousses",
+      "electricArcRate": "Probabilité de décharges électriques",
+      "metalPlateRate": "Probabilité de plaques de métal",
+      "panicCrisisRate": "Probabilité de crises de panique",
+      "plantDiseaseRate": "Probabilité de maladies spontanées (plantes)",
+      "cycleDiseaseRate": "Probabilité de maladies spontanées (joueurs)",
+      "firePlayerDamage": "Dégâts des incendies sur les joueurs (dégâts => probabilité)",
+      "fireHullDamage": "Dégâts des incendies à la coque (dégâts => probabilité)",
+      "electricArcPlayerDamage": "Dégâts des décharges électriques sur les joueurs (dégâts => probabilité)",
+      "tremorPlayerDamage": "Dégâts des secousses sur les joueurs (dégâts => probabilité)",
+      "metalPlatePlayerDamage": "Dégâts des plaques de métal sur les joueurs (dégâts => probabilité)",
+      "panicCrisisPlayerDamage": "Dégâts des crises de panique sur les joueurs (dégâts => probabilité)",
+      "difficultyModes": "Modes de difficulté (nom => jour de déclenchement)",
+      "hunterSpawnRate": "Taux d'apparition des hunters au changement de cycle",
+      "hunterSafeCycles": "Cycles où les hunters ne peuvent apparaître",
+      "startingHuntersTruceCycles": "Nombre de cycles avant l'apparition de nouveaux hunters au début de la partie",
+      "randomSpores": "Nombre de spores distribués en début de partie si l'option est active"
+    },
+    "characterConfig": {
+      "name": "Nom",
+      "characterName": "Nom du personnage",
+      "maxNumberPrivateChannel": "Nombre maximum de canaux privés",
+      "initHealthPoint": "Points de Vie de départ",
+      "initMovementPoint": "Points de Mouvement de départ",
+      "initMoralPoint": "Points de Moral de départ",
+      "initActionPoint": "Points d'Action de départ",
+      "initSatiety": "Satiété de départ",
+      "maxActionPoint": "Points d'Action maximum",
+      "maxMovementPoint": "Points de Mouvement maximum",
+      "maxMoralPoint": "Points de Moral maximum",
+      "maxHealthPoint": "Points de Vie maximum",
+      "maxItemInInventory": "Nombre maximum d'objets en inventaire",
+      "initStatuses": "Statuts de départ",
+      "actions": "Actions",
+      "skills": "Compétences",
+      "startingItems": "Objets de départ",
+      "initDiseases": "Maladies de départ"
+    },
+    "diseaseConfig": {
+      "pageTitle": "Modification de la maladie ",
+      "name": "Nom complet",
+      "diseaseName": "Nom de la maladie",
+      "type": "Type",
+      "resistance": "Résistance",
+      "delayMin": "Nombre de cycles avant activation",
+      "delayLength": "Nombre de cycles d'incubation",
+      "diseasePointMin": "Points de maladie minimum",
+      "diseasePointLength": "Points de maladie maximum",
+      "override": "Maladies remplacées",
+      "overrideDiseaseToAdd": "Nom de la maladie à ajouter : ",
+      "modifierConfigs": "Modificateurs",
+      "symptomConfigs": "Symptômes"
+    },
+    "symptomConfig": {
+      "pageTitle": "Modification du symptôme ",
+      "name": "Nom",
+      "symptomName": "Nom du symptôme",
+      "trigger": "Déclencheur",
+      "visibility": "Visibilité",
+      "symptomActivationRequirements": "Conditions de déclenchement"
+    },
+    "symptomActivationRequirement": {
+      "pageTitle": "Modification de la condition de déclenchement ",
+      "activationRequirementName": "Type de condition de déclenchement",
+      "name": "Nom complet",
+      "activationRequirement": "Condition",
+      "value": "Probabilité de déclenchement"
+    },
+    "equipmentConfig": {
+      "pageTitle": "Modification de l'équipement ",
+      "name": "Nom",
+      "equipmentName": "Nom de l'équipement",
+      "breakableType": "Type de casse",
+      "none": "Non cassable",
+      "breakable": "Cassable",
+      "destroyOnBreak": "Détruire en cas de casse",
+      "isPersonal": "Personnel",
+      "isNotPersonal": "Non personnel",
+      "dismountedProducts": "Produits du démontage",
+      "addDismountedProducts": "Ajouter un produit :",
+      "isStackable": "Empilable",
+      "isNotStackable": "Non empilable",
+      "actions": "Actions",
+      "initStatuses": "Statuts",
+      "mechanics": "Mécaniques"
+    },
+    "placeConfig": {
+      "pageTitle": "Modification de la salle ",
+      "name": "Nom complet",
+      "placeName": "Nom de la salle",
+      "type": "Type de salle",
+      "doors": "Portes",
+      "equipments": "Équipements",
+      "items": "Objets"
+    },
+    "randomItemPlaces": {
+      "pageTitle": "Modification de la répartition aléatoire des objets dans les salles ",
+      "name": "Nom",
+      "items": "Objets",
+      "places": "Salles"
+    },
+    "mechanics": {
+      "pageTitle": "Modification de la mécanique ",
+      "name": "Nom",
+      "mechanics": "Mécaniques",
+      "mechanicsType": "Type de mécanique",
+      "actions": "Actions",
+      "maturationTime": "Temps de maturation (nombre de cycles => probabilité qu'il soit choisi)",
+      "addMaturationTime": "Supprimer un temps de maturation :",
+      "maturationTimeIndexToAdd": "Temps de maturation (en cycles) à ajouter :",
+      "maturationTimeValueToAdd": "Probabilité du temps de maturation :",
+      "oxygen": "Oxygène donné par jour (oxygène => probabilité)",
+      "baseAccuracy": "Probabilité de toucher",
+      "baseDamageRange": "Dégâts (nombre de points de vie retirés => probabilité)",
+      "expeditionBonus": "Bonus en expédition",
+      "criticalSuccessRate": "Probabilité de réussite critique",
+      "criticalFailRate": "Probabilité d'échec critique",
+      "oneShotRate": "Probabilité de tuer en un coup",
+      "ingredients": "Ingrédients",
+      "addIngredients": "Ajouter un ingrédient :",
+      "isPerishable": "Périssable",
+      "isNotPerishable": "Non périssable",
+      "satiety": "Satiété",
+      "actionPoints": "Points d'action gagnés (points => probabilité)",
+      "moralPoints": "Points de moral gagnés (points => probabilité)",
+      "healthPoints": "Points de vie gagnés (points => probabilité)",
+      "movementPoints": "Points de mouvement gagnés (points => probabilité)",
+      "extraEffects": "Effets supplémentaires",
+      "skill": "Compétence apprise",
+      "content": "Contenu",
+      "isTranslated": "Est traduit",
+      "isNotTranslated": "N'est pas traduit",
+      "canShred": "Peut être déchiré",
+      "cannotShred": "Ne peut pas être déchiré",
+      "modifierConfigs": "Modificateurs",
+      "equipment": "Équipement assemblé",
+      "blueprint": "Plans de construction",
+      "dockingPlace": "Pièce d'amarrage",
+      "collectScrapNumber": "Nombre de débris ramassés à chaque action Récolter (nombre => probabilité)",
+      "collectScrapPatrolShipDamage": "Dégâts infligés au patrouilleur à chaque action Récolter (nombre => probabilité)",
+      "collectScrapPlayerDamage": "Dégâts infligés au joueur à chaque action Récolter (nombre => probabilité)",
+      "failedManoeuvreDaedalusDamage": "Dégâts infligés au Daedalus en cas d'échec de la manoeuvre (nombre => probabilité)",
+      "failedManoeuvrePatrolShipDamage": "Dégâts infligés au patrouilleur en cas d'échec de la manoeuvre (nombre => probabilité)",
+      "failedManoeuvrePlayerDamage": "Dégâts infligés au joueur en cas d'échec de la manoeuvre (nombre => probabilité)",
+      "book": "Apprentrons",
+      "document": "Documents",
+      "drug": "Médicaments",
+      "fruit": "Fruits",
+      "gear": "Outils",
+      "plant": "Plantes",
+      "ration": "Nourriture",
+      "weapon": "Armes"
+    },
+    "buttons": {
+      "add": "Ajouter",
+      "delete": "Supprimer",
+      "updateConfig": "Mettre à jour la configuration",
+      "createNewConfig": "Créer une nouvelle configuration"
+    },
+    "childManager": {
+      "idToAdd": "ID à ajouter : "
+    },
+    "childCollectionManager": {
+      "idToAdd": "ID à ajouter : "
+    },
+    "mapManager": {
+      "indexToDelete": "Clé à supprimer :",
+      "mapIndexToAdd": "Clé à ajouter : ",
+      "mapValueToAdd": "Valeur à ajouter :"
+    },
+    "stringArrayManager": {
+      "elementToAdd": "Élément à ajouter : "
+    },
+    "consumableDiseaseConfig": {
+      "pageTitle": "Modification de la configuration des maladies de la nourriture ",
+      "curesName": "Maladies guéries par la nourriture (maladie => probabilité qu'elle soit choisie)",
+      "diseasesName": "Maladies provoquées par la nourriture (maladie => probabilité qu'elle soit choisie)",
+      "diseasesChances": "Probabilité de contracter une maladie (probabilité => probabilité qu'elle soit choisie)",
+      "curesChances": "Probabilité de guérir d'une maladie (probabilité => probabilité qu'elle soit choisie)",
+      "diseasesDelayMin": "Nombre de cycles avant effet (nombre de cycles => probabilité qu'il soit choisi)",
+      "diseasesDelayLength": "Nombre de cycles d'incubation (nombre de cycles => probabilité qu'il soit choisi)",
+      "effectNumber": "Nombre d'effets (nombre d'effets => probabilité qu'il soit choisi)"
+    },
+    "triumphConfig": {
+      "pageTitle": "Modification du triomphe ",
+      "name": "Nom",
+      "triumph": "Points de triomphe gagnés",
+      "isAllCrew": "Gagné par tout l'équipage",
+      "isNotAllCrew": "Non gagné par tout l'équipage",
+      "team": "Équipe"
+    },
+    "newsList": {
+      "create": "Écrire une news",
+      "newsTitle": "Titre",
+      "updatedAt": "Dernière date de modification",
+      "publicationDate": "Publié le"
+    },
+    "newsWrite": {
+      "frenchTitle": "Titre français",
+      "frenchContent": "Contenu français",
+      "englishContent": "Contenu anglais",
+      "englishTitle": "Titre anglais",
+      "spanishTitle": "Titre espagnol",
+      "spanishContent": "Contenu espagnol",
+      "publicationDate": "Date de publication",
+      "isPinned": "Mettre en avant",
+      "newPoll": "Ajouter un sondage",
+      "removePollOption": "Retirer l'option",
+      "newPollOption": "Ajouter une option",
+      "maxVotes": "Nombre de votes par utilisateur :"
+    },
+    "hunterConfig": {
+      "name": "Nom complet",
+      "hunterName": "Nom",
+      "initialHealth": "Vie initiale",
+      "damageRange": "Dégâts (PV retirés => probabilité)",
+      "hitChance": "Probabilité de toucher",
+      "dodgeChance": "Probabilité d'esquiver",
+      "drawCost": "Coût à tirer",
+      "maxPerWave": "Nombre maximum par vague (vide = infini)",
+      "drawWeight": "Probabilité (poids) d'être tiré à chaque vague",
+      "initialStatuses": "Status de départ",
+      "scrapDropTable": "Table des débris laissés à la mort (débris => probabilité)",
+      "spawnDifficulty": "Jour d'apparition",
+      "numberOfDroppedScrap": "Nombre de débris laissés à la mort (nombre => probabilité)",
+      "bonusAfterFailedShot": "Bonus pour toucher après un tir raté",
+      "numberOfActionsPerCycle": "Nombre d'actions par cycle"
+    },
+    "playerList": {
+      "closeAllPlayers": "Fermer (archiver) tous les joueurs",
+      "closePlayer": "Fermer (archiver) ce joueur",
+      "quarantine": "Mettre en quarantaine"
+    },
+    "neronAnnouncement": {
+      "destroyAndUpdate": "Destruction et mise à jour",
+      "destroyAndUpdateContent": "**Alerte** : Le Daedalus est condamné à une destruction imminente. En effet, les développeurs tout-puissants ont prévu une **mise à jour** majeure du jeu. *Préparez-vous pour de nouvelles façons créatives de rencontrer votre fin !*",
+      "maintenance": "Maintenance",
+      "maintenanceContent": "Cher équipage, préparez-vous pour une **maintenance du jeu** dans *1 cycle*. Profitez de ce temps pour contempler le vide existentiel ou réfléchir à vos choix de vie : *le plaisir continuera après la pause technique... Ou pas*.",
+      "frenchAnnouncement": "Annonce française",
+      "englishAnnouncement": "Annonce anglaise",
+      "spanishAnnouncement": "Annonce espagnole",
+      "targetedAnnouncement": "Annonce ciblée",
+      "sendNeronAnnouncement": "Envoyer une annonce NERON",
+      "sendNeronAnnouncementToAllDaedaluses": "Envoyer une annonce NERON à tous les Daedalus",
+      "sendNeronAnnouncementToSinglelDaedalus": "Envoyer une annonce NERON à un seul Daedalus"
+    }
+  },
+  "charSelection": {
+    "selectShip": "Choisissez votre vaisseau",
+    "shipColumn": "Vaisseaux disponibles",
+    "crewColumn": "Équipage",
+    "freeSeats": "{count} place libre | {count} places libres",
+    "newShip": "Nouveau vaisseau",
+    "join": "Rejoindre",
+    "backToShips": "Retour aux vaisseaux",
+    "shipNotFound": "Aucun vaisseau n'a été trouvé. Un nouveau devrait être créé dans l'heure !",
+    "startGame": "Démarrer la partie",
+    "youChoose": "Vous avez choisi :{characterKey}: **{characterName}**.",
+    "youCantChoose": ":{characterKey}: **{characterName}** a déjà été sélectionné.e par un autre joueur",
+    "traits": "Traits",
+    "skills": "Compétences",
+    "moreInfo": "Clique sur un membre d'équipage pour plus de détails."
+  },
+  "game": {
+    "communications": {
+      "day": "Jour",
+      "cycle": "Cycle",
+      "showMessageChildren": "Afficher {count} réponse | Afficher {count} réponses",
+      "hideMessageChildren": "Cacher {count} réponse | Cacher {count} réponses",
+      "newCycle": "Nouveau cycle",
+      "myMessageHere": "Mon message ici !",
+      "messageInputAdvanced": "Éditeur avancé",
+      "messageInputAdvancedDescription": "Utilise un éditeur avancé pour la mise en forme de vos messages",
+      "boldButtonTitle": "G",
+      "boldButtonDescription": "Gras",
+      "italicButtonTitle": "I",
+      "italicButtonDescription": "Italique",
+      "boldItalicButtonTitle": "G+I",
+      "boldItalicButtonDescription": "Gras et italique",
+      "eraseButtonTitle": "🧹",
+      "eraseButtonDescription": "Supprimer la mise en forme",
+      "itemButtonDescription": "Nom et effets de l'objet sélectionné",
+      "strikeButtonTitle": "B",
+      "strikeButtonDescription": "Barré",
+      "charactersButtonTitle": "👤",
+      "charactersButtonDescription": "Personnages",
+      "buttonValidateAdvEditor": "Valider et envoyer le message",
+      "emoteCharactersTab": "Personnages",
+      "emoteResourcesTab": "Ressources",
+      "emoteIconsTab": "Icônes",
+      "emoteStatusesTab": "Statuts",
+      "emoteHumanSkillsTab": "Compétences Humaines",
+      "emoteMushSkillsTab": "Compétences Mush",
+      "emoteAstroTab": "Secteurs",
+      "emoteTwinoidTab": "Twinoid",
+      "emoteMuxxuTab": "Muxxu",
+      "emoteEternalTwinTab": "EternalTwin",
+      "emoteRandomElementsTab": "Aléatoire",
+      "randomElements": {
+        "d2": {
+          "heads": "Face",
+          "tails": "Pile"
+        },
+        "rps": {
+          "rock": "Pierre",
+          "paper": "Feuille",
+          "scissors": "Ciseaux"
+        },
+        "card": "{rank} de {suit}",
+        "cardRanks": {
+          "ace": "As",
+          "jack": "Valet",
+          "queen": "Dame",
+          "king": "Roi"
+        },
+        "cardSuits": {
+          "spades": "Pique",
+          "hearts": "Coeur",
+          "diamonds": "Carreau",
+          "clubs": "Trèfle"
+        }
+      },
+      "bookmark": "Favori",
+      "bookmarkDescription": "Mettre ce fil de discussion en favori.",
+      "invite": "Inviter",
+      "inviteDescription": "Inviter des joueurs dans ce canal.",
+      "leave": "Quitter",
+      "leaveDescription": "Quitter le canal.",
+      "refresh": "Rafr.",
+      "refreshDescription": "Rafraîchir le canal.",
+      "reply": "Répondre",
+      "replyDescription": "Répondre à ce message.",
+      "report": "Plainte",
+      "loadMoreMessages": "Charger plus de messages",
+      "markChannelAsRead": "Marquer le canal comme lu",
+      "exportChannelAsClipboard": "Presse-papier 📋",
+      "exportChannelAsClipboardDescription": "Copie la discussion dans le presse-papier.",
+      "exportChannelAsPDF": "Fichier PDF 🖨️",
+      "exportChannelAsPDFDescription": "Créé un fichier PDF contenant la discussion.",
+      "unbookmark": "Plus favori",
+      "unbookmarkDescription": "Retirer ce fil de discussion de vos favoris."
+    },
+    "exploration": {
+      "newStep": "Nouvelle étape"
+    },
+    "commanderOrderPanel": {
+      "title": "Mission",
+      "tips": "Vous êtes le *Commandant* du vaisseau et vous avez le pouvoir de *commander des missions* à vos camarades. Vous pourrez choisir à qui envoyer la mission que vous aurez librement décidée et il recevra des :pa: s'il l'accepte. Mais, personne ne vous garantit que votre camarade respectera vos ordres..."
+    },
+    "ComManagerAnnouncementPanel": {
+      "title": "Annonce Générale",
+      "tips": "En tant que *Resp. Communications* vous pouvez réaliser une annonce générale. //// Tous vos camarades seront **notifiés** et l'annonce restera dans l'onglet :tip: **Conseils**. Chaque nouvelle annonce remplace la précédente."
+    },
+    "popUp": {
+      "close": "Fermer",
+      "ok": "D'accord",
+      "goThere": "Y aller",
+      "newNews": "Une nouvelle news a été publiée !"
+    }
+  },
+  "newsPage": {
+    "publishedAt": "Publié le ",
+    "updatedAt": "Mis à jour le "
+  },
+  "poll": {
+    "vote": "Confirmer le vote",
+    "cancel": "Annuler",
+    "close": "Clôturer",
+    "canNotVote": "Vous ne pouvez pas voter."
+  },
+  "homePage": {
+    "joinUs": "Rejoindre l'équipage",
+    "play": "Jouer",
+    "followUs": "La communauté",
+    "latestNews": "Actualités",
+    "seeAllNews": "Toutes les actualités",
+    "pegiAlt": "Classification PEGI",
+    "hero": {
+      "title": "Vous vous réveillez avec quinze autres personnes à bord du Daedalus.",
+      "titleTwist": "Deux d'entre elles sont des traîtres.",
+      "subtitle": "Sol est perdu. Une flotte ennemie vous poursuit, le vaisseau tombe en morceaux, et à bord un champignon parasite (le {mushIcon} Mush) a déjà infecté deux personnes. Vous avez plusieurs jours pour découvrir qui.",
+      "awardAlt": "Jeu le plus original ~ European Indie Game Days",
+      "note": "La reprise libre et communautaire de <em>Mush</em>, le jeu récompensé de Motion Twin. C'est gratuit, ça se joue sur téléphone comme sur ordinateur, et une partie dure plusieurs jours."
+    },
+    "persistence": {
+      "title": "Le Daedalus va s'installer dans votre semaine.",
+      "time1": "Jeudi, 08:00",
+      "beat1": "Vous vous reconnectez. Le laboratoire a brûlé et la caméra du Nexus a disparu.",
+      "time2": "Vendredi, 12:00",
+      "beat2": "L'expédition attend toujours un ou une pilote.",
+      "time3": "Samedi, 18:00",
+      "beat3": "Eleesha accuse Chao. Chao jure qu'Eleesha est Mush.",
+      "time4": "Dimanche, 23:00",
+      "beat4": "Deux points d'action. Les plantes ont soif. L'oxygène fuit. Il va falloir choisir.",
+      "body1": "Certains jours, vous jetez un œil deux minutes depuis votre téléphone, le temps d'arroser les plantes et de voir si tout le monde est encore vivant. D'autres soirs, vous restez une bonne heure à relire les registres et à comparer les versions de chacun avec trois personnes différentes. Le vaisseau, lui, avance d'un cycle toutes les trois heures, que vous soyez là ou non.",
+      "body2": "Au bout de quelques jours, vous connaissez l'équipage. Vous savez qui répare sans qu'on le demande, qui parle beaucoup et qui disparaît toujours au mauvais moment. À moins que ce ne soit ce commandant bien trop parfait qui vous mène sur de fausses pistes.",
+      "galleryLabel": "Aperçus du jeu",
+      "openScreenshot": "Agrandir : {screenshot}",
+      "closeScreenshot": "Fermer l'aperçu",
+      "participateCaption": "Participer à une recherche",
+      "participateAlt": "Terrence interagit avec un tablier dans le laboratoire.",
+      "storageCaption": "Fouiller une étagère",
+      "storageAlt": "Terrence fouille une étagère du laboratoire.",
+      "channelsCaption": "Discuter avec l'équipage",
+      "channelsAlt": "Le canal général de discussion affiche les bavardages de l'équipage et les annonces de Neron."
+    },
+    "crew": {
+      "title": "Dix-huit personnages à incarner.",
+      "subtitle": "Le commandant Kim Jin-Su a posé le pied sur des mondes que personne n'avait vus avant lui. Frieda Bergmann est née au 21e siècle. En mille ans, personne n'a mieux connu le ciel qu'elle. La Fédération est donc allée la réveiller. Stephen Seagull a été groom, esclave, sénateur, mercenaire spatial, percepteur de taxes et condamné à mort. Aujourd'hui, il est cuisinier à bord.",
+      "readBiography": "Lire la biographie",
+      "selectCharacter": "Afficher le dossier de {character}",
+      "more": "Et il y en a quinze autres !"
+    },
+    "ship": {
+      "title": "eMush, c'est quoi ?",
+      "surviveTitle": "De la survie !",
+      "surviveText": "Personne n'a assez de points d'action ou de mouvement pour tout faire, il faut donc se répartir le travail et se faire confiance. Pendant que Finola mène des recherches contre l'infection, Paola contacte les réseaux rebelles et Hua prépare l'Icarus pour la prochaine expédition.",
+      "investigateTitle": "De l'enquête !",
+      "investigateText": "Quelque part à bord, les infectés contaminent, mentent et attendent que vous accusiez un innocent. Il suffit qu'un objet ou des logs disparaissent pour que tout le monde fabrique sa propre théorie.",
+      "roleplayTitle": "Un jeu de rôle !",
+      "roleplayText": "Votre personnage arrive avec un passé, mais vous êtes libre de choisir comment le jouer. Au fil des discussions, des alliances et des soupçons, l'équipage finit par construire sa propre histoire."
+    },
+    "counters": {
+      "title": "NERON garde les comptes.",
+      "daedaluses": "Daedalus en cours",
+      "mush": "Mushs éliminés",
+      "messages": "Messages envoyés",
+      "expeditions": "Expéditions lancées"
+    },
+    "voices": {
+      "title": "Souvenirs de partie",
+      "one": {
+        "text": "",
+        "author": ""
+      },
+      "two": {
+        "text": "",
+        "author": ""
+      },
+      "three": {
+        "text": "",
+        "author": ""
+      }
+    },
+    "finalCta": {
+      "title": "Votre histoire commence à votre réveil...",
+      "subtitle": "Dans quelques jours, vous aurez peut-être sauvé l'Humanité, condamné un innocent ou réparé un réservoir de fuel pendant que le vaisseau explosait."
+    }
+  },
+  "errors": {
+    "details": {
+      "class": "Classe :",
+      "details": "Détails :",
+      "method": "Méthode :",
+      "params": "Paramètres :",
+      "url": "URL :"
+    },
+    "status": {
+      "401": "401 Non autorisé",
+      "403": "403 Interdit",
+      "404": "404 Ressource non trouvée",
+      "409": "409 Conflit",
+      "422": "422 Entité non traitable",
+      "500": "500 Erreur interne du serveur",
+      "502": "502 Bad Gateway",
+      "503": "503 Service indisponible"
+    },
+    "badGateway": "Le proxy a reçu une réponse invalide. Cette erreur est très probablement due à la synchronisation du serveur : réessayez plus tard !",
+    "cannotAccessExploration": "Vous ne pouvez pas accéder à cette expédition. C'est privé un vaisseau, vous n'avez pas honte ?",
+    "consultCommunity": "En cas d'erreurs répétées, consultez la communauté sur <a href='https://discord.gg/Jb8Nwjck6r'>Discord</a> ou le <a href='https://eternaltwin.org/forum/sections/b5ddc792-0738-4289-9818-c2f1f029c8b1'>forum</a>.",
+    "daedalusChangingCycle": "Le Daedalus est en train de changer de cycle.",
+    "gameInMaintenance": "Le jeu est en maintenance, merci de revenir plus tard !",
+    "neronMessage": "<strong>NERON</strong> : Toutes mes excuses. Mon concepteur m'a programmé avec amour mais je ne suis pas parfait. Une <strong>erreur s'est produite</strong> lors de l'accès à la page demandée... Si le site est indisponible, merci de revenir dans quelques minutes.",
+    "Not Found": "La ressource demandée n'a pas été trouvée.",
+    "player cannot reach parameter": "Vous ne pouvez pas atteindre la cible de l'action (est-elle toujours dans la pièce ?).",
+    "problem": "Il y a eu un problème lors du traitement de votre requête.",
+    "reportToDevs": "Merci de rapporter cette erreur aux développeurs, avec des détails sur comment elle est apparue.",
+    "title": "ERREUR",
+    "alreadyInGame": "Vous êtes déjà en jeu !",
+    "mustAcceptRules": "Vous devez accepter les règles pour jouer !",
+    "daedalusFull": "Ce Daedalus est complet, choisissez-en un autre !",
+    "daedalusNotAcceptingNewPlayers": "Ce Daedalus n'accepte plus de nouveaux joueurs, choisissez-en un autre !",
+    "daedalusAlreadyFinished": "Ce Daedalus a déjà terminé son voyage.",
+    "invalidParameters": "La requête envoyée est invalide.",
+    "unknown": "Une erreur inattendue s'est produite. Merci de réessayer plus tard.",
+    "daedalusNotFound": "Ce Daedalus est introuvable.",
+    "concurrentAction": "Quelqu'un a agi en même temps que vous : merci de réessayer votre action.",
+    "accountTooRecentToPlay": "Mesure temporaire contre les utilisateurs malveillants : votre compte doit avoir plus de 24h pour pouvoir jouer. Merci de revenir plus tard !",
+    "banned": "Suite à vos agissements, vous avez été banni(e) par la modération.<br><br>Si vous pensez qu'il s'agit d'une erreur, veuillez ouvrir un ticket sur le <a href='https://discord.gg/Jb8Nwjck6r', target='_blank', rel='noopener noreferrer'>Discord d'Eternaltwin</a>.",
+    "notFound": "La page que vous cherchez est introuvable. Encore un coup de la matière noire, du Mush ou toute autre explication farfelue générique... Désolé :)"
+  },
+  "metaSeo": {
+    "description": "eMush est une reprise de Mush, le jeu de survie et d'enquête récompensé de Motion Twin (Twinoid). Plongez maintenant dans un space opera palpitant qui mêle la survie, la déduction sociale et le jeu de rôle dans une expérience multijoueur unique !",
+    "og:title": "eMush - Jeu multijoueur de coopération : trahisons et survie dans l'espace !",
+    "og:description": "eMush est une reprise de Mush, le jeu de survie et d'enquête récompensé de Motion Twin (Twinoid). Plongez maintenant dans un space opera palpitant qui mêle la survie, la déduction sociale et le jeu de rôle dans une expérience multijoueur unique !"
+  },
+  "moderation": {
+    "banner": {
+      "players": "Joueurs",
+      "users": "Utilisateurs",
+      "banAllUsers": "Bannir plusieurs utilisateurs"
+    },
+    "banAllUsers": {
+      "title": "Bannir plusieurs utilisateurs",
+      "description": "Vous pouvez bannir plusieurs utilisateurs en une seule fois en copiant leurs identifiants dans la zone de texte ci-dessous.",
+      "uuidsLabel": "Identifiants des utilisateurs",
+      "uuidsPlaceholder": "Coller les identifiants des utilisateurs (un par ligne ou séparés par des virgules)",
+      "uuidsHelp": "Coller les identifiants des utilisateurs à bannir, un par ligne ou séparés par des virgules.",
+      "reasonLabel": "Motif",
+      "messageLabel": "Message",
+      "messagePlaceholder": "Message explicatif pour les utilisateurs",
+      "durationLabel": "Durée (en jours)",
+      "submit": "Bannir les utilisateurs",
+      "submitting": "Bannissement en cours...",
+      "success": "{count} utilisateur(s) banni(s) avec succès",
+      "error": "Erreur lors du bannissement des utilisateurs",
+      "noUuidsError": "Aucun identifiant valide trouvé"
+    },
+    "filters": {
+      "cycle": "Cycle",
+      "day": "Jour",
+      "endDate": "Date de fin",
+      "date": "Date",
+      "logContent": "Log",
+      "logContentDescription": "Nom du log à chercher. Pour le moment, vous devez rentrer le code du log (donné entre parenthèses). Dans le futur, des filtres pré-sélectionnés (actions agressives, actions mush...) seront disponibles.",
+      "messageAuthor": "Auteur du message",
+      "messageContent": "Contenu du message",
+      "room": "Pièce",
+      "roomDescription": "Pièce du log à chercher. Pour le moment, vous devez rentrer le code de la pièce (indiqué entre parenthèses).",
+      "startDate": "Date de début"
+    },
+    "player": {
+      "playedBy": "Joué par",
+      "mush": "Mush",
+      "human": "Humain",
+      "banned": "Banni",
+      "notBanned": "Non banni",
+      "alive": "Vivant",
+      "dead": "Mort",
+      "inGame": "En jeu",
+      "notInGame": "Pas en jeu"
+    },
+    "theEndPage": {
+      "editMessage": "Éditer",
+      "editMessageDescription": "Remplacer ce message par un avertissement de NERON.",
+      "hideMessage": "Masquer",
+      "hideMessageDescription": "Masquer ce message : il ne sera visible que pour son auteur et les modérateurs.",
+      "messageIsHidden": "Masqué",
+      "messageIsHiddenDescription": "Ce message est masqué. Il n'est visible que par son auteur et les modérateurs."
+    },
+    "playerList": {
+      "gameStatuses": {
+        "all": "Sans distinction",
+        "in_game": "En jeu",
+        "finished": "Mort non validée",
+        "closed": "Mort validée"
+      },
+      "id": "Identifiant du joueur",
+      "gameStatus": "Status du joueur",
+      "daedalusId": "Identifiant du Daedalus",
+      "characterName": "Personnage incarné",
+      "user": "Utilisateur"
+    },
+    "userList": {
+      "userId": "Identifiant de l'utilisateur",
+      "roles": "Rôles",
+      "createdAt": "Date de création"
+    },
+    "sanction": {
+      "id": "Numéro",
+      "author": "Auteur",
+      "reason": "Motif",
+      "date": "Date",
+      "actions": "Actions",
+      "delete": "Supprimer",
+      "ban_user": "Bannir",
+      "banDescription": "Bannir cet utilisateur afin qu'il ne puisse plus rejoindre de vaisseaux. (vous pourrez le débannir à tout moment).",
+      "quarantineAndBan": "Mettre en quarantaine et bannir",
+      "quarantineAndBanDescription": "Mettre ce joueur en quarantaine et le bannir. Il quittera la partie et ne pourra pas en rejoindre d'autres.",
+      "quarantine_player": "Mettre en quarantaine",
+      "quarantineDescription": "Mettre en quarantaine ce joueur, qui quittera la partie.",
+      "warning": "Avertissement",
+      "warningDescription": "Donner un avertissement à cet utilisateur.",
+      "delete_message": "Supprimer le message",
+      "deleteDescription": "Cette action supprime le message et le remplace par un message de NERON",
+      "delete_end_message": "Supprimer le message de fin",
+      "hide_end_message": "Cacher le message de fin",
+      "allTypes": "Toutes les sanctions",
+      "until": "jusqu'au",
+      "banned": "Banni",
+      "report": "Plainte",
+      "report_abusive": "Plainte abusive",
+      "report_processed": "Plainte traitée",
+      "alive": "EN VIE",
+      "showMore": "Afficher"
+    },
+    "type": {
+      "report": "Plainte",
+      "report_abusive": "Plainte (abusive)",
+      "report_processed": "Plainte (archivée)",
+      "ban_user": "Bannissement",
+      "ban_user_pending": "Bannissement (en attente)",
+      "quarantine_player": "Mise en quarantaine",
+      "warning": "Avertissement",
+      "delete_message": "Suppression de message",
+      "delete_end_message": "Suppression de message de fin",
+      "hide_end_message": "Masquage de message de fin"
+    },
+    "reason": {
+      "multi_account": "Multicompte",
+      "mush_play_against_team": "Anti-jeu Mush",
+      "killing_spree": "Massacre",
+      "foul_play": "Anti-jeu Humain",
+      "suicide": "Suicides",
+      "hate_speech": "Insultes",
+      "flood": "Flood",
+      "wrong_language": "Langue étrangère",
+      "exploit": "Exploitation de bugs",
+      "exploit_incentive": "Incitation à exploiter des bugs",
+      "leaking_private_information": "Diffusion d'info personnelles",
+      "allReasons": "Toutes les raisons"
+    },
+    "context": {
+      "commanderMission": "Mission du commandant",
+      "comManagerAnnouncement": "Annonce générale",
+      "message": "Message de discussion",
+      "roomLog": "Événement de salle",
+      "closedPlayer": "Fin de vaisseau"
+    },
+    "durations": {
+      "permanent": "Permanent",
+      "1_day": "1 jour",
+      "2_day": "2 jours",
+      "3_day": "3 jours",
+      "1_week": "1 semaine",
+      "2_week": "2 semaines",
+      "3_week": "3 semaines",
+      "1_month": "1 mois",
+      "2_month": "2 mois",
+      "3_month": "3 mois"
+    },
+    "sanctionDetail": {
+      "sanction": {
+        "title": "Détails de la sanction",
+        "author": "Modérateur.e",
+        "message": "Message de la modération :",
+        "startDate": "Début de la sanction :",
+        "endDate": "Fin de la sanction :"
+      },
+      "report": {
+        "title": "Détails de la plainte",
+        "author": "Plaignant.e",
+        "message": "Message :",
+        "startDate": "Date de la plainte :"
+      },
+      "user": "Membre",
+      "username": "Nom de compte",
+      "player": "Personnage joué :",
+      "sanctionType": "Type de sanction :",
+      "reason": "Raison :",
+      "context": "Contexte :",
+      "date": "Date :",
+      "evidence": "Message signalé :",
+      "today": "Aujourd'hui",
+      "yesterday": "Hier",
+      "to": "à"
+    },
+    "table": {
+      "moderator": "Modérateur.e",
+      "complainant": "Plaignant.e",
+      "target": "Cible",
+      "reason": "Motif",
+      "reporterMessage": "Message de plainte",
+      "moderatorMessage": "Message modérant",
+      "evidence": "Message signalé",
+      "context": "Contexte",
+      "reportDate": "Date",
+      "sanctionStartDate": "Début",
+      "sanctionEndDate": "Fin",
+      "actions": "Actions",
+      "type": "Sanction"
+    },
+    "report": {
+      "name": "Plainte",
+      "popUpTitle": "Formulaire de signalement",
+      "description": "Faire remonter un comportement problématique à la modération.",
+      "submit": "Déposer la plainte",
+      "choosePlayer": "Sélectionner le coéquipier",
+      "playerMessage": "Description de la situation :",
+      "player": "Joueur visé par la plainte",
+      "seeContext": "Contexte",
+      "message": "Si vous pensez qu'un coéquipier enfreint le règlement de eMush, merci de vous assurer d'avoir sélectionné un message illustrant le problème et d'expliquer en détail le motif de votre plainte.",
+      "commanderMission": "Mission du commandant",
+      "comManagerAnnouncement": "Annonce générale"
+    },
+    "actions": {
+      "suspend": "Suspendre la sanction",
+      "delete": "Supprimer la sanction",
+      "archive": "Archiver la plainte",
+      "archiveDescription": "Archiver la plainte et marquer comme traitée",
+      "close": "Plainte abusive",
+      "closeDescription": "Fermer la plainte et marquer comme abusif"
+    },
+    "reportToAddress": "Plaintes à traiter",
+    "shipList": "Liste des vaisseaux",
+    "shipView": "Voir les détails",
+    "playerShipView": "Voir le vaisseau",
+    "seeAllTransfers": "Voir les transferts",
+    "reduce": "Réduire",
+    "showAll": "Montrer toutes les sanctions",
+    "sanctionsFor": "Liste des sanctions de {username}",
+    "reportsFor": "Liste des plaintes envoyées contre {username}",
+    "isSanctionActive": "Sanctions en cours",
+    "sanctionType": "Type de sanction",
+    "sanctionReason": "Raison",
+    "sanctionId": "Numéro",
+    "adminMessage": "Message de la modération",
+    "startDate": "Date de début",
+    "endDate": "Date de fin",
+    "duration": "Durée",
+    "sanctionList": "Liste des sanctions",
+    "confirmSanction": "Confirmer",
+    "chooseReason": "Choisir une raison",
+    "alivePlayersFilter": "Status du joueur :",
+    "mushPlayersFilter": "Afficher uniquement les joueurs Mush",
+    "generalChannel": "Canal général",
+    "goToPlayerDetails": "Voir les détails du joueur",
+    "goToUserProfile": "Voir le profil de l'utilisateur",
+    "loadMushChannel": "Charger le canal Mush",
+    "loadPrivateChannels": "Charger les canaux privés",
+    "loadPublicChannel": "Charger le canal public",
+    "logs": "Logs",
+    "ignoreNoise": "Ignorer le bruit",
+    "mushChannel": "Canal Mush",
+    "nothingToDisplay": "Rien à afficher.",
+    "privateChannel": "Canal privé",
+    "unban": "Débannir",
+    "unbanDescription": "Débannir cet utilisateur afin qu'il puisse rejoindre de nouveau un vaisseau.",
+    "reloadData": "Recharger les données",
+    "reloadDataDescription": "Recharger les données de la page. Note : il est inutile d'utiliser ce bouton dans la plupart des cas. En effet les données sont automatiquement rechargées à chaque fois qu'un filtre change.",
+    "searchByCharacter": "Rechercher un personnage :",
+    "searchByDaedalusId": "Rechercher un Daedalus par ID :",
+    "searchByUsername": "Rechercher un utilisateur :",
+    "suspendSanction": "Suspendre la sanction",
+    "suspendSanctionDescription": "Suspendre la sanction. La date de fin est définie à la date courante. La sanction reste dans l'historique de l'utilisateur",
+    "removeSanction": "Supprimer la sanction",
+    "removeSanctionDescription": "Supprimer la sanction. La sanction est complétement supprimée de l'historique de l'utilisateur",
+    "byIp": "Bannir par IPs",
+    "openAllMessage": "Ouvrir tout les messages"
+  },
+  "rules": {
+    "title": "Règlement de eMush",
+    "introduction": {
+      "textIntro": "eMush est un jeu communautaire présentant de nombreuses façons de communiquer et de se comporter. L’objectif de ce règlement est de permettre le bon déroulement des parties et d’assurer une expérience de jeu agréable pour tous les joueurs. Les règles énoncées ne se veulent pas exhaustives et sont amenées à évoluer au fur et à mesure du développement du jeu. Les joueurs seront informés lors de toute mise à jour par une notification sur le serveur Discord d’Eternaltwin.",
+      "alphaLeeway": "Les règles signalées par cette icône indiquent qu’une tolérance durant la période d’alpha ouverte s’applique (voir dernier paragraphe).",
+      "lastUpdated": "<em>Dernière mise à jour : 16 novembre 2025</em>"
+    },
+    "communication": {
+      "title": "Communication",
+      "introText": "Les règles concernant la communication s’appliquent à tous les espaces permettant au joueur de s’exprimer par messages : canal général, canaux privés, canal Mush, missions, annonces générales, messages de fin de jeu. Ces messages peuvent tous faire l’objet d’une modération a posteriori à la discrétion des administrateurs et modérateurs du jeu selon les lignes directrices qui suivent.",
+      "mandatoryCommunication": "<strong>Communication</strong> : La communication est un pilier fondamental du jeu. Afin d'atteindre l'objectif de votre camp, il est indispensable de partager des informations avec vos coéquipiers afin de vous organiser et de vous concerter.",
+      "courtesy": "<strong>Courtoisie</strong> : La communication étant le pilier majeur du jeu, les joueurs bénéficient d’une grande tolérance quant aux propos tenus et il n’est pas l’objectif de faire ici une liste exhaustive des propos interdits. Cependant, afin de garantir une atmosphère de jeu saine et inclusive pour tous les joueurs, toute forme de propos vulgaires, d’intolérance, de haine, de discrimination, d’harcèlement, ou de violence, est strictement interdite.",
+      "spokenLanguage": "<strong>Langue parlée</strong> : Le joueur doit pouvoir communiquer facilement dans la langue du serveur.",
+      "flood": "<strong>Flood</strong> : Le joueur ne doit pas abuser des systèmes mis à sa disposition pour communiquer. En particulier, le flood est interdit et il est souhaitable de porter une attention particulière à l’orthographe et à la syntaxe. Toute publicité pour un site ou service externe à Eternaltwin est interdite.",
+      "metagaming": "<strong>Métajeu</strong> : Il est interdit de partager en dehors du jeu des informations relatives à la confrontation entre les Mushs et les humains telles que celles liées à son rôle - quel qu'il soit - ou toute autre information pouvant concerner l'enquête. Une tolérance est admise pour les vaisseaux dans lesquels l'élimination totale du camp Mush, réelle ou non, fait l'objet d'un consensus. Cette règle s'applique notamment aux échanges pouvant avoir lieu sur le Discord officiel Eternaltwin."
+    },
+    "behaviour": {
+      "title": "Comportement",
+      "introText": "Cette section n’a pas vocation à constituer une liste exhaustive des comportements tolérés ou interdits, mais donne une idée des comportements contraires à l’esprit du jeu.",
+      "multiAccounts": "<strong>Multicompte</strong> : Il est interdit de posséder plus d’un compte par personne sur le jeu eMush. Le prêt, don ou partage de compte est également interdit.",
+      "spoilingHuman": "<strong>Anti-jeu Humain</strong> : En tant qu’humain, il est interdit de nuire gravement à l’expérience de jeu des autres joueurs en effectuant volontairement et en pleine conscience des actions menaçant l’atteinte de l’objectif du camp humain. En particulier, il est interdit de tuer un autre humain sans justification ni concertation avec vos coéquipiers.",
+      "spoilingMush": "<strong>Anti-jeu Mush</strong> : En tant que Mush, il est interdit de nuire volontairement à son camp. Cela inclut, sans s’y limiter, de dévoiler son appartenance au camp Mush ou de divulguer l’identité des autres Mushs. Il existe cependant une tolérance concernant un Mush guéri par le sérum. Ce dernier peut choisir de dénoncer, ou pas, les autres Mushs une fois qu'il a changé de camp.",
+      "mushCooperation": "<strong>Coopération entre Mushs et humains</strong> : Il est interdit de coopérer avec les humains en tant que Mush, et inversement. Il est également interdit de changer de camp : un humain ne doit pas se laisser contaminer volontairement, ou aider un Mush à détruire le vaisseau. Un Mush ne doit pas tenter de devenir humain, et doit faire tout ce qui est en son pouvoir pour éviter de recevoir le sérum.",
+      "suicide": "<strong>Suicide</strong> : Il est interdit de quitter volontairement une partie ou d'y mettre fin de manière prématurée. Cela inclut :<br>- Causer volontairement la mort de son personnage, que ce soit activement ou passivement, sans qu'il n'y ait de bénéfice à cette action pour son camp.<br>- Pour un joueur humain, laisser volontairement le vaisseau être détruit, ou le faire rentrer sur Sol/voyager vers Eden tout en sachant qu'il reste des Mush vivants, ou qui doivent encore être désignés. <br>- Pour un joueur humain, rentrer sur Sol/voyager vers Eden subitement et sans l'accord de l'équipage, ceci même si les Mush sont éliminés. Une tolérance est néanmoins admise en cas d'urgence grave et imminente.<br><br>En plus de cela, l'inactivité, lorsqu'elle est volontaire et/ou répétée, peut également faire l'objet de sanctions."
+    },
+    "sanctionsAppeal": {
+      "title": "Sanctions et appel",
+      "sanctionText": "Tous les manquements au présent règlement concernant la communication ou le comportement peuvent faire l’objet d’une sanction allant d’un avertissement à un bannissement du jeu avec effet immédiat, pendant une durée temporaire ou non.",
+      "appealText": "Les joueurs sont notifiés de leur sanction via un message sur la page principale du jeu. Dès lors, ils ont la possibilité de faire appel de leur sanction en ouvrant un billet sur le <a href='https://discord.gg/ERc3svy'>serveur Discord Eternaltwin</a> et en expliquant leur cas. Les modérateurs disposent d’outils particuliers et d’un accès à tous les messages et détails des parties.",
+      "allPlatformText": "En cas de récidive ou de comportement jugé suffisamment grave, les sanctions peuvent s’appliquer à l’ensemble des jeux et fonctionnalités du réseau Eternaltwin."
+    },
+    "alphaRules": {
+      "title": "Règles spécifiques à la phase de bêta-test",
+      "introText": "Dans le but de contribuer activement au développement et au test du jeu, des tolérances s'appliquent et sont expliquées par les points ci-dessous. Ces tolérances sont valables jusqu’à la sortie du jeu dans une nouvelle phase, et les joueurs seront notifiés de tout changement.",
+      "tests": "<strong>Bon déroulement des tests</strong> : Le but de cette période de bêta-test est d’impliquer la communauté dans le développement du jeu, d’obtenir des retours d’expérience ainsi que des rapports de bugs. À cet effet, tout bug doit être reporté immédiatement à l’équipe de développement sans être exploité.",
+      "spokenLanguage": "<strong>Tolérance sur la langue parlée</strong> : Durant les phases de développement, la fréquentation des différents serveurs peut être inégale. Dans ce contexte, il est toléré que les joueurs n’ayant pas une bonne maîtrise du français rejoignent les parties du serveur français. Il est alors recommandé de le signaler et de faire des efforts particuliers pour communiquer avec les équipiers.",
+      "cooperation": "<strong>Tolérance sur la coopération entre les humains et les mushs</strong> : À des fins de tests des fonctionnalités, il n’est pas attendu que la partie “enquête” du jeu Mush soit respectée. En particulier, il est toléré pour les mushs et les humains de collaborer pour tester les mécaniques du jeu.",
+      "endText": "Notez que toutes les règles non marquées par une icône restent pleinement applicables durant la période de l’alpha."
+    },
+    "newRulesPopUp": {
+      "title": "Information",
+      "message": "Le règlement du jeu a été mis à jour : veuillez l'accepter pour continuer à jouer.",
+      "ok": "J'ai compris !"
+    },
+    "iHaveReadRules": "Je confirme avoir pris connaissance du règlement",
+    "accept": "Accepter le règlement",
+    "thanks": "Merci d'avoir accepté le règlement de eMush !"
+  },
+  "apiResponse": {
+    "Complaint sent successfully": "Votre plainte a été envoyée avec succès."
+  },
+  "charPanel": {
+    "apprenticeship": "Apprentissage",
+    "availableSlot": "Emplacement disponible",
+    "chooseNewSkill": "Cliquez ici pour choisir une **nouvelle compétence** pour {character} !",
+    "skillChoiceTitle": "Choix de Compétences",
+    "skillChoiceDescription": "Choisissez **une compétence** à acquérir :",
+    "mushGenome": "Génome Mush",
+    "displayYourHumanSkills": "Cliquez ici pour afficher vos **compétences humaines**.",
+    "displayYourMushSkills": "Cliquez ici pour afficher vos **compétences Mush**."
+  },
+  "hud": {
+    "userMenu": {
+      "account": "Mon Compte",
+      "rankings": "Classements",
+      "news": "News",
+      "rules": "Règlement",
+      "daedalus": "Daedalus",
+      "logout": "Déconnexion",
+      "admin": "Admin",
+      "moderation": "Modération",
+      "discord": "Discord",
+      "forum": "Forum",
+      "wiki": "Wiki",
+      "statistics": "Statistiques",
+      "notifications": {
+        "title": "Notifications",
+        "empty": "Plus rien à voir ici !",
+        "initialNotification": "Vous pourrez retrouver ici vos paramètres ainsi que vos notifications, en les activant ci-dessous."
+      },
+      "readAll": "Tout marquer comme lu",
+      "soon": "Bientôt disponible",
+      "ok": "OK",
+      "settings": {
+        "name": "Paramètres",
+        "subscribeToNotifications": "S'abonner aux notifications",
+        "notifications": "Notifications",
+        "actionTabs": "Séparer les actions Mush et humaines",
+        "doubleTap": "Double clic pour les actions",
+        "hideStatusesOnItem": "Cacher les statuts sur les images d'objets",
+        "lessPopups": "Moins de popups en jeu"
+      }
+    },
+    "topBar": {
+      "login": "Se connecter",
+      "notifications": "{count} notification | {count} notifications",
+      "register": "Créer un compte",
+      "searchUser": "Rechercher un utilisateur"
+    }
+  },
+  "fakeAdmin": {
+    "title": "Console administrateur NERON — Accès contrôlé",
+    "subtitle": "Bonjour {user}. Session ouverte en mode restreint. Lancez une opération pour initialiser la vérification des accréditations.",
+    "buttons": {
+      "teleportToEden": "Se téléporter sur Eden",
+      "revealMush": "Révéler les Mushs",
+      "advanceTime50Days": "Avancer le temps de 50 jours",
+      "makeChunMush": "Rendre Chun Mush",
+      "get999AP": "Obtenir 999 PA",
+      "repairFuelTanks": "Réparer les réservoirs de fuel"
+    },
+    "alerts": {
+      "teleportToEden": "Téléportation vers Eden impossible: météo solaire capricieuse. Restez bien au chaud.",
+      "revealMush": "Révélation des Mushs en cours... Erreur: tous les humains ont l'air suspects.",
+      "advanceTime50Days": "Avance temporelle refusée: paradoxe détecté. Merci de respecter la ligne temporelle.",
+      "makeChunMush": "Chun refuse poliment. Enfin, poliment... c'est vite dit.",
+      "get999AP": "Crédit PA annulé: 'tricher' n'est pas une compétence reconnue par NERON.",
+      "repairFuelTanks": "Réparation des réservoirs de fuel en cours... Erreur: vous êtes attaqué par Capucine."
+    },
+    "hint": "Astuce: pour utiliser ces fonctionnalités, il faut des accréditations valides. Ou un très bon sens de l'humour."
+  },
+  "toast": {
+    "notification": {
+      "subscribeSuccess": "Vous êtes maintenant abonné aux notifications !",
+      "subscribeError": "Une erreur s'est produite lors de l'abonnement aux notifications.",
+      "unsubscribeSuccess": "Vous vous êtes désabonné aux notifications.",
+      "unsubscribeError": "Une erreur s'est produite lors du désabonnement aux notifications."
+    },
+    "newVersion": "Une nouvelle version du jeu est disponible, veuillez actualiser la page, ou vider votre cache si vous continuez à voir ce message."
+  },
+  "actionTabs": {
+    "human": {
+      "name": "Actions humaines",
+      "description": "Affichez vos actions humaines."
+    },
+    "mush": {
+      "name": "Actions Mush",
+      "description": "Affichez vos actions Mush."
+    },
+    "admin": {
+      "name": "Actions admin",
+      "description": "Affichez vos actions admin."
+    }
+  },
+  "biography": {
+    "readCharacterBiography": "Lire la biographie de {characterName}",
+    "pageTitle": "Biographie détaillée :"
+  },
+  "confirmPopOver": {
+    "title": "Êtes-vous sûr ?",
+    "yes": "Oui",
+    "no": "Non"
+  }
 }

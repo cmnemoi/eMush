@@ -40,6 +40,16 @@ final class UserShipsHistoryControllerCest
         $this->thenResponseShouldContainShipsHistoryData($I);
     }
 
+    public function shouldFilterSharedShipsOnAuthenticatedViewerOnly(ApiTester $I): void
+    {
+        $this->givenDaedalusIsCreatedWithPlayerAndEnded();
+
+        $this->whenIRequestUserShipsHistoryWithFilters($I, ['sharedWithViewer' => 'true', 'viewerUserId' => 'forged-user-id']);
+
+        $I->seeResponseCodeIs(200);
+        $I->seeResponseContainsJson(['totalItems' => 1]);
+    }
+
     public function shouldReturnShipsMatchingQueryStringFilters(ApiTester $I): void
     {
         $this->givenDaedalusIsCreatedWithPlayerAndEnded();

@@ -110,6 +110,42 @@ final class UserShipsHistoryQueryHandlerCest extends AbstractFunctionalTest
         );
     }
 
+    public function shouldKeepShipsSharedWithViewerWhenFilteringOnSharedShips(FunctionalTester $I): void
+    {
+        $this->givenKuanTiAndChunFinishedTheShip($I);
+
+        $result = $this->whenGettingUserShipsHistoryAsViewer($this->kuanTi->getUser(), $this->chun->getUser(), sharedWithViewer: true);
+
+        $I->assertEquals(1, $result['totalItems']);
+    }
+
+    public function shouldExcludeShipsSharedWithViewerWhenFilteringOnUnsharedShips(FunctionalTester $I): void
+    {
+        $this->givenKuanTiAndChunFinishedTheShip($I);
+
+        $result = $this->whenGettingUserShipsHistoryAsViewer($this->kuanTi->getUser(), $this->chun->getUser(), sharedWithViewer: false);
+
+        $I->assertEquals(0, $result['totalItems']);
+    }
+
+    public function shouldExcludeShipsNotSharedWithViewerWhenFilteringOnSharedShips(FunctionalTester $I): void
+    {
+        $this->givenKuanTiFinishedAFilterableShip($I);
+
+        $result = $this->whenGettingUserShipsHistoryAsViewer($this->kuanTi->getUser(), $this->chun->getUser(), sharedWithViewer: true);
+
+        $I->assertEquals(0, $result['totalItems']);
+    }
+
+    public function shouldKeepShipsNotSharedWithViewerWhenFilteringOnUnsharedShips(FunctionalTester $I): void
+    {
+        $this->givenKuanTiFinishedAFilterableShip($I);
+
+        $result = $this->whenGettingUserShipsHistoryAsViewer($this->kuanTi->getUser(), $this->chun->getUser(), sharedWithViewer: false);
+
+        $I->assertEquals(1, $result['totalItems']);
+    }
+
     #[DataProvider('matchingFiltersDataProvider')]
     public function shouldKeepShipsMatchingFilters(FunctionalTester $I, Example $example): void
     {
@@ -157,6 +193,18 @@ final class UserShipsHistoryQueryHandlerCest extends AbstractFunctionalTest
         $I->haveInRepository($closedPlayer);
     }
 
+    private function givenKuanTiAndChunFinishedTheShip(FunctionalTester $I): void
+    {
+        $closedDaedalus = $this->daedalus->getDaedalusInfo()->getClosedDaedalus();
+        $closedDaedalus->setFinishedAt(new \DateTime('now'));
+
+        foreach ([$this->kuanTi, $this->chun] as $player) {
+            $closedPlayer = $player->getPlayerInfo()->getClosedPlayer();
+            $closedPlayer->setClosedDaedalus($closedDaedalus);
+            $I->haveInRepository($closedPlayer);
+        }
+    }
+
     private function matchingFiltersDataProvider(): array
     {
         return [
@@ -202,6 +250,20 @@ final class UserShipsHistoryQueryHandlerCest extends AbstractFunctionalTest
             page: 1,
             itemsPerPage: 10,
             language: 'fr'
+        );
+
+        return $this->queryHandler->execute($query);
+    }
+
+    private function whenGettingUserShipsHistoryAsViewer(User $user, User $viewer, bool $sharedWithViewer): array
+    {
+        $query = new UserShipsHistoryQuery(
+            userId: $user->getUserId(),
+            page: 1,
+            itemsPerPage: 10,
+            language: 'fr',
+            sharedWithViewer: $sharedWithViewer,
+            viewerUserId: $viewer->getUserId(),
         );
 
         return $this->queryHandler->execute($query);

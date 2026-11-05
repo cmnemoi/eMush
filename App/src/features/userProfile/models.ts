@@ -62,6 +62,7 @@ export type ShipHistoryFilters = {
     highlightCounts: HighlightCountFilter[];
     achievedHighlights: ShipHighlightEnum[];
     missedHighlights: ShipHighlightEnum[];
+    sharedWithViewer: boolean | null;
 };
 
 function emptyNumberFilter(): NumberFilter {
@@ -94,7 +95,8 @@ export function emptyShipHistoryFilters(): ShipHistoryFilters {
         triumph: disabledToggleableNumberFilter(),
         highlightCounts: COUNTED_SHIP_HIGHLIGHTS.map(highlight => ({ highlight, ...disabledToggleableNumberFilter() })),
         achievedHighlights: [],
-        missedHighlights: []
+        missedHighlights: [],
+        sharedWithViewer: null
     };
 }
 

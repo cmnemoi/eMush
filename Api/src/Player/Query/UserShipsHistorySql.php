@@ -57,6 +57,20 @@ final class UserShipsHistorySql
         AND daedalus_closed.finished_at IS NOT NULL';
 
     /**
+     * Condition on a ship of the base query: the viewer (bound to the :viewer_user_id parameter) was aboard too.
+     */
+    public const string VIEWER_ABOARD = 'EXISTS (
+            SELECT 1
+            FROM users viewer_user
+            INNER JOIN player_info viewer_player_info
+            ON viewer_user.id = viewer_player_info.user_id
+            INNER JOIN closed_player viewer_closed_player
+            ON viewer_player_info.closed_player_id = viewer_closed_player.id
+            WHERE viewer_user.user_id = :viewer_user_id
+            AND viewer_closed_player.closed_daedalus_id = ships_history.daedalus_id
+        )';
+
+    /**
      * Column of the base query holding a filterable highlight: a count, or a boolean for uncounted highlights.
      */
     public static function highlightColumn(ShipHighlightEnum $highlight): string

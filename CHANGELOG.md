@@ -1,3 +1,10 @@
+## [0.39.2](https://gitlab.com/eternaltwin/mush/mush/compare/0.39.1...0.39.2) (2026-11-06)
+
+
+### Bug Fixes
+
+* exploration service do not take lost explorators for getting the group modifiers ([0afab2f](https://gitlab.com/eternaltwin/mush/mush/commit/0afab2f2dd7ad054ffe74c57c0ab061f0de6a220))
+
 ## [0.39.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.39.0...0.39.1) (2026-11-06)
 
 

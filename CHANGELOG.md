@@ -1,3 +1,11 @@
+## [0.39.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.39.0...0.39.1) (2026-11-06)
+
+
+### Bug Fixes
+
+* new Crowdin translations ([61afb66](https://gitlab.com/eternaltwin/mush/mush/commit/61afb66991425f03a2e808f7561108e0f90d3ecf))
+* reduced channel loading time. Message component are created only when needed and threads are loaded only when the user open them. ([de538fe](https://gitlab.com/eternaltwin/mush/mush/commit/de538feac6bfcd291796843534d33da6191d77c2))
+
 # [0.39.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.38.2...0.39.0) (2026-11-04)
 
 

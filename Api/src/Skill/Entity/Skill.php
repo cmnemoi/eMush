@@ -131,7 +131,7 @@ class Skill implements ActionProviderInterface, ModifierProviderInterface
     public function getOperationalStatus(string $actionName, ?string $strategy = null): ActionProviderOperationalStateEnum
     {
         if ($strategy === ModifierStrategyEnum::EXPLORATION_SECTOR_SELECTION_MODIFIER && $this->player->isActivelyExploring() === false) {
-            ActionProviderOperationalStateEnum::DEACTIVATED;
+            return ActionProviderOperationalStateEnum::DEACTIVATED;
         }
 
         return ActionProviderOperationalStateEnum::OPERATIONAL;

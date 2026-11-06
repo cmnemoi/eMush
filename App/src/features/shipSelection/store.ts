@@ -93,6 +93,10 @@ export function createGameSelectionModule({ gateway, selectCharacter }: GameSele
             },
 
             async startGame({ commit, state }, { userId, character }: { userId: number; character: SelectableCharacter }) {
+                if (!character.available) {
+                    return;
+                }
+
                 commit('setLoading', true);
                 try {
                     await selectCharacter(userId, Number(state.daedalusId), character.key);

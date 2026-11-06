@@ -150,6 +150,12 @@ export function theShipSelection(driver: ShipSelectionDriver) {
             return dsl;
         },
 
+        thenNoGameStarts() {
+            expect(driver.gameStarted(), 'the game started').toBeNull();
+
+            return dsl;
+        },
+
         thenTheRefusalIsExplained(refusal: { reason: string }) {
             expect(driver.refusalShown(), 'the reason shown to the player').toBe(refusal.reason);
 

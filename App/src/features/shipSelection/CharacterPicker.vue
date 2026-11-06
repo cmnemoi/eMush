@@ -89,6 +89,8 @@
             :class="{ 'start': 1, disabled: !displayedCharacter.available}"
             href="#"
             data-testid="start-game"
+            :aria-disabled="!displayedCharacter.available"
+            :tabindex="displayedCharacter.available ? undefined : -1"
             @click.prevent="startGame(displayedCharacter)">
             <img
                 v-if="boardedShip"
@@ -455,6 +457,7 @@ onBeforeUnmount(() => document.removeEventListener('click', deselectOnClickOutsi
 
         &.disabled {
             filter: grayscale(1);
+            pointer-events: none;
         }
 
         .flag-icon {

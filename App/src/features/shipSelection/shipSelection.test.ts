@@ -7,11 +7,15 @@ import { theShipSelection } from "./testing/shipSelectionDsl";
 import { storeDriver } from "./testing/storeShipSelectionDriver";
 
 const andie: SelectableCharacter = {
-    key: 'andie', name: 'Andie', abstract: 'FDS Genius', description: 'FDS Genius', level: 3, skills: [], traits: []
+    key: 'andie', name: 'Andie', abstract: 'FDS Genius', description: 'FDS Genius', level: 3, skills: [], traits: [], available: true
 };
 
 const chun: SelectableCharacter = {
-    key: 'chun', name: 'Chun', abstract: 'Last Hope', description: 'Last Hope', level: 5, skills: [], traits: []
+    key: 'chun', name: 'Chun', abstract: 'Last Hope', description: 'Last Hope', level: 5, skills: [], traits: [], available: true
+};
+
+const kuanTi: SelectableCharacter = {
+    key: 'kuan_ti', name: 'Kuan Ti', abstract: 'Commander', description: 'Commander', level: 4, skills: [], traits: [], available: false
 };
 
 describe.each([
@@ -99,6 +103,15 @@ describe.each([
         await selection.whenThePlayerStartsTheGameAs({ character: andie });
 
         selection.thenTheGameStartsAs({ character: andie });
+    });
+
+    it('does not start the game as a character already taken aboard', async () => {
+        selection.givenTheCrewAvailableOn({ ship: 'fr', characters: [kuanTi] });
+        await selection.givenThePlayerHasBoarded({ ship: 'fr' });
+
+        await selection.whenThePlayerStartsTheGameAs({ character: kuanTi });
+
+        selection.thenNoGameStarts();
     });
 
     it('explains a refused boarding and leaves the player among the ships', async () => {

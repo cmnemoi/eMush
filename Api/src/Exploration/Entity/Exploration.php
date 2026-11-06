@@ -158,9 +158,9 @@ class Exploration
         return $this->planet->hasSectorByName(PlanetSectorEnum::OXYGEN);
     }
 
-    public function getOneActiveExplorator(): Player
+    public function getOneActiveNotLostExplorator(): Player
     {
-        $explorator = $this->getActiveExplorators()->first();
+        $explorator = $this->getNotLostActiveExplorators()->first();
         if ($explorator instanceof Player) {
             return $explorator;
         }

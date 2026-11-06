@@ -258,7 +258,7 @@ final class ExplorationService implements ExplorationServiceInterface
             $sectorEvents,
             [$sector->getName()],
             new \DateTime(),
-            $exploration->getOneActiveExplorator()
+            $exploration->getOneActiveNotLostExplorator()
         );
 
         $event = $this->eventService->computeExplorationEventModifications($event, ExplorationSelectionEvent::SECTOR_SELECTION);

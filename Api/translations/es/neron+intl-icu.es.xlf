@@ -58,7 +58,7 @@
                         other {**# Incendios apagados**. Fuente : *sistema automático*.}
                     }}
                     crazy {{quantity, plural,
-                        one {[Hax!] ¡SI ! ¡Soy lo máximo! ¡**Apagué el fuego** SOLO!.}
+                        one {[Hax!] ¡SI ! ¡Soy lo máximo! ¡**Apagué el fuego** SOLO!}
                         other {JA.. ¡JA! ¡¡JAJA!! [Hax!] ¡¡YO **apagué # fuegos**!! I ¡¡¡ Automáticamente !!! ¡¡¡Quémalo todo!!! HYyyyaaaarr!}
                     }}
                     uninhibited {{quantity, plural,

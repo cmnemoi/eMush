@@ -602,11 +602,11 @@
     <unit id="contributions">
       <segment id="name" state="translated">
         <source>contributions.name</source>
-        <target>Contributions</target>
+        <target>Contribuciones</target>
       </segment>
       <segment id="description" state="translated">
         <source>contributions.description</source>
-        <target>You have contributed to eMush development and with your help, it has evolved. Thank you!</target>
+        <target>Has contribuido al desarrollo de eMush, y con tu ayuda ha logrado avanzar. ¡Gracias!</target>
       </segment>
       <segment id="x1" state="translated">
         <source>contributions_1.name</source>

@@ -9,7 +9,10 @@ type MessageData = {
     isUnread?: boolean;
     isModeration?: boolean;
     isGhost?: boolean;
+    numberOfChildren?: number;
 };
+
+const DEFAULT_CHILDREN_TO_DISPLAY  = 2;
 
 export class Message {
     public id!: number;
@@ -18,10 +21,10 @@ export class Message {
     public children : Array<Message>;
     public date : string|null;
     public isUnread!: boolean;
-    public isHidden = false;
-    public nbChildrenToDisplay = 2;
     public isModeration = false;
     public isGhost = false;
+    public isOpen = false;
+    public numberOfChildren! : number;
 
     constructor() {
         this.message = "";
@@ -40,11 +43,11 @@ export class Message {
                 const childMessage = (new Message()).load(childMessageData);
                 this.children.push(childMessage);
             });
-            this.hideFirstChildren();
             this.date = object.date;
             this.isUnread = object.isUnread;
             this.isModeration = object.isModeration;
             this.isGhost = object.isGhost;
+            this.numberOfChildren = object.numberOfChildren;
         }
         return this;
     }
@@ -59,31 +62,20 @@ export class Message {
 
         return this;
     }
-    getHiddenChildrenCount(): number {
-        return this.children.length - this.nbChildrenToDisplay;
-    }
-    getChildrenToToggle(): Array<Message> {
-        return this.children.slice(0, -this.nbChildrenToDisplay);
+    getAdditionalChildrenCount(): number {
+        return this.numberOfChildren - DEFAULT_CHILDREN_TO_DISPLAY ;
     }
     getFirstUnreadChild(): Message|null {
-        return this.children.find(child => child.isUnread && !child.isHidden) ?? null;
+        return this.children.find(child => child.isUnread) ?? null;
     }
     getLastChild(): Message|null {
         return this.children[this.children.length - 1] ?? null;
     }
     hasChildrenToDisplay(): boolean {
-        return this.children.length > this.nbChildrenToDisplay;
-    }
-    isFirstChildHidden(): boolean {
-        return this.children[0].isHidden;
-    }
-    toggle(): void {
-        this.isHidden = !this.isHidden;
+        return this.numberOfChildren > DEFAULT_CHILDREN_TO_DISPLAY ;
     }
     toggleChildren(): void {
-        this.getChildrenToToggle().forEach(child => {
-            child.toggle();
-        });
+        this.isOpen = !this.isOpen;
     }
     read(): void {
         this.isUnread = false;
@@ -92,9 +84,7 @@ export class Message {
         this.read();
         this.children.forEach((child: Message) => { child.read(); });
     }
-    private hideFirstChildren(): void {
-        this.children.slice(0, -this.nbChildrenToDisplay).forEach(child => {
-            child.isHidden = true;
-        });
+    getChildren(): Message[] {
+        return this.isOpen? this.children : this.children.slice(this.children.length - DEFAULT_CHILDREN_TO_DISPLAY);
     }
 }

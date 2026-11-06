@@ -55,7 +55,7 @@
         v-else-if="!isRoot"
         ref="messageElement"
         class="message child-message"
-        :class="{hidden: isHidden, moderation: isModerationMessage, ghost: isGhostMessage}"
+        :class="{moderation: isModerationMessage, ghost: isGhostMessage}"
         @click="$emit('reply')"
         @mouseover="read(message);mouseOver = true"
         @mouseleave="mouseOver = false"
@@ -136,9 +136,6 @@ const isGhostMessage = computed((): boolean => {
 });
 const isSystemMessage = computed((): boolean => {
     return props.message.character.key === null;
-});
-const isHidden = computed((): boolean => {
-    return props.message.isHidden;
 });
 const isPlayerAlive = computed((): boolean => {
     if (!player.value) {
@@ -404,10 +401,6 @@ defineExpose({
     }
 
     &:last-of-type::after { content: none; }
-}
-
-.hidden {
-    display: none;
 }
 
 .neron { // Neron messages styling

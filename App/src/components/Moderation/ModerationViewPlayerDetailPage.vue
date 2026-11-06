@@ -258,16 +258,18 @@
                     <button
                         v-if="message.hasChildrenToDisplay()"
                         class="toggle-children"
-                        @click="message.toggleChildren()"
+                        @click="toggleChildrenAndScroll(message)"
                     >
-                        {{ ($t(message.isFirstChildHidden() ? 'game.communications.showMessageChildren' : 'game.communications.hideMessageChildren', { count: message.getHiddenChildrenCount() })) }}
+                        {{ ($t(message.isOpen === false ? 'game.communications.showMessageChildren' : 'game.communications.hideMessageChildren', { count: message.getAdditionalChildrenCount() })) }}
                     </button>
                     <Message
-                        v-for="(child, childId) in message.children"
+                        v-for="(child, childId) in message.getChildren()"
+                        ref="children"
                         :key="childId"
                         :message="child"
                         :is-replyable="false"
                         :admin-mode = "true"
+                        :is-root="false"
                     />
                 </section>
             </div>
@@ -752,12 +754,43 @@ export default defineComponent({
                 await goToClosedShip(sanctionEvidence.id);
             }
         },
-        openAllMessages(channel : MessageEntity[])
-        {
-            channel.forEach((message: MessageEntity) => {
-                message.toggleChildren();
+        async openAllMessages(messages: MessageEntity[]): Promise<void> {
+            const closedThreads = messages.filter((message: MessageEntity) => {
+                return message.hasChildrenToDisplay() && !message.isOpen;
             });
-        }
+            await Promise.all(closedThreads.map((message: MessageEntity) => this.toggleThread(message)));
+        },
+        toggleThread: async function (message: MessageEntity): Promise<void> {
+            if (message.isOpen === false)
+            {
+                await ModerationService.reloadMessageWithAllChildren(message);
+            }
+            message.toggleChildren();
+        },
+        toggleChildrenAndScroll: async function (message: MessageEntity): Promise<void> {
+            await this.toggleThread(message);
+
+            if (message.isOpen === false) {
+                return;
+            }
+
+            this.$nextTick(() => {
+                const firstUnreadChild = message.getFirstUnreadChild();
+                const lastChild = message.getLastChild();
+                const childrenComponents = (this.$refs.children ?? []) as Array<InstanceType<typeof Message>>;
+                if (firstUnreadChild) {  // Scroll to the first unread message if there is one
+                    const firstUnreadComponent = childrenComponents.find((component: InstanceType<typeof Message>) => {
+                        return component.message.id === firstUnreadChild.id;
+                    });
+                    firstUnreadComponent?.scrollIntoView();
+                } else if (lastChild) { // Scroll to the last message otherwise
+                    const lastChildComponent = childrenComponents.find((component: InstanceType<typeof Message>) => {
+                        return component.message.id === lastChild.id;
+                    });
+                    lastChildComponent?.scrollIntoView();
+                }
+            });
+        },
     },
     beforeMount() {
         this.loadData();

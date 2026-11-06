@@ -320,6 +320,10 @@ const ModerationService = {
         await store.dispatch('gameConfig/setLoading', { loading: false });
 
         return sanctions;
+    },
+    reloadMessageWithAllChildren: async (message: Message): Promise<void> => {
+        const newMessage = await ApiService.get(urlJoin(MODERATION_ENDPOINT, String(message.id), 'single-message'));
+        message.load(newMessage.data);
     }
 };
 

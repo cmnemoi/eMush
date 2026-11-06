@@ -120,6 +120,7 @@ final class MessageNormalizerTest extends TestCase
             'isUnread' => true,
             'isModeration' => false,
             'isGhost' => false,
+            'numberOfChildren' => 0,
         ], $normalizedData);
     }
 
@@ -183,6 +184,7 @@ final class MessageNormalizerTest extends TestCase
             'isUnread' => true,
             'isModeration' => false,
             'isGhost' => false,
+            'numberOfChildren' => 0,
         ], $normalizedData);
     }
 
@@ -267,10 +269,12 @@ final class MessageNormalizerTest extends TestCase
                 'isUnread' => true,
                 'isModeration' => false,
                 'isGhost' => false,
+                'numberOfChildren' => 0,
             ]],
             'isUnread' => true,
             'isModeration' => false,
             'isGhost' => false,
+            'numberOfChildren' => 1,
         ], $normalizedData);
     }
 
@@ -339,6 +343,7 @@ final class MessageNormalizerTest extends TestCase
             'isUnread' => true,
             'isModeration' => false,
             'isGhost' => false,
+            'numberOfChildren' => 0,
         ], $normalizedData);
     }
 
@@ -389,6 +394,7 @@ final class MessageNormalizerTest extends TestCase
             'isUnread' => true,
             'isModeration' => false,
             'isGhost' => false,
+            'numberOfChildren' => 0,
         ], $normalizedData);
     }
 
@@ -439,6 +445,7 @@ final class MessageNormalizerTest extends TestCase
             'isUnread' => true,
             'isModeration' => false,
             'isGhost' => false,
+            'numberOfChildren' => 0,
         ], $normalizedData);
     }
 }

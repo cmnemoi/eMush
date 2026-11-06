@@ -244,6 +244,11 @@ const CommunicationService = {
         await ApiService.delete(urlJoin(CHANNELS_ENDPOINT, 'unfavorite-message', String(message.id)));
     },
 
+    reloadMessageWithAllChildren: async (message: Message): Promise<void> => {
+        const newMessage = await ApiService.get(urlJoin(CHANNELS_ENDPOINT, String(message.id), 'single-message'));
+        message.load(newMessage.data);
+    },
+
     sendMessage: async (channel: Channel, text: string, player: Player, parent?: Message): Promise<Message[]> => {
         let parentId = null;
         if (typeof parent !== "undefined") {

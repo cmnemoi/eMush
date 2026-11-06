@@ -340,26 +340,49 @@ class ChannelController extends AbstractGameController
         if ($maintenanceView = $this->denyAccessIfGameInMaintenance()) {
             return $maintenanceView;
         }
-        $this->denyAccessUnlessGranted(ChannelVoter::VIEW, $channel);
 
         /** @var Daedalus $daedalus */
         $daedalus = $channel->getDaedalusInfo()->getDaedalus();
 
-        // @TODO: move this to a Voter
+        $this->denyAccessUnlessGranted(UserVoter::USER_IN_DAEDALUS, $daedalus, 'You are not in this Daedalus.');
+        $this->denyAccessUnlessGranted(ChannelVoter::VIEW, $channel, "You can't see this message.");
+
         /** @var User $user */
         $user = $this->getUser();
-        $this->denyAccessUnlessGranted(UserVoter::USER_IN_GAME, $user);
         $player = $this->getUserPlayer($user);
-
-        if ($channel->getDaedalusInfo()->getDaedalus() !== $player->getDaedalus()) {
-            return $this->json(['error' => 'player is not from this daedalus'], 422);
-        }
 
         $timeLimit = new \DateInterval(\sprintf('PT%dH', $request->query->getInt('timeLimit', self::TIME_LIMIT)));
 
         $messages = $this->messageService->getChannelMessages($player, $channel, $timeLimit);
 
         return $this->json($messages, 200, [], ['currentPlayer' => $player]);
+    }
+
+    /**
+     * Get a single message with all it's children.
+     */
+    #[Route('/{message}/single-message', methods: ['GET'])]
+    public function getSingleMessage(Message $message): JsonResponse
+    {
+        if ($maintenanceView = $this->denyAccessIfGameInMaintenance()) {
+            return $maintenanceView;
+        }
+
+        $channel = $message->getChannel();
+
+        /** @var Daedalus $daedalus */
+        $daedalus = $channel->getDaedalusInfo()->getDaedalus();
+
+        /** @var User $user */
+        $user = $this->getUser();
+        $player = $this->getUserPlayer($user);
+
+        $this->denyAccessUnlessGranted(UserVoter::USER_IN_DAEDALUS, $daedalus, 'You are not in this Daedalus.');
+        $this->denyAccessUnlessGranted(ChannelVoter::VIEW, $channel, "You can't see this message.");
+
+        $message = $this->messageService->getModifiedMessageWithChildren($message, $player);
+
+        return $this->json($message, 200, [], ['all_children', 'currentPlayer' => $player]);
     }
 
     /**

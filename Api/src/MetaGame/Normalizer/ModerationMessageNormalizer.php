@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mush\MetaGame\Normalizer;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Mush\Chat\Entity\Message;
 use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Service\TranslationServiceInterface;
@@ -29,14 +30,20 @@ final readonly class ModerationMessageNormalizer implements NormalizerInterface
     {
         /** @var Message $message */
         $message = $object;
-        $messageChildren = [];
         $language = $message->getChannel()->getDaedalusInfo()->getLanguage();
 
-        /** @var Message $child */
-        foreach ($message->getChild() as $child) {
-            $messageChildren[] = $this->normalize($child, $format, $context);
+        // get 2 or all children messages
+        $children = $message->getChild();
+        $childrenCount = $children->count();
+
+        if (\in_array('all_children', $context, true) || $childrenCount < 3) {
+            $childMessages = $children->map(fn (Message $child) => $this->normalize($child, $format, $context))->toArray();
+        } else {
+            $m = $children->slice($children->count() - 2);
+            $childMessages = new ArrayCollection(array_values($m))->map(fn (Message $child) => $this->normalize($child, $format, $context))->toArray(); // need array_value to reset the keys
         }
 
+        // get author seen by player
         $character = null;
         if ($message->getNeron()) {
             $character = CharacterEnum::NERON;
@@ -70,6 +77,7 @@ final readonly class ModerationMessageNormalizer implements NormalizerInterface
             );
         }
 
+        // get pirated author
         $translatedPirateAuthor = null;
         if ($message->getPirateAuthor()) {
             $translatedPirateAuthor = $this->translationService->translate(
@@ -93,7 +101,8 @@ final readonly class ModerationMessageNormalizer implements NormalizerInterface
             ],
             'message' => $translatedMessage !== $message->getMessage() ? $translatedMessage . " ({$message->getMessage()})" : $translatedMessage,
             'date' => $message->getCreatedAt()?->format('d/m/Y H:i'),
-            'child' => $messageChildren,
+            'child' => $childMessages,
+            'numberOfChildren' => $childrenCount,
         ];
     }
 

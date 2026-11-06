@@ -7,6 +7,7 @@ namespace Mush\Tests\unit\User\Voter;
 use Mockery;
 use Mush\MetaGame\Entity\ModerationSanction;
 use Mush\MetaGame\Enum\ModerationSanctionEnum;
+use Mush\Player\Repository\InMemoryPlayerRepository;
 use Mush\User\Entity\User;
 use Mush\User\Enum\RoleEnum;
 use Mush\User\Factory\UserFactory;
@@ -34,6 +35,7 @@ final class UserVoterTest extends TestCase
         $this->voter = new UserVoter(
             roleHierarchy: $this->roleHierarchy,
             bannedIpRepository: self::createStub(BannedIpRepositoryInterface::class),
+            playerRepository: new InMemoryPlayerRepository(),
         );
     }
 

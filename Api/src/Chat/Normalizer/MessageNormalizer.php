@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mush\Chat\Normalizer;
 
+use Doctrine\Common\Collections\ArrayCollection;
 use Mush\Chat\Entity\Message;
 use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Service\Random\RandomStringInterface;
@@ -36,7 +37,15 @@ class MessageNormalizer implements NormalizerInterface
         $message = $this->message($object);
         $language = $currentPlayer->getLanguage();
 
-        $childMessages = $message->getChild()->map(fn (Message $child) => $this->normalize($child, $format, $context))->toArray();
+        $children = $message->getChild();
+        $childrenCount = $children->count();
+
+        if (\in_array('all_children', $context, true) || $childrenCount < 3) {
+            $childMessages = $children->map(fn (Message $child) => $this->normalize($child, $format, $context))->toArray();
+        } else {
+            $m = $children->slice($children->count() - 2);
+            $childMessages = new ArrayCollection(array_values($m))->map(fn (Message $child) => $this->normalize($child, $format, $context))->toArray(); // need array_value to reset the keys
+        }
 
         return [
             'id' => $message->getId(),
@@ -47,6 +56,7 @@ class MessageNormalizer implements NormalizerInterface
             'isUnread' => $message->isUnreadBy($currentPlayer),
             'isModeration' => $message->isAModerationMessage(),
             'isGhost' => $message->isAGhostMessage(),
+            'numberOfChildren' => $childrenCount,
         ];
     }
 

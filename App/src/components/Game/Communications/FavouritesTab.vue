@@ -12,15 +12,16 @@
                 class="toggle-children"
                 @click="toggleChildrenAndScroll(message)"
             >
-                {{ ($t(message.isFirstChildHidden() ? 'game.communications.showMessageChildren' : 'game.communications.hideMessageChildren', { count: message.getHiddenChildrenCount() })) }}
+                {{ ($t(message.isOpen === false ? 'game.communications.showMessageChildren' : 'game.communications.hideMessageChildren', { count: message.getAdditionalChildrenCount() })) }}
             </button>
             <Message
-                v-for="(child, childId) in message.children"
+                v-for="(child, childId) in message.getChildren()"
                 :key="childId"
                 ref="children"
                 :message="child"
                 :is-replyable="true"
                 @reply="replyTo(message)"
+                :is-root="false"
             />
             <MessageInput v-if="messageToReply === message && newMessagesAllowed" :channel="channel" :parent="message" />
         </section>
@@ -35,6 +36,7 @@ import TabContainer from "@/components/Game/Communications/TabContainer.vue";
 import { defineComponent } from "vue";
 import { Message as MessageEntity } from "@/entities/Message";
 import Message from "@/components/Game/Communications/Messages/Message.vue";
+import CommunicationService from "@/services/communication.service";
 
 interface DiscussionTabState {
     messageToReply: MessageEntity | null
@@ -72,9 +74,13 @@ export default defineComponent ({
                 this.messageToReply = message;
             }
         },
-        toggleChildrenAndScroll: function (message: MessageEntity): void {
+        toggleChildrenAndScroll: async function (message: MessageEntity): Promise<void> {
+            if (message.isOpen === false)
+        {
+            await CommunicationService.reloadMessageWithAllChildren(message);
+        }
             message.toggleChildren();
-            if (message.isFirstChildHidden()) {
+            if (message.isOpen === false) {
                 return;
             }
 

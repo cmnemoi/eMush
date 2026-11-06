@@ -6,6 +6,7 @@ namespace Mush\MetaGame\Controller;
 
 use Mush\Chat\Entity\Message;
 use Mush\Daedalus\Entity\ComManagerAnnouncement;
+use Mush\Daedalus\Entity\Daedalus;
 use Mush\MetaGame\Dto\ReportPlayerDto;
 use Mush\MetaGame\Entity\ModerationSanction;
 use Mush\MetaGame\Enum\ModerationSanctionEnum;
@@ -19,6 +20,7 @@ use Mush\Player\Repository\PlayerRepository;
 use Mush\Player\UseCase\GetUserCurrentPlayerUseCase;
 use Mush\RoomLog\Entity\RoomLog;
 use Mush\User\Entity\User;
+use Mush\User\Voter\UserVoter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -389,6 +391,26 @@ final class ModerationController extends AbstractController
         }
 
         return $this->json($warnings->toArray(), Response::HTTP_OK);
+    }
+
+    /**
+     * Get a single message with all it's children.
+     */
+    #[Route('/{message}/single-message', methods: ['GET'])]
+    #[IsGranted('ROLE_MODERATOR')]
+    public function getSingleMessage(Message $message): JsonResponse
+    {
+        $channel = $message->getChannel();
+
+        /** @var Daedalus $daedalus */
+        $daedalus = $channel->getDaedalusInfo()->getDaedalus();
+
+        /** @var User $user */
+        $user = $this->getUser();
+
+        $this->denyAccessUnlessGranted(UserVoter::USER_NOT_IN_DAEDALUS, $daedalus, 'You are in this Daedalus.');
+
+        return $this->json($message, 200, [], ['all_children', 'groups' => ['moderation_read']]);
     }
 
     private function denyAccessIfNotModerator(): void

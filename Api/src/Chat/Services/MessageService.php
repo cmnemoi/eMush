@@ -213,6 +213,18 @@ final class MessageService implements MessageServiceInterface
         $this->messageRepository->save($rootMessage);
     }
 
+    public function getModifiedMessageWithChildren(Message $message, Player $player): ?Message
+    {
+        $modifiedMessage = $this->getModifiedMessage($message, $player);
+
+        // Apply modifications to child messages as well
+        $modifiedMessage?->getChild()->map(
+            fn (Message $childMessage) => $this->getModifiedMessage($childMessage, $player)
+        );
+
+        return $modifiedMessage;
+    }
+
     private function initializeMessage(Player $player, CreateMessage $createMessage): Message
     {
         $message = new Message();
@@ -293,18 +305,6 @@ final class MessageService implements MessageServiceInterface
     private function getByChannelWithTimeLimit(Channel $channel, \DateInterval $timeLimit): Collection
     {
         return new ArrayCollection($this->messageRepository->findByChannel($channel, $timeLimit));
-    }
-
-    private function getModifiedMessageWithChildren(Message $message, Player $player): ?Message
-    {
-        $modifiedMessage = $this->getModifiedMessage($message, $player);
-
-        // Apply modifications to child messages as well
-        $modifiedMessage?->getChild()->map(
-            fn (Message $childMessage) => $this->getModifiedMessage($childMessage, $player)
-        );
-
-        return $modifiedMessage;
     }
 
     private function getModifiedMessage(Message $message, Player $player): ?Message

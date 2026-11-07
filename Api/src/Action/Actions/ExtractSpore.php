@@ -19,7 +19,6 @@ use Mush\Game\Service\EventServiceInterface;
 use Mush\Player\Enum\PlayerVariableEnum;
 use Mush\Player\Event\PlayerVariableEvent;
 use Mush\RoomLog\Entity\LogParameterInterface;
-use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Service\StatusService;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
@@ -72,10 +71,7 @@ class ExtractSpore extends AbstractAction
     {
         $this->incrementPlayerSpores();
         $this->incrementDaedalusSpores();
-
-        if ($this->player->hasSkill(SkillEnum::FERTILE)) {
-            $this->markThatPlayerUsedFertileToday();
-        }
+        $this->markThatPlayerUsedFertileToday();
     }
 
     private function incrementPlayerSpores(): void

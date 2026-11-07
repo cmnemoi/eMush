@@ -11,8 +11,6 @@ use Mush\Daedalus\Entity\DaedalusStatistics;
 use Mush\Equipment\Enum\GearItemEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Project\Enum\ProjectName;
-use Mush\Skill\Enum\SkillEnum;
-use Mush\Skill\Service\DeletePlayerSkillService;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
@@ -25,7 +23,6 @@ final class ExtractSporeCest extends AbstractFunctionalTest
     private ActionConfig $extractSporeActionConfig;
     private ExtractSpore $extractSporeAction;
 
-    private DeletePlayerSkillService $deletePlayerSkill;
     private GameEquipmentServiceInterface $gameEquipmentService;
 
     public function _before(FunctionalTester $I): void
@@ -35,7 +32,6 @@ final class ExtractSporeCest extends AbstractFunctionalTest
         $this->extractSporeAction = $I->grabService(ExtractSpore::class);
         $this->extractSporeActionConfig = $I->grabEntityFromRepository(ActionConfig::class, ['name' => 'extract_spore']);
 
-        $this->deletePlayerSkill = $I->grabService(DeletePlayerSkillService::class);
         $this->gameEquipmentService = $I->grabService(GameEquipmentServiceInterface::class);
 
         // given Kuan Ti is Mush
@@ -69,20 +65,13 @@ final class ExtractSporeCest extends AbstractFunctionalTest
         $I->assertTrue($this->kuanTi->hasStatus(PlayerStatusEnum::DIRTY));
     }
 
-    public function fertileShouldMakeTheActionFree(FunctionalTester $I): void
+    public function firstExtractionOfTheDayShouldBeFreeForMush(FunctionalTester $I): void
     {
-        // given Kuan Ti has Fertile skill
-        $this->addSkillToPlayer(SkillEnum::FERTILE, $I, $this->kuanTi);
+        $this->givenActionCostActionPoints(2, $I);
 
-        // when Kuan Ti tries to extract spore
-        $this->extractSporeAction->loadParameters(
-            actionConfig: $this->extractSporeActionConfig,
-            actionProvider: $this->kuanTi,
-            player: $this->kuanTi
-        );
+        $this->whenKuanTiTriesToExtractSpore();
 
-        // then action should cost 0 action points
-        $I->assertEquals(0, $this->extractSporeAction->getActionPointCost());
+        $this->thenActionShouldCostActionPoints(0, $I);
     }
 
     public function sporesCreatedCounterShouldIncrementWhenASporeIsExctracted(FunctionalTester $I): void
@@ -119,24 +108,22 @@ final class ExtractSporeCest extends AbstractFunctionalTest
 
         $this->givenConstipasporeSerumIsCompleted($I);
 
+        $this->givenKuanTiAlreadyExtractedASporeToday();
+
         $this->whenKuanTiTriesToExtractSpore();
 
         $this->thenActionShouldCostActionPoints(3, $I);
     }
 
-    public function fertileShouldMakeTheActionFreeEvenWithConstipasporeSerum(FunctionalTester $I): void
+    public function firstExtractionOfTheDayShouldBeFreeEvenWithConstipasporeSerum(FunctionalTester $I): void
     {
         $this->givenActionCostActionPoints(2, $I);
 
         $this->givenConstipasporeSerumIsCompleted($I);
 
-        // given Kuan Ti has Fertile skill
-        $this->addSkillToPlayer(SkillEnum::FERTILE, $I, $this->kuanTi);
-
         $this->whenKuanTiTriesToExtractSpore();
 
-        // then action should cost 0 action points
-        $I->assertEquals(0, $this->extractSporeAction->getActionPointCost());
+        $this->thenActionShouldCostActionPoints(0, $I);
     }
 
     public function shouldNotGiveNotificationWhenGettingDirty(FunctionalTester $I): void
@@ -152,11 +139,8 @@ final class ExtractSporeCest extends AbstractFunctionalTest
         $this->thenKuanTiHasNoNotifications($I);
     }
 
-    public function shouldMarkFertileAsUsedToday(FunctionalTester $I): void
+    public function shouldMarkFreeDailyExtractionAsUsed(FunctionalTester $I): void
     {
-        // given Kuan Ti has Fertile skill
-        $this->addSkillToPlayer(SkillEnum::FERTILE, $I, $this->kuanTi);
-
         $this->givenActionCostActionPoints(2, $I);
 
         $this->whenKuanTiExtractsSpore();
@@ -164,29 +148,15 @@ final class ExtractSporeCest extends AbstractFunctionalTest
         $I->assertTrue($this->kuanTi->hasStatus(PlayerStatusEnum::HAS_USED_FERTILE_TODAY));
     }
 
-    public function fertileShouldNotApplyDuringTheSameDay(FunctionalTester $I): void
+    public function secondExtractionOfTheDayShouldNotBeFree(FunctionalTester $I): void
     {
-        // given Kuan Ti has Fertile skill
-        $this->addSkillToPlayer(SkillEnum::FERTILE, $I, $this->kuanTi);
-
         $this->givenActionCostActionPoints(2, $I);
 
-        $this->whenKuanTiExtractsSpore();
+        $this->givenKuanTiAlreadyExtractedASporeToday();
 
-        // given KT loses fertile skill
-        $this->deletePlayerSkill->execute(skillName: SkillEnum::FERTILE, player: $this->kuanTi);
+        $this->whenKuanTiTriesToExtractSpore();
 
-        // given KT gets fertile skill again
-        $this->addSkillToPlayer(SkillEnum::FERTILE, $I, $this->kuanTi);
-
-        $this->extractSporeAction->loadParameters(
-            actionConfig: $this->extractSporeActionConfig,
-            actionProvider: $this->kuanTi,
-            player: $this->kuanTi
-        );
-
-        // then fertile does not apply
-        $I->assertEquals(2, $this->extractSporeAction->getActionPointCost());
+        $this->thenActionShouldCostActionPoints(2, $I);
     }
 
     private function givenAntisporeGasIsCompleted(FunctionalTester $I): void
@@ -207,6 +177,11 @@ final class ExtractSporeCest extends AbstractFunctionalTest
         );
         $this->extractSporeAction->execute();
         $this->extractSporeAction->execute();
+    }
+
+    private function givenKuanTiAlreadyExtractedASporeToday(): void
+    {
+        $this->whenKuanTiExtractsSpore();
     }
 
     private function givenActionCostActionPoints(int $actionPoints, FunctionalTester $I): void

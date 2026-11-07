@@ -72,6 +72,7 @@ final class ActionPointsStatisticCest extends AbstractFunctionalTest
     {
         $this->givenKuanTiIsMush($I);
         $this->givenCompleteProject(ProjectName::CONSTIPASPORE_SERUM, $I);
+        $this->givenKuanTiHasStatus(PlayerStatusEnum::HAS_USED_FERTILE_TODAY);
 
         $this->whenKuanTiExtractsASpore($I); // 2 AP base + 1 AP modified cost
 

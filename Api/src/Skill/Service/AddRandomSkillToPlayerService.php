@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Mush\Game\Service\RandomServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\Skill\Entity\Skill;
+use Mush\Skill\Entity\SkillConfig;
 use Mush\Skill\Enum\SkillEnum;
 
 /**
@@ -41,7 +42,12 @@ class AddRandomSkillToPlayerService
             SkillEnum::RADIO_PIRACY, // too buggy, sorry sweet prince
         ]);
 
-        $availablePerks = SkillEnum::getMushSkills()
+        $mushSkillPool = new ArrayCollection(array_map(
+            static fn (SkillConfig $skillConfig) => $skillConfig->getName(),
+            $player->getDaedalus()->getMushSkillConfigs()->toArray(),
+        ));
+
+        $availablePerks = $mushSkillPool
             ->filter(static fn (SkillEnum $name) => !$filteredPerks->contains($name))
             ->filter(static fn (SkillEnum $name) => !$player->hasSkill($name));
 

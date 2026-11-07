@@ -117,14 +117,15 @@ final class ActionNormalizerCest extends AbstractFunctionalTest
                     'id' => $this->kuanTi->getId(),
                     'class' => Player::class,
                 ],
-                'actionPointCost' => 2,
+                'actionPointCost' => 0,
                 'moralPointCost' => 0,
                 'movementPointCost' => 0,
                 'skillPointCosts' => [],
                 'successRate' => 100,
                 'name' => 'Extirper une spore',
                 'description' => "Extirpez-vous une spore pour ensuite contaminer un coéquipier (mais avant ça, repérez les caméras).//
-        L'ensemble des **Mush** peuvent encore produire **4 spores** aujourd'hui.// :point: Cette action est :ic_discrete: **Discrète**. Elle sera révélée par les **Caméras** et les **Équipiers**, y compris ceux de **votre camp**.",
+        L'ensemble des **Mush** peuvent encore produire **4 spores** aujourd'hui.//
+        :ic_point1: Chaque jour, la première extraction est **gratuite**, les suivantes coûtent **2 :pa:**.// :point: Cette action est :ic_discrete: **Discrète**. Elle sera révélée par les **Caméras** et les **Équipiers**, y compris ceux de **votre camp**.",
                 'canExecute' => true,
                 'isMushAction' => true,
                 'confirmation' => null,

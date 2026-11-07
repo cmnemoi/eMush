@@ -37,14 +37,14 @@ final class AdaptEpigeneticsCest extends AbstractFunctionalTest
 
     public function shouldClearOtherMushSkills(FunctionalTester $I): void
     {
-        $this->givenKuanTiHasSkill(SkillEnum::FERTILE, $I);
+        $this->givenKuanTiHasSkill(SkillEnum::SABOTEUR, $I);
         $this->whenKuanTiAdapts();
-        $this->thenKuanTiDoesNotHaveSkill(SkillEnum::FERTILE, $I);
+        $this->thenKuanTiDoesNotHaveSkill(SkillEnum::SABOTEUR, $I);
     }
 
     public function shouldNotClearEpigenetics(FunctionalTester $I): void
     {
-        $this->givenKuanTiHasSkill(SkillEnum::FERTILE, $I);
+        $this->givenKuanTiHasSkill(SkillEnum::SABOTEUR, $I);
         $this->whenKuanTiAdapts();
         $this->thenKuanTiHasSkill(SkillEnum::EPIGENETICS, $I);
     }
@@ -58,7 +58,7 @@ final class AdaptEpigeneticsCest extends AbstractFunctionalTest
 
     public function shouldNotBeUsableTwice(FunctionalTester $I): void
     {
-        $this->givenKuanTiHasSkill(SkillEnum::FERTILE, $I);
+        $this->givenKuanTiHasSkill(SkillEnum::SABOTEUR, $I);
         $this->whenKuanTiAdapts();
         $this->whenKuanTiTriesToAdapt();
         $this->thenActionShouldNotBeExecutableWithMessage(
@@ -69,7 +69,7 @@ final class AdaptEpigeneticsCest extends AbstractFunctionalTest
 
     public function shouldCreateHasAdaptedEpigeneticsStatus(FunctionalTester $I): void
     {
-        $this->givenKuanTiHasSkill(SkillEnum::FERTILE, $I);
+        $this->givenKuanTiHasSkill(SkillEnum::SABOTEUR, $I);
         $this->whenKuanTiAdapts();
         $this->thenKuanTiHasStatusHasAdaptedEpigenetics($I);
     }

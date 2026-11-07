@@ -492,7 +492,6 @@ class GameConfigData
                     SkillEnum::DISHEARTENING_CONTACT,
                     SkillEnum::EXPERT,
                     SkillEnum::EPIGENETICS,
-                    SkillEnum::FERTILE,
                     SkillEnum::FIREFIGHTER,
                     SkillEnum::FRUGIVORE,
                     SkillEnum::FUNGAL_KITCHEN,

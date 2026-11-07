@@ -912,6 +912,7 @@ abstract class StatusConfigData
             'modifierConfigs' => [
                 'modifier_for_player_prevent_change.variable_if_reason_consume',
                 'modifier_for_player_set_0moralPoint_on_change.variable',
+                ModifierNameEnum::FERTILE_MODIFIER,
             ],
             'actionConfigs' => [
                 'infect',

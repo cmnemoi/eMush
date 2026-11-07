@@ -163,7 +163,8 @@
       <segment id="description" state="translated">
         <source>extract_spore.description</source>
         <target>Extirpez-vous une spore pour ensuite contaminer un coéquipier (mais avant ça, repérez les caméras).//
-        L'ensemble des **Mush** peuvent encore produire **{quantity_remaining} spores** aujourd'hui.</target>
+        L'ensemble des **Mush** peuvent encore produire **{quantity_remaining} spores** aujourd'hui.//
+        :ic_point1: Chaque jour, la première extraction est **gratuite**, les suivantes coûtent **2 :pa:**.</target>
       </segment>
     </unit>
     <unit id="flirt">

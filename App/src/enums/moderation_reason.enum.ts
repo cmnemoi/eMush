@@ -1,16 +1,42 @@
 export const moderationReasons= [
-    { key: 'moderation.reason.multi_account', value: 'multi_account' },
+    { key: 'moderation.reason.communication', value: 'communication' },
+    { key: 'moderation.reason.problematic_speech', value: 'problematic_speech' },
+    { key: 'moderation.reason.inappropriate_behavior', value: 'inappropriate_behavior' },
+    { key: 'moderation.reason.wrong_language', value: 'wrong_language' },
+    { key: 'moderation.reason.flood', value: 'flood' },
+    { key: 'moderation.reason.outside_communication', value: 'outside_communication' },
+    { key: 'moderation.reason.suicide', value: 'suicide' },
+    { key: 'moderation.reason.human_griefing', value: 'human_griefing' },
+    { key: 'moderation.reason.mush_griefing', value: 'mush_griefing' },
+    { key: 'moderation.reason.mush_cooperation', value: 'mush_cooperation' },
+    { key: 'moderation.reason.exploit', value: 'exploit' },
+    { key: 'moderation.reason.broke_rule_incentive', value: 'broke_rule_incentive' },
+    { key: 'moderation.reason.other', value: 'other' }
+];
+
+export const moderationReasonsFilter= [
+    { key: 'moderation.reason.communication', value: 'communication' },
+    { key: 'moderation.reason.problematic_speech', value: 'problematic_speech' },
+    { key: 'moderation.reason.inappropriate_behavior', value: 'inappropriate_behavior' },
+    { key: 'moderation.reason.wrong_language', value: 'wrong_language' },
+    { key: 'moderation.reason.flood', value: 'flood' },
+    { key: 'moderation.reason.outside_communication', value: 'outside_communication' },
+    { key: 'moderation.reason.suicide', value: 'suicide' },
+    { key: 'moderation.reason.human_griefing', value: 'human_griefing' },
+    { key: 'moderation.reason.mush_griefing', value: 'mush_griefing' },
+    { key: 'moderation.reason.mush_cooperation', value: 'mush_cooperation' },
+    { key: 'moderation.reason.exploit', value: 'exploit' },
+    { key: 'moderation.reason.broke_rule_incentive', value: 'broke_rule_incentive' },
+    { key: 'moderation.reason.other', value: 'other' },
     { key: 'moderation.reason.mush_play_against_team', value: 'mush_play_against_team' },
     { key: 'moderation.reason.killing_spree', value: 'killing_spree' },
     { key: 'moderation.reason.foul_play', value: 'foul_play' },
-    { key: 'moderation.reason.suicide', value: 'suicide' },
     { key: 'moderation.reason.hate_speech', value: 'hate_speech' },
-    { key: 'moderation.reason.flood', value: 'flood' },
-    { key: 'moderation.reason.wrong_language', value: 'wrong_language' },
-    { key: 'moderation.reason.exploit', value: 'exploit' },
     { key: 'moderation.reason.exploit_incentive', value: 'exploit_incentive' },
     { key: 'moderation.reason.leaking_private_information', value: 'leaking_private_information' }
 ];
+
+
 
 export const moderationSanctionTypes= [
     { key: 'moderation.sanction.ban_user', value: 'ban_user' },

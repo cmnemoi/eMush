@@ -1145,7 +1145,16 @@
 			"exploit": "Bug exploit",
 			"exploit_incentive": "Incitement to exploit bugs",
 			"leaking_private_information": "Leaking private information",
-			"allReasons": "All reasons"
+			"allReasons": "All reasons",
+			"communication": "Communication",
+			"problematic_speech": "Propos problématique",
+			"inappropriate_behavior": "Comportement inapproprié",
+			"outside_communication": "Communication hors jeu",
+			"human_griefing": "Anti jeu humain",
+			"mush_griefing": "Anti jeu mush",
+			"mush_cooperation": "Coopération Mush/Humaine",
+			"broke_rule_incentive": "Incitation à brisé les règles",
+			"other": "Autre"
 		},
 		"context": {
 			"commanderMission": "Commander mission",

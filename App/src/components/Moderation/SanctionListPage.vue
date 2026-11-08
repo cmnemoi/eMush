@@ -224,7 +224,7 @@ import qs from "qs";
 import ApiService from "@/services/api.service";
 import {mapGetters} from "vuex";
 import SanctionDetailPage from "@/components/Moderation/SanctionDetailPage.vue";
-import {moderationReasons, moderationSanctionTypes} from "@/enums/moderation_reason.enum";
+import {moderationReasonsFilter, moderationSanctionTypes} from "@/enums/moderation_reason.enum";
 import {ModerationSanction} from "@/entities/ModerationSanction";
 import {ModerationViewPlayer} from "@/entities/ModerationViewPlayer";
 import {formatModerationDate} from "@/utils/moderation/formatModerationDate";
@@ -395,7 +395,7 @@ export default defineComponent({
         getPlayerMush,
         goToReportEvidence,
         moderationReasons() {
-            return moderationReasons;
+            return moderationReasonsFilter;
         },
         moderationSanctionTypes() {
             return moderationSanctionTypes;

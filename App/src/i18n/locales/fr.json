@@ -1134,18 +1134,28 @@
 			"hide_end_message": "Masquage de message de fin"
 		},
 		"reason": {
+			"communication": "Communication",
+			"problematic_speech": "Propos problématiques",
+			"inappropriate_behavior": "Comportement inapproprié",
+			"wrong_language": "Langue étrangère",
+			"flood": "Flood/Spam",
+			"outside_communication": "Communication hors jeu",
+			"suicide": "Suicides",
+			"human_griefing": "Anti jeu humain",
+			"mush_griefing": "Anti jeu mush",
+			"mush_cooperation": "Coopération Mush/Humaine",
+			"exploit": "Exploitation de bugs",
+			"broke_rule_incentive": "Incitation à brisé les règles",
+			"other": "Autre",
+			"allReasons": "Toutes les raisons",
+			"exploit_incentive": "Incitation à exploiter des bugs",
+			"leaking_private_information": "Diffusion d'info personnelles",
 			"multi_account": "Multicompte",
 			"mush_play_against_team": "Anti-jeu Mush",
 			"killing_spree": "Massacre",
 			"foul_play": "Anti-jeu Humain",
-			"suicide": "Suicides",
-			"hate_speech": "Insultes",
-			"flood": "Flood",
-			"wrong_language": "Langue étrangère",
-			"exploit": "Exploitation de bugs",
-			"exploit_incentive": "Incitation à exploiter des bugs",
-			"leaking_private_information": "Diffusion d'info personnelles",
-			"allReasons": "Toutes les raisons"
+			"hate_speech": "Insultes"
+
 		},
 		"context": {
 			"commanderMission": "Mission du commandant",

@@ -37,7 +37,7 @@
             <button
                 class="action-button"
                 @click="submitReport()"
-                :disabled="reportReason == '' || (reportedPlayer == '' && selectPlayer)"
+                :disabled="reportReason == '' || (reportedPlayer == '' && selectPlayer) || reportMessage.length < 20"
             >
                 {{ $t('moderation.report.submit') }}
             </button>

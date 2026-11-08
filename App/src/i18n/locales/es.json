@@ -1142,7 +1142,16 @@
 			"exploit": "Aprovechamiento de bugs (exploits)",
 			"exploit_incentive": "Incentivar el aprovechamiento de bugs (exploits)",
 			"leaking_private_information": "Difusión de información personal",
-			"allReasons": "Todas las razones"
+			"allReasons": "Todas las razones",
+			"communication": "Communication",
+			"problematic_speech": "Propos problématique",
+			"inappropriate_behavior": "Comportement inapproprié",
+			"outside_communication": "Communication hors jeu",
+			"human_griefing": "Anti jeu humain",
+			"mush_griefing": "Anti jeu mush",
+			"mush_cooperation": "Coopération Mush/Humaine",
+			"broke_rule_incentive": "Incitation à brisé les règles",
+			"other": "Autre"
 		},
 		"context": {
 			"commanderMission": "Misión del comandante",

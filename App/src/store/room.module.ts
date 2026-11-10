@@ -92,6 +92,9 @@ const actions: ActionTree<RoomModuleState, RoomModuleState> = {
     selectTarget({ commit }, { target }) {
         commit('setSelectedTarget', target);
     },
+    unselectTarget({ commit }) {
+        commit('setSelectedTarget', null);
+    },
     updateSelectedItemPile({ commit }) {
         commit('updateSelectedItemPile');
     },

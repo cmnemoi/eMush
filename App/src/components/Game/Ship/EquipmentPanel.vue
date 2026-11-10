@@ -5,6 +5,9 @@
                 {{ getSelectedEquipment.name }}
                 <Statuses :statuses="getSelectedEquipment.statuses" type="item" />
             </p>
+            <button class="close-button" @click.stop="close">
+                <img :src="getImgUrl('comms/close.png')" alt="close">
+            </button>
         </div>
         <ActionPanel
             class="equipment-panel"
@@ -15,9 +18,10 @@
 <script lang="ts">
 import ActionPanel from "@/components/Game/Ship/ActionPanel.vue";
 import Statuses from "@/components/Utils/Statuses.vue";
-import { mapGetters } from "vuex";
+import { mapActions, mapGetters } from "vuex";
 import { Equipment } from "@/entities/Equipment";
 import { defineComponent } from "vue";
+import { getImgUrl } from "@/utils/getImgUrl";
 
 export default defineComponent ({
     components: {
@@ -35,6 +39,15 @@ export default defineComponent ({
     },
     props: {
         target: Equipment
+    },
+    methods: {
+        ...mapActions('room', [
+            'unselectTarget'
+        ]),
+        getImgUrl,
+        close(): void {
+            this.unselectTarget();
+        }
     }
 });
 </script>
@@ -48,8 +61,21 @@ export default defineComponent ({
     width: 100%;
 
     .name-container {
+        position: relative;
         background: #09092d;
         height: 32px;
+
+        box-shadow:
+            0 -2px 4px #000,
+            0 -6px 16px #000;
+
+        .close-button {
+            position: absolute;
+            top: 50%;
+            right: 8px;
+            transform: translateY(-50%);
+            padding: 4px;
+        }
 
         .equipment-name {
             text-align: center;

@@ -135,7 +135,7 @@ export default class DaedalusScene extends Phaser.Scene
         this.updateStatuses();
         this.updateEquipments();
 
-        store.subscribeAction({
+        const unsubscribeFromStore = store.subscribeAction({
             before: (action) => {
                 if (action.type === 'player/reloadPlayer') {
                     this.input.enabled = false;
@@ -146,9 +146,14 @@ export default class DaedalusScene extends Phaser.Scene
                     this.reloadScene();
                     this.input.enabled = true;
                 }
+                if (action.type === 'room/unselectTarget') {
+                    this.clearSelectedGameObject();
+                }
             }
         });
 
+        // The game is destroyed and relaunched when the canvas height changes (see PhaserShip.vue)
+        this.events.once(Phaser.Scenes.Events.DESTROY, unsubscribeFromStore);
 
         this.createBackground();
 
@@ -164,6 +169,21 @@ export default class DaedalusScene extends Phaser.Scene
         this.createEntities();
 
         //this.enableDebugView();
+    }
+
+    unselectTarget(): void
+    {
+        this.clearSelectedGameObject();
+        store.dispatch('room/selectTarget', { target: null });
+        store.dispatch('room/closeInventory');
+    }
+
+    clearSelectedGameObject(): void
+    {
+        if (this.selectedGameObject instanceof InteractObject) {
+            this.selectedGameObject.onClickedOut();
+        }
+        this.selectedGameObject = null;
     }
 
     reloadScene(): void
@@ -406,7 +426,8 @@ export default class DaedalusScene extends Phaser.Scene
 
     createBackground(): void
     {
-        this.background = this.add.tileSprite(this.game.scale.gameSize.width/2, this.game.scale.gameSize.height/2, 425, 470, 'background');
+        const gameSize = this.game.scale.gameSize;
+        this.background = this.add.tileSprite(gameSize.width/2, gameSize.height/2, gameSize.width + 1, gameSize.height + 10, 'background');
         this.background.setScrollFactor(0, 0);
         this.background.setDepth(0);
 
@@ -956,17 +977,11 @@ export default class DaedalusScene extends Phaser.Scene
             }
 
             this.playerSprite.updateMovement(pointer, gameObject);
-            if (this.selectedGameObject !== null &&
-                this.selectedGameObject instanceof InteractObject &&
-                this.selectedGameObject !== gameObject
-            ) {
+            if (gameObject === null) {
+                this.unselectTarget();
+            } else if (this.selectedGameObject instanceof InteractObject && this.selectedGameObject !== gameObject) {
                 this.selectedGameObject.onClickedOut();
                 this.selectedGameObject = gameObject;
-
-                if (gameObject === null) {
-                    store.dispatch('room/selectTarget', { target: null });
-                    store.dispatch('room/closeInventory');
-                }
             }
             if (gameObject instanceof InteractObject){
                 gameObject.onSelected();

@@ -7,7 +7,7 @@
 
 
 <script setup lang="ts">
-import { ref, onMounted, nextTick } from 'vue';
+import { ref, onMounted, onBeforeUnmount, nextTick } from 'vue';
 import { Player } from '@/entities/Player';
 
 interface Props {
@@ -19,6 +19,7 @@ const props = defineProps<Props>();
 const downloaded = ref(false);
 const gameInstance = ref<Phaser.Game | null>(null);
 const container = ref<HTMLDivElement>();
+let stopWatchingCanvasHeight: (() => void) | null = null;
 
 onMounted(async () => {
     if (gameInstance.value) return;
@@ -36,6 +37,18 @@ onMounted(async () => {
 
     // Launch new scene
     gameInstance.value = phaserScene.launch(sceneContainer, props.player);
+
+    // Phaser scene cannot be resized once created, so we need to recreate it
+    stopWatchingCanvasHeight = phaserScene.onCanvasHeightChange(() => {
+        gameInstance.value?.destroy(true);
+        gameInstance.value = phaserScene.launch(sceneContainer, props.player);
+    });
+});
+
+onBeforeUnmount(() => {
+    stopWatchingCanvasHeight?.();
+    gameInstance.value?.destroy(true);
+    gameInstance.value = null;
 });
 </script>
 

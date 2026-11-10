@@ -133,6 +133,15 @@ export default defineComponent ({
     max-width: $game-canvas-width;
     height: fit-content;
     max-height: 460px;
+
+    // Keep in sync with the canvas heights in game/game.ts
+    @media screen and (max-width: $breakpoint-desktop-s) {
+        max-height: 500px;
+    }
+    @media screen and (max-width: $breakpoint-mobile-l) {
+        max-height: 580px;
+    }
+
     background: #09092d url("/src/assets/images/shipview/background.png") center repeat;
 
     .ship-panel-content {

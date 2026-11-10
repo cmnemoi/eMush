@@ -22,6 +22,7 @@ import ModerationPage from "@/components/Moderation/ModerationPage.vue";
 import ModerationPlayerListPage from "@/components/Moderation/ModerationPlayerListPage.vue";
 import ModerationReportListPage from "@/components/Moderation/ModerationReportListPage.vue";
 import ModerationShipViewPage from "@/components/Moderation/ModerationShipViewPage.vue";
+import ModerationShipViewChannelsPage from "@/components/Moderation/ModerationShipViewChannelsPage.vue";
 import ModerationViewPlayerDetailPage from "@/components/Moderation/ModerationViewPlayerDetailPage.vue";
 import SanctionListPage from "@/components/Moderation/SanctionListPage.vue";
 import NewsPage from "@/components/NewsPage.vue";
@@ -281,7 +282,12 @@ const routes: RouteRecord[] = [
             {
                 name: "ModerationShipView",
                 path: 'ships/:daedalusId',
-                component: ModerationShipViewPage
+                component: ModerationShipViewPage,
+            },
+            {
+                name: "ModerationShipViewChannelsPage",
+                path: 'ships/:daedalusId/channels',
+                component: ModerationShipViewChannelsPage,
             },
             {
                 name: "ModerationViewPlayerDetail",

@@ -28,4 +28,6 @@ interface ChannelRepositoryInterface
     public function findDaedalusPublicChannelOrThrow(Daedalus $daedalus): Channel;
 
     public function wrapInTransaction(callable $operation): mixed;
+
+    public function findPrivateChannelsByDadalus(DaedalusInfo $daedalusInfo): Collection;
 }

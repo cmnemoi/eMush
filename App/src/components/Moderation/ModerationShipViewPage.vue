@@ -21,6 +21,7 @@
         </template>
     </Datatable>
 
+    <router-link class="action-button" :to="{ name: 'ModerationShipViewChannelsPage', params: {'daedalusId': daedalusId} }">{{ $t("moderation.goToShipChannels") }}</router-link>
     <div class="logsButtons">
         <button class="action-button" @click="seeAllTransfertLogs()"> {{ $t('moderation.seeAllTransfers') }}</button>
     </div>
@@ -159,6 +160,7 @@ interface ModerationShipView {
     sortField: string,
     sortDirection: string,
     loading: boolean,
+    daedalusId: number,
 
 }
 
@@ -240,7 +242,8 @@ export default defineComponent({
             rowData: [],
             sortField: '',
             sortDirection: 'DESC',
-            loading: false
+            loading: false,
+            daedalusId: 0,
         };
     },
     methods: {
@@ -261,7 +264,7 @@ export default defineComponent({
                 params.params['itemsPerPage'] = this.pagination.pageSize;
             }
 
-            params.params['player.daedalus.id'] = String(this.$route.params.daedalusId);
+            params.params['player.daedalus.id'] = String(this.daedalusId);
 
             ModerationService.getPlayerInfoList(params)
                 .then((result) => {
@@ -301,6 +304,7 @@ export default defineComponent({
 
         loadData() {
             this.loading = true;
+            this.daedalusId = Number(this.$route.params.daedalusId);
 
             this.loadPlayersData();
             this.loadLogs();
@@ -452,6 +456,12 @@ button {
     & {
         padding: 2px 15px 4px;
     }
+}
+
+.action-button {
+    width: fit-content;
+
+    @include button-style();
 }
 
 </style>

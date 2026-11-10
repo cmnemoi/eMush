@@ -62,10 +62,6 @@ class Channel
     #[Groups(['channel_read', 'moderation_read'])]
     private Collection $participants;
 
-    #[ORM\OneToMany(mappedBy: 'channel', targetEntity: ChannelPlayer::class)]
-    #[Groups(['channel_read', 'moderation_read'])]
-    private Collection $allTimeParticipants;
-
     #[ORM\OneToMany(mappedBy: 'channel', targetEntity: Message::class, cascade: ['remove'])]
     #[Groups(['channel_read', 'moderation_read'])]
     private Collection $messages;
@@ -73,7 +69,6 @@ class Channel
     public function __construct()
     {
         $this->participants = new ArrayCollection();
-        $this->allTimeParticipants = new ArrayCollection();
         $this->messages = new ArrayCollection();
     }
 
@@ -170,15 +165,9 @@ class Channel
         return $this->participants;
     }
 
-    public function getAllTimeParticipants(): Collection
-    {
-        return $this->allTimeParticipants;
-    }
-
     public function addParticipant(ChannelPlayer $channelPlayer): self
     {
         $this->participants->add($channelPlayer);
-        $this->addAllTimeParticipant($channelPlayer);
 
         return $this;
     }
@@ -261,17 +250,9 @@ class Channel
         return $this->createdAt;
     }
 
-    private function addAllTimeParticipant(ChannelPlayer $channelPlayer): self
+    public function isClosed(): bool
     {
-        /** @var ChannelPlayer $participant */
-        foreach ($this->allTimeParticipants as $participant) {
-            if ($channelPlayer->getParticipant()->getId() === $participant->getParticipant()->getId()) {
-                return $this;
-            }
-        }
-        $this->allTimeParticipants->add($channelPlayer);
-
-        return $this;
+        return $this->getParticipants()->isEmpty();
     }
 
     private static function setupFakeIdForChannel(self $channel): void

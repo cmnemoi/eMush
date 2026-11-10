@@ -13,7 +13,6 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Timestampable\Traits\TimestampableEntity;
 use Mush\Player\Entity\ClosedPlayer;
-use Mush\Player\Entity\Collection\PlayerCollection;
 use Mush\Player\Enum\EndCauseEnum;
 use Symfony\Component\Serializer\Attribute\Groups;
 
@@ -95,9 +94,14 @@ class ClosedDaedalus
         return $this->daedalusInfo->isDaedalusFinished();
     }
 
+    /**
+     * Summary of getPlayers.
+     *
+     * @return ArrayCollection<int, ClosedPlayer>
+     */
     public function getPlayers(): ArrayCollection
     {
-        return new PlayerCollection($this->players->toArray());
+        return new ArrayCollection($this->players->toArray());
     }
 
     public function addPlayer(ClosedPlayer $player): static

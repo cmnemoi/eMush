@@ -7,6 +7,7 @@ namespace Mush\MetaGame\Entity\Collection;
 use Doctrine\Common\Collections\ArrayCollection;
 use Mush\MetaGame\Entity\ModerationSanction;
 use Mush\MetaGame\Enum\ModerationSanctionEnum;
+use Mush\Player\Entity\PlayerInfo;
 
 /**
  * @template-extends ArrayCollection<int, ModerationSanction>
@@ -37,5 +38,14 @@ class ModerationSanctionCollection extends ArrayCollection
         }
 
         return $activeBan ? $activeBan->isActive() : false;
+    }
+
+    public function isReportedForPlayer(PlayerInfo $player): bool
+    {
+        $reports = $this->filter(
+            static fn (ModerationSanction $moderationAction) => $moderationAction->isType(ModerationSanctionEnum::REPORT) && $moderationAction->getPlayerId() === $player->getId()
+        );
+
+        return !$reports->isEmpty();
     }
 }

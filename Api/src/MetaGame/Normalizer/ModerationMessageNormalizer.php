@@ -16,7 +16,7 @@ final readonly class ModerationMessageNormalizer implements NormalizerInterface
 
     public function supportsNormalization($data, ?string $format = null, array $context = []): bool
     {
-        return $data instanceof Message && \in_array('moderation_read', $context['groups'] ?? [], true) && $data->getParent() === null;
+        return $data instanceof Message && \in_array('moderation_read', $context['groups'] ?? [], true);
     }
 
     public function getSupportedTypes(?string $format): array
@@ -52,16 +52,33 @@ final readonly class ModerationMessageNormalizer implements NormalizerInterface
         }
 
         $translationParameters = $message->getTranslationParameters();
-        $translatedAuthor = null;
-        if ($message->getAuthor()) {
-            $translatedAuthor = $this->translationService->translate(
-                $message->getAuthor()?->getCharacterConfig()->getName(),
-                [],
-                'characters',
-                $language
-            );
-            $translatedMessage = $message->getMessage();
-        } if ($message->isNeronMessage()) {
+
+        $translatedAuthor = $this->getAuthor($message, $language);
+        $translatedPirateAuthor = $this->getPirateAuthor($message, $language);
+        $translatedMessage = $this->getMessage($message, $language, $translationParameters);
+
+        return [
+            'id' => $message->getId(),
+            'character' => [
+                'key' => $character,
+                'value' => $this->translationService->translate(
+                    "{$character}.name",
+                    [],
+                    'characters',
+                    $language
+                ) . $this->getDisplayedAuthor($message, $translatedAuthor, $translatedPirateAuthor),
+            ],
+            'message' => $translatedMessage !== $message->getMessage() ? $translatedMessage . " ({$message->getMessage()})" : $translatedMessage,
+            'date' => $message->getCreatedAt()?->format('d/m/Y H:i'),
+            'child' => $childMessages,
+            'numberOfChildren' => $childrenCount,
+        ];
+    }
+
+    private function getMessage(Message $message, string $language, array $translationParameters): string
+    {
+        $translatedMessage = $message->getMessage();
+        if ($message->isNeronMessage()) {
             $translatedMessage = $this->translationService->translate(
                 $message->getMessage(),
                 $translationParameters,
@@ -77,10 +94,27 @@ final readonly class ModerationMessageNormalizer implements NormalizerInterface
             );
         }
 
-        // get pirated author
-        $translatedPirateAuthor = null;
+        return $translatedMessage;
+    }
+
+    private function getAuthor(Message $message, string $language): ?string
+    {
+        if ($message->getAuthor()) {
+            return $this->translationService->translate(
+                $message->getAuthor()?->getCharacterConfig()->getName(),
+                [],
+                'characters',
+                $language
+            );
+        }
+
+        return null;
+    }
+
+    private function getPirateAuthor(Message $message, string $language): ?string
+    {
         if ($message->getPirateAuthor()) {
-            $translatedPirateAuthor = $this->translationService->translate(
+            return $this->translationService->translate(
                 $message->getPirateAuthor()?->getCharacterConfig()->getName(),
                 [],
                 'characters',
@@ -88,25 +122,10 @@ final readonly class ModerationMessageNormalizer implements NormalizerInterface
             );
         }
 
-        return [
-            'id' => $message->getId(),
-            'character' => [
-                'key' => $character,
-                'value' => $this->translationService->translate(
-                    "{$character}.name",
-                    [],
-                    'characters',
-                    $language
-                ) . $this->getMessageAuthor($message, $translatedAuthor, $translatedPirateAuthor),
-            ],
-            'message' => $translatedMessage !== $message->getMessage() ? $translatedMessage . " ({$message->getMessage()})" : $translatedMessage,
-            'date' => $message->getCreatedAt()?->format('d/m/Y H:i'),
-            'child' => $childMessages,
-            'numberOfChildren' => $childrenCount,
-        ];
+        return null;
     }
 
-    private function getMessageAuthor(Message $message, ?string $translatedAuthor, ?string $translatedPirateAuthor): string
+    private function getDisplayedAuthor(Message $message, ?string $translatedAuthor, ?string $translatedPirateAuthor): string
     {
         if ($message->isAGhostMessage()) {
             return ' (Ghost)';

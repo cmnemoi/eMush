@@ -7,12 +7,14 @@ namespace Mush\Chat\Controller;
 use Mush\Chat\Entity\Channel;
 use Mush\Chat\Entity\Dto\CreateMessage;
 use Mush\Chat\Entity\Message;
+use Mush\Chat\Repository\ChannelRepositoryInterface;
 use Mush\Chat\Services\ChannelServiceInterface;
 use Mush\Chat\Services\MessageServiceInterface;
 use Mush\Chat\Specification\SpecificationInterface;
 use Mush\Chat\Voter\ChannelVoter;
 use Mush\Chat\Voter\MessageVoter;
 use Mush\Daedalus\Entity\Daedalus;
+use Mush\Daedalus\Entity\DaedalusInfo;
 use Mush\Game\Controller\AbstractGameController;
 use Mush\Game\Service\CycleServiceInterface;
 use Mush\Game\Service\TranslationServiceInterface;
@@ -48,6 +50,7 @@ class ChannelController extends AbstractGameController
         private TranslationServiceInterface $translationService,
         private PlayerInfoRepository $playerInfoRepository,
         private GetUserCurrentPlayerUseCase $getUserCurrentPlayer,
+        private ChannelRepositoryInterface $channelRepository,
     ) {
         parent::__construct($adminService);
     }
@@ -512,6 +515,13 @@ class ChannelController extends AbstractGameController
         $this->channelService->markChannelAsReadForPlayer($channel, $player);
 
         return $this->json(['detail' => 'Channel marked as read successfully'], Response::HTTP_OK);
+    }
+
+    #[IsGranted('ROLE_MODERATOR')]
+    #[Route('/private-channels/{id}', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function getPrivateChannelsForDaedalus(DaedalusInfo $daedalusInfo): JsonResponse
+    {
+        return $this->json($this->channelRepository->findPrivateChannelsByDadalus($daedalusInfo)->getValues(), Response::HTTP_OK, context: ['groups' => ['moderation_read']]);
     }
 
     private function getUserPlayer(User $user): Player

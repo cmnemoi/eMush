@@ -10,6 +10,7 @@ type MessageData = {
     isModeration?: boolean;
     isGhost?: boolean;
     numberOfChildren?: number;
+    parentId?: number;
 };
 
 const DEFAULT_CHILDREN_TO_DISPLAY  = 2;
@@ -39,10 +40,11 @@ export class Message {
             this.message = object.message;
             this.character = this.character.load(object.character);
             this.children = [];
+            if(object.child){
             object.child.forEach((childMessageData: Parameters<Message["load"]>[0]) => {
                 const childMessage = (new Message()).load(childMessageData);
                 this.children.push(childMessage);
-            });
+            });}
             this.date = object.date;
             this.isUnread = object.isUnread;
             this.isModeration = object.isModeration;

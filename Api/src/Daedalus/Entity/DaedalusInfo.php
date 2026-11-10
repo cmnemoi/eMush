@@ -12,6 +12,8 @@ use Mush\Exploration\Entity\ClosedExploration;
 use Mush\Game\Entity\GameConfig;
 use Mush\Game\Entity\LocalizationConfig;
 use Mush\Game\Enum\GameStatusEnum;
+use Mush\Player\Entity\ClosedPlayer;
+use Mush\Player\Entity\Player;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'daedalus_info')]
@@ -254,5 +256,25 @@ class DaedalusInfo
         $this->funFacts = $funFacts;
 
         return $this;
+    }
+
+    public function hasAReport(): bool
+    {
+        $daedalus = $this->getDaedalus();
+        if ($daedalus) {
+            $players = $daedalus->getPlayers();
+        } else {
+            $players = $this->getClosedDaedalus()->getPlayers();
+        }
+
+        /** @var ClosedPlayer|Player $player */
+        foreach ($players as $player) {
+            $playerInfo = $player instanceof Player ? $player->getPlayerInfo() : $player->getPlayerInfo();
+            if ($player->getUser()->getModerationSanctions()->isReportedForPlayer($playerInfo)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

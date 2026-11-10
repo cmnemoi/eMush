@@ -12,6 +12,7 @@ use Doctrine\Persistence\ManagerRegistry;
 use Mush\Chat\Entity\Channel;
 use Mush\Chat\Enum\ChannelScopeEnum;
 use Mush\Daedalus\Entity\Daedalus;
+use Mush\Daedalus\Entity\DaedalusInfo;
 use Mush\Player\Entity\Player;
 use Mush\Player\Entity\PlayerInfo;
 
@@ -67,6 +68,35 @@ final class ChannelRepository extends ServiceEntityRepository implements Channel
             ->setParameter('daedalusInfo', $player->getDaedalusInfo());
 
         return new ArrayCollection($query->getResult());
+    }
+
+    public function findPrivateChannelsByDadalus(DaedalusInfo $daedalusInfo): Collection
+    {
+        $needAllChannels = $daedalusInfo->hasAReport();
+
+        $rawQuery = <<<'EOD'
+            SELECT channel.*
+            FROM communication_channel channel
+            WHERE channel.daedalus_info_id = :daedalusInfo AND channel.scope = 'private'
+        EOD;
+
+        $entityManager = $this->getEntityManager();
+
+        $rsm = new ResultSetMappingBuilder($entityManager);
+        $rsm->addRootEntityFromClassMetadata(Channel::class, 'channel');
+
+        $query = $entityManager
+            ->createNativeQuery($rawQuery, $rsm)
+            ->setParameter('daedalusInfo', $daedalusInfo);
+
+        $rawResult = $query->getResult();
+        $result = \is_array($rawResult) ? new ArrayCollection($rawResult) : $result = new ArrayCollection([$rawResult]);
+
+        if (!$needAllChannels) {
+            return $result->filter(static fn (Channel $channel) => !$channel->isClosed());
+        }
+
+        return $result;
     }
 
     public function findMushChannelByDaedalus(Daedalus $daedalus): Channel

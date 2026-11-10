@@ -209,171 +209,36 @@
                 @change="loadLogs(player)"/>
             {{ $t('moderation.ignoreNoise') }}
         </label>
-        <div class="flex-row wrap">
-            <label>{{ $t('moderation.filters.startDate') }} :
-                <input
-                    type="search"
-                    v-model="filters.generalChannel.startDate"
-                    @change="loadPublicChannelMessages(player)"
-                >
-            </label>
-            <label>{{ $t('moderation.filters.endDate') }} :
-                <input
-                    type="search"
-                    v-model="filters.generalChannel.endDate"
-                    @change="loadPublicChannelMessages(player)"
-                >
-            </label>
-            <label>{{ $t('moderation.filters.messageAuthor') }} :
-                <input
-                    type="search"
-                    v-model="filters.generalChannel.author"
-                    @change="loadPublicChannelMessages(player)"
-                >
-            </label>
-            <label>{{ $t('moderation.filters.messageContent') }} :
-                <input
-                    type="search"
-                    v-model="filters.generalChannel.messageContent"
-                    @change="loadPublicChannelMessages(player)"
-                >
-            </label>
-            <button
-                class="action-button"
-                @click="openAllMessages(this.publicChannelMessages)"
-            >
-                {{ $t('moderation.openAllMessage') }}
-            </button>
-        </div>
-        <div class="messages-container">
-            <h2> {{ $t('moderation.generalChannel') }}</h2>
-            <div v-if="publicChannelMessages.length > 0">
-                <section v-for="(message, id) in publicChannelMessages" :key="id" >
-                    <Message
-                        :message="message"
-                        :is-root="true"
-                        :is-replyable="false"
-                        :admin-mode = "true"
-                    />
-                    <button
-                        v-if="message.hasChildrenToDisplay()"
-                        class="toggle-children"
-                        @click="toggleChildrenAndScroll(message)"
-                    >
-                        {{ ($t(message.isOpen === false ? 'game.communications.showMessageChildren' : 'game.communications.hideMessageChildren', { count: message.getAdditionalChildrenCount() })) }}
-                    </button>
-                    <Message
-                        v-for="(child, childId) in message.getChildren()"
-                        ref="children"
-                        :key="childId"
-                        :message="child"
-                        :is-replyable="false"
-                        :admin-mode = "true"
-                        :is-root="false"
-                    />
-                </section>
-            </div>
-            <span v-else>{{ $t('moderation.nothingToDisplay') }}</span>
-        </div>
-        <div class="flex-row wrap">
-            <label>{{ $t('moderation.filters.startDate') }} :
-                <input
-                    type="search"
-                    v-model="filters.mushChannel.startDate"
-                    @change="loadMushChannelMessages(player)"
-                >
-            </label>
-            <label>{{ $t('moderation.filters.endDate') }} :
-                <input
-                    type="search"
-                    v-model="filters.mushChannel.endDate"
-                    @change="loadMushChannelMessages(player)"
-                >
-            </label>
-            <label>{{ $t('moderation.filters.messageAuthor') }} :
-                <input
-                    type="search"
-                    v-model="filters.mushChannel.author"
-                    @change="loadMushChannelMessages(player)"
-                >
-            </label>
-            <label>{{ $t('moderation.filters.messageContent') }} :
-                <input
-                    type="search"
-                    v-model="filters.mushChannel.messageContent"
-                    @change="loadMushChannelMessages(player)"
-                >
-            </label>
-        </div>
-        <div class="messages-container">
-            <h2>{{ $t('moderation.mushChannel') }}</h2>
-            <div v-if="mushChannelMessages.length > 0">
-                <section v-for="(message, id) in mushChannelMessages" :key="id">
-                    <Message
-                        :message="message"
-                        :is-root="true"
-                        :is-replyable="false"
-                        :admin-mode = "true"
-                    />
-                </section>
-            </div>
-            <span v-else>{{ $t('moderation.nothingToDisplay') }}</span>
-        </div>
-        <div class="flex-row" v-if="privateChannels.length > 0">
-            <label>{{ $t('moderation.filters.startDate') }} :
-                <input
-                    type="search"
-                    v-model="filters.privateChannel.startDate"
-                    @change="loadPrivateChannelsMessages(player)"
-                >
-            </label>
-            <label>{{ $t('moderation.filters.endDate') }} :
-                <input
-                    type="search"
-                    v-model="filters.privateChannel.endDate"
-                    @change="loadPrivateChannelsMessages(player)"
-                >
-            </label>
-            <label>{{ $t('moderation.filters.messageAuthor') }} :
-                <input
-                    type="search"
-                    v-model="filters.privateChannel.author"
-                    @change="loadPrivateChannelsMessages(player)"
-                >
-            </label>
-            <label>{{ $t('moderation.filters.messageContent') }} :
-                <input
-                    type="search"
-                    v-model="filters.privateChannel.messageContent"
-                    @change="loadPrivateChannelsMessages(player)"
-                >
-            </label>
-        </div>
-        <div v-for="(channel, id) in privateChannels" :key="id" class="messages-container">
-            <h2>{{ $t('moderation.privateChannel') }} {{ channel.id }} :</h2>
-            <div v-if="channel.messages.length > 0">
-                <section v-for="(message, messageId) in channel.messages" :key="messageId">
-                    <Message
-                        :message="message"
-                        :is-root="true"
-                        :is-replyable="false"
-                        :admin-mode = "true"
-                    />
-                </section>
-            </div>
-            <span v-else>{{ $t('moderation.nothingToDisplay') }}</span>
-        </div>
+
+        <Channel
+            v-if="publicChannel"
+            :name="$t('moderation.generalChannel')"
+            :channel="publicChannel"
+            :contain-threads="true"
+        />
+        <Channel
+            v-if="mushChannel"
+            :name="$t('moderation.mushChannel')"
+            :channel="mushChannel"
+            :contain-threads="false"
+        />
+        <Channel
+            v-for="channel in privateChannels"
+            :key="channel.id"
+            :name="$t('moderation.privateChannel')"
+            :channel="channel"
+            :contain-threads="false"
+        />
     </template>
     <button class="action-button" @click="goBack">{{ $t("util.goBack") }}</button>
 </template>
 
 <script lang="ts">
 import Log from "@/components/Game/Communications/Messages/Log.vue";
-import Message from "@/components/Game/Communications/Messages/Message.vue";
 import { ModerationViewPlayer } from "@/entities/ModerationViewPlayer";
 import { defineComponent } from "vue";
 import ModerationService from "@/services/moderation.service";
-import { Message as MessageEntity } from "@/entities/Message";
+import { Channel as ChannelEntity } from "@/entities/Channel";
 import ModerationActionPopup from "@/components/Moderation/ModerationActionPopup.vue";
 import Datatable from "@/components/Utils/Datatable/Datatable.vue";
 import qs from "qs";
@@ -383,15 +248,10 @@ import SanctionDetailPage from "@/components/Moderation/SanctionDetailPage.vue";
 import ModerationActorCell from "@/components/Moderation/ModerationDatatable/ModerationActorCell.vue";
 import ModerationRowActions from "@/components/Moderation/ModerationDatatable/ModerationRowActions.vue";
 import { ModerationSanction } from "@/entities/ModerationSanction";
-import { ModerationChannel } from "@/entities/ModerationChannel";
 import { RoomLog } from "@/entities/RoomLog";
 import { formatModerationDate } from "@/utils/moderation/formatModerationDate";
 import { goToClosedShip } from "@/utils/moderation/sanctionEvidenceNavigation";
-
-interface PrivateChannel {
-    id: number,
-    messages: MessageEntity[],
-}
+import Channel from "../Utils/Channel.vue";
 
 interface ModerationViewPlayerData {
     filters: {
@@ -401,30 +261,12 @@ interface ModerationViewPlayerData {
             cycle: integer | null,
             room: string,
         },
-        generalChannel: {
-            author: string,
-            messageContent: string,
-            startDate: string,
-            endDate: string,
-        },
-        mushChannel: {
-            author: string,
-            messageContent: string,
-            startDate: string,
-            endDate: string,
-        },
-        privateChannel: {
-            author: string,
-            messageContent: string,
-            startDate: string,
-            endDate: string,
-        }
     },
-    mushChannelMessages: MessageEntity[],
-    publicChannelMessages: MessageEntity[],
+    mushChannel: ChannelEntity,
+    publicChannel: ChannelEntity,
     player: ModerationViewPlayer | null,
     playerLogs: { day: number, cycle: number, roomLogs: RoomLog[] }[] | null,
-    privateChannels: PrivateChannel[],
+    privateChannels: ChannelEntity[],
     errors: {[key: string]: string[]},
     moderationDialogVisible: boolean,
     currentAction: { key: string, value: string },
@@ -441,8 +283,8 @@ export default defineComponent({
         SanctionDetailPage,
         Datatable,
         Log,
-        Message,
-        ModerationActionPopup
+        ModerationActionPopup,
+        Channel
     },
     data() : ModerationViewPlayerData {
         return {
@@ -453,29 +295,11 @@ export default defineComponent({
                     cycle: null,
                     room: ""
                 },
-                generalChannel: {
-                    author: "",
-                    messageContent: "",
-                    startDate: "",
-                    endDate: new Date().toISOString()
-                },
-                mushChannel: {
-                    author: "",
-                    messageContent: "",
-                    startDate: "",
-                    endDate: new Date().toISOString()
-                },
-                privateChannel: {
-                    author: "",
-                    messageContent: "",
-                    startDate: "",
-                    endDate: new Date().toISOString()
-                }
             },
-            mushChannelMessages: [],
-            publicChannelMessages: [],
             player: null,
             playerLogs: null,
+            publicChannel: null,
+            mushChannel: null,
             privateChannels: [],
             errors: {},
             moderationDialogVisible: false,
@@ -589,58 +413,32 @@ export default defineComponent({
                     console.error(error);
                 });
         },
-        async loadMushChannelMessages(player: ModerationViewPlayer) {
-            this.mushChannelMessages = [];
-            const mushChannel = await ModerationService.getPlayerDaedalusChannelByScope(player, "mush").then((channel: ModerationChannel) => {
-                return channel;
+
+        async loadMushChannel(player: ModerationViewPlayer) {
+            await ModerationService.getPlayerDaedalusChannelByScope(player.daedalusId, "mush").then((channel: ChannelEntity) => {
+                this.mushChannel = channel;
             }).catch((error) => {
                 console.error(error);
             });
-
-            if (mushChannel) {
-                await ModerationService.getChannelMessages(mushChannel, this.filters.mushChannel)
-                    .then((response) => {
-                        this.mushChannelMessages = response;
-                    })
-                    .catch((error) => {
-                        console.error(error);
-                    });
-            }
         },
-        async loadPrivateChannelsMessages(player: ModerationViewPlayer) {
+        async loadPrivateChannels(player: ModerationViewPlayer) {
             this.privateChannels = [];
-            await ModerationService.getPlayerPrivateChannels(player).then((channels: ModerationChannel[]) => {
-                channels.forEach((channel) => {
-                    ModerationService.getChannelMessages(channel, this.filters.privateChannel)
-                        .then((response) => {
-                            this.privateChannels.push({ id: channel.id, messages: response });
-                        })
-                        .catch((error) => {
-                            console.error(error);
-                        });
+            await ModerationService.getPlayerPrivateChannels(player).then((channels: ChannelEntity[]) => {
+                channels.forEach((ChannelEntity) => {
+                    this.privateChannels.push(ChannelEntity);
                 });
             }).catch((error) => {
                 console.error(error);
             });
         },
-        async loadPublicChannelMessages(player: ModerationViewPlayer) {
-            this.publicChannelMessages = [];
-            const publicChannel = await ModerationService.getPlayerDaedalusChannelByScope(player, "public").then((channel: ModerationChannel) => {
-                return channel;
+        async loadPublicChannel(player: ModerationViewPlayer) {
+            await ModerationService.getPlayerDaedalusChannelByScope(player.daedalusId, "public").then((channel: ChannelEntity) => {
+                this.publicChannel = channel;
             }).catch((error) => {
                 console.error(error);
             });
-
-            if (publicChannel) {
-                await ModerationService.getChannelMessages(publicChannel, this.filters.generalChannel)
-                    .then((response) => {
-                        this.publicChannelMessages = response;
-                    })
-                    .catch((error) => {
-                        console.error(error);
-                    });
-            }
         },
+
         async loadPlayerReports() {
             const params: { header: Record<string, string>; params: Record<string, unknown>; paramsSerializer: typeof qs.stringify } = {
                 header: {
@@ -678,17 +476,15 @@ export default defineComponent({
             await ModerationService.getModerationViewPlayer(Number(this.$route.params.playerId))
                 .then((response) => {
                     this.player = new ModerationViewPlayer().load(response.data);
-                    this.setupAuthorFilters();
-                    this.setupStartDateFilters();
                 })
                 .catch((error) => {
                     console.error(error);
                 });
             if (this.player) {
                 await this.loadLogs(this.player);
-                await this.loadPublicChannelMessages(this.player);
-                await this.loadMushChannelMessages(this.player);
-                await this.loadPrivateChannelsMessages(this.player);
+                await this.loadPublicChannel(this.player);
+                await this.loadMushChannel(this.player);
+                await this.loadPrivateChannels(this.player);
                 await this.loadPlayerReports();
             }
         },
@@ -696,18 +492,6 @@ export default defineComponent({
             const newDate = new Date(date);
             newDate.setDate(newDate.getDate() - 1);
             return newDate;
-        },
-        setupAuthorFilters() {
-            this.generalChannelAuthorFilter = this.player?.character?.key || "";
-            this.mushChannelAuthorFilter = this.player?.character?.key || "";
-            this.privateChannelAuthorFilter = this.player?.character?.key || "";
-        },
-        setupStartDateFilters() {
-            if (this.player?.cycleStartedAt) {
-                this.mushChannelStartDateFilter = this.getDateMinusOneDay(this.player.cycleStartedAt).toISOString();
-                this.generalChannelStartDateFilter = this.getDateMinusOneDay(this.player.cycleStartedAt).toISOString();
-                this.privateChannelStartDateFilter = this.getDateMinusOneDay(this.player.cycleStartedAt).toISOString();
-            }
         },
         paginationClick(page: number) {
             this.reportPagination.currentPage = page;
@@ -724,23 +508,15 @@ export default defineComponent({
                 || evidenceClass === 'commanderMission'
                 || evidenceClass === 'comManagerAnnouncement'
             ) {
-                const startDate = new Date(sanctionEvidence.date.getTime() - 30*60000).toISOString();
-                const endDate = new Date(sanctionEvidence.date.getTime() + 30*60000).toISOString();
 
                 this.filters.logs.cycle = sanctionEvidence.cycle;
                 this.filters.logs.day = sanctionEvidence.day;
-                this.filters.privateChannel.startDate = startDate;
-                this.filters.privateChannel.endDate = endDate;
-                this.filters.mushChannel.startDate = startDate;
-                this.filters.mushChannel.endDate = endDate;
-                this.filters.generalChannel.startDate = startDate;
-                this.filters.generalChannel.endDate = endDate;
 
                 await Promise.all([
                     this.loadLogs(this.player),
-                    this.loadPublicChannelMessages(this.player),
-                    this.loadMushChannelMessages(this.player),
-                    this.loadPrivateChannelsMessages(this.player)
+                    this.loadPublicChannel(this.player),
+                    this.loadMushChannel(this.player),
+                    this.loadPrivateChannels(this.player)
                 ]);
 
                 this.$nextTick(() => {
@@ -754,46 +530,9 @@ export default defineComponent({
                 await goToClosedShip(sanctionEvidence.id);
             }
         },
-        async openAllMessages(messages: MessageEntity[]): Promise<void> {
-            const closedThreads = messages.filter((message: MessageEntity) => {
-                return message.hasChildrenToDisplay() && !message.isOpen;
-            });
-            await Promise.all(closedThreads.map((message: MessageEntity) => this.toggleThread(message)));
-        },
-        toggleThread: async function (message: MessageEntity): Promise<void> {
-            if (message.isOpen === false)
-            {
-                await ModerationService.reloadMessageWithAllChildren(message);
-            }
-            message.toggleChildren();
-        },
-        toggleChildrenAndScroll: async function (message: MessageEntity): Promise<void> {
-            await this.toggleThread(message);
-
-            if (message.isOpen === false) {
-                return;
-            }
-
-            this.$nextTick(() => {
-                const firstUnreadChild = message.getFirstUnreadChild();
-                const lastChild = message.getLastChild();
-                const childrenComponents = (this.$refs.children ?? []) as Array<InstanceType<typeof Message>>;
-                if (firstUnreadChild) {  // Scroll to the first unread message if there is one
-                    const firstUnreadComponent = childrenComponents.find((component: InstanceType<typeof Message>) => {
-                        return component.message.id === firstUnreadChild.id;
-                    });
-                    firstUnreadComponent?.scrollIntoView();
-                } else if (lastChild) { // Scroll to the last message otherwise
-                    const lastChildComponent = childrenComponents.find((component: InstanceType<typeof Message>) => {
-                        return component.message.id === lastChild.id;
-                    });
-                    lastChildComponent?.scrollIntoView();
-                }
-            });
-        },
     },
-    beforeMount() {
-        this.loadData();
+    async beforeMount() {
+        await this.loadData();
     }
 });
 </script>

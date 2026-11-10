@@ -1,6 +1,8 @@
 import { ChannelParticipant, ChannelParticipantData } from "./ChannelParticipant";
 import { ChannelType } from "@/enums/communication.enum";
 
+export type ChannelScope = "public" | "mush" | "private";
+
 export type CommanderMission = {
     id: number,
     commander: {id: number, key: string, name: string},

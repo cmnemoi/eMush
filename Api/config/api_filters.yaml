@@ -198,3 +198,10 @@ services:
         autowire: false
         autoconfigure: false
         public: false
+    message.exists_filter:
+        parent: 'api_platform.doctrine.orm.exists_filter'
+        arguments: [ { parent: ~ } ]
+        tags:  [ 'api_platform.filter' ]
+        autowire: false
+        autoconfigure: false
+        public: false

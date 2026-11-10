@@ -10,6 +10,7 @@ use Mush\Chat\Entity\Channel;
 use Mush\Chat\Entity\ChannelPlayer;
 use Mush\Chat\Enum\ChannelScopeEnum;
 use Mush\Daedalus\Entity\Daedalus;
+use Mush\Daedalus\Entity\DaedalusInfo;
 use Mush\Player\Entity\Player;
 use Mush\Player\Entity\PlayerInfo;
 
@@ -108,6 +109,11 @@ final class InMemoryChannelRepository implements ChannelRepositoryInterface
     public function wrapInTransaction(callable $operation): mixed
     {
         return $operation();
+    }
+
+    public function findPrivateChannelsByDadalus(DaedalusInfo $daedalusInfo): Collection
+    {
+        return new ArrayCollection();
     }
 
     /**

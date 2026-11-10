@@ -26,7 +26,7 @@ use Symfony\Component\Serializer\Annotation\Groups;
     operations: [
         new GetCollection(
             security: 'is_granted("ROLE_MODERATOR")',
-            filters: ['message.search_filter', 'date.order_filter', 'default.date_filter'],
+            filters: ['message.search_filter', 'date.order_filter', 'default.date_filter', 'message.exists_filter'],
         ),
         new Get(
             security: 'is_granted("ROLE_MODERATOR")',

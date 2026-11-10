@@ -4,12 +4,11 @@ import urlJoin from "url-join";
 import store from "@/store";
 import { PlayerInfo } from "@/entities/PlayerInfo";
 import { Message } from "@/entities/Message";
-import { Channel } from "@/entities/Channel";
+import { Channel, ChannelScope } from "@/entities/Channel";
 import { ModerationViewPlayer } from "@/entities/ModerationViewPlayer";
 import { Player } from "@/entities/Player";
 import { ModerationSanction } from "@/entities/ModerationSanction";
 import { ContactablePlayer } from "@/entities/ContactablePlayer";
-import { ModerationChannel, ChannelScope } from "@/entities/ModerationChannel";
 import { AxiosResponse, AxiosRequestConfig } from "axios";
 import { toArray } from "@/utils/toArray";
 
@@ -22,6 +21,7 @@ type RoomLogGroup = {
 const API_URL = import.meta.env.VITE_APP_API_URL as string;
 
 const CHANNEL_ENDPOINT = urlJoin(API_URL, "channels");
+const CHANNEL_CONTROLLER_ENDPOINT = urlJoin(API_URL, "channel");
 const MESSAGES_ENDPOINT = urlJoin(API_URL, "messages");
 const MODERATION_ENDPOINT = urlJoin(API_URL, "moderation");
 const PLAYER_INFO_ENDPOINT = urlJoin(API_URL, "player_infos");
@@ -71,24 +71,38 @@ const ModerationService = {
 
         return response;
     },
-    getChannelMessages: async(channel: Channel, filters: { startDate: string, endDate: string, messageContent?: string, author?: string } ): Promise<Message[]> => {
+    getChannelMessages: async(channel: Channel, filters: { startDate?: string, endDate?: string, messageContent?: string, author?: string } ): Promise<Message[]> => {
         await store.dispatch('gameConfig/setLoading', { loading: true });
-        const queryParameters = `pagination=false&channel.id=${channel.id}`
-            + (filters.startDate ? `&updatedAt[after]=${filters.startDate}` : '')
-            + (filters.endDate ? `&updatedAt[before]=${filters.endDate}` : '')
-            + (filters.messageContent ? `&message=${filters.messageContent}` : '')
-            + (filters.author ? `&author.characterConfig.characterName=${filters.author}` : ''
-            ) + '&order[updatedAt]=desc';
 
-        const messages = await ApiService.get(`${MESSAGES_ENDPOINT}?${queryParameters}`).then((response) => {
+        const noThread = filters.author !== undefined || filters.messageContent !== undefined;
+
+        const queryParameters = `pagination=false&channel.id=${channel.id}`
+            + (filters.startDate ? `&updatedAt[after]=${encodeURIComponent(filters.startDate)}` : '')
+            + (filters.endDate ? `&updatedAt[before]=${encodeURIComponent(filters.endDate)}` : '')
+            + (filters.messageContent ? `&message=${encodeURIComponent(filters.messageContent)}` : '')
+            + (filters.author ? `&author.characterConfig.characterName=${encodeURIComponent(filters.author)}` : '')
+            + (noThread === false ? `&exists[parent]=false` : '')
+            + '&order[updatedAt]=desc';
+
+        const messages : Message[] = [];
+
+        await ApiService.get(`${MESSAGES_ENDPOINT}?${queryParameters}`).then((response) => {
             return response.data['hydra:member']
                 .filter((messageData: object) => {
                     return messageData.hasOwnProperty('message');
                 })
-                .map((messageData: object) => {
-                    return (new Message()).load(messageData);
+
+                .forEach((messageData: object) => {
+                    const m = new Message().load(messageData);
+                    messages.push(m);
+
+                    if(noThread){
+                    m.children = [];
+                    }
                 });
         });
+
+
         await store.dispatch('gameConfig/setLoading', { loading: false });
 
         return messages;
@@ -100,35 +114,34 @@ const ModerationService = {
 
         return response;
     },
-    getPlayerDaedalusChannelByScope: async(player: ModerationViewPlayer, scope: ChannelScope): Promise<ModerationChannel> => {
+    getPlayerDaedalusChannelByScope: async(shipId : integer, scope: ChannelScope): Promise<Channel> => {
         await store.dispatch('gameConfig/setLoading', { loading: true });
-        const channels = await ApiService.get(`${CHANNEL_ENDPOINT}?daedalusInfo.id=${player.daedalusId}&scope=${scope}`).then((response) => {
+        const channels = await ApiService.get(`${CHANNEL_ENDPOINT}?daedalusInfo.id=${shipId}&scope=${scope}`).then((response) => {
+
             return response.data['hydra:member'].map((channelData) => {
-                return {
-                    id: channelData.id,
-                    scope: channelData.scope,
-                    name: channelData.name,
-                    participants: channelData.participants,
-                    allTimeParticipants: channelData.allTimeParticipants
-                };
+                 return new Channel().load(channelData);
             });
         });
         await store.dispatch('gameConfig/setLoading', { loading: false });
 
-        return channels[0] as ModerationChannel;
+        return channels[0] as Channel;
     },
-    getPlayerPrivateChannels: async(player: ModerationViewPlayer): Promise<ModerationChannel[]> => {
+    getPlayerPrivateChannels: async(player: ModerationViewPlayer): Promise<Channel[]> => {
         await store.dispatch('gameConfig/setLoading', { loading: true });
-        const channels = await ApiService.get(`${CHANNEL_ENDPOINT}?pagination=false&scope=private&allTimeParticipants.participant.id=${player.id}`).then((response) => {
+        const channels = await ApiService.get(`${CHANNEL_ENDPOINT}?pagination=false&scope=private&participants.participant.id=${player.id}`).then((response) => {
             return response.data['hydra:member'].map((channelData) => {
-                return {
-                    id: channelData.id,
-                    scope: channelData.scope,
-                    name: channelData.name,
-                    participants: channelData.participants,
-                    allTimeParticipants: channelData.allTimeParticipants
-                } as ModerationChannel;
+                return new Channel().load(channelData);
             });
+        });
+
+        await store.dispatch('gameConfig/setLoading', { loading: false });
+
+        return channels;
+    },
+    getPrivateChannelsByDaedalus: async(shipId : integer): Promise<Channel[]> => {
+        await store.dispatch('gameConfig/setLoading', { loading: true });
+        const channels = await ApiService.get(urlJoin(CHANNEL_CONTROLLER_ENDPOINT, 'private-channels', String(shipId))).then((response) => {
+            return response.data.map((data) => {return new Channel().load(data)});
         });
 
         await store.dispatch('gameConfig/setLoading', { loading: false });

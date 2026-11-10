@@ -1,5 +1,5 @@
 import { expect } from "vitest";
-import { SelectableCharacter } from "../models";
+import { RANDOM_CHARACTER_KEY, SelectableCharacter } from "../models";
 import { ShipInPartance, ShipOnScreen, ShipSelectionDriver } from "./shipSelectionDriver";
 
 export function theShipSelection(driver: ShipSelectionDriver) {
@@ -65,6 +65,12 @@ export function theShipSelection(driver: ShipSelectionDriver) {
 
         async whenThePlayerStartsTheGameAs(choice: { character: SelectableCharacter }) {
             await driver.startTheGameAs(choice);
+
+            return dsl;
+        },
+
+        async whenThePlayerStartsTheGameAsARandomCharacter() {
+            await driver.startTheGameAsARandomCharacter();
 
             return dsl;
         },
@@ -146,6 +152,13 @@ export function theShipSelection(driver: ShipSelectionDriver) {
         thenTheGameStartsAs(choice: { character: SelectableCharacter }) {
             expect(driver.gameStarted()?.character, 'the character the game started with')
                 .toBe(choice.character.key);
+
+            return dsl;
+        },
+
+        thenTheGameStartsAsARandomCharacter() {
+            expect(driver.gameStarted()?.character, 'the character the game started with')
+                .toBe(RANDOM_CHARACTER_KEY);
 
             return dsl;
         },

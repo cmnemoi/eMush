@@ -30,6 +30,29 @@ export type SelectableCharacter = {
     available: boolean;
 };
 
+/** Character key asking the server to pick one of the characters still available aboard. */
+export const RANDOM_CHARACTER_KEY = 'random';
+
+/**
+ * A stand-in for any character still available aboard, chosen by the server when the game starts.
+ * Always offered: the server refuses the game if nobody is left by then.
+ */
+export const RANDOM_CHARACTER: SelectableCharacter = {
+    key: RANDOM_CHARACTER_KEY,
+    name: '',
+    abstract: '',
+    description: '',
+    level: 0,
+    skills: [],
+    traits: [],
+    available: true
+};
+
+/** Whether the character stands for a random one rather than a given crewmate. */
+export function isRandomCharacter(character: SelectableCharacter): boolean {
+    return character.key === RANDOM_CHARACTER_KEY;
+}
+
 const SHIPS_ORDER = [GameLocales.FR, GameLocales.EN, GameLocales.ES];
 
 export const isInPartance = (ship: Ship): boolean => ship.maxPlayers !== null;

@@ -15,11 +15,13 @@ use Mush\Equipment\ValueObject\DamageSpread;
 use Mush\Equipment\WeaponEffect\OneShotWeaponEffectHandler;
 use Mush\Game\ConfigData\EventConfigData;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Game\Service\Random\FakeGetRandomElementsFromArrayService;
 use Mush\Player\Factory\PlayerFactory;
 use Mush\Player\Repository\ClosedPlayerRepositoryInterface;
 use Mush\Player\Repository\InMemoryPlayerRepository;
 use Mush\Player\Repository\PlayerInfoRepositoryInterface;
 use Mush\Player\Service\PlayerService;
+use Mush\Player\Service\ResolveCharacterToEmbodyService;
 use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Tests\unit\Game\TestDoubles\FakeAdminService;
 use PHPUnit\Framework\TestCase;
@@ -43,6 +45,7 @@ final class OneShotWeaponEffectHandlerTest extends TestCase
                 playerInfoRepository: self::createStub(PlayerInfoRepositoryInterface::class),
                 entityManager: self::createStub(EntityManagerInterface::class),
                 adminService: new FakeAdminService(),
+                resolveCharacterToEmbody: new ResolveCharacterToEmbodyService(new FakeGetRandomElementsFromArrayService()),
             )
         );
     }

@@ -79,6 +79,7 @@ final class PlayerCatOwnerAwakenEventCest extends AbstractFunctionalTest
             ->setUserName(Uuid::v4()->toRfc4122());
         $I->haveInRepository($user);
 
+        $this->makeCharacterAvailableAboard($I, CharacterEnum::RALUCA);
         $this->raluca = $this->playerService->createPlayer($this->daedalus, $user, CharacterEnum::RALUCA);
     }
 
@@ -90,6 +91,7 @@ final class PlayerCatOwnerAwakenEventCest extends AbstractFunctionalTest
             ->setUserName(Uuid::v4()->toRfc4122());
         $I->haveInRepository($user);
 
+        $this->makeCharacterAvailableAboard($I, CharacterEnum::ROLAND);
         $this->roland = $this->playerService->createPlayer($this->daedalus, $user, CharacterEnum::ROLAND);
     }
 }

@@ -35,7 +35,6 @@ use Mush\Game\Service\CycleServiceInterface;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Game\Service\RandomServiceInterface;
 use Mush\Player\Entity\Collection\PlayerCollection;
-use Mush\Player\Entity\Config\CharacterConfig;
 use Mush\Player\Entity\Config\CharacterConfigCollection;
 use Mush\Player\Entity\Player;
 use Mush\Player\Enum\EndCauseEnum;
@@ -192,11 +191,7 @@ class DaedalusService implements DaedalusServiceInterface
 
     public function findAvailableCharacterForDaedalus(Daedalus $daedalus): Collection
     {
-        return $daedalus->getAvailableCharacters()->filter(
-            static fn (CharacterConfig $characterConfig) => !$daedalus->getPlayers()->exists(
-                static fn (int $key, Player $player) => ($player->getName() === $characterConfig->getCharacterName())
-            )
-        );
+        return $daedalus->getCharactersStillAvailable();
     }
 
     public function createDaedalus(GameConfig $gameConfig, string $name, string $language): Daedalus

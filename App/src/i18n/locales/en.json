@@ -786,7 +786,10 @@
 		"youCantChoose": ":{characterKey}: **{characterName}** has already been chosen by another player",
 		"traits": "Traits",
 		"skills": "Skills",
-		"moreInfo": "Click on a crewmate to know more details"
+		"moreInfo": "Click on a crewmate to know more details",
+		"randomCharacter": "Random",
+		"youChooseRandom": "You choose a **random character**",
+		"randomCharacterDescription": "You will be given a random character among those still available. You will find out who you are when you wake up aboard the Daedalus!"
 	},
 	"game": {
 		"communications": {
@@ -1007,6 +1010,7 @@
 		"mustAcceptRules": "You must accept the rules in order to play!",
 		"daedalusFull": "This Daedalus is full; choose another one!",
 		"daedalusNotAcceptingNewPlayers": "This Daedalus is no longer accepting new players; choose another one!",
+		"characterNotAvailable": "This character is no longer available; choose another one!",
 		"daedalusAlreadyFinished": "This Daedalus has already completed his journey.",
 		"invalidParameters": "The request sent is invalid.",
 		"unknown": "An unexpected error occurred. Please try again later.",

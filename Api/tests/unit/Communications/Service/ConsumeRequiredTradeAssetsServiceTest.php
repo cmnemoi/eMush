@@ -29,6 +29,7 @@ use Mush\Player\Repository\ClosedPlayerRepositoryInterface;
 use Mush\Player\Repository\PlayerInfoRepositoryInterface;
 use Mush\Player\Repository\PlayerRepositoryInterface;
 use Mush\Player\Service\PlayerService;
+use Mush\Player\Service\ResolveCharacterToEmbodyService;
 use Mush\Project\Entity\Project;
 use Mush\Project\Factory\ProjectFactory;
 use Mush\Project\Repository\ProjectRepositoryInterface;
@@ -410,6 +411,7 @@ final class ConsumeRequiredTradeAssetsServiceTest extends TestCase
             $this->createPlayerInfoRepositoryStub(),
             $this->createEntityManagerInterfaceStub(),
             adminService: new FakeAdminService(),
+            resolveCharacterToEmbody: new ResolveCharacterToEmbodyService(new FakeGetRandomElementsFromArrayService()),
         );
         $this->randomService = new RandomService(
             $this->createEntityManagerInterfaceStub(),

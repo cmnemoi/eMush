@@ -33,7 +33,7 @@ class PlayerControllerCest
         $this->playerService = $I->grabService(PlayerServiceInterface::class);
         $this->gameConfig = $I->grabEntityFromRepository(GameConfig::class, ['name' => GameConfigEnum::DEFAULT]);
 
-        $this->givenDaedalusAndPlayerExist();
+        $this->givenDaedalusAndPlayerExist($I);
     }
 
     public function testUpdatePersonalNotesTabsSuccess(ApiTester $I): void
@@ -162,9 +162,11 @@ class PlayerControllerCest
         $this->thenResponseShouldContainTabs($I, true, $tabs['tabs']);
     }
 
-    private function givenDaedalusAndPlayerExist(): void
+    private function givenDaedalusAndPlayerExist(ApiTester $I): void
     {
         $this->daedalus = $this->daedalusService->createDaedalus($this->gameConfig, 'test_daedalus', LanguageEnum::FRENCH);
+        $this->daedalus->addAvailableCharacter($this->gameConfig->getCharactersConfig()->getByNameOrThrow(CharacterEnum::ANDIE));
+        $I->haveInRepository($this->daedalus);
         $this->player = $this->playerService->createPlayer($this->daedalus, $this->user, CharacterEnum::ANDIE);
     }
 

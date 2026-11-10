@@ -114,6 +114,15 @@ describe.each([
         selection.thenNoGameStarts();
     });
 
+    it('lets the server pick a random character among those still free aboard', async () => {
+        selection.givenTheCrewAvailableOn({ ship: 'fr', characters: [andie, kuanTi] });
+        await selection.givenThePlayerHasBoarded({ ship: 'fr' });
+
+        await selection.whenThePlayerStartsTheGameAsARandomCharacter();
+
+        selection.thenTheGameStartsAsARandomCharacter();
+    });
+
     it('explains a refused boarding and leaves the player among the ships', async () => {
         selection.givenBoardingIsRefusedBecause({ reason: 'alreadyInGame' });
         await selection.givenThePlayerIsLookingAtTheShips();

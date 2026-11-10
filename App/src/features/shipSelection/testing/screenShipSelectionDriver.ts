@@ -96,6 +96,13 @@ export function screenDriver(): ShipSelectionDriver {
             await settle();
         },
 
+        async startTheGameAsARandomCharacter() {
+            await shown().get('[data-testid="random-character"]').trigger('click');
+            await settle();
+            await shown().get('[data-testid="start-game"]').trigger('click');
+            await settle();
+        },
+
         shipsOffered: () => shown().findAll('[data-testid^="ship-"]').map(readShip),
 
         crewOffered: () => shown()

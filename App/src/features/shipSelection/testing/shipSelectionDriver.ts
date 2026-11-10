@@ -29,6 +29,7 @@ export interface ShipSelectionDriver {
     board(boarding: { ship: string }): Promise<void>;
     goBackToTheShips(): Promise<void>;
     startTheGameAs(choice: { character: SelectableCharacter }): Promise<void>;
+    startTheGameAsARandomCharacter(): Promise<void>;
 
     shipsOffered(): ShipOnScreen[];
     crewOffered(): string[];

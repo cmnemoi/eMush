@@ -25,11 +25,31 @@
                 <img :src="characterBody(character)">
             </div>
         </section>
+        <section
+            v-if="characters.length > 0"
+            class="char random-char"
+            data-testid="random-character"
+            @click="displayedCharacter = RANDOM_CHARACTER"
+        >
+            <div class="header">
+                <p class="level">?</p>
+                <h2 class="name">{{ $t('charSelection.randomCharacter') }}</h2>
+            </div>
+            <div class="portrait">
+                <div class="unknown-portrait"/>
+            </div>
+            <div class="body unknown-body"/>
+        </section>
     </div>
 
     <div class="char-details" ref="charDetailsRef" v-if="displayedCharacter">
         <span
-            v-if="displayedCharacter.available"
+            v-if="isRandomCharacterDisplayed"
+            class="choice"
+            v-html="formatText($t('charSelection.youChooseRandom'))"
+        />
+        <span
+            v-else-if="displayedCharacter.available"
             class="choice"
             v-html="formatText($t('charSelection.youChoose', {characterKey: displayedCharacter.key, characterName: characterCompleteName(displayedCharacter)}))"
         />
@@ -38,46 +58,55 @@
             :class="{ 'choice': 1, disabled: !displayedCharacter.available}"
             v-html="formatText($t('charSelection.youCantChoose', {characterKey: displayedCharacter.key, characterName: characterCompleteName(displayedCharacter)}))"
         />
-        <div class="traits-wrapper" v-if="displayedCharacter.traits.length > 0">
+        <div class="traits-wrapper" v-if="isRandomCharacterDisplayed || displayedCharacter.traits.length > 0">
             <h1>{{ $t('charSelection.traits') }}</h1>
             <div class="traits">
-                <Tippy
-                    tag="span"
-                    class="trait"
-                    trigger="mouseenter focus click"
-                    v-for="trait in displayedCharacter.traits"
-                    :key="trait.key"
-                >
-                    <img :src="traitIcon(trait.key)" :alt="trait.name">
-                    {{ trait.name }}
-                    <template #content>
-                        <h1 v-html="formatText(trait.name)"/>
-                        <p v-html="formatText(trait.description)"/>
-                    </template>
-                </Tippy>
+                <span v-if="isRandomCharacterDisplayed" class="trait unknown">?</span>
+                <template v-else>
+                    <Tippy
+                        tag="span"
+                        class="trait"
+                        trigger="mouseenter focus click"
+                        v-for="trait in displayedCharacter.traits"
+                        :key="trait.key"
+                    >
+                        <img :src="traitIcon(trait.key)" :alt="trait.name">
+                        {{ trait.name }}
+                        <template #content>
+                            <h1 v-html="formatText(trait.name)"/>
+                            <p v-html="formatText(trait.description)"/>
+                        </template>
+                    </Tippy>
+                </template>
             </div>
         </div>
         <div class="skills-wrapper">
             <h1>{{ $t('charSelection.skills') }}</h1>
             <div class="skills">
-                <Tippy
-                    tag="span"
-                    class="skill"
-                    trigger="mouseenter focus click"
-                    v-for="skill in displayedCharacter.skills"
-                    :key="skill.name"
-                >
-                    <img :src="skillIcon(skill.key)" :alt="skill.name">
-                    {{ skill.name }}
-                    <template #content>
-                        <h1 v-html="formatText(skill.name)"/>
-                        <p v-html="formatText(skill.description)"/>
-                    </template>
-                </Tippy>
+                <span v-if="isRandomCharacterDisplayed" class="skill unknown">?</span>
+                <template v-else>
+                    <Tippy
+                        tag="span"
+                        class="skill"
+                        trigger="mouseenter focus click"
+                        v-for="skill in displayedCharacter.skills"
+                        :key="skill.name"
+                    >
+                        <img :src="skillIcon(skill.key)" :alt="skill.name">
+                        {{ skill.name }}
+                        <template #content>
+                            <h1 v-html="formatText(skill.name)"/>
+                            <p v-html="formatText(skill.description)"/>
+                        </template>
+                    </Tippy>
+                </template>
             </div>
         </div>
         <div class="description">
-            <span>
+            <span v-if="isRandomCharacterDisplayed">
+                {{ $t('charSelection.randomCharacterDescription') }}
+            </span>
+            <span v-else>
                 {{ displayedCharacter?.abstract }}
                 <router-link class="link" :to="`biography/${displayedCharacter?.key}`">
                     <img class="book" :src="getImgUrl('ui_icons/book.png')" alt="biography"/>
@@ -112,7 +141,7 @@ import {formatText} from "@/utils/formatText";
 import {SkillIconRecord} from "@/enums/skill.enum";
 import {statusPlayerEnum} from "@/enums/status.player.enum";
 import GoToCharacterBiographyButton from "@/components/Game/GoToCharacterBiographyButton.vue";
-import {SelectableCharacter, Ship} from "./models";
+import {isRandomCharacter, RANDOM_CHARACTER, SelectableCharacter, Ship} from "./models";
 
 const store = useStore();
 
@@ -120,6 +149,9 @@ const displayedCharacter = ref<SelectableCharacter | null>(null);
 const charDetailsRef = ref<HTMLElement | null>(null);
 
 const characters = computed<SelectableCharacter[]>(() => store.getters['gameSelection/characters']);
+const isRandomCharacterDisplayed = computed<boolean>(() => {
+    return displayedCharacter.value !== null && isRandomCharacter(displayedCharacter.value);
+});
 const boardedShip = computed<Ship | undefined>(() => {
     return store.getters['gameSelection/ships'].find((ship: Ship) => ship.language === store.getters['gameSelection/boardedShip']);
 });
@@ -267,6 +299,35 @@ onBeforeUnmount(() => document.removeEventListener('click', deselectOnClickOutsi
             &.portrait-dimmed {
                 filter: grayscale(100%);
             }
+
+            .unknown-portrait {
+                align-items: center;
+                justify-content: center;
+                width: 212px;
+                height: 300px;
+                background: url("/src/assets/images/char/portrait/random_portrait.jpg") center / cover no-repeat;
+
+                @media screen and (max-width: $breakpoint-desktop-m) {
+                    width: 100%;
+                    height: 100%;
+                }
+
+                &::before {
+                    content: "?";
+                    font-family: $font-days-one;
+                    font-size: 8em;
+                    color: rgba(255, 255, 255, 0.85);
+                    text-shadow: 0 0 6px rgba(57, 101, 251, 0.5), 0 2px 4px black;
+
+                    @media screen and (max-width: $breakpoint-desktop-m) {
+                        font-size: 6em;
+                    }
+
+                    @media screen and (max-width: $breakpoint-desktop-s) {
+                        font-size: 4em;
+                    }
+                }
+            }
         }
 
 
@@ -299,6 +360,19 @@ onBeforeUnmount(() => document.removeEventListener('click', deselectOnClickOutsi
 
             &.body-dimmed {
                 filter: grayscale(100%);
+            }
+
+            &.unknown-body::before {
+                content: "?";
+                position: relative;
+                margin: 0 0 5px 2px;
+                z-index: 2;
+                transform: translate(-18px, 8px);
+                font-family: $font-days-one;
+                font-size: 1.6em;
+                line-height: 1;
+                color: rgba(255, 255, 255, 0.85);
+                text-shadow: 0 0 3px rgba(57, 101, 251, 0.5), 0 1px 2px black;
             }
         }
 
@@ -379,6 +453,11 @@ onBeforeUnmount(() => document.removeEventListener('click', deselectOnClickOutsi
                 img {
                     width: 20px;
                     height: 20px;
+                }
+
+                &.unknown {
+                    font-family: $font-days-one;
+                    font-size: 1.3em;
                 }
             }
         }

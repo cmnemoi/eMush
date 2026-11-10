@@ -160,8 +160,9 @@ final class FindUserPastCyclesCountQueryCest extends AbstractFunctionalTest
         $I->haveInRepository($this->user);
     }
 
-    private function givenAPlayerInDaedalus(): void
+    private function givenAPlayerInDaedalus(FunctionalTester $I): void
     {
+        $this->makeCharacterAvailableAboard($I, CharacterEnum::FINOLA);
         $this->player = $this->playerService->createPlayer($this->daedalus, $this->user, CharacterEnum::FINOLA);
         $this->closedPlayer = $this->player->getPlayerInfo()->getClosedPlayer();
         $this->closedPlayer->setClosedDaedalus($this->daedalus->getDaedalusInfo()->getClosedDaedalus());

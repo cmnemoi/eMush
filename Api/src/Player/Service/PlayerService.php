@@ -9,6 +9,7 @@ use Doctrine\DBAL\LockMode;
 use Doctrine\ORM\EntityManagerInterface;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Repository\DaedalusRepositoryInterface;
+use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Enum\EventEnum;
 use Mush\Game\Enum\GameStatusEnum;
 use Mush\Game\Enum\VisibilityEnum;
@@ -56,6 +57,7 @@ final class PlayerService implements PlayerServiceInterface
         private PlayerInfoRepositoryInterface $playerInfoRepository,
         private EntityManagerInterface $entityManager,
         private AdminServiceInterface $adminService,
+        private ResolveCharacterToEmbodyService $resolveCharacterToEmbody,
     ) {}
 
     public function persist(Player $player): Player
@@ -157,6 +159,9 @@ final class PlayerService implements PlayerServiceInterface
 
                 return $existingPlayer;
             }
+
+            // Chosen under the Daedalus lock so no concurrent player can embody the same character
+            $character = $this->resolveCharacterToEmbody->execute($daedalus, $character);
 
             $player = $this->buildPlayer($daedalus, $user, $character);
             $this->saveSafely($player);
@@ -393,6 +398,9 @@ final class PlayerService implements PlayerServiceInterface
         $this->eventService->callEvent($playerDeathEvent, PlayerEvent::DEATH_PLAYER);
     }
 
+    /**
+     * @param CharacterEnum::* $character
+     */
     private function buildPlayer(Daedalus $daedalus, User $user, string $character): Player
     {
         $characterConfig = $daedalus->getGameConfig()->getCharactersConfig()->getByNameOrThrow($character);

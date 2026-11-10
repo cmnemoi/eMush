@@ -30,6 +30,7 @@ abstract class CharacterEnum
     public const string NULL = '';
     public const string SOMEONE = 'someone';
     public const string MUSH = 'mush';
+    public const string RANDOM = 'random';
 
     public static array $characterColorMap = [
         self::ANDIE => '#DDDDDD',
@@ -105,6 +106,16 @@ abstract class CharacterEnum
             self::STEPHEN,
             self::TERRENCE,
         ];
+    }
+
+    /**
+     * Whether a player can ask to embody this character: a playable character, or a random one.
+     *
+     * @psalm-assert-if-true self::* $character
+     */
+    public static function isSelectable(string $character): bool
+    {
+        return $character === self::RANDOM || \in_array($character, self::getAllPlayable(), true);
     }
 
     public static function isMale(string $character): bool

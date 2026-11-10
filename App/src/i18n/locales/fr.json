@@ -786,7 +786,10 @@
 		"youCantChoose": ":{characterKey}: **{characterName}** a déjà été sélectionné.e par un autre joueur",
 		"traits": "Traits",
 		"skills": "Compétences",
-		"moreInfo": "Clique sur un membre d'équipage pour plus de détails."
+		"moreInfo": "Clique sur un membre d'équipage pour plus de détails.",
+		"randomCharacter": "Aléatoire",
+		"youChooseRandom": "Vous avez choisi un **personnage aléatoire**.",
+		"randomCharacterDescription": "Un personnage encore disponible vous sera attribué au hasard. Vous découvrirez qui vous êtes en vous réveillant à bord du Daedalus !"
 	},
 	"game": {
 		"communications": {
@@ -1007,6 +1010,7 @@
 		"mustAcceptRules": "Vous devez accepter les règles pour jouer !",
 		"daedalusFull": "Ce Daedalus est complet, choisissez-en un autre !",
 		"daedalusNotAcceptingNewPlayers": "Ce Daedalus n'accepte plus de nouveaux joueurs, choisissez-en un autre !",
+		"characterNotAvailable": "Ce personnage n'est plus disponible, choisissez-en un autre !",
 		"daedalusAlreadyFinished": "Ce Daedalus a déjà terminé son voyage.",
 		"invalidParameters": "La requête envoyée est invalide.",
 		"unknown": "Une erreur inattendue s'est produite. Merci de réessayer plus tard.",

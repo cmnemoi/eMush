@@ -255,6 +255,7 @@ final class PlayerServiceCest extends AbstractFunctionalTest
     {
         $user = UserFactory::createUser();
         $I->haveInRepository($user);
+        $this->makeCharacterAvailableAboard($I, CharacterEnum::ANDIE);
 
         $player = $this->playerService->createPlayer($this->daedalus, $user, CharacterEnum::ANDIE);
 
@@ -276,6 +277,7 @@ final class PlayerServiceCest extends AbstractFunctionalTest
 
         $characterConfig = $I->grabEntityFromRepository(CharacterConfig::class, ['name' => CharacterEnum::ANDIE]);
 
+        $this->makeCharacterAvailableAboard($I, CharacterEnum::ANDIE);
         $andie = $this->playerService->createPlayer($this->daedalus, $user, CharacterEnum::ANDIE);
 
         /** @var EquipmentConfig $itemConfig */
@@ -288,6 +290,7 @@ final class PlayerServiceCest extends AbstractFunctionalTest
     {
         $user = UserFactory::createUser();
         $I->haveInRepository($user);
+        $this->makeCharacterAvailableAboard($I, CharacterEnum::ANDIE);
 
         $this->playerService->createPlayer($this->daedalus, $user, CharacterEnum::ANDIE);
 

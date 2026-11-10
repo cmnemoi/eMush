@@ -25,6 +25,7 @@ use Mush\Place\Entity\Place;
 use Mush\Place\Enum\RoomEnum;
 use Mush\Player\Entity\Config\CharacterConfig;
 use Mush\Player\Entity\Config\CharacterConfigCollection;
+use Mush\Player\Entity\Player;
 use Mush\Player\Service\PlayerService;
 use Mush\Status\Entity\Config\ChargeStatusConfig;
 use Mush\Status\Entity\Config\StatusConfig;
@@ -172,6 +173,15 @@ final class CreatePlayerServiceCest extends AbstractFunctionalTest
         $I->assertTrue($eleesha->hasStatus(PlayerStatusEnum::IMMUNIZED));
     }
 
+    public function randomCharacterShouldBeOneStillAvailable(FunctionalTester $I): void
+    {
+        $this->givenGameIsStartingWithThreePlayersAndEleeshaAvailable($I);
+
+        $player = $this->whenAPlayerJoinsAsARandomCharacter($I);
+
+        $I->assertEquals(CharacterEnum::ELEESHA, $player->getName());
+    }
+
     private function givenEleeshaIsImmunized(FunctionalTester $I): void
     {
         /** @var CharacterConfig $eleeshaConfig */
@@ -198,6 +208,14 @@ final class CreatePlayerServiceCest extends AbstractFunctionalTest
         $I->haveInRepository($user);
 
         return $this->playerService->createPlayer($this->daedalus, $user, CharacterEnum::ELEESHA);
+    }
+
+    private function whenAPlayerJoinsAsARandomCharacter(FunctionalTester $I): Player
+    {
+        $user = UserFactory::createUser();
+        $I->haveInRepository($user);
+
+        return $this->playerService->createPlayer($this->daedalus, $user, CharacterEnum::RANDOM);
     }
 
     private function thenGameIsCurrentAndEleeshaIsMushWithChronicVertigos($eleesha, FunctionalTester $I): void

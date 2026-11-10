@@ -1,7 +1,7 @@
 import { createStore, Store } from "vuex";
 import { createGameSelectionGateway } from "../gateway";
 import { createGameSelectionModule, GameSelectionState } from "../store";
-import { freeSeats, isAlmostFull, isInPartance, SelectableCharacter, Ship } from "../models";
+import { freeSeats, isAlmostFull, isInPartance, RANDOM_CHARACTER, SelectableCharacter, Ship } from "../models";
 import { ShipOnScreen, ShipSelectionDriver, StartedGame } from "./shipSelectionDriver";
 import { A_PLAYER, theBackendServing } from "./shipSelectionFixtures";
 import { StubHttpClient } from "./stubHttpClient";
@@ -50,6 +50,11 @@ export function storeDriver(): ShipSelectionDriver {
         startTheGameAs: ({ character }) => store.dispatch('gameSelection/startGame', {
             userId: A_PLAYER,
             character
+        }),
+
+        startTheGameAsARandomCharacter: () => store.dispatch('gameSelection/startGame', {
+            userId: A_PLAYER,
+            character: RANDOM_CHARACTER
         }),
 
         shipsOffered: () => store.getters['gameSelection/ships'].map(asShipOnScreen),

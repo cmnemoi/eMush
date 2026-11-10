@@ -18,6 +18,7 @@ use Mush\Action\Enum\ActionEnum;
 use Mush\Disease\Entity\Config\DiseaseConfig;
 use Mush\Equipment\Entity\Config\ItemConfig;
 use Mush\Game\Entity\GameConfig;
+use Mush\Game\Enum\CharacterEnum;
 use Mush\MetaGame\Entity\Skin\Skin;
 use Mush\RoomLog\Enum\LogParameterKeyEnum;
 use Mush\Skill\Entity\SkillConfig;
@@ -70,6 +71,7 @@ class CharacterConfig
     #[Groups(['character_config_read', 'character_config_write', 'player_info_read'])]
     private string $name;
 
+    /** @var CharacterEnum::* */
     #[ORM\Column(type: 'string', nullable: false)]
     #[Groups(['character_config_read', 'character_config_write', 'player_info_read'])]
     private string $characterName;
@@ -193,11 +195,17 @@ class CharacterConfig
         return $this;
     }
 
+    /**
+     * @return CharacterEnum::*
+     */
     public function getCharacterName(): string
     {
         return $this->characterName;
     }
 
+    /**
+     * @param CharacterEnum::* $characterName
+     */
     public function setCharacterName(string $characterName): static
     {
         $this->characterName = $characterName;

@@ -17,6 +17,7 @@ use Mush\Game\Entity\LocalizationConfig;
 use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Enum\GameStatusEnum;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Game\Service\Random\FakeGetRandomElementsFromArrayService;
 use Mush\Place\Entity\Place;
 use Mush\Place\Enum\PlaceTypeEnum;
 use Mush\Place\Enum\RoomEnum;
@@ -29,6 +30,7 @@ use Mush\Player\Repository\InMemoryClosedPlayerRepository;
 use Mush\Player\Repository\InMemoryPlayerInfoRepository;
 use Mush\Player\Repository\InMemoryPlayerRepository;
 use Mush\Player\Service\PlayerService;
+use Mush\Player\Service\ResolveCharacterToEmbodyService;
 use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Entity\Config\StatusConfig;
 use Mush\Tests\unit\Game\TestDoubles\FakeAdminService;
@@ -86,6 +88,7 @@ final class PlayerServiceTest extends TestCase
             playerInfoRepository: $this->playerInfoRepository,
             entityManager: $this->entityManager,
             adminService: new FakeAdminService(),
+            resolveCharacterToEmbody: new ResolveCharacterToEmbodyService(new FakeGetRandomElementsFromArrayService()),
         );
     }
 
@@ -129,6 +132,7 @@ final class PlayerServiceTest extends TestCase
         $this->charactersConfigs->add($characterConfig);
 
         $gameConfig->setCharactersConfig($this->charactersConfigs);
+        $daedalus->addAvailableCharacter($characterConfig);
 
         $this->eventService->shouldReceive('callEvent')->once();
         $this->entityManager->shouldReceive('persist')->once();

@@ -6,6 +6,7 @@ namespace Mush\Player\Controller;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Mush\Game\Controller\AbstractGameController;
+use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Enum\GameStatusEnum;
 use Mush\Game\Service\CycleServiceInterface;
 use Mush\Game\Validator\ErrorHandlerTrait;
@@ -16,6 +17,7 @@ use Mush\Player\Entity\Dto\PlayerEndRequest;
 use Mush\Player\Entity\Dto\UpdatePersonalNotesTabsRequest;
 use Mush\Player\Entity\PersonalNotesTab;
 use Mush\Player\Entity\Player;
+use Mush\Player\Exception\CharacterNotAvailableException;
 use Mush\Player\Exception\DaedalusAlreadyFilledException;
 use Mush\Player\Exception\UserTooRecentToPlayException;
 use Mush\Player\Service\PlayerServiceInterface;
@@ -112,7 +114,7 @@ class PlayerController extends AbstractGameController
         }
 
         $character = $playerCreateRequest->getCharacter();
-        if (!$character) {
+        if (!$character || !CharacterEnum::isSelectable($character)) {
             return $this->json(['detail' => 'invalidParameters'], Response::HTTP_UNPROCESSABLE_ENTITY);
         }
 
@@ -125,6 +127,8 @@ class PlayerController extends AbstractGameController
             return $this->json(['detail' => 'accountTooRecentToPlay'], Response::HTTP_FORBIDDEN);
         } catch (DaedalusAlreadyFilledException) {
             return $this->json(['detail' => 'daedalusNotAcceptingNewPlayers'], Response::HTTP_CONFLICT);
+        } catch (CharacterNotAvailableException) {
+            return $this->json(['detail' => 'characterNotAvailable'], Response::HTTP_CONFLICT);
         }
 
         return $this->json($player, Response::HTTP_CREATED, [], ['currentPlayer' => $player]);

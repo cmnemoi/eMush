@@ -815,6 +815,15 @@ class Daedalus implements ModifierHolderInterface, GameVariableHolderInterface, 
         return new CharacterConfigCollection($this->availableCharacters->toArray());
     }
 
+    public function getCharactersStillAvailable(): CharacterConfigCollection
+    {
+        $players = $this->getPlayers();
+
+        return $this->getAvailableCharacters()->filter(
+            static fn (CharacterConfig $characterConfig) => !$players->hasPlayerByName($characterConfig->getCharacterName())
+        );
+    }
+
     public function setAvailableCharacters(CharacterConfigCollection $characters): static
     {
         $this->availableCharacters = $characters;

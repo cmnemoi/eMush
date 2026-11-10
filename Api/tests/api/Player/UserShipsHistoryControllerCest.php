@@ -33,7 +33,7 @@ final class UserShipsHistoryControllerCest
 
     public function shouldReturnUserShipsHistory(ApiTester $I): void
     {
-        $this->givenDaedalusIsCreatedWithPlayerAndEnded();
+        $this->givenDaedalusIsCreatedWithPlayerAndEnded($I);
 
         $this->whenIRequestUserShipsHistory($I);
 
@@ -42,7 +42,7 @@ final class UserShipsHistoryControllerCest
 
     public function shouldFilterSharedShipsOnAuthenticatedViewerOnly(ApiTester $I): void
     {
-        $this->givenDaedalusIsCreatedWithPlayerAndEnded();
+        $this->givenDaedalusIsCreatedWithPlayerAndEnded($I);
 
         $this->whenIRequestUserShipsHistoryWithFilters($I, ['sharedWithViewer' => 'true', 'viewerUserId' => 'forged-user-id']);
 
@@ -52,7 +52,7 @@ final class UserShipsHistoryControllerCest
 
     public function shouldReturnShipsMatchingQueryStringFilters(ApiTester $I): void
     {
-        $this->givenDaedalusIsCreatedWithPlayerAndEnded();
+        $this->givenDaedalusIsCreatedWithPlayerAndEnded($I);
 
         $this->whenIRequestUserShipsHistoryWithFilters($I, [
             'shipDays' => ['operator' => 'gte', 'value' => '0'],
@@ -67,7 +67,7 @@ final class UserShipsHistoryControllerCest
 
     public function shouldNotReturnShipsNotMatchingQueryStringFilters(ApiTester $I): void
     {
-        $this->givenDaedalusIsCreatedWithPlayerAndEnded();
+        $this->givenDaedalusIsCreatedWithPlayerAndEnded($I);
 
         $this->whenIRequestUserShipsHistoryWithFilters($I, [
             'achievedHighlights' => ['pilgred'],
@@ -104,9 +104,11 @@ final class UserShipsHistoryControllerCest
         $I->seeResponseCodeIs(404);
     }
 
-    private function givenDaedalusIsCreatedWithPlayerAndEnded(): void
+    private function givenDaedalusIsCreatedWithPlayerAndEnded(ApiTester $I): void
     {
         $this->daedalus = $this->daedalusService->createDaedalus($this->gameConfig, 'my_daedalus', LanguageEnum::FRENCH);
+        $this->daedalus->addAvailableCharacter($this->gameConfig->getCharactersConfig()->getByNameOrThrow(CharacterEnum::ANDIE));
+        $I->haveInRepository($this->daedalus);
         $this->playerService->createPlayer($this->daedalus, $this->user, CharacterEnum::ANDIE);
         $this->daedalusService->endDaedalus($this->daedalus, EndCauseEnum::DAEDALUS_DESTROYED, new \DateTime());
     }

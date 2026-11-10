@@ -205,6 +205,16 @@ class AbstractFunctionalTest
         return $extraRoom;
     }
 
+    /**
+     * @param CharacterEnum::* $characterName
+     */
+    protected function makeCharacterAvailableAboard(FunctionalTester $I, string $characterName): void
+    {
+        $characterConfig = $I->grabEntityFromRepository(CharacterConfig::class, ['characterName' => $characterName]);
+        $this->daedalus->addAvailableCharacter($characterConfig);
+        $I->haveInRepository($this->daedalus);
+    }
+
     protected function addPlayerByCharacter(FunctionalTester $I, Daedalus $daedalus, string $characterName): Player
     {
         $characterConfig = $I->grabEntityFromRepository(CharacterConfig::class, ['characterName' => $characterName]);

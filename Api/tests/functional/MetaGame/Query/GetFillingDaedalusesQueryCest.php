@@ -38,6 +38,8 @@ final class GetFillingDaedalusesQueryCest
 
         $user = UserFactory::createUser();
         $I->haveInRepository($user);
+        $frenchDaedalus->addAvailableCharacter($gameConfig->getCharactersConfig()->getByNameOrThrow(CharacterEnum::ANDIE));
+        $I->haveInRepository($frenchDaedalus);
         $this->playerService->createPlayer($frenchDaedalus, $user, CharacterEnum::ANDIE);
 
         $results = $this->queryHandler->execute(

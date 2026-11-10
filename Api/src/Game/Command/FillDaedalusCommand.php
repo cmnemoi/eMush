@@ -7,6 +7,7 @@ namespace Mush\Game\Command;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Repository\DaedalusRepository;
 use Mush\Daedalus\Service\DaedalusServiceInterface;
+use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Enum\GameStatusEnum;
 use Mush\Game\Enum\LanguageEnum;
 use Mush\Player\Entity\Config\CharacterConfig;
@@ -146,6 +147,9 @@ final class FillDaedalusCommand extends Command
         return $boardedCount;
     }
 
+    /**
+     * @param CharacterEnum::* $characterName
+     */
     private function onboardCharacter(string $characterName, Daedalus $daedalus): void
     {
         $sessionId = $this->authenticateAndGetSessionId($characterName);
@@ -274,7 +278,7 @@ final class FillDaedalusCommand extends Command
 
     private function handleCharacterBoarding(CharacterConfig $characterConfig, Daedalus $daedalus, SymfonyStyle $io): int
     {
-        $characterName = $characterConfig->getName();
+        $characterName = $characterConfig->getCharacterName();
         $io->info($characterName . ' onboarding...');
 
         if (!$this->isCharacterAvailable($characterName, $daedalus)) {

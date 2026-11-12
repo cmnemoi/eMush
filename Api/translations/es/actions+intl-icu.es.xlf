@@ -1367,7 +1367,7 @@ O si simplemente quieres un poco de aire fresco... ¿aire?</target>
       <segment id="description" state="translated">
         <source>print_ze_list.description</source>
         <target>Te devuelve la lista con los nombres de los potencialmente infectados. Cada día esta lista muestra un nombre menos.
-Esta lista contiene actualmente **{numberOfNames}** nombres.</target>
+Esta lista contiene actualmente **{numberOfNames}** nombres.[translation need update]</target>
       </segment>
     </unit>
     <unit id="depress">

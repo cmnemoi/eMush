@@ -23,7 +23,6 @@ use Mush\RoomLog\Enum\LogEnum;
 use Mush\Skill\Enum\SkillEnum;
 use Mush\Skill\Service\AddSkillToPlayerService;
 use Mush\Status\Enum\EquipmentStatusEnum;
-use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 use Mush\Tests\RoomLogDto;
@@ -92,7 +91,8 @@ final class PrintZeListCest extends AbstractFunctionalTest
         );
     }
 
-    public function zeListShouldContainEightNamesAtDayOne(FunctionalTester $I): void
+    // only one alpha so one more name than normal
+    public function zeListShouldContainFifteenNamesAtDayOne(FunctionalTester $I): void
     {
         $this->givenSomeExtraPlayersAreCreated(
             players: [
@@ -103,6 +103,13 @@ final class PrintZeListCest extends AbstractFunctionalTest
                 CharacterEnum::STEPHEN,
                 CharacterEnum::FINOLA,
                 CharacterEnum::RALUCA,
+                CharacterEnum::IAN,
+                CharacterEnum::DEREK,
+                CharacterEnum::ANDIE,
+                CharacterEnum::HUA,
+                CharacterEnum::ROLAND,
+                CharacterEnum::FRIEDA,
+                CharacterEnum::GIOELE,
             ],
             I: $I
         );
@@ -111,10 +118,10 @@ final class PrintZeListCest extends AbstractFunctionalTest
 
         $this->whenChunPrintsZeList();
 
-        $this->thenZeListShouldContainNumberOfNames(8, $I);
+        $this->thenZeListShouldContainNumberOfNames(15, $I);
     }
 
-    public function zeListShouldContainThreeNamesAtDaySix(FunctionalTester $I): void
+    public function zeListShouldContainFiveNamesAtDaySix(FunctionalTester $I): void
     {
         $this->givenSomeExtraPlayersAreCreated(
             players: [
@@ -125,17 +132,24 @@ final class PrintZeListCest extends AbstractFunctionalTest
                 CharacterEnum::STEPHEN,
                 CharacterEnum::FINOLA,
                 CharacterEnum::RALUCA,
+                CharacterEnum::IAN,
+                CharacterEnum::DEREK,
+                CharacterEnum::ANDIE,
+                CharacterEnum::HUA,
+                CharacterEnum::ROLAND,
+                CharacterEnum::FRIEDA,
+                CharacterEnum::GIOELE,
             ],
             I: $I
         );
 
-        $this->givenDaedalusHasBeenCreatedDaysAgo(5);
+        $this->givenDaedalusHasBeenFilledDaysAgo(5);
 
         $this->givenChunIsATracker();
 
         $this->whenChunPrintsZeList();
 
-        $this->thenZeListShouldContainNumberOfNames(3, $I);
+        $this->thenZeListShouldContainNumberOfNames(5, $I);
     }
 
     public function zeListShouldContainAtLeastOneAlphaMush(FunctionalTester $I): void
@@ -149,38 +163,24 @@ final class PrintZeListCest extends AbstractFunctionalTest
                 CharacterEnum::STEPHEN,
                 CharacterEnum::FINOLA,
                 CharacterEnum::RALUCA,
+                CharacterEnum::IAN,
+                CharacterEnum::DEREK,
+                CharacterEnum::ANDIE,
+                CharacterEnum::HUA,
+                CharacterEnum::ROLAND,
+                CharacterEnum::FRIEDA,
+                CharacterEnum::GIOELE,
             ],
             I: $I
         );
 
-        $this->givenDaedalusHasBeenCreatedDaysAgo(8);
+        $this->givenDaedalusHasBeenFilledDaysAgo(10);
 
         $this->givenChunIsATracker();
 
         $this->whenChunPrintsZeList();
 
         $this->thenZeListShouldContainPlayerName('Kuan Ti', $I);
-    }
-
-    public function zeListShouldNotContainImmunePlayers(FunctionalTester $I): void
-    {
-        $this->givenSomeExtraPlayersAreCreated(
-            players: [
-                CharacterEnum::CHAO,
-                CharacterEnum::TERRENCE,
-                CharacterEnum::JANICE,
-                CharacterEnum::ELEESHA,
-            ],
-            I: $I
-        );
-
-        $this->givenChunIsATracker();
-
-        $this->givenChunIsImmune();
-
-        $this->whenChunPrintsZeList();
-
-        $this->thenZeListShouldNotContainPlayerName('Chun', $I);
     }
 
     public function shouldNotBeExecutableIfTabulatrixIsBroken(FunctionalTester $I): void
@@ -266,9 +266,9 @@ final class PrintZeListCest extends AbstractFunctionalTest
         $this->addSkillToPlayer->execute(SkillEnum::TRACKER, $this->chun);
     }
 
-    private function givenDaedalusHasBeenCreatedDaysAgo(int $days): void
+    private function givenDaedalusHasBeenFilledDaysAgo(int $days): void
     {
-        $this->daedalus->setCreatedAt(new \DateTime("-{$days} days"));
+        $this->daedalus->setFilledAt(new \DateTime("-{$days} days"));
     }
 
     private function givenKuanTiIsAlphaMush(): void
@@ -279,16 +279,6 @@ final class PrintZeListCest extends AbstractFunctionalTest
             new \DateTime()
         );
         $this->eventService->callEvent($playerEvent, PlayerEvent::CONVERSION_PLAYER);
-    }
-
-    private function givenChunIsImmune(): void
-    {
-        $this->statusService->createStatusFromName(
-            statusName: PlayerStatusEnum::IMMUNIZED,
-            holder: $this->chun,
-            tags: [],
-            time: new \DateTime()
-        );
     }
 
     private function givenTabulatrixIsBroken(): void
@@ -355,13 +345,6 @@ final class PrintZeListCest extends AbstractFunctionalTest
         $zeList = $this->chun->getEquipmentByName(ItemEnum::DOCUMENT);
 
         $I->assertStringContainsString($playerName, $zeList->getStatusByNameOrThrow(EquipmentStatusEnum::DOCUMENT_CONTENT)->getContent());
-    }
-
-    private function thenZeListShouldNotContainPlayerName(string $playerName, FunctionalTester $I): void
-    {
-        $zeList = $this->chun->getEquipmentByName(ItemEnum::DOCUMENT);
-
-        $I->assertStringNotContainsString($playerName, $zeList->getStatusByNameOrThrow(EquipmentStatusEnum::DOCUMENT_CONTENT)->getContent());
     }
 
     private function thenActionShouldNotBeExecutableWithMessage(string $cause, FunctionalTester $I): void

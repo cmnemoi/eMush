@@ -1373,7 +1373,7 @@ Or you simply need some fresh air.... or not.</target>
       </segment>
       <segment id="description" state="translated">
         <source>print_ze_list.description</source>
-        <target>This lets you print a list you prepared before the Daedalus departed. This list details potentially infected crewmembers. Every day, one name is removed from the list. The list currently contains **{numberOfNames}** names.</target>
+        <target>This lets you print a list you prepared before the Daedalus departed. This list details potentially infected crewmembers. Every 12 hours, one name is removed from the list. The list currently contains **{numberOfNames}** names.</target>
       </segment>
     </unit>
     <unit id="depress">

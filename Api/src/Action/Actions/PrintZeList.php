@@ -26,7 +26,6 @@ use Mush\Player\Entity\Player;
 use Mush\RoomLog\Entity\LogParameterInterface;
 use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\DaedalusStatusEnum;
-use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Service\StatusServiceInterface;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -79,7 +78,18 @@ final class PrintZeList extends AbstractAction
 
     public function numberOfNames(): int
     {
-        return max($this->getOutputQuantity() - $this->numberOfDaysElapsed(), 1);
+        $daedalus = $this->player->getDaedalus();
+        $minimumNb = $daedalus->getPlayers()->getNonAlphaPlayer()->count();
+
+        $filledAt = $daedalus->getFilledAt();
+        if ($filledAt === null) {
+            return $minimumNb;
+        }
+
+        $hoursSinceFilled = intdiv((new \DateTime())->getTimestamp() - $filledAt->getTimestamp(), 3600);
+        $namesRemoved = intdiv($hoursSinceFilled, 12);
+
+        return max(1, $minimumNb - $namesRemoved);
     }
 
     protected function checkResult(): ActionResult
@@ -181,14 +191,8 @@ final class PrintZeList extends AbstractAction
     private function randomPlayersWithout(Player $selectedAlphaMush): array
     {
         $players = $this->player->getDaedalus()->getPlayers()
-            ->getAllWithoutInitStatus(PlayerStatusEnum::IMMUNIZED)
             ->getAllExcept($selectedAlphaMush)->toArray();
 
         return $this->randomService->getRandomElements($players, $this->numberOfNames() - 1);
-    }
-
-    private function numberOfDaysElapsed(): int
-    {
-        return $this->player->getDaedalus()->getDaysElapsedSinceCreation();
     }
 }

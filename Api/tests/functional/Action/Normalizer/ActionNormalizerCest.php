@@ -219,8 +219,8 @@ final class ActionNormalizerCest extends AbstractFunctionalTest
         );
         $this->kuanTi->flagAsAlphaMush();
 
-        // given Daedalus has been created 10 days ago
-        $this->daedalus->setCreatedAt(new \DateTime('-10 days'));
+        // given Daedalus has been filled 10 days ago
+        $this->daedalus->setFilledAt(new \DateTime('-10 days'));
 
         // given Chun is a tracker
         $this->addSkillToPlayer->execute(SkillEnum::TRACKER, $this->chun);
@@ -252,7 +252,7 @@ final class ActionNormalizerCest extends AbstractFunctionalTest
                 'skillPointCosts' => [],
                 'successRate' => 100,
                 'name' => 'Imprimer LA liste',
-                'description' => 'Vous permet de récupérer une liste que vous avez créée avant le départ du Daedalus. Cette liste contient des noms de personnes potentiellement infectées. À chaque jour, cette liste s\'affine d\'un nom. Cette liste contient actuellement **1** nom.',
+                'description' => 'Vous permet de récupérer une liste que vous avez créée avant le départ du Daedalus. Cette liste contient des noms de personnes potentiellement infectées. Toutes les 12h, cette liste s\'affine d\'un nom. Cette liste contient actuellement **1** nom.',
                 'canExecute' => true,
                 'isMushAction' => false,
                 'confirmation' => null,

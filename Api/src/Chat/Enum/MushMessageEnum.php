@@ -23,6 +23,7 @@ class MushMessageEnum
     public const MUSH_CONVERT_CHICKEN_EVENT = 'mush_convert_chicken_event';
     public const MUSH_CONVERT_BABY_SKINNER_EVENT = 'mush_convert_baby_skinner_event';
     public const INFECT_BABY_SKINNER_BITE = 'infect_baby_skinner_bite';
+    public const MUSH_RECEIVED_SERUM = 'mush_received_serum';
 
     public const PLAYER_INFECTION_LOGS = [
         ActionEnum::INFECT->value => self::INFECT_ACTION,

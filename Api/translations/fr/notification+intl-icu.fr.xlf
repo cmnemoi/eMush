@@ -190,7 +190,7 @@
       </segment>
       <segment state="translated">
         <source>welcome_vaccinated.description</source>
-        <target>Quelque chose a... changé. Vous vous sentez différent.//// Votre esprit devient plus clair... moins embrumé. Les couleurs vous semblent plus vives. On vous a vacciné avec le sérum rétro-fongique.////**Vous ne faites plus partie du Mush** !////Désormais, vos objectifs sont de survivre, éliminer les mushs à bord, puis réparer le PILGRED pour rentrer sur Sol, ou trouver un nouvel Eden.////*Reste-t-il des mushs à bord ? C'est à vous de décider si vous vous en rappelez ou non.*</target>
+        <target>Quelque chose a... changé. Vous vous sentez différent.//// Votre esprit devient plus clair... moins embrumé. Les couleurs vous semblent plus vives. On vous a vacciné avec le sérum rétro-fongique.////**Vous ne faites plus partie du Mush** !////Désormais, vos objectifs sont de survivre, éliminer les mushs à bord, puis réparer le PILGRED pour rentrer sur Sol.</target>
       </segment>
     </unit>
     <unit id="welcome_on_board">

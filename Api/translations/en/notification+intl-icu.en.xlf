@@ -186,7 +186,7 @@
       </segment>
       <segment state="translated">
         <source>welcome_vaccinated.description</source>
-        <target>Something has... changed. You feel different.//// Your mind is becoming clearer... less foggy. Colors seem more vibrant. You have been vaccinated with the retrofungal serum.////**You are no longer part of the Mush!**////Now, your objectives are to survive, eliminate the remaining Mush on board, then repair the PILGRED to return to Sol, or find a new Eden.////*Are there any Mush left on board? It's up to you to decide whether you remember them or not.*</target>
+        <target>Something has... changed. You feel different.//// Your mind is becoming clearer... less foggy. Colors seem more vibrant. You have been vaccinated with the retrofungal serum.////**You are no longer part of the Mush!**////Now, your objectives are to survive, eliminate the remaining Mush on board, then repair the PILGRED to return to Sol.</target>
       </segment>
     </unit>
     <unit id="welcome_on_board">

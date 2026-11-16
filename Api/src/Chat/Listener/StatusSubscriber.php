@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mush\Chat\Listener;
 
+use Mush\Action\Enum\ActionEnum;
 use Mush\Chat\Enum\MushMessageEnum;
 use Mush\Chat\Enum\NeronMessageEnum;
 use Mush\Chat\Services\ChannelServiceInterface;
@@ -80,7 +81,7 @@ final class StatusSubscriber implements EventSubscriberInterface
                 parameters: [],
                 dateTime: $event->getTime()
             ),
-            PlayerStatusEnum::MUSH => $this->removePlayerFromMushChannelIfNeeded($event->getPlayerStatusHolder()),
+            PlayerStatusEnum::MUSH => $this->handleMushStatusRemoved($event, $event->getPlayerStatusHolder()),
             default => null,
         };
     }
@@ -99,6 +100,26 @@ final class StatusSubscriber implements EventSubscriberInterface
             foreach ($gameEquipment->getPlace()->getPlayers() as $player) {
                 $this->channelService->updatePlayerPrivateChannels($player, EquipmentStatusEnum::BROKEN, $event->getTime());
             }
+        }
+    }
+
+    private function handleMushStatusRemoved(StatusEvent $event, Player $player): void
+    {
+        $this->removePlayerFromMushChannelIfNeeded($player);
+        $this->announceMushReceivedSerum($event, $player);
+    }
+
+    private function announceMushReceivedSerum(StatusEvent $event, Player $player): void
+    {
+        if ($event->hasTag(ActionEnum::CURE->toString())) {
+            $channel = $this->channelService->getMushChannelOrThrow($player->getDaedalus());
+
+            $this->messageService->createSystemMessage(
+                MushMessageEnum::MUSH_RECEIVED_SERUM,
+                $channel,
+                $event->getLogParameters(),
+                $event->getTime()
+            );
         }
     }
 

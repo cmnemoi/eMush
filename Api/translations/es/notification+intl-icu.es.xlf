@@ -186,7 +186,7 @@
       </segment>
       <segment state="translated">
         <source>welcome_vaccinated.description</source>
-        <target>Algo ha... cambiado. Te sientes diferente.//// Tu mente se está aclarando... está menos confusa. Los colores parecen más vibrantes. Te han vacunado con el antídoto retrofúngico.////**¡Ya no eres parte de los Mush!**////Ahora, tus objetivos son sobrevivir, eliminar a los Mush restantes a bordo, reparar el PILGRED para regresar a Sol o encontrar un nuevo Edén.////*¿Quedan Mush a bordo? Depende de ti decidir si los recuerdas o no.*</target>
+        <target>Algo ha... cambiado. Te sientes diferente.//// Tu mente se está aclarando... está menos confusa. Los colores parecen más vibrantes. Te han vacunado con el antídoto retrofúngico.////**¡Ya no eres parte de los Mush!**////Ahora, tus objetivos son sobrevivir, eliminar a los Mush restantes a bordo, reparar el PILGRED para regresar a Sol.</target>
       </segment>
     </unit>
     <unit id="welcome_on_board">

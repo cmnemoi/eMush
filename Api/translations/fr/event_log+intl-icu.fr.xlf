@@ -610,6 +610,12 @@
         other {**{target_character}** s'est fait contaminer}} par **{character}** après s'être fait mordre par **{equipment}**. Son niveau de contamination est maintenant de **{quantity}**.</target>
       </segment>
     </unit>
+    <unit id="mush_received_serum">
+      <segment id="mush_received_serum" state="translated">
+        <source>mush_received_serum</source>
+        <target>**{character}** vient d'être {character_gender, select, male {séparé} female {séparée} other {séparé.e}} du Mush. Ce n'est qu'une question de temps avant que son hôte ne dévoile tout.</target>
+      </segment>
+    </unit>
     <unit id="player_enter_chat">
       <segment id="player_enter_chat" state="translated">
         <source>player_enter_chat</source>

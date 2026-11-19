@@ -16,6 +16,7 @@ use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Game\Entity\GameConfig;
 use Mush\Game\Entity\LocalizationConfig;
 use Mush\Game\Enum\VisibilityEnum;
+use Mush\Game\Service\RandomServiceInterface;
 use Mush\Place\Entity\Place;
 use Mush\Place\Entity\PlaceConfig;
 use Mush\Place\Event\PlaceInitEvent;
@@ -41,6 +42,7 @@ final class PlaceInitSubscriberTest extends TestCase
             $this->gameEquipmentService,
             $this->equipmentService,
             new GetHolidayForDaedalusService(),
+            self::createStub(RandomServiceInterface::class),
         );
     }
 
@@ -64,6 +66,7 @@ final class PlaceInitSubscriberTest extends TestCase
             ->setEquipments([EquipmentEnum::PATROL_SHIP, EquipmentEnum::PATROL_SHIP]);
 
         $room = new Place();
+        $room->setName('test');
         $room->setDaedalus($daedalus);
 
         $event = new PlaceInitEvent(

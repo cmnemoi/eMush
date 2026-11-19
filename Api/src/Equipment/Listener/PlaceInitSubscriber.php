@@ -9,11 +9,13 @@ use Mush\Equipment\Entity\Config\SpaceShipConfig;
 use Mush\Equipment\Entity\Door;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\EquipmentEventReason;
+use Mush\Equipment\Enum\GameDrugEnum;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Service\EquipmentServiceInterface;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Game\Enum\HolidayEnum;
 use Mush\Game\Enum\VisibilityEnum;
+use Mush\Game\Service\RandomServiceInterface;
 use Mush\Place\Entity\Place;
 use Mush\Place\Enum\RoomEnum;
 use Mush\Place\Event\PlaceInitEvent;
@@ -21,13 +23,17 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 class PlaceInitSubscriber implements EventSubscriberInterface
 {
+    public const int STARTING_MEDICATION = 8;
+    public const int EXTRA_MEDICATION = 4;
+
     private GameEquipmentServiceInterface $gameEquipmentService;
     private EquipmentServiceInterface $equipmentService;
 
     public function __construct(
         GameEquipmentServiceInterface $gameEquipmentService,
         EquipmentServiceInterface $equipmentService,
-        private GetHolidayForDaedalusService $getHolidayForDaedalusService
+        private GetHolidayForDaedalusService $getHolidayForDaedalusService,
+        private RandomServiceInterface $randomService,
     ) {
         $this->gameEquipmentService = $gameEquipmentService;
         $this->equipmentService = $equipmentService;
@@ -52,6 +58,8 @@ class PlaceInitSubscriber implements EventSubscriberInterface
             $itemConfig = $this->equipmentService->findByNameAndDaedalus($itemName, $daedalus);
             $this->gameEquipmentService->createGameEquipment($itemConfig, $place, $reasons, $time);
         }
+
+        $this->createMedication($event); // only if medlab
 
         $patrolShipNames = $placeConfig->getPatrolShipNames();
         foreach ($placeConfig->getEquipments() as $equipmentName) {
@@ -126,5 +134,37 @@ class PlaceInitSubscriber implements EventSubscriberInterface
             time: $event->getTime(),
             visibility: VisibilityEnum::PUBLIC,
         );
+    }
+
+    /**
+     * Choose 8 medications, create one of each + 4 extra that are randomly choosen.
+     */
+    private function createMedication(PlaceInitEvent $event): void
+    {
+        if ($event->getPlace()->getName() !== RoomEnum::MEDLAB) {
+            return;
+        }
+
+        $startingMedications = $this->randomService->getRandomElements(GameDrugEnum::getAll(), self::STARTING_MEDICATION);
+
+        foreach ($startingMedications as $itemName) {
+            $this->gameEquipmentService->createGameEquipmentFromName(
+                $itemName,
+                $event->getPlace(),
+                $event->getTags(),
+                $event->getTime()
+            );
+        }
+
+        for ($i = 0; $i < self::EXTRA_MEDICATION; ++$i) {
+            $itemName = $this->randomService->getRandomElement($startingMedications);
+
+            $this->gameEquipmentService->createGameEquipmentFromName(
+                $itemName,
+                $event->getPlace(),
+                $event->getTags(),
+                $event->getTime()
+            );
+        }
     }
 }

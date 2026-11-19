@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Mush\Place\ConfigData;
 
-use Mush\Equipment\Enum\GameDrugEnum;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Enum\ToolItemEnum;
 use Mush\Place\Enum\PlaceTypeEnum;
@@ -65,18 +64,6 @@ class PlaceConfigData
             'items' => [
                 ToolItemEnum::BANDAGE,
                 ToolItemEnum::BANDAGE,
-                GameDrugEnum::BACTA,
-                GameDrugEnum::BETAPROPYL,
-                GameDrugEnum::EUFURYLATE,
-                GameDrugEnum::NEWKE,
-                GameDrugEnum::PHUXX,
-                GameDrugEnum::PINQ,
-                GameDrugEnum::PYMP,
-                GameDrugEnum::ROSEBUD,
-                GameDrugEnum::SOMA,
-                GameDrugEnum::SPYCE,
-                GameDrugEnum::TWINOID,
-                GameDrugEnum::XENOX,
             ],
             'equipments' => ['surgery_plot', 'bed'],
         ],

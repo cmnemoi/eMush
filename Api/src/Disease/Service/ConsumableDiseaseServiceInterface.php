@@ -11,7 +11,14 @@ interface ConsumableDiseaseServiceInterface
 {
     public function removeAllConsumableDisease(Daedalus $daedalus): void;
 
+    public function generateCureEffectsForMedication(Daedalus $daedalus): void;
+
     public function findConsumableDiseases(string $name, Daedalus $daedalus): ?ConsumableDisease;
 
     public function createConsumableDiseases(string $name, Daedalus $daedalus): ?ConsumableDisease;
+
+    /**
+     * @return ConsumableDisease[]
+     */
+    public function getConsumableDiseasesForMedication(Daedalus $daedalus): array;
 }

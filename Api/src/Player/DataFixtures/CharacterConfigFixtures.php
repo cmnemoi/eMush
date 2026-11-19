@@ -571,6 +571,9 @@ class CharacterConfigFixtures extends Fixture implements DependentFixtureInterfa
         /** @var ActionConfig $killPlayerAction */
         $killPlayerAction = $this->getReference(ActionsFixtures::KILL_PLAYER);
 
+        /** @var ActionConfig $superMushConversion */
+        $superMushConversion = $this->getReference(ActionEnum::SUPER_MUSH_CONVERSION->value);
+
         /** @var ActionConfig $usurpIdentityAction */
         $usurpIdentityAction = $this->getReference(ActionsFixtures::USURP_IDENTITY);
 
@@ -670,6 +673,7 @@ class CharacterConfigFixtures extends Fixture implements DependentFixtureInterfa
             $suicideAction,
             $surgeryAction,
             $killPlayerAction,
+            $superMushConversion,
             $usurpIdentityAction,
             $guardAction,
             $goBerserkAction,

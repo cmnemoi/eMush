@@ -10,6 +10,7 @@ use Mush\Game\Enum\ActionOutputEnum;
 abstract class ActionLogEnum
 {
     public const string SUICIDE_SUCCESS = 'suicide_success';
+    public const string SUPER_MUSH_CONVERSION_SUCCESS = 'super_mush_conversion_success';
     public const string DISASSEMBLE_SUCCESS = 'disassemble_success';
     public const string DISASSEMBLE_FAIL = 'disassemble_fail';
     public const string BUILD_SUCCESS = 'build_success';
@@ -408,6 +409,9 @@ abstract class ActionLogEnum
         ],
         ActionEnum::SUICIDE->value => [
             ActionOutputEnum::SUCCESS => self::SUICIDE_SUCCESS,
+        ],
+        ActionEnum::SUPER_MUSH_CONVERSION->value => [
+            ActionOutputEnum::SUCCESS => self::SUPER_MUSH_CONVERSION_SUCCESS,
         ],
         ActionEnum::GAG->value => [
             ActionOutputEnum::SUCCESS => self::GAG_SUCCESS,

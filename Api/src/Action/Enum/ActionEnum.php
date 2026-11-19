@@ -23,6 +23,7 @@ enum ActionEnum: string
     case REJUVENATE = 'rejuvenate';
     case FAKE_DISEASE = 'fake_disease';
     case RECHARGE_BATTERY = 'recharge_battery';
+    case SUPER_MUSH_CONVERSION = 'super_mush_conversion';
 
     // deprecated
     case UPDATE_TALKIE = 'update_talkie';

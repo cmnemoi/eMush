@@ -2115,5 +2115,15 @@ Elle ne vous lâchera plus tant qu'elle pensera que vous allez la nourrir à nou
         <target>Si vous sentez que le trésor de Grixar est ici, vous pouvez prendre vos pelles, pioches ainsi que tout autre outil pour fouiller le secteur.</target>
       </segment>
     </unit>
+    <unit id="super_mush_conversion">
+      <segment id="name" state="translated">
+        <source>super_mush_conversion.name</source>
+        <target>Convertir au Mush</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>super_mush_conversion.description</source>
+        <target>Il est temps pour la Fédération d'utiliser son arme secrète.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

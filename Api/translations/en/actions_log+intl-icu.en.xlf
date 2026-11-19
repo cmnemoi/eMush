@@ -1294,5 +1294,11 @@ other {a}} **{equipment}** out of {character_gender, select,
         <target>**{character}** wears themselves out searching the entire area, but finds nothing but oddly shaped stones.</target>
       </segment>
     </unit>
+    <unit id="super_mush_conversion_success">
+      <segment id="super_mush_conversion_success" state="translated">
+        <source>super_mush_conversion_success</source>
+        <target>**{character}** grabs their super secret anti-natamy gun and aims directly at {target_character} ! It's a headshot! The look in **{target_character}**'s eyes is instantly changed forever.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

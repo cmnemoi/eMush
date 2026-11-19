@@ -23,6 +23,7 @@ class CharacterConfigData
         'auto_destroy',
         'suicide',
         'kill_player',
+        'super_mush_conversion',
         'rejuvenate',
         'fake_disease',
         'trigger_all_rebel_contacts',

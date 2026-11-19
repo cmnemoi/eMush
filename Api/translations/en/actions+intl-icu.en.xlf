@@ -2079,5 +2079,15 @@ It won't leave you alone as long as it thinks you're going to feed it again. And
         <target>If you think that Grixar's treasure is here, you can grab your shovels, pickaxes, and any other tools to search the area.</target>
       </segment>
     </unit>
+    <unit id="super_mush_conversion">
+      <segment id="name" state="translated">
+        <source>super_mush_conversion.name</source>
+        <target>Convert to Mush</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>super_mush_conversion.description</source>
+        <target>It is time for the federation to use it's secret weapon.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

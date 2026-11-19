@@ -123,6 +123,9 @@ class ActionsFixtures extends Fixture
         $killPlayer = ActionConfig::fromConfigData(ActionData::getByName(ActionEnum::KILL_PLAYER));
         $manager->persist($killPlayer);
 
+        $superMushConversion = ActionConfig::fromConfigData(ActionData::getByName(ActionEnum::SUPER_MUSH_CONVERSION));
+        $manager->persist($superMushConversion);
+
         $usurpIdentity = ActionConfig::fromConfigData(ActionData::getByName(ActionEnum::USURP_IDENTITY));
         $manager->persist($usurpIdentity);
 
@@ -680,6 +683,7 @@ class ActionsFixtures extends Fixture
         $this->addReference(self::AUTO_DESTROY, $autoDestroy);
         $this->addReference(self::KILL_PLAYER, $killPlayer);
         $this->addReference(self::USURP_IDENTITY, $usurpIdentity);
+        $this->addReference(ActionEnum::SUPER_MUSH_CONVERSION->value, $superMushConversion);
 
         $this->addReference(self::REJUVENATE_ALPHA, $rejuvenateAlpha);
         $this->addReference(self::RESET_SKILL_POINT, $resetSpecializationPoint);

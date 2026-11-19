@@ -1551,5 +1551,11 @@
         <target>**{character}** s'épuise à fouiller toute la zone, mais sans rien trouver d'autre que des cailloux de forme amusante.</target>
       </segment>
     </unit>
+    <unit id="super_mush_conversion_success">
+      <segment id="super_mush_conversion_success" state="translated">
+        <source>super_mush_conversion_success</source>
+        <target>**{character}** attrape son super secret pistolet anti-natamy et vise immédiatement {target_character} ! C'est un tir direct dans la tête ! Le regard dans les yeux de **{target_character}** est changé à jamais.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mush\Status\Listener;
 
 use Mush\Action\Enum\ActionEnum;
+use Mush\Game\Enum\EventPriorityEnum;
 use Mush\Game\Enum\TitleEnum;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\Random\GetRandomIntegerServiceInterface;
@@ -31,7 +32,7 @@ final class PlayerSubscriber implements EventSubscriberInterface
     {
         return [
             PlayerEvent::CONVERSION_PLAYER => [
-                ['onConversionPlayer'],
+                ['onConversionPlayer', EventPriorityEnum::LOW],
             ],
             PlayerEvent::NEW_PLAYER => ['onNewPlayer', 100],
             PlayerEvent::DEATH_PLAYER => 'onPlayerDeath',

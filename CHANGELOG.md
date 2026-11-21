@@ -1,3 +1,9 @@
+## [0.40.1](https://gitlab.com/eternaltwin/mush/mush/compare/0.40.0...0.40.1) (2026-11-21)
+
+### Bug Fixes
+
+* new Crowdin translations ([a1b9215](https://gitlab.com/eternaltwin/mush/mush/commit/a1b921556fa07fd37e50ddcd63c54927a8dce3dc))
+
 # [0.40.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.39.2...0.40.0) (2026-11-21)
 
 ### Bug Fixes

@@ -128,8 +128,8 @@ class SkinEnum
                 ProjectName::GUARANA_CAPPUCCINO->value => self::COFFEE_MACHINE_GUARANA,
             ],
             EquipmentEnum::ICARUS => [
-                ProjectName::ICARUS_LARGER_BAY->value => self::ICARUS_LARGE,
                 ProjectName::ICARUS_ANTIGRAV_PROPELLER->value => self::ICARUS_THRUSTER,
+                ProjectName::ICARUS_LARGER_BAY->value => self::ICARUS_LARGE,
             ],
             EquipmentEnum::AUXILIARY_TERMINAL => [
                 ProjectName::AUXILIARY_TERMINAL->value => self::NERON_PARTICIPATION,

@@ -1,3 +1,27 @@
+# [0.40.0](https://gitlab.com/eternaltwin/mush/mush/compare/0.39.2...0.40.0) (2026-11-21)
+
+### Bug Fixes
+
+* Add missing return in Skill::getOperationalStatus for exploration modifiers ([4dd3114](https://gitlab.com/eternaltwin/mush/mush/commit/4dd311449749788c90090526d33900269dc75832))
+* deleted amnesia rule. New system message in mush channel when a mush receive the serum. ([bdbe29a](https://gitlab.com/eternaltwin/mush/mush/commit/bdbe29ab9ed3150f8c874c0b875143af851a006d))
+* Disabled the Start button when an unavailable character is selected ([e6348eb](https://gitlab.com/eternaltwin/mush/mush/commit/e6348eb7517b8f8b568d04cee6bf47ce0e4f4540))
+* icarus thruster skin ([923f633](https://gitlab.com/eternaltwin/mush/mush/commit/923f63379437b629c24be3a307cf2a4f183098a1))
+* Make the game canvas more responsive ([1338fab](https://gitlab.com/eternaltwin/mush/mush/commit/1338fab68328d956e7f53acd23ecce5f6b7c4db4))
+* new Crowdin translations ([059deab](https://gitlab.com/eternaltwin/mush/mush/commit/059deab695fdd6b77dffb15570be219f5a40d1df))
+
+### Features
+
+* Add the possibility to select a random available character ([b55e990](https://gitlab.com/eternaltwin/mush/mush/commit/b55e99050ddc6fe7883abc709d8b5a927b6064c0))
+* changed how medication are generated ([d416c6c](https://gitlab.com/eternaltwin/mush/mush/commit/d416c6c73f91e7b277602faba4a1f0e7326bb6f7))
+* distiller can be used twice a day ([e473676](https://gitlab.com/eternaltwin/mush/mush/commit/e4736761c3c68182a79293edfb33346ec4346088))
+* **emotes:** add starmap fragment, rocket and treasure icon emotes ([85f0c90](https://gitlab.com/eternaltwin/mush/mush/commit/85f0c908e622ff53d652ded905e92ba718794ee1))
+* Make Fertile a passive mush modifier ([32ed478](https://gitlab.com/eternaltwin/mush/mush/commit/32ed478fb1fcf59b263daddaa3cf1558b5ea57b6))
+* moderators can see all private channel if a report need to be processed + made filters for messages more usable +  cleaned a bunch of code ([740a1a5](https://gitlab.com/eternaltwin/mush/mush/commit/740a1a5efc382eb0de3401d7e4dff2da4d1bd4d5))
+* new mush are seen as human in the crewbar for their first 1-4 cycles ([70f5af0](https://gitlab.com/eternaltwin/mush/mush/commit/70f5af0006901571a0f46045b56b2de2021cd67f))
+* new report categories. Can't send a report without a message ([49d87b0](https://gitlab.com/eternaltwin/mush/mush/commit/49d87b0f280bacc3eeb45aae7e22b478e4d2c703))
+* **profile:** Add a filter on other player history to see ships you also were in ([a7b0903](https://gitlab.com/eternaltwin/mush/mush/commit/a7b0903cb20a59b82bc99bf7aff21b122bd5c532))
+* Ze list start with more name but loose one every 12 hours ([1e74dd0](https://gitlab.com/eternaltwin/mush/mush/commit/1e74dd0403f02e3a1304a35948cbaa83efcae540))
+
 ## [0.39.2](https://gitlab.com/eternaltwin/mush/mush/compare/0.39.1...0.39.2) (2026-11-06)
 
 

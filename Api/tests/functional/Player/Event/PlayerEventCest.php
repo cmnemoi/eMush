@@ -238,7 +238,7 @@ final class PlayerEventCest extends AbstractFunctionalTest
 
         $this->eventService->callEvent($playerEvent, VariableEventInterface::CHANGE_VARIABLE);
 
-        $I->assertCount(1, $this->player->getStatuses());
+        $I->assertCount(2, $this->player->getStatuses());
         $I->assertEquals(0, $this->player->getSpores());
         $I->assertEquals($room, $this->player->getPlace());
     }
@@ -255,7 +255,7 @@ final class PlayerEventCest extends AbstractFunctionalTest
 
         $sporesVariable = $this->player->getVariableByName(PlayerVariableEnum::SPORE);
 
-        $I->assertCount(1, $this->player->getStatuses());
+        $I->assertCount(2, $this->player->getStatuses());
         $I->assertEquals(0, $sporesVariable->getValue());
         $I->assertEquals(2, $sporesVariable->getMaxValue());
         $I->assertEquals($room, $this->player->getPlace());

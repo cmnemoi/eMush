@@ -21,10 +21,12 @@ use Mush\Hunter\Entity\HunterCollection;
 use Mush\Place\Collection\PlaceCollection;
 use Mush\Player\Entity\Collection\PlayerCollection;
 use Mush\Player\Entity\Player;
+use Mush\Player\Repository\InMemoryPlayerInfoRepository;
 use Mush\Project\Collection\ProjectCollection;
 use Mush\Project\Enum\ProjectName;
 use Mush\Project\Factory\ProjectFactory;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 /**
@@ -57,7 +59,13 @@ final class DaedalusNormalizerTest extends TestCase
 
         $this->projectNormalizer = \Mockery::mock(NormalizerInterface::class);
 
-        $this->normalizer = new DaedalusNormalizer($this->cycleService, $this->translationService, $this->planetService);
+        $this->normalizer = new DaedalusNormalizer(
+            $this->cycleService,
+            $this->translationService,
+            $this->planetService,
+            new InMemoryPlayerInfoRepository(),
+            self::createStub(TokenStorageInterface::class),
+        );
         $this->normalizer->setNormalizer($this->projectNormalizer);
     }
 
@@ -199,6 +207,8 @@ final class DaedalusNormalizerTest extends TestCase
                     'playerDead' => 0,
                     'mushAlive' => 0,
                     'mushDead' => 0,
+                    'anonymushPlayer' => 0,
+                    'temporaryAnonymush' => 0,
                 ],
                 'daedalus',
                 LanguageEnum::FRENCH
@@ -281,6 +291,8 @@ final class DaedalusNormalizerTest extends TestCase
             'humanPlayerDead' => 0,
             'mushPlayerAlive' => 0,
             'mushPlayerDead' => 0,
+            'anonymushPlayer' => 0,
+            'temporaryAnonymush' => 0,
             'crewPlayer' => [
                 'name' => 'translated one',
                 'description' => 'translated two',

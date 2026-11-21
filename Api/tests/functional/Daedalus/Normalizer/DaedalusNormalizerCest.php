@@ -6,6 +6,8 @@ namespace Mush\tests\functional\Daedalus\Normalizer;
 
 use Mush\Daedalus\Normalizer\DaedalusNormalizer;
 use Mush\Project\Enum\ProjectName;
+use Mush\Skill\Enum\SkillEnum;
+use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
@@ -23,6 +25,20 @@ final class DaedalusNormalizerCest extends AbstractFunctionalTest
 
         $this->normalizer = $I->grabService(DaedalusNormalizer::class);
         $this->normalizer->setNormalizer($I->grabService(NormalizerInterface::class));
+    }
+
+    public function shouldNotGiveNumberOfHiddenMushToHumans(FunctionalTester $I): void
+    {
+        // given chun is a newly converted mush and Kuan Ti has anonymush
+        $this->createStatusOn(PlayerStatusEnum::ANONYMUSH_TEMPORARY, $this->chun);
+        $this->addSkillToPlayer(SkillEnum::ANONYMUSH, $I, $this->kuanTi);
+
+        // when I normalize the daedalus
+        $normalizedDaedalus = $this->normalizer->normalize($this->daedalus);
+
+        // humans should still see 0 hidden mush
+        $I->assertEquals(0, $normalizedDaedalus['anonymushPlayer']);
+        $I->assertEquals(0, $normalizedDaedalus['temporaryAnonymush']);
     }
 
     public function shouldNotNormalizeShieldIfPlasmaShieldProjectIsNotFinished(FunctionalTester $I): void

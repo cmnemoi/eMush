@@ -120,7 +120,7 @@ final class PiratedPrivateChannelParticipantsCest extends AbstractFunctionalTest
         $this->pirateAction->execute();
 
         // Then player 1 get the pirate status
-        $I->assertCount(2, $this->player1->getStatuses());
+        $I->assertCount(3, $this->player1->getStatuses());
         $I->assertCount(2, $this->privateChannel->getParticipants());
 
         // Given player1 dies
@@ -178,7 +178,7 @@ final class PiratedPrivateChannelParticipantsCest extends AbstractFunctionalTest
         $this->pirateAction->execute();
 
         // Then player1 get the pirate status
-        $I->assertCount(2, $this->player->getStatuses());
+        $I->assertCount(3, $this->player->getStatuses());
         $I->assertCount(2, $this->privateChannel->getParticipants());
 
         // Given player2 move
@@ -278,7 +278,7 @@ final class PiratedPrivateChannelParticipantsCest extends AbstractFunctionalTest
         $I->assertTrue($this->pirateAction->isVisible());
         $this->pirateAction->execute();
         // then player 3 get the pirate status
-        $I->assertCount(2, $player3->getStatuses());
+        $I->assertCount(3, $player3->getStatuses());
         $I->assertCount(2, $this->privateChannel->getParticipants());
 
         // Given player 2 move out of the room and player 1 drop his talkie

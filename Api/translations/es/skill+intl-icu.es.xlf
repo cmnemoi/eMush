@@ -353,7 +353,7 @@
       </segment>
       <segment id="anonymush.description" state="translated">
         <source>anonymush.description</source>
-        <target>Tus micotoxinas son indetectables en la atmósfera. ¡Eres discreto como todo buen predador!//:point: Apareces como humano en la barra de tripulantes... hasta que mueras.</target>
+        <target>Tus micotoxinas son indetectables en la atmósfera. ¡Eres discreto como todo buen predador!//:point: Apareces como humano en la barra de tripulantes... hasta que mueras.[translation need update]</target>
       </segment>
     </unit>
     <unit id="determined">

@@ -153,6 +153,12 @@ class PlayerContaminationCest
             ->buildName(GameConfigEnum::TEST);
         $I->haveInRepository($mushStatusConfig);
 
+        $tempAnonConfig = new ChargeStatusConfig();
+        $tempAnonConfig
+            ->setStatusName(PlayerStatusEnum::ANONYMUSH_TEMPORARY)
+            ->buildName(GameConfigEnum::TEST);
+        $I->haveInRepository($tempAnonConfig);
+
         $diseaseConfig = new DiseaseConfig();
         $diseaseConfig
             ->setDiseaseName(DiseaseEnum::FUNGIC_INFECTION->toString())
@@ -176,7 +182,7 @@ class PlayerContaminationCest
 
         /** @var GameConfig $gameConfig */
         $gameConfig = $I->have(GameConfig::class, [
-            'statusConfigs' => new ArrayCollection([$mushStatusConfig]),
+            'statusConfigs' => new ArrayCollection([$mushStatusConfig, $tempAnonConfig]),
             'diseaseCauseConfig' => new ArrayCollection([$diseaseCause]),
             'diseaseConfig' => new ArrayCollection([$diseaseConfig]),
             'triumphConfig' => new ArrayCollection([$mushStartConfig]),
@@ -237,7 +243,7 @@ class PlayerContaminationCest
 
         $this->eventService->callEvent($playerEvent, VariableEventInterface::CHANGE_VARIABLE);
 
-        $I->assertCount(1, $player->getStatuses());
+        $I->assertCount(2, $player->getStatuses());
         $I->assertEquals(0, $player->getSpores());
         $I->assertEquals($room, $player->getPlace());
 

@@ -173,6 +173,7 @@ final class StatusEventSubscriber implements EventSubscriberInterface
     private function handleMushStatusRemoved(StatusEvent $event): void
     {
         $this->removeStatusFromPlayer(PlayerStatusEnum::BERZERK, $event);
+        $this->removeStatusFromPlayer(PlayerStatusEnum::ANONYMUSH_TEMPORARY, $event);
     }
 
     private function dispatchTravelFinishedEvent(StatusEvent $event): void

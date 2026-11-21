@@ -34,6 +34,8 @@ type DaedalusData = {
     humanPlayerDead?: number;
     mushPlayerAlive?: number;
     mushPlayerDead?: number;
+    anonymushPlayer?: number;
+    temporaryAnonymush?: number;
     crewPlayer?: Parameters<QuantityPoint["load"]>[0];
     inOrbitPlanet?: Parameters<Planet["load"]>[0];
     isDaedalusTravelling?: boolean;
@@ -58,6 +60,8 @@ export class Daedalus {
     public humanPlayerDead: number;
     public mushPlayerAlive: number;
     public mushPlayerDead: number;
+    public anonymushPlayer: number;
+    public temporaryAnonymush: number;
     public crewPlayer: QuantityPoint | null;
     public minimap: Minimap|null;
     public inOrbitPlanet: Planet|null;
@@ -79,6 +83,8 @@ export class Daedalus {
         this.humanPlayerDead = 0;
         this.mushPlayerAlive = 0;
         this.mushPlayerDead = 0;
+        this.anonymushPlayer = 0;
+        this.temporaryAnonymush = 0;
         this.crewPlayer = null;
         this.minimap = null;
         this.inOrbitPlanet = null;
@@ -112,6 +118,8 @@ export class Daedalus {
             this.humanPlayerDead = object.humanPlayerDead;
             this.mushPlayerAlive = object.mushPlayerAlive;
             this.mushPlayerDead = object.mushPlayerDead;
+            this.anonymushPlayer = object.anonymushPlayer;
+            this.temporaryAnonymush = object.temporaryAnonymush;
             if (typeof object.crewPlayer !== 'undefined') {
                 this.crewPlayer = (new QuantityPoint()).load(object.crewPlayer);
             }

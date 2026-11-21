@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace Mush\Status\Listener;
 
+use Mush\Action\Enum\ActionEnum;
 use Mush\Game\Enum\TitleEnum;
 use Mush\Game\Enum\VisibilityEnum;
+use Mush\Game\Service\Random\GetRandomIntegerServiceInterface;
 use Mush\Player\Event\PlayerChangedPlaceEvent;
 use Mush\Player\Event\PlayerEvent;
+use Mush\Status\Entity\ChargeStatus;
 use Mush\Status\Enum\PlaceStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Service\StatusServiceInterface;
@@ -16,9 +19,12 @@ use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 final class PlayerSubscriber implements EventSubscriberInterface
 {
+    public const int MAXIMUM_ANONYMUSH_CYCLE_TO_REMOVE = 3;
+
     public function __construct(
         private StatusServiceInterface $statusService,
         private UserServiceInterface $userService,
+        private GetRandomIntegerServiceInterface $getRandomIntegerService
     ) {}
 
     public static function getSubscribedEvents()
@@ -38,8 +44,14 @@ final class PlayerSubscriber implements EventSubscriberInterface
     {
         $player = $playerEvent->getPlayer();
 
-        $mushStatusConfig = $this->statusService->getStatusConfigByNameAndDaedalus(PlayerStatusEnum::MUSH, $player->getDaedalus());
-        $this->statusService->createStatusFromConfig($mushStatusConfig, $player, $playerEvent->getTags(), $playerEvent->getTime());
+        $this->statusService->createStatusFromName(PlayerStatusEnum::MUSH, $player, $playerEvent->getTags(), $playerEvent->getTime());
+
+        if ($player->isAlphaMush() === false && $playerEvent->doesNotHaveTag(ActionEnum::EXCHANGE_BODY->toString())) {
+            /** @var ChargeStatus $status */
+            $status = $this->statusService->createStatusFromName(PlayerStatusEnum::ANONYMUSH_TEMPORARY, $player, $playerEvent->getTags(), $playerEvent->getTime());
+            $durationToRemove = $this->getRandomIntegerService->execute(0, self::MAXIMUM_ANONYMUSH_CYCLE_TO_REMOVE);
+            $this->statusService->updateCharge($status, -$durationToRemove, $playerEvent->getTags(), $playerEvent->getTime());
+        }
     }
 
     public function onNewPlayer(PlayerEvent $playerEvent): void

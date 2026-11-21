@@ -322,7 +322,7 @@
       </segment>
       <segment id="anonymush.description" state="translated">
         <source>anonymush.description</source>
-        <target>Vos mycotoxines sont indétectables dans l'atmosphère. Vous êtes le prédateur après tout !//:point: Vous apparaissez comme un Humain dans la barre d'équipage sauf à votre mort.</target>
+        <target>Vos mycotoxines sont indétectables dans l'atmosphère. Vous êtes le prédateur après tout !//:point: Vous apparaissez comme un Humain dans la barre d'équipage sauf à votre mort.//:point: Si il y a un Mush nouvellement infecté, il apparaitra dans la barre d'équipage comme Mush à votre place.</target>
       </segment>
     </unit>
     <unit id="determined">

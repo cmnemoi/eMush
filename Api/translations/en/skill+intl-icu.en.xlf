@@ -315,7 +315,7 @@
       </segment>
       <segment id="anonymush.description" state="translated">
         <source>anonymush.description</source>
-        <target>Your mycotoxins are undetectable in the atmosphere. You are a predator after all!//:point: You'll appear as human on the crew bar except once you are dead.</target>
+        <target>Your mycotoxins are undetectable in the atmosphere. You are a predator after all!//:point: You'll appear as human on the crew bar except once you are dead.//:point: If there is a newly infected Mush, they will appear as Mush in the crew bar instead of you.</target>
       </segment>
     </unit>
     <unit id="determined">

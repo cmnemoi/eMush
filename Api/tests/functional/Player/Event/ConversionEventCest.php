@@ -58,7 +58,7 @@ final class ConversionEventCest extends AbstractFunctionalTest
     {
         $event = new PlayerEvent(
             player: $this->player,
-            tags: [ActionEnum::INFECT],
+            tags: [ActionEnum::INFECT->toString()],
             time: new \DateTime(),
         );
         $event->setAuthor($this->kuanTi);

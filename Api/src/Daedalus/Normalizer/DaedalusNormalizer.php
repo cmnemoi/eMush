@@ -14,10 +14,13 @@ use Mush\Game\Service\CycleServiceInterface;
 use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Player\Entity\ClosedPlayer;
 use Mush\Player\Entity\Player;
+use Mush\Player\Repository\PlayerInfoRepositoryInterface;
 use Mush\Project\Entity\Project;
 use Mush\Project\Enum\ProjectName;
 use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
+use Mush\User\Entity\User;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
@@ -34,6 +37,8 @@ class DaedalusNormalizer implements NormalizerInterface, NormalizerAwareInterfac
         CycleServiceInterface $cycleService,
         TranslationServiceInterface $translationService,
         PlanetServiceInterface $planetService,
+        private readonly PlayerInfoRepositoryInterface $playerInfoRepository,
+        private readonly TokenStorageInterface $tokenStorage,
     ) {
         $this->cycleService = $cycleService;
         $this->translationService = $translationService;
@@ -68,12 +73,24 @@ class DaedalusNormalizer implements NormalizerInterface, NormalizerAwareInterfac
 
         /** @var ArrayCollection<array-key, ClosedPlayer> $closedPlayers */
         $closedPlayers = $players->map(static fn (Player $player) => $player->getPlayerInfo()->getClosedPlayer());
+        $playerCount = $daedalus->getPlayers()->count();
 
-        $cryoPlayers = $gameConfig->getDaedalusConfig()->getPlayerCount() - $daedalus->getPlayers()->count();
-        $humanAlive = $daedalus->getAlivePlayers()->getNumberOfHumanAndAnonymushPlayers();
-        $mushAlive = $daedalus->getAlivePlayers()->getNumberOfVisibleMushPlayers();
+        $anonymush = $daedalus->getAlivePlayers()->getNumberOfAnonymushPlayers();
+        $temporaryAnonymush = $daedalus->getAlivePlayers()->getNumberOfTemporaryAnonymushPlayers();
+        $mushVisible = $daedalus->getAlivePlayers()->getMushPlayer()->count() - $anonymush - $temporaryAnonymush;
+
+        if ($this->playerIsHuman()) {
+            $anonymush = 0;
+            $temporaryAnonymush = 0;
+        }
+        $totalMush = $anonymush + $temporaryAnonymush + $mushVisible;
+
         $humanDead = $closedPlayers->filter(static fn (ClosedPlayer $player) => $player->isDead() && $player->isHuman())->count();
         $mushDead = $closedPlayers->filter(static fn (ClosedPlayer $player) => $player->isDead() && $player->isMush())->count();
+        $totalDeath = $humanDead + $mushDead;
+
+        $cryoPlayers = $gameConfig->getDaedalusConfig()->getPlayerCount() - $playerCount;
+        $humanAlive = $playerCount - $totalMush - $totalDeath;
 
         $language = $daedalus->getLanguage();
 
@@ -112,8 +129,10 @@ class DaedalusNormalizer implements NormalizerInterface, NormalizerAwareInterfac
             'cryogenizedPlayers' => $cryoPlayers,
             'humanPlayerAlive' => $humanAlive,
             'humanPlayerDead' => $humanDead,
-            'mushPlayerAlive' => $mushAlive,
+            'mushPlayerAlive' => $mushVisible,
             'mushPlayerDead' => $mushDead,
+            'anonymushPlayer' => $anonymush,
+            'temporaryAnonymush' => $temporaryAnonymush,
             'crewPlayer' => [
                 'name' => $this->translationService->translate('crewPlayer.name', [], 'daedalus', $language),
                 'description' => $this->translationService->translate(
@@ -121,8 +140,10 @@ class DaedalusNormalizer implements NormalizerInterface, NormalizerAwareInterfac
                     ['cryogenizedPlayers' => $cryoPlayers,
                         'playerAlive' => $daedalus->getPlayers()->getPlayerAlive()->count(),
                         'playerDead' => $daedalus->getPlayers()->getPlayerDead()->count(),
-                        'mushAlive' => $mushAlive,
+                        'mushAlive' => $mushVisible,
                         'mushDead' => $mushDead,
+                        'anonymushPlayer' => $anonymush,
+                        'temporaryAnonymush' => $temporaryAnonymush,
                     ],
                     'daedalus',
                     $language
@@ -264,5 +285,24 @@ class DaedalusNormalizer implements NormalizerInterface, NormalizerAwareInterfac
             domain: 'characters',
             language: $player->getDaedalus()->getLanguage(),
         );
+    }
+
+    private function playerIsHuman(): bool
+    {
+        /** @var ?User $requestUser */
+        // normalize for human if user not connected.
+        $requestUser = $this->tokenStorage->getToken()?->getUser();
+        if ($requestUser === null) {
+            return true;
+        }
+
+        // normalize for human if user is not from daedalus
+        $requestUserPlayerInfo = $this->playerInfoRepository->getCurrentPlayerInfoForUserOrNull($requestUser);
+        $player = $requestUserPlayerInfo?->getPlayer();
+        if ($player === null) {
+            return true;
+        }
+
+        return $player->isHuman();
     }
 }

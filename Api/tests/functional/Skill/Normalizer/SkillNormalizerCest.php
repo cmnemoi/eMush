@@ -52,7 +52,7 @@ final class SkillNormalizerCest extends AbstractFunctionalTest
         $I->assertEquals([
             'key' => 'anonymush',
             'name' => 'Anonyme',
-            'description' => 'Vos mycotoxines sont indétectables dans l\'atmosphère. Vous êtes le prédateur après tout !//:point: Vous apparaissez comme un Humain dans la barre d\'équipage sauf à votre mort.',
+            'description' => 'Vos mycotoxines sont indétectables dans l\'atmosphère. Vous êtes le prédateur après tout !//:point: Vous apparaissez comme un Humain dans la barre d\'équipage sauf à votre mort.//:point: Si il y a un Mush nouvellement infecté, il apparaitra dans la barre d\'équipage comme Mush à votre place.',
             'isMushSkill' => true,
         ], $normalized);
     }

@@ -12,6 +12,7 @@ use Mush\Game\Service\CycleServiceInterface;
 use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\Player\Factory\PlayerFactory;
+use Mush\Player\Repository\InMemoryPlayerInfoRepository;
 use Mush\Project\Enum\ProjectName;
 use Mush\Project\Factory\ProjectFactory;
 use Mush\Skill\Entity\Skill;
@@ -19,6 +20,7 @@ use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Factory\StatusFactory;
 use PHPUnit\Framework\TestCase;
+use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInterface;
 
 /**
  * @internal
@@ -39,6 +41,8 @@ final class AnonymushTest extends TestCase
             self::createStub(CycleServiceInterface::class),
             self::createStub(TranslationServiceInterface::class),
             self::createStub(PlanetServiceInterface::class),
+            new InMemoryPlayerInfoRepository(),
+            self::createStub(TokenStorageInterface::class),
         );
 
         $this->givenAMushPlayer();

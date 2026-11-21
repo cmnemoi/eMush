@@ -123,17 +123,14 @@ class PlayerCollection extends ArrayCollection
         return $this->getPlayerByName($name) !== null;
     }
 
-    public function getNumberOfHumanAndAnonymushPlayers(): int
+    public function getNumberOfAnonymushPlayers(): int
     {
-        $anoymushPlayers = $this->getPlayersWithSkill(SkillEnum::ANONYMUSH)->toArray();
-        $humanPlayers = $this->getHumanPlayer()->toArray();
-
-        return \count(array_merge($humanPlayers, $anoymushPlayers));
+        return $this->getPlayersWithSkill(SkillEnum::ANONYMUSH)->count();
     }
 
-    public function getNumberOfVisibleMushPlayers(): int
+    public function getNumberOfTemporaryAnonymushPlayers(): int
     {
-        return $this->getMushPlayer()->filter(static fn (Player $player) => $player->hasSkill(SkillEnum::ANONYMUSH) === false)->count();
+        return $this->getPlayersWithStatus(PlayerStatusEnum::ANONYMUSH_TEMPORARY)->count();
     }
 
     public function hasPlayerWithSkill(SkillEnum $skill): bool

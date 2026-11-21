@@ -127,13 +127,13 @@ final class PlayerModifierEventCest extends AbstractFunctionalTest
 
         $this->callAnEventThatGivesSatiety(-1);
         $I->assertEquals(-1, $this->player->getSatiety());
-        $I->assertCount(1, $this->player->getStatuses());
+        $I->assertCount(2, $this->player->getStatuses());
 
         // check if satiety is negative, it is reset to 0 before being added to
         $this->callAnEventThatGivesSatiety(2);
 
         $I->assertEquals(2, $this->player->getSatiety());
-        $I->assertCount(1, $this->player->getStatuses());
+        $I->assertCount(2, $this->player->getStatuses());
 
         // if satiety is positive, it is simply added to. 3 is the threshold for full stomach
         $this->callAnEventThatGivesSatiety(1);
@@ -145,7 +145,7 @@ final class PlayerModifierEventCest extends AbstractFunctionalTest
         $this->callAnEventThatGivesSatiety(-1);
 
         $I->assertEquals(2, $this->player->getSatiety());
-        $I->assertCount(1, $this->player->getStatuses());
+        $I->assertCount(2, $this->player->getStatuses());
 
         // test no starving warning for mush
         $this->callAnEventThatGivesSatiety(-26);

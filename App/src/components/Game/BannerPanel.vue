@@ -80,6 +80,12 @@
                         <li v-for="(key) in daedalus.humanPlayerAlive" :key="key">
                             <img class="alive" :src="getImgUrl('p_alive.png')" alt="crewmate">
                         </li>
+                        <li v-for="(key) in daedalus.temporaryAnonymush" :key="key">
+                            <img class="mush" :src="getImgUrl('p_anonymush_temporary.png')" alt="anonymush">
+                        </li>
+                        <li v-for="(key) in daedalus.anonymushPlayer" :key="key">
+                            <img class="mush" :src="getImgUrl('p_anonymush.png')" alt="anonymush">
+                        </li>
                         <li v-for="(key) in daedalus.mushPlayerAlive" :key="key">
                             <img class="mush" :src="getImgUrl('p_mush.png')" alt="mush">
                         </li>

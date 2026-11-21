@@ -355,6 +355,8 @@ class GameConfigData
                     PlayerStatusEnum::SPORE_SUCKER_USED . '_default',
                     PlayerStatusEnum::PROTECTED_BY_PET . '_default',
                     DaedalusStatusEnum::DISEASE_INCIDENT_COOLDOWN . '_default',
+                    PlayerStatusEnum::ATTEMPT_DETACHED . '_default',
+                    PlayerStatusEnum::ANONYMUSH_TEMPORARY . '_default',
                 ],
                 'triumphConfigs' => array_map(static fn (TriumphConfigDto $triumphConfig) => $triumphConfig->name->toConfigKey('default'), TriumphConfigData::getAll()),
                 'hunterConfigs' => [

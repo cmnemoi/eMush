@@ -582,7 +582,7 @@
       </segment>
       <segment id="detached_crewmember.description" state="translated">
         <source>detached_crewmember.description</source>
-        <target>Alone, at last! Some peace and quiet is all that you need to be more productive.//:point: Every cycle alone make you more likely to succeed on your next action. Lost immediatlly if you are in the same room as someone else.</target>
+        <target>Alone, at last! Some peace and quiet is all that you need to be more productive.//:point: Every cycle alone make you more likely to succeed on your next action. Lost immediately if you are in the same room as someone else.</target>
       </segment>
     </unit>
     <unit id="expert">

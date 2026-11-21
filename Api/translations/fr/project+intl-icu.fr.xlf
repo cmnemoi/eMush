@@ -986,7 +986,7 @@
       </segment>
       <segment id="narcotics_distiller.description" state="translated">
         <source>narcotics_distiller.description</source>
-        <target>Le Distillateur peut être utilisé une fois par jour pour créer un médicament.</target>
+        <target>Le Distillateur peut être utilisé deux fois par jour pour créer un médicament.</target>
       </segment>
       <segment id="narcotics_distiller.lore" state="translated">
         <source>narcotics_distiller.lore</source>

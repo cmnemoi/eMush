@@ -324,12 +324,14 @@ other {invalid mood input}
   neutral {{versionPart1, select,
       1 {Anuncio: Anulación de los riesgos de incendio.}
       2 {Anuncio: Anulación de experimentos microondas/gato.}
-      3 {Anuncio: Renovación del tapiz antideslizante de la ducha.}
+      3 {Anuncio: Anulación de experimentos microondas/placas metálicas.}
       4 {Anuncio: Filtros de aire: Reparados.}
-      5 {Anuncio: Expulsión de las canicas tiradas en los pasillos: OK.} 
-      6 {Anuncio: Paneles laterales de las cabinas: Reforzados.}
-      7 {Anuncio: Reaislamiento eléctrico estabilizado.}
-      8 {Anuncio: Eliminación de las cáscaras de plátano: OK.}
+      5 {Anuncio: Renovación del tapiz antideslizante de la ducha.}
+      6 {Anuncio: Descarga eléctrica de la cafetera: Suspendida.}
+      7 {Anuncio: Expulsión de las canicas tiradas en los pasillos: OK.}
+      8 {Anuncio: Paneles laterales de las cabinas: Reforzados.}
+      9 {Anuncio: Reaislamiento eléctrico estabilizado.}
+      10 {Anuncio: Eliminación de las cáscaras de plátano: OK.}
       other {invalid version number}
       } {versionPart2, select, 
       1 {Tienes suerte que me ocupe de ti.}

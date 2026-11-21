@@ -284,12 +284,13 @@ other {**{character}** ha disparado sobre **{target_character}**, pero no fue ca
     <unit id="old_faithful_successful_shot">
       <segment id="old_faithful_successful_shot" state="translated">
         <source>old_faithful_successful_shot</source>
-        <target>version, select,
+        <target>{version, select,
             1 {¡**{character}** dispara a **{target_character}**!}
             2 {**{character}** abre fuego sobre **{target_character}**.}
             3 {**{character}** acribilla con balas a **{target_character}**.}
             4 {**{character}** mete una bala en **{target_character}**...}
-            other {**{character}** dispara una ráfaga a **{target_character}**.}}</target>
+            other {**{character}** dispara una ráfaga a **{target_character}**.}
+}</target>
       </segment>
     </unit>
     <unit id="old_faithful_headshot">

@@ -448,7 +448,7 @@ Une seule personne, même si elle possède les compétences conseillées, peut d
       </segment>
       <segment id="xyloph_db" state="translated">
         <source>communication_center.xyloph_db</source>
-        <target>BDD xylophienne</target>
+        <target>BDD de Xyloph</target>
       </segment>
       <segment id="cannot_trade_under_attack" state="translated">
         <source>communication_center.cannot_trade_under_attack</source>

@@ -353,7 +353,7 @@
       </segment>
       <segment id="anonymush.description" state="translated">
         <source>anonymush.description</source>
-        <target>Tus micotoxinas son indetectables en la atmósfera. ¡Eres discreto como todo buen predador!//:point: Apareces como humano en la barra de tripulantes... hasta que mueras.[translation need update]</target>
+        <target>Tus micotoxinas son indetectables en la atmósfera. ¡Eres discreto como todo buen predador!//:point: Apareces como humano en la barra de tripulantes... hasta que mueras.//:point: Si hay un Mush recientemente infectado, este aparecerá como Mush en lugar de ti en la barra de tripulantes.</target>
       </segment>
     </unit>
     <unit id="determined">
@@ -649,7 +649,7 @@
       </segment>
       <segment id="detached_crewmember.description" state="translated">
         <source>detached_crewmember.description</source>
-        <target>¡Por fin en soledad! Un poco de paz y silencio es todo lo que necesitas para ser más {character_gender, select, male {productivo} female {productiva} other {productiva}}.//:point: Cada ciclo que en el que te encuentres {character_gender, select, male {solo} female {sola} other {sola}} aumenta tus probabilidades de tener éxito en tu próxima acción. Se pierde inmediatamente si te encuentras en una sala con alguien más.</target>
+        <target>¡Por fin en soledad! Un poco de paz y silencio es todo lo que necesitas para ser más {character_gender, select, male {productivo} female {productiva} other {productiva}}.//:point: Cada ciclo en el que te encuentres {character_gender, select, male {solo} female {sola} other {sola}} aumenta tus probabilidades de tener éxito en tu próxima acción. Se pierde inmediatamente si te encuentras en una sala con alguien más.</target>
       </segment>
     </unit>
     <unit id="expert">
@@ -932,7 +932,7 @@
         <source>torturer.description</source>
         <target>{character_gender, select,
         female {La}
-        other {El}} verdugo conoce todos los circuitos nerviosos sensibles para hacer oír su mensaje: ***CONFIESA.***//:point: +1 **Punto de tortura* al día.//:point: Otorga la acción **Torturar**. Por **1** :pa_torture:, la víctima pierde 1 :hp: y revela X acciones recientes que haya realizado. Donde X es el número de :hp: que le faltan a la víctima :beta: No es posible Torturar sin :pa_torture:.</target>
+        other {El}} verdugo conoce todos los circuitos nerviosos sensibles para hacer oír su mensaje: ***CONFIESA.***//:point: +1 **Punto de tortura** al día.//:point: Otorga la acción **Torturar**. Por **1** :pa_torture:, la víctima pierde 1 :hp: y revela X acciones recientes que haya realizado. Donde X es el número de :hp: que le faltan a la víctima :beta: No es posible Torturar sin :pa_torture:.</target>
       </segment>
     </unit>
     <unit id="ocd">

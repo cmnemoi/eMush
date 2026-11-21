@@ -1355,12 +1355,12 @@ In 2030, the UN declared the white flag the international symbol of peoples wish
       </segment>
       <segment id="description" state="translated">
         <source>alien_holographic_tv.description</source>
-        <target>This little gadged can project life-size showings of alien TV series in the Refectory! A great way to boost crew morale!
+        <target>This little gadget can project life-size showings of alien TV series in the Refectory! A great way to boost crew morale!
 Unique: Allows every viewer to gain +3 :pmo:</target>
       </segment>
       <segment id="examine" state="translated">
         <source>alien_holographic_tv.examine</source>
-        <target>This little gadged can project life-size showings of alien TV series in the Refectory! A great way to boost crew morale!
+        <target>This little gadget can project life-size showings of alien TV series in the Refectory! A great way to boost crew morale!
 Unique: Allows every viewer to gain +3 :pmo:
 The hypnotic effect of this machine makes you forget your worries. And your strife. And... what's your name again?</target>
       </segment>
@@ -1990,13 +1990,13 @@ We could have used this in the kitchen, but the chef wasn't keen...</target>
       <segment id="description" state="translated">
         <source>invertebrate_shell.description</source>
         <target>Incredible! This peaceful tubular alien crustacean has exactly the same diameter as the Tesla Shells in the Daedalus turrets!
-+100% damage for the turret where it is placed. If it is destroyed, this will cause a fire in the room</target>
++100% damage for the turret where it is placed. If it is destroyed by fire, it explodes and breaks all equipment in the room</target>
       </segment>
       <segment id="examine" state="translated">
         <source>invertebrate_shell.examine</source>
         <target>Incredible! This peaceful tubular alien crustacean has exactly the same diameter as the Tesla Shells in the Daedalus turrets!
 //
-+100% damage for the turret where it is placed. If it is destroyed, this will cause a fire in the room.
++100% damage for the turret where it is placed. If it is destroyed by fire, it explodes and breaks all equipment in the room.
 //
 It doesn't look dead yet.</target>
       </segment>

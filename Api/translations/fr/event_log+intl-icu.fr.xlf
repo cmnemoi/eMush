@@ -7,7 +7,7 @@
         <target>{target_equipment_gender, select,
                         male {Vous avez assemblé un *{target_equipment}*.}
                         female {Vous avez assemblé une *{target_equipment}*.}
-                        other {invalid gender input}
+                        other {Vous avez assemblé un.e *{target_equipment}*.}
                 }</target>
       </segment>
     </unit>
@@ -17,7 +17,7 @@
         <target>{target_equipment_gender, select,
                     male {**{character}** a trouvé un **{target_equipment}** dans une Capsule spatiale.}
                     female {**{character}** a trouvé une **{target_equipment}** dans une Capsule spatiale.}
-                    other {invalid gender input}
+                    other {**{character}** a trouvé un.e **{target_equipment}** dans une Capsule spatiale.}
                 }</target>
       </segment>
     </unit>
@@ -111,7 +111,7 @@
                         male {**{character}** a fait tomber un **{target_equipment}**.}
                         female {**{character}** a fait tomber une **{target_equipment}**.}
                         name {**{character}** a fait tomber **{target_equipment}**.}
-                        other {invalid gender input}
+                        other {**{character}** a fait tomber un.e **{target_equipment}**.}
                 }</target>
       </segment>
     </unit>
@@ -189,7 +189,7 @@
         <target>:broken_equipments: {equipment_gender, select,
                     male {Un **{equipment}** a été cassé !}
                     female {Une **{equipment}** a été cassée !}
-                    other {invalid gender input for {equipment}}
+                    other {Un.e **{equipment}** a été cassé.e !}
                 }</target>
       </segment>
     </unit>
@@ -199,7 +199,7 @@
         <target>:broken_equipments: {equipment_gender, select,
                     male {Un **{equipment}** a été détruit !}
                     female {Une **{equipment}** a été détruite !}
-                    other {invalid gender input for {equipment}}
+                    other {Un.e **{equipment}** a été détruit.e !}
                 }</target>
       </segment>
     </unit>
@@ -215,17 +215,17 @@
         <target>{target_equipment_gender, select,
                     male {Oh ! Une des plantes a donné : un **{target_equipment}**.}
                     female {Oh ! Une des plantes a donné : une **{target_equipment}**.}
-                    other {invalid gender input}
+                    other {Oh ! Une des plantes a donné : un.e **{target_equipment}**.}
                 }</target>
       </segment>
     </unit>
     <unit id="plant_maturity">
       <segment state="translated">
         <source>plant_maturity</source>
-        <target>{equipment_gender, select,
+        <target>{target_equipment_gender, select,
                     male {Un **{equipment}** est arrivé à maturité ! Enfin !}
                     female {Une **{equipment}** est arrivée à maturité ! Enfin !}
-                    other {invalid gender input}
+                    other {Un.e **{equipment}** est arrivé.e à maturité ! Enfin !}
                 }</target>
       </segment>
     </unit>
@@ -236,12 +236,12 @@
                     vowel {{target_equipment_gender, select,
                         male {L'**{target_equipment}** est mort... snif !}
                         female {L'**{target_equipment}** est morte... snif !}
-                        other {invalid gender input}
+                        other {L'**{target_equipment}** est mort.e... snif !}
                     }}
                     other {{target_equipment_gender, select,
                         male {Le **{target_equipment}** est mort... snif !}
                         female {La **{target_equipment}** est morte... snif !}
-                        other {invalid gender input}
+                        other {Lea **{target_equipment}** est mort.e... snif !}
                     }}
                 }</target>
       </segment>
@@ -462,7 +462,7 @@
         <target>L'opération semble durer une éternité, **{character}** rend enfin son verdict la mine souriante... {version, select,
                     1 {l'opération s'est déroulé avec succès. **{target_character}** va bien et sera bientôt sur pied.}
                     2 {**{target_character}** s'en sort admirablement.}
-                    other {invalid version input}
+                    other {invalid version input pour chirurgie réussie}
                     } La blessure ({disease}) de **{target_character}** est guérie.</target>
       </segment>
     </unit>
@@ -478,7 +478,7 @@
         <target>L'opération semble durer une éternité... {version, select,
                     1 {**{character}** s'en sort admirablement.}
                     2 {l'opération s'est déroulé avec succès. **{character}** va bien et sera bientôt sur pied.}
-                    other {invalid version input}
+                    other {invalid version input pour auto-chirurgie réussie}
                     } La blessure ({disease}) de **{character}** est guérie.</target>
       </segment>
     </unit>

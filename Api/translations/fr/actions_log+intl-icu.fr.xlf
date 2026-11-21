@@ -109,7 +109,7 @@
         <target>{target_equipment_gender, select,
                         male {**{character}** a désassemblé un **{target_equipment}**.}
                         female {**{character}** a désassemblé une **{target_equipment}**.}
-                        other {invalid gender input}
+                        other {**{character}** a désassemblé un.e **{target_equipment}**.}
                 }</target>
       </segment>
     </unit>
@@ -214,7 +214,7 @@
         <target>{target_equipment_gender, select,
                         male {**{character}** a dissimulé un **{target_equipment}**.}
                         female {**{character}** a dissimulé une **{target_equipment}**.}
-                        other {invalid gender input}
+                        other {**{character}** a dissimulé un.e **{target_equipment}**.}
                 }</target>
       </segment>
     </unit>
@@ -291,7 +291,7 @@
                             other {Ce **{target_equipment}** n'est toujours pas réparé.}
                         }}
                         female {Cette **{target_equipment}** n'est toujours pas réparée.}
-                        other {invalid gender input}
+                        other {Ce.tte **{target_equipment}** n'est toujours pas réparé.e.}
                     }}
                     3 {{target_equipment_gender, select,
                         male {Encore un essai pathétique pour réparer ce maudit **{target_equipment}**.}
@@ -424,7 +424,7 @@
                         other {{target_equipment_gender, select,
                             male {La dernière tentative de **{character}** pour réparer le **{target_equipment}** s'est avérée fructueuse.}
                             female {La dernière tentative de **{character}** pour réparer la **{target_equipment}** s'est avérée fructueuse.}
-                            other {invalid gender input}
+                            other {La dernière tentative de **{character}** pour réparer lea **{target_equipment}** s'est avérée fructueuse.}
                         }}
                     }}
                     2 {{target_equipment_first_letter, select,
@@ -432,19 +432,19 @@
                         other {{target_equipment_gender, select,
                             male {Félicitations **{character}**. Le **{target_equipment}** fonctionne à nouveau.}
                             female {Félicitations **{character}**. La **{target_equipment}** fonctionne à nouveau.}
-                            other {invalid gender input}
+                            other {Félicitations **{character}**. Lea **{target_equipment}** fonctionne à nouveau.}
                         }}
                     }}
                     3 {{target_equipment_first_letter, select,
                         vowel {{target_equipment_gender, select,
                             male {L'**{target_equipment}** est à nouveau fonctionnel, merci **{character}**.}
                             female {L'**{target_equipment}** est à nouveau fonctionnelle, merci **{character}**.}
-                            other {invalid gender input}
+                            other {L'**{target_equipment}** est à nouveau fonctionnel.le, merci **{character}**.}
                         }}
                         other {{target_equipment_gender, select,
                             male {Le **{target_equipment}** est à nouveau fonctionnel, merci **{character}**.}
                             female {La **{target_equipment}** est à nouveau fonctionnelle, merci **{character}**.}
-                            other {invalid gender input}
+                            other {Lea **{target_equipment}** est à nouveau fonctionnel.le, merci **{character}**.}
                         }}
                     }}
                     4 {{target_equipment_gender, select,
@@ -457,19 +457,19 @@
                         other {{target_equipment_gender, select,
                             male {**{character}** a enfin remis le **{target_equipment}** à neuf.}
                             female {**{character}** a enfin remis la **{target_equipment}** à neuf.}
-                            other {invalid gender input}
+                            other {**{character}** a enfin remis lea **{target_equipment}** à neuf.}
                         }}
                     }}
                     6 {{target_equipment_first_letter, select,
                         vowel {{target_equipment_gender, select,
                             male {**{character}** peut se féliciter. L'**{target_equipment}** est réparé.}
                             female {**{character}** peut se féliciter. L'**{target_equipment}** est réparée.}
-                            other {invalid gender input}
+                            other {**{character}** peut se féliciter. L'**{target_equipment}** est réparé.e.}
                         }}
                         other {{target_equipment_gender, select,
                             male {**{character}** peut se féliciter. Le **{target_equipment}** est réparé.}
                             female {**{character}** peut se féliciter. La **{target_equipment}** est réparée.}
-                            other {invalid gender input}
+                            other {**{character}** peut se féliciter. Lea **{target_equipment}** est réparé.e.}
                         }}
                     }}
                     7 {**{character}** s'est finalement {character_gender, select, male {motivé} female {motivée} other {motivé.e}} et a réparé {target_equipment_first_letter, select,
@@ -477,10 +477,10 @@
                         other {{target_equipment_gender, select,
                             male {le **{target_equipment}**.}
                             female {la **{target_equipment}**.}
-                            other {invalid gender input for equipment}
+                            other {lea **{target_equipment}**.}
                         }}
                     } Bravo.}
-                    other {invalid version input for repair_success}
+                    other {invalid version input for repair_success of {target_equipment}}
                 }</target>
       </segment>
     </unit>
@@ -490,7 +490,7 @@
         <target>{equipment_gender, select,
                         male {**{character}** a découvert un **{equipment}** caché.}
                         female {**{character}** a découvert une **{equipment}** cachée.}
-                        other {invalid gender input for {equipment}}
+                        other {**{character}** a découvert un.e **{equipment}** caché.e.}
                 }</target>
       </segment>
     </unit>
@@ -774,7 +774,7 @@
                     17 {TOUS AVEC MOI ! Hunter, si j't'attrape, TU MEURS ! BouYAAA Mush, si j'te trouve, j'TE COUCHE ! BouYAAA Spores tremblez sous le cris de notre Stentor ! BouYAAA Car avec le Deadalus, bientôt nous retrouverons cirrus crocus et autres prunus ! BouYAAA}
                     18 {Vous pourrez commencer à vous inquiéter quand le Mush m'aura infecté, mais pour l'instant vous n'avez pas à vous en faire car avec moi RIEN ne peut vous arriver ! Mais si un jour ils m'ont, et seulement à ce moment là, vous n'aurez plus aucun espoir.}
                     19 {Vous qui êtes ici bien plus que des subordonnés, je vous le dis : malgré le poids écrasant de notre responsabilité, je suis fier comme jamais de mener un équipage à nul autre pareil dans une si noble destinée !}
-                    other {invalid version input}
+                    other {invalid version input de discours enflammé}
                 }</target>
       </segment>
     </unit>
@@ -785,7 +785,7 @@
                     1 {Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. PITIÉ, FAITES LE TAIRE !}
                     2 {Moi Commandant du Daedalus, je promets la fin de la crise Mush. Moi Commandant du Daedalus, je prônerais l'égalité homme/femme. Moi Commandant du Daedalus, il faudra Le Faire une fois par jour. Moi Commandant du Daedalus, les femmes enceintes seront exemptées de travail. Moi Commandant du Daedalus, je ne vendrais aucun d'entre vous à des esclavagistes. Moi Commandant du Daedalus, nous mangerons 5 fruits et légumes par jour. Moi Commandant du Daedalus, NERON sera de bonne humeur. Moi Commandant du Daedalus, les douches seront publiques. Moi Commandant du Daedalus, nous irons sur Eden. Moi Commandant du Daedalus, …}
                     3 {Comme le dit le grand Président Maubrick, il faut toujours croire en la FDS, ne pas frapper ses voisins, et traiter les femmes avec respect. Comme le dit le grand Président Maubrick, le Mush ne peut rien face à nous. Moi d'mon temps, le Président Maubrick il...}
-                    other {invalid version input}
+                    other {invalid version input de discours barbant}
                 }</target>
       </segment>
     </unit>
@@ -1265,7 +1265,7 @@
                     2 {**{character}** bute sur un poney imaginaire et tombe en arrière !}
                     3 {Clic...clic... l'arme de **{character}** est enrayée.}
                     4 {**{character}** a fait feu sur **{target_equipment}** mais n'est hélas juste pas capable de viser correctement...}
-                    other {invalid version input}
+                    other {invalid version input de tir raté}
                 }</target>
       </segment>
     </unit>

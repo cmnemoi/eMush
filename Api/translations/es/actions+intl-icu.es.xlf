@@ -24,7 +24,7 @@
     <unit id="dispense">
       <segment id="dispense" state="translated">
         <source>dispense.name</source>
-        <target>Destilar</target>
+        <target>Usar máquina</target>
       </segment>
       <segment id="description" state="translated">
         <source>dispense.description</source>
@@ -1366,8 +1366,8 @@ O si simplemente quieres un poco de aire fresco... ¿aire?</target>
       </segment>
       <segment id="description" state="translated">
         <source>print_ze_list.description</source>
-        <target>Te devuelve la lista con los nombres de los potencialmente infectados. Cada día esta lista muestra un nombre menos.
-Esta lista contiene actualmente **{numberOfNames}** nombres.[translation need update]</target>
+        <target>Te permite recuperar la lista que creaste antes de la partida del Daedalus. Esta lista contiene nombres de tripulantes potencialmente infectados. Cada 12 horas se reduce un nombre de esta lista.
+Esta lista contiene actualmente {numberOfNames, select, 1 {**1** nombre} other {**{numberOfNames}** nombres}}.</target>
       </segment>
     </unit>
     <unit id="depress">

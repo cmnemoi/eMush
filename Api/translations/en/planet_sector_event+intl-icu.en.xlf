@@ -511,15 +511,15 @@
       </segment>
       <segment id="cristal_field_low" state="translated">
         <source>fight.cristal_field_low</source>
-        <target>The creature slips into your minds before you even get a chance to reach for your weapons. Your screams drown out the rest as some punch at the air and others fall to their knees, not knowing the ground from the sky anymore. When you finally leave this godforsaken place, you feel as if a piece of yourself has been forever torn from you in those cristal fields.</target>
+        <target>The creature slips into your minds before anyone even gets a chance to reach for their weapon. Your screams drown out the rest as some punch at the air and others fall to their knees, not knowing the ground from the sky anymore. When you finally leave this godforsaken place, you feel as if a piece of yourself has been forever torn from you in those crystal fields.</target>
       </segment>
       <segment id="cristal_field_mid" state="translated">
         <source>fight.cristal_field_mid</source>
-        <target>The cristal fields start vibrating and resonating, colors shatter as your actions are no longer quite your own. An exterior force is pitting you against each other. Fearing the worst, you manage to hold on to your senses just enough to force the creature to leave, without really knowing if you wounded or simply frustrated it. {result, select, victory {In the exact spot it was hovering in a second before, a crystalline sheen draws your eye.} other{}}</target>
+        <target>The crystal fields start vibrating and resonating, colors shatter as your actions are no longer quite your own. An exterior force is pitting you against each other. Fearing the worst, you manage to hold on to your senses just enough to force the creature to leave, without really knowing if you wounded or simply frustrated it. {result, select, victory {In the exact spot it was hovering in a second before, a crystalline sheen draws your eye.} other{}}</target>
       </segment>
       <segment id="cristal_field_high" state="translated">
         <source>fight.cristal_field_high</source>
-        <target>Faced with the indomitable spirit of humanity, horror falters. Through sheer willpower and violence, you manage to break the abomination, which tears itself apart with a horrifying scream before dissolving among the cristallites. When the vibrations finally cease, the crystals part around a fragment of a star map, as if it had been waiting for you all along.</target>
+        <target>Faced with the indomitable spirit of humanity, horror falters. Through sheer willpower and violence, you manage to break the abomination, which tears itself apart with a horrifying scream before dissolving among the crystallites. When the vibrations finally cease, the crystals part around a fragment of a star map, as if it had been waiting for you all along.</target>
       </segment>
     </unit>
     <unit id="provision">
@@ -615,15 +615,15 @@
     <unit id="starmap">
       <segment id="name" state="translated">
         <source>starmap.name</source>
-        <target>Map fragment</target>
+        <target>Starmap fragment</target>
       </segment>
       <segment id="description" state="translated">
         <source>starmap.description</source>
-        <target>You find 1 fragment of the Cristalite Starmap.</target>
+        <target>You find 1 Starmap fragment from the crystal fields.</target>
       </segment>
       <segment id="cristal_field_description" state="translated">
         <source>starmap.cristal_field_description</source>
-        <target>This cristalite field is highly active. In the centre of the main atrium, a shard floating in metallic liquid is causing light beams of unknown colours to converge. Nice, let's take it.</target>
+        <target>This crystal field is highly active. In the centre of the main atrium, a shard floating in metallic liquid is causing light beams of unknown colours to converge. Nice, let's take it.</target>
       </segment>
     </unit>
     <unit id="mush_trap">

@@ -32,7 +32,8 @@ final class PlayerSubscriber implements EventSubscriberInterface
     {
         return [
             PlayerEvent::CONVERSION_PLAYER => [
-                ['onConversionPlayer', EventPriorityEnum::LOW],
+                ['onConversionPlayer', EventPriorityEnum::NORMAL],
+                ['handleTemporaryAnonymush', EventPriorityEnum::LOW],
             ],
             PlayerEvent::NEW_PLAYER => ['onNewPlayer', 100],
             PlayerEvent::DEATH_PLAYER => 'onPlayerDeath',
@@ -46,6 +47,11 @@ final class PlayerSubscriber implements EventSubscriberInterface
         $player = $playerEvent->getPlayer();
 
         $this->statusService->createStatusFromName(PlayerStatusEnum::MUSH, $player, $playerEvent->getTags(), $playerEvent->getTime());
+    }
+
+    public function handleTemporaryAnonymush(PlayerEvent $playerEvent): void
+    {
+        $player = $playerEvent->getPlayer();
 
         if ($player->isAlphaMush() === false && $playerEvent->doesNotHaveTag(ActionEnum::EXCHANGE_BODY->toString())) {
             /** @var ChargeStatus $status */

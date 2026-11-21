@@ -93,7 +93,7 @@ final class CommsCenterNormalizerCest extends AbstractFunctionalTest
                 'contact' => 'Liaison',
                 'neron_version' => 'NERON V2.09',
                 'rebel_bases_network' => 'Réseau de bases rebelles',
-                'xyloph_db' => 'BDD xylophienne',
+                'xyloph_db' => 'BDD de Xyloph',
             ],
             actual: $this->normalizedTerminal['sectionTitles']
         );

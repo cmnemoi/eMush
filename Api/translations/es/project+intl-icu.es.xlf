@@ -982,11 +982,11 @@
       </segment>
       <segment id="narcotics_distiller.name" state="translated">
         <source>narcotics_distiller.name</source>
-        <target>Destilador de fármacos</target>
+        <target>Dispensador de fármacos</target>
       </segment>
       <segment id="narcotics_distiller.description" state="translated">
         <source>narcotics_distiller.description</source>
-        <target>Crea un Destilador en la enfermería que puede ser usado una vez al día para crear un medicamento.</target>
+        <target>Crea un Dispensador en la enfermería que puede ser usado dos veces al día para crear un medicamento.</target>
       </segment>
       <segment id="narcotics_distiller.lore" state="translated">
         <source>narcotics_distiller.lore</source>

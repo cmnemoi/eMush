@@ -986,7 +986,7 @@
       </segment>
       <segment id="narcotics_distiller.description" state="translated">
         <source>narcotics_distiller.description</source>
-        <target>The Distiller can be used once a day to create a drug.</target>
+        <target>The Distiller can be used twice a day to create a drug.</target>
       </segment>
       <segment id="narcotics_distiller.lore" state="translated">
         <source>narcotics_distiller.lore</source>

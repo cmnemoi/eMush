@@ -52,7 +52,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>crewPlayer.description</source>
-        <target>{playerAlive, plural, one {# membre d'équipage actif} other {# membres d'équipage actifs}}, dont {mushAlive, plural, one {# Mush} other {# Mushs}}. {playerDead, plural, one {# membre défunt} other {# membres défunts}}, dont {mushDead, plural, one {# Mush} other {# Mushs}}. {cryogenizedPlayers, plural, one {# cryogénisé} other {# cryogénisés}}.//{anonymushPlayer, plural, =0 {} other { Il y a # Mush avec la compétence Anonymush.}}{temporaryAnonymush, plural, =0 {} =1 { Il y a # Mush infecté récemment qui n'a pas encore été détecté par NERON.} other { Il y a # Mush infectés récemment qui n'ont pas encore été détectés par NERON.}} </target>
+        <target>{playerAlive, plural, one {# membre d'équipage actif} other {# membres d'équipage actifs}}, dont {mushAlive, plural, one {# Mush} other {# Mushs}}. {playerDead, plural, one {# membre défunt} other {# membres défunts}}, dont {mushDead, plural, one {# Mush} other {# Mushs}}. {cryogenizedPlayers, plural, one {# cryogénisé} other {# cryogénisés}}.//{anonymushPlayer, plural, =0 {} other { Il y a # Mush avec la compétence Anonymush.}}{temporaryAnonymush, plural, =0 {} =1 { Il y a # Mush infecté récemment qui n'a pas encore été détecté par NERON.} other { Il y a # Mush infectés récemment qui n'ont pas encore été détectés par NERON.}}</target>
       </segment>
     </unit>
     <unit id="currentCycle">

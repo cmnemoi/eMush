@@ -160,7 +160,7 @@
         <target>:broken_equipments:
 {equipment_gender, select,
                     male {¡Un **{equipment}** se ha roto!}
-                    female {¡Una **{equipment} se ha roto!}
+                    female {¡Una **{equipment}** se ha roto!}
                      other {invalid gender input}
 }</target>
       </segment>
@@ -511,6 +511,15 @@
       <segment id="infect_baby_skinner_bite" state="translated">
         <source>infect_baby_skinner_bite</source>
         <target>**{target_character}** recibe una espora en su organismo por **{character}** al recibir una mordida de **{equipment}**. Su nivel de contaminación ahora es de **{quantity}**.</target>
+      </segment>
+    </unit>
+    <unit id="mush_received_serum">
+      <segment id="mush_received_serum" state="translated">
+        <source>mush_received_serum</source>
+        <target>{character_gender, select,
+  male {**{character}** acaba de ser separado}
+  female {**{character}** acaba de ser separada}
+  other {Se acaba de separar a **{character}**}} del Mush. Es solo cuestión de tiempo antes de que su anfitrión revele todo.</target>
       </segment>
     </unit>
     <unit id="player_enter_chat">

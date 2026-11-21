@@ -546,6 +546,12 @@ other{**{target_character}** has been contaminated by a Mush raid during explora
         <target>**{target_character}** was contaminated by **{character}** after being bitten by **{equipment}**. Their contamination level is now **{quantity}**.</target>
       </segment>
     </unit>
+    <unit id="mush_received_serum">
+      <segment id="mush_received_serum" state="translated">
+        <source>mush_received_serum</source>
+        <target>**{character}** has been separated from the Mush. It's only a matter of time before their host reveals everything.</target>
+      </segment>
+    </unit>
     <unit id="player_enter_chat">
       <segment id="player_enter_chat" state="translated">
         <source>player_enter_chat</source>

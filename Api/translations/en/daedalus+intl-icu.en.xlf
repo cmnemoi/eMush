@@ -53,7 +53,7 @@ other {}}</target>
       </segment>
       <segment id="description" state="translated">
         <source>crewPlayer.description</source>
-        <target>{playerAlive, plural, one {# active crewmember} other {# active crewmembers}}, of which {mushAlive, plural, one {# is Mush} other {# are Mush}}. {playerDead, plural, one {# dead member} other {# dead members}}, of which {mushDead, plural, one {# is Mush} other {# are Mush}}. {cryogenizedPlayers, plural, one {# is cryogenized} other {# are cryogenized}}.[translation need update]</target>
+        <target>{playerAlive, plural, one {# active crewmember} other {# active crewmembers}}, of which {mushAlive, plural, one {# is Mush} other {# are Mush}}. {playerDead, plural, one {# dead member} other {# dead members}}, of which {mushDead, plural, one {# is Mush} other {# are Mush}}. {cryogenizedPlayers, plural, one {# is cryogenized} other {# are cryogenized}}.//{anonymushPlayer, plural, =0 {} other { There is # Mush with the skill Anonymush.}}{temporaryAnonymush, plural, =0 {} =1 { There is # Mush recently infected who are not yet detected by NERON. récemment qui n'a pas encore été détecté par NERON.}}</target>
       </segment>
     </unit>
     <unit id="currentCycle">

@@ -493,7 +493,7 @@ Washing in the kitchen doesn't give you the benefit of a Thalasso.</target>
       </segment>
       <segment id="description" state="translated">
         <source>heal.description</source>
-        <target>Returns Health Points (:hp:) to the target. If the target is ill, this action removes an illness point from one of their illnesses.</target>
+        <target>Returns Health Points (:hp:) to the target.</target>
       </segment>
     </unit>
     <unit id="self_heal">
@@ -503,7 +503,7 @@ Washing in the kitchen doesn't give you the benefit of a Thalasso.</target>
       </segment>
       <segment id="description" state="translated">
         <source>self_heal.description</source>
-        <target>Restore your Health Points (:hp:). If you are ill, this action removes an illness point from one of your illnesses.</target>
+        <target>Restore your Health Points (:hp:).</target>
       </segment>
     </unit>
     <unit id="ultraheal">

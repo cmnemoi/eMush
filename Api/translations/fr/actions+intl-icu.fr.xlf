@@ -503,7 +503,7 @@ Se laver à la cuisine ne permet pas de bénéficier des effets de la Thalasso.<
       </segment>
       <segment id="description" state="translated">
         <source>heal.description</source>
-        <target>Rend des Points de Vie (:hp:) à la cible. Si celle-ci est malade, enlève un point de maladie à l'une de ses maladies.</target>
+        <target>Rend des Points de Vie (:hp:) à la cible.</target>
       </segment>
     </unit>
     <unit id="self_heal">
@@ -513,7 +513,7 @@ Se laver à la cuisine ne permet pas de bénéficier des effets de la Thalasso.<
       </segment>
       <segment id="description" state="translated">
         <source>self_heal.description</source>
-        <target>Vous rend des Points de Vie (:hp:). Si vous êtes malade, enlève un point de maladie à l'une de vos maladies.</target>
+        <target>Vous rend des Points de Vie (:hp:).</target>
       </segment>
     </unit>
     <unit id="ultraheal">

@@ -12,7 +12,6 @@ use Mush\Action\Enum\ActionHolderEnum;
 use Mush\Action\Enum\ActionRangeEnum;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Entity\DaedalusInfo;
-use Mush\Disease\Enum\DiseaseEnum;
 use Mush\Disease\Service\PlayerDiseaseServiceInterface;
 use Mush\Game\Entity\GameConfig;
 use Mush\Game\Entity\LocalizationConfig;
@@ -27,7 +26,6 @@ use Mush\Player\Entity\Player;
 use Mush\Player\Entity\PlayerInfo;
 use Mush\RoomLog\Entity\RoomLog;
 use Mush\RoomLog\Enum\ActionLogEnum;
-use Mush\RoomLog\Enum\LogEnum;
 use Mush\Skill\Enum\SkillEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
@@ -128,13 +126,6 @@ final class SelfHealCest extends AbstractFunctionalTest
         $medlab = $this->createExtraPlace(RoomEnum::MEDLAB, $I, $this->daedalus);
         $this->player->changePlace($medlab);
 
-        // given player has a flu
-        $this->playerDiseaseService->createDiseaseFromName(
-            diseaseName: DiseaseEnum::FLU->toString(),
-            player: $this->player,
-            reasons: []
-        );
-
         // when player heals themselves
         $this->selfHealAction->loadParameters(
             actionConfig: $this->selfHealConfig,
@@ -147,13 +138,6 @@ final class SelfHealCest extends AbstractFunctionalTest
         $I->dontSeeInRepository(RoomLog::class, [
             'place' => $medlab->getName(),
             'log' => ActionLogEnum::SELF_HEAL,
-            'visibility' => VisibilityEnum::PUBLIC,
-        ]);
-
-        // then I see a log about disease being cured
-        $I->seeInRepository(RoomLog::class, [
-            'place' => $medlab->getName(),
-            'log' => LogEnum::DISEASE_CURED_PLAYER,
             'visibility' => VisibilityEnum::PUBLIC,
         ]);
     }

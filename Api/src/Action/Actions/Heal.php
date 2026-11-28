@@ -28,8 +28,6 @@ use Symfony\Component\Validator\Mapping\ClassMetadata;
  *  - +1 health point if the Ultra-healing pommade research is active
  *  - +2 health point if the player has the Medic skill.
  *
- * Also weakens / heals diseases
- *
  * More info : http://www.mushpedia.com/wiki/Medikit
  */
 class Heal extends AbstractAction

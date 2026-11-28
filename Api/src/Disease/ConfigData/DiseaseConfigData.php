@@ -25,7 +25,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::COLD->toConfigKey('default'),
                 name: DiseaseEnum::COLD->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [4, 12],
+                duration: [8, 12],
                 modifierConfigs: [
                     'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_20',
                 ],
@@ -34,7 +34,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::SINUS_STORM->toConfigKey('default'),
                 name: DiseaseEnum::SINUS_STORM->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                canHealNaturally: false,
+                duration: [8, 12],
                 modifierConfigs: [
                     'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_30',
                 ],
@@ -43,7 +43,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::MIGRAINE->toConfigKey('default'),
                 name: DiseaseEnum::MIGRAINE->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [1, 4],
+                duration: [8, 12],
                 modifierConfigs: [
                     'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_20',
                 ],
@@ -52,7 +52,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::VITAMIN_DEFICIENCY->toConfigKey('default'),
                 name: DiseaseEnum::VITAMIN_DEFICIENCY->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                canHealNaturally: false,
+                duration: [12, 20],
                 modifierConfigs: [
                     'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_10',
                 ],
@@ -61,6 +61,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::EXTREME_TINNITUS->toConfigKey('default'),
                 name: DiseaseEnum::EXTREME_TINNITUS->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
+                duration: [12, 20],
                 modifierConfigs: [
                     'direct_modifier_player_-2_max_moralPoint',
                     'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_16',
@@ -70,7 +71,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::ACID_REFLUX->toConfigKey('default'),
                 name: DiseaseEnum::ACID_REFLUX->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [8, 16],
+                duration: [12, 20],
                 modifierConfigs: [
                     'modifier_for_player_set_-2actionPoint_on_post.action_if_reason_consume',
                     'vomiting_consume',
@@ -81,7 +82,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::FLU->toConfigKey('default'),
                 name: DiseaseEnum::FLU->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [8, 16],
+                duration: [8, 12],
                 modifierConfigs: [
                     'direct_modifier_player_-2_max_healthPoint',
                     'direct_modifier_player_-2_max_moralPoint',
@@ -96,7 +97,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::RUBELLA->toConfigKey('default'),
                 name: DiseaseEnum::RUBELLA->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [16, 32],
+                duration: [12, 20],
                 modifierConfigs: [
                     'direct_modifier_player_-1_max_healthPoint',
                     'direct_modifier_player_-1_max_moralPoint',
@@ -107,7 +108,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::GASTROENTERIS->toConfigKey('default'),
                 name: DiseaseEnum::GASTROENTERIS->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [4, 24],
+                duration: [8, 12],
                 modifierConfigs: [
                     'direct_modifier_player_-1_max_healthPoint',
                     'modifier_for_player_set_-1actionPoint_on_post.action_if_reason_consume',
@@ -122,7 +123,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::SMALLPOX->toConfigKey('default'),
                 name: DiseaseEnum::SMALLPOX->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [8, 40],
+                duration: [12, 20],
                 modifierConfigs: [
                     'direct_modifier_player_-2_max_healthPoint',
                     'direct_modifier_player_-2_max_moralPoint',
@@ -134,8 +135,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::SYPHILIS->toConfigKey('default'),
                 name: DiseaseEnum::SYPHILIS->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [40, 120],
-                healActionResistance: 2,
+                duration: [20, 32],
                 modifierConfigs: [
                     'direct_modifier_player_-2_max_moralPoint',
                     'modifier_for_player_set_-2actionPoint_on_new_cycle_if_random_40',
@@ -147,7 +147,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::BLACK_BITE->toConfigKey('default'),
                 name: DiseaseEnum::BLACK_BITE->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [40, 120],
+                duration: [20, 32],
                 modifierConfigs: [
                     'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_10',
                     'modifier_for_player_set_-4healthPoint_on_infection.player',
@@ -157,7 +157,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::REJUVENATION->toConfigKey('default'),
                 name: DiseaseEnum::REJUVENATION->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                canHealNaturally: false,
+                duration: [8, 12],
                 modifierConfigs: [
                     'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_20',
                     'modifier_for_player_+10percentage_on_cycle_disease',
@@ -168,7 +168,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::CAT_ALLERGY->toConfigKey('default'),
                 name: DiseaseEnum::CAT_ALLERGY->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                canHealNaturally: false,
+                duration: [12, 20],
                 modifierConfigs: [
                     'cat_sneezing_on_move_random16',
                     'cat_allergy_on_take_schrodinger',
@@ -178,7 +178,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::SKIN_INFLAMMATION->toConfigKey('default'),
                 name: DiseaseEnum::SKIN_INFLAMMATION->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                canHealNaturally: false,
+                duration: [12, 20],
                 modifierConfigs: [
                     'breakouts_on_move',
                 ],
@@ -187,8 +187,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::SPACE_RABIES->toConfigKey('default'),
                 name: DiseaseEnum::SPACE_RABIES->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [24, 50],
-                healActionResistance: 2,
+                duration: [8, 12],
                 modifierConfigs: [
                     'modifier_for_player_set_-2healthPoint_on_new_cycle',
                     'foaming_on_move',
@@ -201,7 +200,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::MUSH_ALLERGY->toConfigKey('default'),
                 name: DiseaseEnum::MUSH_ALLERGY->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                canHealNaturally: false,
+                duration: [20, 32],
                 modifierConfigs: [
                     'modifier_for_player_set_-4healthPoint_on_infection.player',
                     'mush_sneezing',
@@ -222,7 +221,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::TAPEWORM->toConfigKey('default'),
                 name: DiseaseEnum::TAPEWORM->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [16, 48],
+                duration: [20, 32],
                 modifierConfigs: [
                     'modifier_for_player_set_-1satiety_on_new_cycle',
                 ],
@@ -231,8 +230,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::SEPSIS->toConfigKey('default'),
                 name: DiseaseEnum::SEPSIS->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                canHealNaturally: false,
-                healActionResistance: 2,
+                duration: [1, 3],
                 modifierConfigs: [
                     'modifier_for_player_set_-4healthPoint_on_new_cycle',
                 ],
@@ -241,7 +239,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::FOOD_POISONING->toConfigKey('default'),
                 name: DiseaseEnum::FOOD_POISONING->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [1, 4],
+                duration: [8, 12],
                 modifierConfigs: [
                     'direct_modifier_player_-1_max_healthPoint',
                     'vomiting_consume',
@@ -252,7 +250,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::FUNGIC_INFECTION->toConfigKey('default'),
                 name: DiseaseEnum::FUNGIC_INFECTION->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [6, 16],
+                duration: [8, 12],
                 modifierConfigs: [
                     'direct_modifier_player_-2_max_healthPoint',
                     'direct_modifier_player_-2_max_moralPoint',
@@ -263,7 +261,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::SLIGHT_NAUSEA->toConfigKey('default'),
                 name: DiseaseEnum::SLIGHT_NAUSEA->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [4, 16],
+                duration: [12, 20],
                 modifierConfigs: [
                     'modifier_for_player_+1satiety_on_new_cycle',
                     'vomiting_move_random_40',
@@ -273,8 +271,7 @@ class DiseaseConfigData
                 key: DiseaseEnum::JUNKBUMPKINITIS->toConfigKey('default'),
                 name: DiseaseEnum::JUNKBUMPKINITIS->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [4, 12],
-                healActionResistance: 3,
+                duration: [8, 12],
                 mushCanHave: true,
                 modifierConfigs: [
                     // should give you a pretty little pumpkin head (not likely to be handled through modifiers)

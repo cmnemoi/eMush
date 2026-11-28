@@ -36,7 +36,6 @@ class ActionEffectSubscriber implements EventSubscriberInterface
     {
         return [
             ApplyEffectEvent::CONSUME => 'onConsume',
-            ApplyEffectEvent::HEAL => 'onHeal',
             ApplyEffectEvent::PLAYER_CURE_INJURY => 'onPlayerCureInjury',
             ApplyEffectEvent::ULTRA_HEAL => 'onUltraHeal',
         ];
@@ -52,23 +51,6 @@ class ActionEffectSubscriber implements EventSubscriberInterface
 
         $this->diseaseCauseService->handleSpoiledFood($event->getAuthor(), $equipment);
         $this->diseaseCauseService->handleConsumable($event->getAuthor(), $equipment);
-    }
-
-    public function onHeal(ApplyEffectEvent $event): void
-    {
-        $player = $event->getParameter();
-
-        if (!$player instanceof Player) {
-            return;
-        }
-
-        $diseaseToHeal = $player->getMedicalConditions()->getActiveDiseases()->getByDiseaseType(MedicalConditionTypeEnum::DISEASE)->first();
-
-        if (!$diseaseToHeal) {
-            return;
-        }
-
-        $this->playerDiseaseService->healDisease($event->getAuthor(), $diseaseToHeal, $event->getTags(), $event->getTime(), $event->getVisibility());
     }
 
     public function onPlayerCureInjury(ApplyEffectEvent $event): void

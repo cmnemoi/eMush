@@ -20,7 +20,7 @@ final readonly class DiseaseEventSubscriber implements EventSubscriberInterface
     {
         return [
             DiseaseEvent::APPEAR_DISEASE => 'onAppearDisease',
-            DiseaseEvent::CURE_DISEASE => 'onCureDisease',
+            DiseaseEvent::CURE_DISEASE => 'onCureDisorder',
         ];
     }
 
@@ -43,7 +43,7 @@ final readonly class DiseaseEventSubscriber implements EventSubscriberInterface
         }
     }
 
-    public function onCureDisease(DiseaseEvent $event): void
+    public function onCureDisorder(DiseaseEvent $event): void
     {
         $author = $event->getAuthor();
 
@@ -52,19 +52,13 @@ final readonly class DiseaseEventSubscriber implements EventSubscriberInterface
             $author = $event->getTargetPlayer();
         }
 
-        if (!$author) {
+        if (!$author || $event->getDiseaseConfig()->getType() !== MedicalConditionTypeEnum::DISORDER) {
             return;
         }
 
-        $statisticName = match ($event->getDiseaseConfig()->getType()) {
-            MedicalConditionTypeEnum::DISORDER => StatisticEnum::SHRINKER,
-            MedicalConditionTypeEnum::DISEASE => StatisticEnum::PHYSICIAN,
-            default => StatisticEnum::NULL
-        };
-
         $this->updatePlayerStatisticService->execute(
             player: $author,
-            statisticName: $statisticName,
+            statisticName: StatisticEnum::SHRINKER,
         );
     }
 }

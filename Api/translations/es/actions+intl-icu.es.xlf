@@ -486,7 +486,7 @@ Lavarte en la cocina no te dará los beneficios de un Baño turco.</target>
       </segment>
       <segment id="description" state="translated">
         <source>heal.description</source>
-        <target>Le devuelve puntos de vida (:hp:) al objetivo. Si está enfermo, le quita un punto de enfermedad a uno de sus males.</target>
+        <target>Le devuelve puntos de vida (:hp:) al objetivo.</target>
       </segment>
     </unit>
     <unit id="self_heal">
@@ -496,7 +496,7 @@ Lavarte en la cocina no te dará los beneficios de un Baño turco.</target>
       </segment>
       <segment id="description" state="translated">
         <source>self_heal.description</source>
-        <target>Te devuelve puntos de vida (:hp:). Si estás enfermo, le quita un punto de enfermedad a uno de tus males.</target>
+        <target>Te devuelve puntos de vida (:hp:).</target>
       </segment>
     </unit>
     <unit id="ultraheal">

@@ -132,30 +132,6 @@ final class DiseaseEventCest extends AbstractFunctionalTest
         $this->thenPlayerShouldNotHavePendingStatistic(StatisticEnum::SHRINKER, $this->player, $I);
     }
 
-    public function shouldIncrementPhysicianPendingStatisticWhenCuringDisease(FunctionalTester $I): void
-    {
-        $this->givenPlayerHasActiveDiseaseByNameWithResistancePoints(DiseaseEnum::BLACK_BITE->toString(), 1);
-        $this->givenOtherPlayerHasMedikit();
-        $this->givenPlayerIsLowHealth();
-
-        $this->whenPlayerIsHealed();
-        // Black bite had no resistance points so is cured
-        $this->thenPlayerHasActiveDiseasesOfAmount(0, $I);
-        $this->thenPlayerShouldHaveOnePointOfPendingStatistic(StatisticEnum::PHYSICIAN, $this->player2, $I);
-    }
-
-    public function shouldIncrementPhysicianPendingStatisticWhenSelfCuringDisease(FunctionalTester $I): void
-    {
-        $this->givenPlayerHasActiveDiseaseByNameWithResistancePoints(DiseaseEnum::BLACK_BITE->toString(), 1);
-        $this->givenPlayerHasMedikit();
-        $this->givenPlayerIsLowHealth();
-
-        $this->whenPlayerSelfHeals();
-        // Black bite had no resistance points so is cured
-        $this->thenPlayerHasActiveDiseasesOfAmount(0, $I);
-        $this->thenPlayerShouldHaveOnePointOfPendingStatistic(StatisticEnum::PHYSICIAN, $this->player, $I);
-    }
-
     public function shouldIncrementVenerianDiseasePendingStatistic(FunctionalTester $I): void
     {
         $this->givenPlayerHasDiseaseAppearByName(DiseaseEnum::GASTROENTERIS->toString());

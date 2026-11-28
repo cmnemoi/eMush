@@ -7,7 +7,6 @@ namespace Mush\Tests\functional\Action\Actions;
 use Mush\Action\Actions\Heal;
 use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Enum\ActionEnum;
-use Mush\Disease\Enum\DiseaseEnum;
 use Mush\Disease\Service\PlayerDiseaseServiceInterface;
 use Mush\Equipment\Enum\ToolItemEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
@@ -18,9 +17,7 @@ use Mush\Player\Enum\PlayerVariableEnum;
 use Mush\Project\Enum\ProjectName;
 use Mush\RoomLog\Entity\RoomLog;
 use Mush\RoomLog\Enum\ActionLogEnum;
-use Mush\RoomLog\Enum\LogEnum;
 use Mush\Skill\Enum\SkillEnum;
-use Mush\Skill\UseCase\ChooseSkillUseCase;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Enum\SkillPointsEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -45,7 +42,6 @@ final class HealCest extends AbstractFunctionalTest
         $this->healAction = $I->grabService(Heal::class);
 
         $this->playerDiseaseService = $I->grabService(PlayerDiseaseServiceInterface::class);
-        $this->chooseSkillUseCase = $I->grabService(ChooseSkillUseCase::class);
 
         $this->gameEquipmentService = $I->grabService(GameEquipmentServiceInterface::class);
 
@@ -118,13 +114,6 @@ final class HealCest extends AbstractFunctionalTest
 
     public function testHealAtFullLifePrintsCorrectLog(FunctionalTester $I): void
     {
-        // given Kuan Ti has a flu
-        $this->playerDiseaseService->createDiseaseFromName(
-            diseaseName: DiseaseEnum::FLU->toString(),
-            player: $this->player2,
-            reasons: []
-        );
-
         $this->givenKuanTiHasHealthPoints(14);
         $healthVariable = $this->player2->getVariableByName(PlayerVariableEnum::HEALTH_POINT);
         $I->assertTrue($healthVariable->isMax());
@@ -135,13 +124,6 @@ final class HealCest extends AbstractFunctionalTest
         $I->dontSeeInRepository(RoomLog::class, [
             'place' => $this->player->getPlace()->getName(),
             'log' => ActionLogEnum::HEAL_SUCCESS,
-            'visibility' => VisibilityEnum::PUBLIC,
-        ]);
-
-        // then I see a log about disease being cured
-        $I->seeInRepository(RoomLog::class, [
-            'place' => $this->player->getPlace()->getName(),
-            'log' => LogEnum::DISEASE_CURED_PLAYER,
             'visibility' => VisibilityEnum::PUBLIC,
         ]);
     }

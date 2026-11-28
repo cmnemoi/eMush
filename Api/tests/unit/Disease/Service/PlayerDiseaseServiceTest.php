@@ -21,7 +21,6 @@ use Mush\Disease\Repository\InMemoryPlayerDiseaseRepository;
 use Mush\Disease\Service\PlayerDiseaseService;
 use Mush\Game\Entity\GameConfig;
 use Mush\Game\Entity\LocalizationConfig;
-use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Game\Service\Random\FakeD100RollService as D100Roll;
 use Mush\Game\Service\RandomServiceInterface;
@@ -214,47 +213,6 @@ final class PlayerDiseaseServiceTest extends TestCase
         $savedDisease = $this->playerDiseaseRepository->findByIdOrThrow($diseasePlayer->getId());
         self::assertSame(10, $savedDisease->getDuration());
         self::assertSame(DiseaseStatusEnum::ACTIVE, $savedDisease->getStatus());
-    }
-
-    public function testHealDisease(): void
-    {
-        $daedalus = new Daedalus();
-        $player = PlayerFactory::createPlayer();
-        $player->setDaedalus($daedalus);
-
-        $diseasePlayer = new PlayerDisease();
-        $diseasePlayer
-            ->setPlayer($player)
-            ->setStatus(DiseaseStatusEnum::ACTIVE)
-            ->setHealActionResistance(0);
-        $this->playerDiseaseRepository->save($diseasePlayer);
-
-        $this->eventService->shouldReceive('callEvent')->twice();
-
-        $this->playerDiseaseService->healDisease($player, $diseasePlayer, ['reason'], new \DateTime(), VisibilityEnum::PUBLIC);
-
-        $savedDisease = $this->playerDiseaseRepository->findByIdOrNull($diseasePlayer->getId());
-        self::assertNull($savedDisease);
-    }
-
-    public function testTreatDisease(): void
-    {
-        $daedalus = new Daedalus();
-        $player = PlayerFactory::createPlayer();
-        $player->setDaedalus($daedalus);
-
-        $diseasePlayer = new PlayerDisease();
-        $diseasePlayer
-            ->setPlayer($player)
-            ->setStatus(DiseaseStatusEnum::ACTIVE)
-            ->setHealActionResistance(2);
-
-        $this->eventService->shouldReceive('callEvent')->once();
-
-        $this->playerDiseaseService->healDisease($player, $diseasePlayer, ['reason'], new \DateTime(), VisibilityEnum::PUBLIC);
-
-        $savedDisease = $this->playerDiseaseRepository->findByIdOrThrow($diseasePlayer->getId());
-        self::assertSame(1, $savedDisease->getHealActionResistance());
     }
 
     public function testHygienistShouldPreventPhysicialDiseaseCreation(): void

@@ -7,6 +7,9 @@ namespace Mush\Tests\functional\Action\Actions;
 use Mush\Action\Actions\Hit;
 use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Enum\ActionEnum;
+use Mush\Chat\Entity\Tip;
+use Mush\Chat\Enum\TipEnum;
+use Mush\Chat\Enum\TipTypeEnum;
 use Mush\Equipment\Entity\Mechanics\Weapon;
 use Mush\Equipment\Enum\EquipmentMechanicEnum;
 use Mush\Equipment\Enum\GearItemEnum;
@@ -313,6 +316,35 @@ final class HitActionCest extends AbstractFunctionalTest
         );
     }
 
+    public function shouldGiveTipWhenGettingUnder8HP(FunctionalTester $I): void
+    {
+        $this->givenHitDamageIs([2, 2]);
+
+        $this->givenHitActionHasSuccessRate(100);
+
+        $this->kuanTi->setHealthPoint(8);
+
+        $this->whenChunHitsKuanTi();
+
+        $I->seeInRepository(
+            entity: Tip::class,
+            params: [
+                'player' => $this->kuanTi,
+                'translationKey' => TipEnum::LOW_HEALTH,
+                'type' => TipTypeEnum::GENERAL,
+            ]
+        );
+
+        $I->dontSeeInRepository(
+            entity: Tip::class,
+            params: [
+                'player' => $this->chun,
+                'translationKey' => TipEnum::LOW_HEALTH,
+                'type' => TipTypeEnum::GENERAL,
+            ]
+        );
+    }
+
     private function givenChunHasInactiveStatus(): void
     {
         $this->statusService->createStatusFromName(
@@ -341,16 +373,6 @@ final class HitActionCest extends AbstractFunctionalTest
     private function givenHitActionHasSuccessRate(int $successRate): void
     {
         $this->action->setSuccessRate($successRate);
-    }
-
-    private function givenChunHasSolidSkill(): void
-    {
-        $this->addSkillToPlayer->execute(SkillEnum::SOLID, $this->chun);
-    }
-
-    private function givenChunHasWrestlerSkill(): void
-    {
-        $this->addSkillToPlayer->execute(SkillEnum::WRESTLER, $this->chun);
     }
 
     private function givenKuanTiHasAKnife(): void

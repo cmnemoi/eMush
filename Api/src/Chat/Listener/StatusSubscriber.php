@@ -7,6 +7,8 @@ namespace Mush\Chat\Listener;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Chat\Enum\MushMessageEnum;
 use Mush\Chat\Enum\NeronMessageEnum;
+use Mush\Chat\Enum\TipTypeEnum;
+use Mush\Chat\Repository\TipRepositoryInterface;
 use Mush\Chat\Services\ChannelServiceInterface;
 use Mush\Chat\Services\MessageServiceInterface;
 use Mush\Chat\Services\NeronMessageServiceInterface;
@@ -29,7 +31,8 @@ final class StatusSubscriber implements EventSubscriberInterface
     public function __construct(
         private NeronMessageServiceInterface $neronMessageService,
         private ChannelServiceInterface $channelService,
-        MessageServiceInterface $messageService
+        MessageServiceInterface $messageService,
+        private TipRepositoryInterface $tipRepository,
     ) {
         $this->messageService = $messageService;
     }
@@ -81,7 +84,7 @@ final class StatusSubscriber implements EventSubscriberInterface
                 parameters: [],
                 dateTime: $event->getTime()
             ),
-            PlayerStatusEnum::MUSH => $this->handleMushStatusRemoved($event, $event->getPlayerStatusHolder()),
+            PlayerStatusEnum::MUSH => $this->handleMushStatusRemoved($event),
             default => null,
         };
     }
@@ -103,24 +106,11 @@ final class StatusSubscriber implements EventSubscriberInterface
         }
     }
 
-    private function handleMushStatusRemoved(StatusEvent $event, Player $player): void
+    private function handleMushStatusRemoved(StatusEvent $event): void
     {
-        $this->removePlayerFromMushChannelIfNeeded($player);
-        $this->announceMushReceivedSerum($event, $player);
-    }
-
-    private function announceMushReceivedSerum(StatusEvent $event, Player $player): void
-    {
-        if ($event->hasTag(ActionEnum::CURE->toString())) {
-            $channel = $this->channelService->getMushChannelOrThrow($player->getDaedalus());
-
-            $this->messageService->createSystemMessage(
-                MushMessageEnum::MUSH_RECEIVED_SERUM,
-                $channel,
-                $event->getLogParameters(),
-                $event->getTime()
-            );
-        }
+        $this->removePlayerFromMushChannelIfNeeded($event->getPlayerStatusHolder());
+        $this->removeMushTipsFromPlayer($event->getPlayerStatusHolder());
+        $this->announceMushReceivedSerum($event);
     }
 
     private function removePlayerFromMushChannelIfNeeded(Player $player): void
@@ -132,5 +122,25 @@ final class StatusSubscriber implements EventSubscriberInterface
         }
 
         $this->channelService->removePlayerFromMushChannel($player);
+    }
+
+    private function removeMushTipsFromPlayer(Player $player): void
+    {
+        $this->tipRepository->deleteByPlayerAndType($player, TipTypeEnum::MUSH);
+    }
+
+    private function announceMushReceivedSerum(StatusEvent $event): void
+    {
+        $player = $event->getPlayerStatusHolder();
+        if ($event->hasTag(ActionEnum::CURE->toString())) {
+            $channel = $this->channelService->getMushChannelOrThrow($player->getDaedalus());
+
+            $this->messageService->createSystemMessage(
+                MushMessageEnum::MUSH_RECEIVED_SERUM,
+                $channel,
+                $event->getLogParameters(),
+                $event->getTime()
+            );
+        }
     }
 }

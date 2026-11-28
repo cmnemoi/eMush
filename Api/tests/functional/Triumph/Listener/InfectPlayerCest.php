@@ -7,7 +7,11 @@ namespace Mush\Tests\functional\Triumph\Listener;
 use Mush\Action\Actions\Examine;
 use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Enum\ActionEnum;
+use Mush\Chat\Entity\Tip;
+use Mush\Chat\Enum\TipEnum;
+use Mush\Chat\Enum\TipTypeEnum;
 use Mush\Daedalus\Event\DaedalusCycleEvent;
+use Mush\Daedalus\Event\DaedalusEvent;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Game\Enum\CharacterEnum;
@@ -15,6 +19,7 @@ use Mush\Game\Enum\EventEnum;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\Player\Enum\EndCauseEnum;
+use Mush\Player\Event\PlayerEvent;
 use Mush\Player\Service\PlayerServiceInterface;
 use Mush\Status\Enum\PlaceStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
@@ -180,6 +185,85 @@ final class InfectPlayerCest extends AbstractFunctionalTest
         $I->assertEquals(15, $this->kuanTi->getTriumph());
         // "Late" convert triumph + 7 custom
         $I->assertEquals(127, $this->frieda->getTriumph());
+    }
+
+    public function shouldNotGiveTipIfAlphaMushIsConverted(FunctionalTester $I): void
+    {
+        $this->convertPlayerToMushAlpha($I, $this->kuanTi);
+
+        // no tip since kuan Ti is alpha mush
+        $I->dontSeeInRepository(
+            entity: Tip::class,
+            params: [
+                'player' => $this->kuanTi,
+                'translationKey' => TipEnum::HUMAN_CONVERTED,
+                'type' => TipTypeEnum::MUSH,
+            ]
+        );
+
+        // no tip since chun is human
+        $I->dontSeeInRepository(
+            entity: Tip::class,
+            params: [
+                'player' => $this->chun,
+                'translationKey' => TipEnum::HUMAN_CONVERTED,
+                'type' => TipTypeEnum::MUSH,
+            ]
+        );
+    }
+
+    public function shouldGiveTipIfBetaMushIsConverted(FunctionalTester $I): void
+    {
+        // given we have a derek alpha mush
+        $derek = $this->addPlayerByCharacter($I, $this->daedalus, CharacterEnum::DEREK);
+        $this->convertPlayerToMushAlpha($I, $derek);
+
+        // when we convert Kuan Ti
+        $this->convertPlayerToMush($I, $this->kuanTi);
+
+        // we see a tip since kuan Ti is beta mush
+        $I->seeInRepository(
+            entity: Tip::class,
+            params: [
+                'player' => $this->kuanTi,
+                'translationKey' => TipEnum::HUMAN_CONVERTED,
+                'type' => TipTypeEnum::MUSH,
+            ]
+        );
+
+        // derek should also get the tip
+        $I->seeInRepository(
+            entity: Tip::class,
+            params: [
+                'player' => $derek,
+                'translationKey' => TipEnum::HUMAN_CONVERTED,
+                'type' => TipTypeEnum::MUSH,
+            ]
+        );
+
+        // no tip since chun is human
+        $I->dontSeeInRepository(
+            entity: Tip::class,
+            params: [
+                'player' => $this->chun,
+                'translationKey' => TipEnum::HUMAN_CONVERTED,
+                'type' => TipTypeEnum::MUSH,
+            ]
+        );
+    }
+
+    private function convertPlayerToMushAlpha(FunctionalTester $I, Player $player): Player
+    {
+        $eventService = $I->grabService(EventServiceInterface::class);
+
+        $conversionEvent = new PlayerEvent(
+            player: $player,
+            tags: [DaedalusEvent::FULL_DAEDALUS],
+            time: new \DateTime(),
+        );
+        $eventService->callEvent($conversionEvent, PlayerEvent::CONVERSION_PLAYER);
+
+        return $player;
     }
 
     private function givenRoomIsTrappedByKuanTi(): void

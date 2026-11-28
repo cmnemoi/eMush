@@ -25,7 +25,13 @@ export type ComManagerAnnouncementElement = {
     date: string,
 };
 
-type Tips = {
+export type Tip = {
+    title: string,
+    elements : string[],
+    type : string
+};
+
+type Objectives = {
     teamObjectives: {
         title: string;
         elements: string[];
@@ -59,11 +65,11 @@ type Tips = {
     }
 }
 
-export type Missions = Tips['missions'];
-export type Announcement = Tips['announcement'];
-export type TeamObjectives = Tips['teamObjectives'];
-export type CharacterObjectives = Tips['characterObjectives'];
-export type ExternalResources = Tips['externalResources'];
+export type Missions = Objectives['missions'];
+export type Announcement = Objectives['announcement'];
+export type TeamObjectives = Objectives['teamObjectives'];
+export type CharacterObjectives = Objectives['characterObjectives'];
+export type ExternalResources = Objectives['externalResources'];
 
 type ChannelData = {
     id?: number;
@@ -75,8 +81,9 @@ type ChannelData = {
     name?: string;
     description?: string;
     numberOfNewMessages?: integer;
-    tips?: Tips;
+    objectives?: Objectives;
     flashing?: boolean;
+    tips?: Tip[];
 };
 
 export class Channel {
@@ -97,11 +104,13 @@ export class Channel {
     public name!: string;
     public description!: string;
     public numberOfNewMessages!: integer;
-    public tips?: Tips;
+    public objectives?: Objectives;
     public flashing!: boolean;
+    public tips : Tip[];
 
     constructor() {
         this.participants = [];
+        this.tips = [];
     }
 
     load(object : ChannelData) : Channel {
@@ -121,8 +130,12 @@ export class Channel {
             this.name = object.name;
             this.description = object.description;
             this.numberOfNewMessages = object.numberOfNewMessages;
-            this.tips = object.tips;
+            this.objectives = object.objectives;
             this.flashing = object.flashing;
+
+            if(object.tips){
+                this.tips = object.tips;
+            }
         }
 
         Channel.lastReferenceId += 1;

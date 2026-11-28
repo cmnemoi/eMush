@@ -6,17 +6,18 @@
         @submit-report="submitReport"
     />
 
-    <TabContainer id="tips-tab" :channel="channel" v-if="channel?.tips">
-        <MissionsSection :missions="channel.tips.missions" @report-mission="openMissionReportDialog" />
+    <TabContainer id="tips-tab" :channel="channel" v-if="channel?.objectives">
+        <MissionsSection :missions="channel.objectives.missions" @report-mission="openMissionReportDialog" />
 
-        <AnnouncementSection :announcement="channel.tips.announcement" @report-announcement="openAnnouncementReportDialog" />
+        <AnnouncementSection :announcement="channel.objectives.announcement" @report-announcement="openAnnouncementReportDialog" />
 
         <ObjectivesSection
             :channel-name="channel.name"
-            :team-objectives="channel.tips.teamObjectives"
-            :character-objectives="channel.tips.characterObjectives"
-            :external-resources="channel.tips.externalResources"
+            :team-objectives="channel.objectives.teamObjectives"
+            :character-objectives="channel.objectives.characterObjectives"
+            :external-resources="channel.objectives.externalResources"
             :is-mush="player.isMush"
+            :tips="channel.tips"
         />
     </TabContainer>
 </template>

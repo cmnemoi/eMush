@@ -3,6 +3,15 @@
         <div class="banner">
             <span><img :src="getImgUrl('comms/tip.png')"> {{ channelName }} <img :src="getImgUrl('comms/tip.png')"></span>
         </div>
+        <div
+v-for="tip in tips"
+:key="tip.title"
+            :class="'tip ' + (tip.type === 'mush' ? ' red' : 'cyan')">
+            <span class="title" v-html="formatText(tip.title)"/>
+            <ul class="list">
+                <li v-for="element in tip.elements" :key="element" v-html="formatText(element)"/>
+            </ul>
+        </div>
         <div :class="'tip ' + (isMush ? ' red' : 'cyan')">
             <span class="title" v-html="formatText(teamObjectives.title)"/>
             <ul class="list">
@@ -47,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-import { CharacterObjectives, ExternalResources, TeamObjectives } from "@/entities/Channel";
+import { CharacterObjectives, ExternalResources, TeamObjectives, Tip } from "@/entities/Channel";
 import { getImgUrl } from "@/utils/getImgUrl";
 import { formatText } from "@/utils/formatText";
 
@@ -56,7 +65,9 @@ defineProps<{
     teamObjectives: TeamObjectives,
     characterObjectives: CharacterObjectives,
     externalResources: ExternalResources,
-    isMush: boolean
+    isMush: boolean,
+    tips: Tip[],
+
 }>();
 </script>
 
@@ -82,7 +93,7 @@ defineProps<{
         box-shadow: 0 7px 6px -4px rgba(9, 10, 97, 0.5);
     }
 
-    span {
+    .title {
         text-align: center;
         font-weight: 700;
         font-variant: small-caps;

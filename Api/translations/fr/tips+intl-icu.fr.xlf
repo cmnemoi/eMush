@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:2.0" version="2.0" srcLang="fr" trgLang="fr">
+  <file id="tips.ext">
+    <unit id="human_converted">
+      <segment id="title" state="translated">
+        <source>human_converted.title</source>
+        <target>Nouveau Mush</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>human_converted.description</source>
+        <target>**Iel restera visible** comme humain dans la barre d'équipage pendant 1 à 4 cycles.//
+        **Iel ou un autre mush** peut prendre la compétence Anonymush :sk_anonymous: pour que l'équipage ne se rende compte de rien.//
+        **Il est parfois plus avantageux** de mettre la pression aux humain en montrant l'avancé des Mush.
+        </target>
+      </segment>
+    </unit>
+    <unit id="low_health">
+      <segment id="title" state="translated">
+        <source>low_health.title</source>
+        <target>Soins</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>low_health.description</source>
+        <target>**Quand la vie de votre personnage est basse**, il est important de le soigner.//
+        **Le vaisseau tombe en morceau** un peu plus chaque cycle et un incident surprise peut faire perdre une grande quantité de :pv:. Une plaque de tôle nous tombe toujours dessus quand on s'y attend le moins...//
+        **On peut se soigner en Infirmerie** ou avec l'aide du **Médikit**.//
+        **Un autre joueur peut venir vous soigner** pour un coût moindre en :pa:(Ne pas oublier de dire où vous vous trouvez).
+        </target>
+      </segment>
+    </unit>
+  </file>
+</xliff>

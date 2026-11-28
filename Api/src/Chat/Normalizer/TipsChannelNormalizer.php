@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mush\Chat\Normalizer;
 
 use Mush\Chat\Entity\Channel;
+use Mush\Chat\Repository\TipRepositoryInterface;
 use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Player\Entity\CommanderMission;
 use Mush\Player\Entity\Player;
@@ -16,7 +17,7 @@ final class TipsChannelNormalizer implements NormalizerInterface, NormalizerAwar
 {
     use NormalizerAwareTrait;
 
-    public function __construct(private readonly TranslationServiceInterface $translationService) {}
+    public function __construct(private readonly TranslationServiceInterface $translationService, private TipRepositoryInterface $tipRepository) {}
 
     public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
     {
@@ -53,7 +54,8 @@ final class TipsChannelNormalizer implements NormalizerInterface, NormalizerAwar
                 domain: 'chat',
                 language: $currentPlayer->getLanguage(),
             ),
-            'tips' => [
+            'tips' => $this->getTips($currentPlayer, $format, $context),
+            'objectives' => [
                 'teamObjectives' => $this->getTeamObjectives($currentPlayer),
                 'characterObjectives' => $this->getCharacterObjectives($currentPlayer),
                 'externalResources' => [
@@ -228,5 +230,16 @@ final class TipsChannelNormalizer implements NormalizerInterface, NormalizerAwar
         }
 
         return $teamObjectives;
+    }
+
+    private function getTips(Player $player, ?string $format = null, array $context = []): array
+    {
+        $tips = $this->tipRepository->findByPlayer($player);
+        $result = [];
+        foreach ($tips as $tip) {
+            $result[] = $this->normalizer->normalize($tip, $format, $context);
+        }
+
+        return $result;
     }
 }

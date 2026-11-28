@@ -78,6 +78,10 @@
 			"croquemonster": {
 				"name": "CroqueMonster",
 				"description": "Devenez le directeur d'une agence de monstres et terrifiez les enfants du monde entier !"
+			},
+			"croquemotel": {
+				"name": "CroqueMotel",
+				"description": "Simulation gratuite d'hôtel où vos clients sont des monstres !"
 			}
 		}
 	},

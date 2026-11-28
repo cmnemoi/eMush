@@ -6,6 +6,7 @@ namespace Mush\tests\unit\Chat\Normalizer;
 
 use Mush\Chat\Entity\Channel;
 use Mush\Chat\Normalizer\TipsChannelNormalizer;
+use Mush\Chat\Repository\TipRepositoryInterface;
 use Mush\Daedalus\Factory\DaedalusFactory;
 use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Player\Entity\CommanderMission;
@@ -29,7 +30,7 @@ final class TipsChannelNormalizerTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tipsChannelNormalizer = new TipsChannelNormalizer(self::createStub(TranslationServiceInterface::class));
+        $this->tipsChannelNormalizer = new TipsChannelNormalizer(self::createStub(TranslationServiceInterface::class), self::createStub(TipRepositoryInterface::class));
         $this->tipsChannelNormalizer->setNormalizer(self::createStub(NormalizerInterface::class));
         $this->player = PlayerFactory::createPlayerWithDaedalus(DaedalusFactory::createDaedalus());
     }

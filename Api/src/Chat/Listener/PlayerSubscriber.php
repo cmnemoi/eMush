@@ -8,11 +8,15 @@ use Mush\Action\Enum\ActionEnum;
 use Mush\Chat\Entity\Channel;
 use Mush\Chat\Enum\MushMessageEnum;
 use Mush\Chat\Enum\NeronMessageEnum;
+use Mush\Chat\Enum\TipEnum;
+use Mush\Chat\Repository\TipRepositoryInterface;
 use Mush\Chat\Services\ChannelServiceInterface;
 use Mush\Chat\Services\MessageServiceInterface;
 use Mush\Chat\Services\NeronMessageServiceInterface;
+use Mush\Chat\Services\TipService;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Exploration\Event\PlanetSectorEvent;
+use Mush\Game\Enum\EventPriorityEnum;
 use Mush\Game\Enum\TitleEnum;
 use Mush\Player\Enum\EndCauseEnum;
 use Mush\Player\Event\PlayerEvent;
@@ -29,7 +33,9 @@ class PlayerSubscriber implements EventSubscriberInterface
     public function __construct(
         ChannelServiceInterface $channelService,
         NeronMessageServiceInterface $neronMessageService,
-        MessageServiceInterface $messageService
+        MessageServiceInterface $messageService,
+        private TipService $tipService,
+        private TipRepositoryInterface $tipRepository,
     ) {
         $this->channelService = $channelService;
         $this->neronMessageService = $neronMessageService;
@@ -39,7 +45,7 @@ class PlayerSubscriber implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
-            PlayerEvent::CONVERSION_PLAYER => 'onConversionPlayer',
+            PlayerEvent::CONVERSION_PLAYER => ['onConversionPlayer', EventPriorityEnum::LOW],
             PlayerEvent::DEATH_PLAYER => 'onDeathPlayer',
             PlayerEvent::INFECTION_PLAYER => 'onInfectionPlayer',
             PlayerEvent::NEW_PLAYER => 'onNewPlayer',
@@ -69,6 +75,8 @@ class PlayerSubscriber implements EventSubscriberInterface
         if ((EndCauseEnum::isDeathEndCause($endCause) && $neron->areDeathAnnouncementsActive()) || $endCause === EndCauseEnum::QUARANTINE) {
             $this->neronMessageService->createPlayerDeathMessage($player, $endCause, $time);
         }
+
+        $this->tipRepository->deleteByPlayer($player);
     }
 
     public function onInfectionPlayer(PlayerEvent $event): void
@@ -131,6 +139,7 @@ class PlayerSubscriber implements EventSubscriberInterface
         $params = $event->getLogParameters();
 
         $this->messageService->createSystemMessage(MushMessageEnum::MUSH_CONVERT_EVENT, $mushChannel, $params, $time);
+        $this->createNewMushTip($event);
     }
 
     public function onPlayerTitleAttributed(PlayerEvent $event): void
@@ -158,5 +167,14 @@ class PlayerSubscriber implements EventSubscriberInterface
             parameters: [],
             dateTime: $event->getTime(),
         );
+    }
+
+    private function createNewMushTip(PlayerEvent $event): void
+    {
+        if ($event->hasTag(ActionEnum::EXCHANGE_BODY->toString()) || $event->getPlayer()->isAlphaMush() === true) {
+            return;
+        }
+
+        $this->tipService->createTipForMush(TipEnum::HUMAN_CONVERTED, $event->getDaedalus());
     }
 }

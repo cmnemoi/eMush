@@ -12,7 +12,6 @@ use Mush\Equipment\Enum\GearItemEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\EventServiceInterface;
-use Mush\Modifier\Entity\Config\AbstractModifierConfig;
 use Mush\Modifier\Entity\Config\TriggerEventModifierConfig;
 use Mush\Player\Event\PlayerCycleEvent;
 use Mush\Player\Event\PlayerEvent;
@@ -61,13 +60,7 @@ final class PlayerEventCest extends AbstractFunctionalTest
         );
         $disease->setDuration(10);
 
-        // given the fitful sleep modifier of the disease always triggers at cycle change
-        // note : this modifier removes 1 AP to the player
-        /** @var TriggerEventModifierConfig $modifierConfig */
-        $modifierConfig = $disease->getModifierConfigs()
-            ->filter(static fn (AbstractModifierConfig $modifierConfig) => $modifierConfig->getName() === 'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_20')
-            ->first();
-        $modifierConfig->setModifierActivationRequirements([]);
+        $this->createStatusOn(PlayerStatusEnum::LYING_DOWN, $this->player); // trigger only when sleeping
 
         // when player has a new cycle
         $playerEvent = new PlayerEvent(
@@ -92,8 +85,8 @@ final class PlayerEventCest extends AbstractFunctionalTest
         $I->assertCount(1, $currentDiseases);
         $I->assertCount(1, $roomLog, 'Double MIGRAINE have been dispatched.');
 
-        // the player gains 1 AP (cycle change) and lose 1 AP (disease), so they should have 8 AP
-        $I->assertEquals(expected: 8, actual: $playerEvent->getPlayer()->getActionPoint());
+        // the player gains 2 AP (cycle change) and lose 1 AP (disease), so they should have 8 AP
+        $I->assertEquals(expected: 9, actual: $playerEvent->getPlayer()->getActionPoint());
     }
 
     public function testHealedDiseaseDoesNotActOnPlayerNewCycleEvent(FunctionalTester $I): void

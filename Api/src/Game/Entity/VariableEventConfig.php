@@ -154,7 +154,7 @@ class VariableEventConfig extends AbstractEventConfig
     public function getTranslationParameters(): array
     {
         $parameters = [
-            'quantity' => abs($this->quantity),
+            'amount' => abs($this->quantity),
             'target_variable' => $this->targetVariable,
         ];
 

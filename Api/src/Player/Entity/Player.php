@@ -62,9 +62,7 @@ use Mush\Player\Factory\PlayerFactory;
 use Mush\Player\Repository\PlayerRepository;
 use Mush\Player\ValueObject\PlayerHighlight;
 use Mush\Player\ValueObject\PlayerHighlightTargetInterface;
-use Mush\Project\Entity\Project;
 use Mush\Project\Enum\ProjectName;
-use Mush\Project\ValueObject\PlayerEfficiency;
 use Mush\RoomLog\Entity\LogParameterInterface;
 use Mush\RoomLog\Enum\LogParameterKeyEnum;
 use Mush\Skill\Entity\Skill;
@@ -1042,19 +1040,6 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
         return $this->getFocusedTerminal()?->getName() === $terminalName;
     }
 
-    public function getEfficiencyForProject(Project $project): PlayerEfficiency
-    {
-        $max = $this->getMaxEfficiencyForProject($project);
-        $min = $this->daedalus->getAlivePlayers()->hasPlayerWithSkill(SkillEnum::NERON_ONLY_FRIEND) && $project->isNeronProject() ? $max : $this->getMinEfficiencyForProject($project);
-
-        return new PlayerEfficiency($min, $max);
-    }
-
-    public function efficiencyIsZeroForProject(Project $project): bool
-    {
-        return $this->getEfficiencyForProject($project)->max === 0;
-    }
-
     public function getOperationalStatus(string $actionName, ?string $strategy = null): ActionProviderOperationalStateEnum
     {
         if ($strategy === ModifierStrategyEnum::EXPLORATION_SECTOR_SELECTION_MODIFIER && $this->isActivelyExploring() === false) {
@@ -1518,79 +1503,25 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
         return $skill ?: null;
     }
 
+    /** @param array<SkillEnum> $expectedSkills */
+    public function getNumberOfMatchingSkills(array $expectedSkills): int
+    {
+        $result = 0;
+        foreach ($expectedSkills as $skill) {
+            if ($this->hasSkill($skill)) {
+                ++$result;
+            }
+        }
+
+        return $result;
+    }
+
     private function hasPheromodemConnectedTracker(): bool
     {
         $hasTracker = $this->hasATracker();
         $pheromodemIsFinished = $this->daedalus->getProjectByName(ProjectName::PHEROMODEM)->isFinished();
 
         return $hasTracker && $pheromodemIsFinished;
-    }
-
-    private function getScalableEfficiencyForProject(Project $project): int
-    {
-        $efficiency = $this->getEfficiencyWithBonusSkills($project->getEfficiency(), $project);
-        $efficiency = $this->getEfficiencyWithParticipationMalus($efficiency, $project);
-
-        return $this->getEfficiencyWithCpuPriorityBonus($efficiency, $project);
-    }
-
-    private function getMinEfficiencyForProject(Project $project): int
-    {
-        if ($this->hasStatus(PlayerStatusEnum::GENIUS_IDEA) && $project->isNotPilgred()) {
-            return 100;
-        }
-
-        $efficiency = $this->getScalableEfficiencyForProject($project);
-
-        return min(100, max(0, $this->getEfficiencyWithExternalItems($efficiency, $project)));
-    }
-
-    private function getMaxEfficiencyForProject(Project $project): int
-    {
-        if ($this->hasStatus(PlayerStatusEnum::GENIUS_IDEA) && $project->isNotPilgred()) {
-            return 100;
-        }
-
-        $efficiency = $this->getScalableEfficiencyForProject($project);
-        $efficiency = (int) ($efficiency + $efficiency / 2);
-        $efficiency = $this->getEfficiencyWithExternalItems($efficiency, $project);
-
-        return max(0, min($efficiency, 100));
-    }
-
-    private function getEfficiencyWithBonusSkills(int $efficiency, Project $project): int
-    {
-        $numberOfSkillsMatching = $this->getNumberOfMatchingSkills($project->getBonusSkills());
-
-        return $efficiency + $numberOfSkillsMatching * Project::SKILL_BONUS;
-    }
-
-    private function getEfficiencyWithParticipationMalus(int $efficiency, Project $project): int
-    {
-        $efficiency -= $project->getPlayerParticipations($this) * Project::PARTICIPATION_MALUS;
-
-        return max(0, $efficiency);
-    }
-
-    private function getEfficiencyWithCpuPriorityBonus(int $efficiency, Project $project): int
-    {
-        $bonus = 0;
-
-        if ($project->isAffectedByPriority($this->daedalus->getNeron()->getCpuPriority())) {
-            $neronFriends = $this->daedalus->getNeronFriends();
-            $bonus = ($neronFriends + 1) * Project::CPU_PRIORITY_BONUS;
-        }
-
-        return $efficiency + $bonus;
-    }
-
-    private function getEfficiencyWithExternalItems(int $efficiency, Project $project): int
-    {
-        if ($project->isResearchProject() && $this->daedalus->getPlaceByNameOrThrow(RoomEnum::NEXUS)->hasEquipmentByName(GearItemEnum::PRINTED_CIRCUIT_JELLY)) {
-            return $efficiency + Project::PRINTED_CIRCUIT_JELLY;
-        }
-
-        return $efficiency;
     }
 
     private function canReadRationProperties(GameEquipment $food): bool
@@ -1630,19 +1561,6 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
             ->getByModifierNameOrThrow(ModifierNameEnum::HYGIENIST_DISEASE_MODIFIER)
             ->getVariableModifierConfigOrThrow()
             ->getDelta();
-    }
-
-    /** @param array<SkillEnum> $expectedSkills */
-    private function getNumberOfMatchingSkills(array $expectedSkills): int
-    {
-        $result = 0;
-        foreach ($expectedSkills as $skill) {
-            if ($this->hasSkill($skill)) {
-                ++$result;
-            }
-        }
-
-        return $result;
     }
 
     private function hasSkillThroughPolyvalent(SkillEnum $skillName): bool

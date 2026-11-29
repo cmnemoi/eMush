@@ -342,6 +342,16 @@ class Project implements LogParameterInterface, ActionHolderInterface, ModifierP
         return $this->lastParticipantNumberOfParticipations;
     }
 
+    public function getBonusFromSkillsForPlayers(Player $player): int
+    {
+        return $player->getNumberOfMatchingSkills($this->getBonusSkills()) * self::SKILL_BONUS;
+    }
+
+    public function getMalusFromPlayerParticipation(Player $player): int
+    {
+        return $this->getPlayerParticipations($player) * self::PARTICIPATION_MALUS;
+    }
+
     public function addPlayerParticipation(Player $player): void
     {
         if ($this->lastParticipant?->getId() !== $player->getId()) {

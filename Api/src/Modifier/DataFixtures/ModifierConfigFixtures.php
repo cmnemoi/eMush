@@ -72,7 +72,7 @@ final class ModifierConfigFixtures extends Fixture implements DependentFixtureIn
                 throw new \Exception('Modifier activation requirement not found: ' . $activationRequirementName);
             }
 
-            if ($modifierActivationRequirement->getActivationRequirement() === 'random') {
+            if ($modifierActivationRequirement->getActivationRequirementName() === 'random') {
                 continue;
             }
             $modifierActivationRequirements[] = $modifierActivationRequirement;

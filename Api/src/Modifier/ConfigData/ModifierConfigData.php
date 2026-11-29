@@ -28,6 +28,7 @@ use Mush\Game\ConfigData\EventConfigData;
 use Mush\Game\Enum\ActionOutputEnum;
 use Mush\Game\Enum\EventEnum;
 use Mush\Game\Enum\VisibilityEnum;
+use Mush\Game\Event\AbstractVariableEvent;
 use Mush\Game\Event\RollPercentageEvent;
 use Mush\Game\Event\VariableEventInterface;
 use Mush\Hunter\Enum\HunterEnum;
@@ -1148,6 +1149,23 @@ abstract class ModifierConfigData
                 mode: VariableModifierModeEnum::MULTIPLICATIVE,
             ),
             new VariableEventModifierConfigDto(
+                key: 'modifier_for_player_x0.7_percentage_on_shoot_hunter_while_piloting',
+                name: null,
+                strategy: ModifierStrategyEnum::VARIABLE_MODIFIER,
+                modifierRange: ModifierHolderClassEnum::PLAYER,
+                modifierActivationRequirements: [],
+                targetEvent: ActionVariableEvent::ROLL_ACTION_PERCENTAGE,
+                priority: ModifierPriorityEnum::MULTIPLICATIVE_MODIFIER_VALUE,
+                applyWhenTargeted: false,
+                tagConstraints: [
+                    ActionEnum::SHOOT_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
+                    ActionEnum::SHOOT_RANDOM_HUNTER_PATROL_SHIP->value => ModifierRequirementEnum::ANY_TAGS,
+                ],
+                delta: 0.7,
+                targetVariable: ActionVariableEnum::PERCENTAGE_SUCCESS,
+                mode: VariableModifierModeEnum::MULTIPLICATIVE,
+            ),
+            new VariableEventModifierConfigDto(
                 key: 'modifier_for_place_x2_maturation_time',
                 name: null,
                 strategy: ModifierStrategyEnum::VARIABLE_MODIFIER,
@@ -1256,6 +1274,22 @@ abstract class ModifierConfigData
                     ActionEnum::ANALYZE_PLANET->value => ModifierRequirementEnum::ANY_TAGS,
                 ],
                 delta: 1,
+                targetVariable: ActionVariableEnum::OUTPUT_QUANTITY,
+                mode: VariableModifierModeEnum::ADDITIVE,
+            ),
+            new VariableEventModifierConfigDto(
+                key: 'modifier_on_player_-1_sector_on_analyze_planet',
+                name: null,
+                strategy: ModifierStrategyEnum::VARIABLE_MODIFIER,
+                modifierRange: ModifierHolderClassEnum::PLAYER,
+                modifierActivationRequirements: [],
+                targetEvent: ActionVariableEvent::GET_OUTPUT_QUANTITY,
+                priority: ModifierPriorityEnum::ADDITIVE_MODIFIER_VALUE,
+                applyWhenTargeted: false,
+                tagConstraints: [
+                    ActionEnum::ANALYZE_PLANET->value => ModifierRequirementEnum::ANY_TAGS,
+                ],
+                delta: -1,
                 targetVariable: ActionVariableEnum::OUTPUT_QUANTITY,
                 mode: VariableModifierModeEnum::ADDITIVE,
             ),
@@ -2077,6 +2111,52 @@ abstract class ModifierConfigData
                 mode: VariableModifierModeEnum::MULTIPLICATIVE,
             ),
             new VariableEventModifierConfigDto(
+                key: 'modifier_on_player_x0.5_on_decoding_rebel_signal',
+                name: null,
+                strategy: ModifierStrategyEnum::VARIABLE_MODIFIER,
+                modifierRange: ModifierHolderClassEnum::PLAYER,
+                modifierActivationRequirements: [],
+                targetEvent: ActionVariableEvent::GET_OUTPUT_QUANTITY,
+                priority: ModifierPriorityEnum::MULTIPLICATIVE_MODIFIER_VALUE,
+                applyWhenTargeted: false,
+                tagConstraints: [
+                    ActionEnum::DECODE_REBEL_SIGNAL->value => ModifierRequirementEnum::ANY_TAGS,
+                ],
+                delta: 0.5,
+                targetVariable: 'outputQuantity',
+                mode: VariableModifierModeEnum::MULTIPLICATIVE,
+            ),
+            new VariableEventModifierConfigDto(
+                key: 'modifier_on_player_x0.5_on_upgrading_neron',
+                name: null,
+                strategy: ModifierStrategyEnum::VARIABLE_MODIFIER,
+                modifierRange: ModifierHolderClassEnum::PLAYER,
+                modifierActivationRequirements: [],
+                targetEvent: ActionVariableEvent::GET_OUTPUT_QUANTITY,
+                priority: ModifierPriorityEnum::MULTIPLICATIVE_MODIFIER_VALUE,
+                applyWhenTargeted: false,
+                tagConstraints: [
+                    ActionEnum::UPGRADE_NERON->value => ModifierRequirementEnum::ANY_TAGS,
+                ],
+                delta: 0.5,
+                targetVariable: 'outputQuantity',
+                mode: VariableModifierModeEnum::MULTIPLICATIVE,
+            ),
+            new VariableEventModifierConfigDto(
+                key: 'modifier_on_player_-2_on_participate_action',
+                name: null,
+                strategy: ModifierStrategyEnum::VARIABLE_MODIFIER,
+                modifierRange: ModifierHolderClassEnum::PLAYER,
+                modifierActivationRequirements: [],
+                targetEvent: AbstractVariableEvent::CHANGE_VARIABLE,
+                priority: ModifierPriorityEnum::ADDITIVE_MODIFIER_VALUE,
+                applyWhenTargeted: false,
+                tagConstraints: [],
+                delta: -2,
+                targetVariable: AbstractVariableEvent::PROJECT_EFFICIENCY,
+                mode: VariableModifierModeEnum::ADDITIVE,
+            ),
+            new VariableEventModifierConfigDto(
                 key: ModifierNameEnum::PLAYER_PLUS_1_ACTION_POINTS_ON_CONSUME_ACTION_IF_COFFEE,
                 name: ModifierNameEnum::GUARANA_CAPPUCCINO_MODIFIER,
                 strategy: ModifierStrategyEnum::VARIABLE_MODIFIER,
@@ -2464,6 +2544,22 @@ abstract class ModifierConfigData
                 modifierRange: 'player',
                 modifierActivationRequirements: [
                     'random_16',
+                    'player_status_lying_down',
+                ],
+                targetEvent: PlayerCycleEvent::PLAYER_NEW_CYCLE,
+                priority: ModifierPriorityEnum::AFTER_INITIAL_EVENT,
+                applyWhenTargeted: true,
+                tagConstraints: [],
+                triggeredEvent: 'change.variable_player_-1_actionPoint',
+                eventActivationRequirements: [],
+            ),
+            new TriggerEventModifierConfigDto(
+                key: 'fitful_sleep_for_player_-1actionPoint_on_new_cycle_if_random_30_if_player_status_lying_down',
+                name: ModifierNameEnum::FITFUL_SLEEP,
+                strategy: ModifierStrategyEnum::ADD_EVENT,
+                modifierRange: 'player',
+                modifierActivationRequirements: [
+                    'random_30',
                     'player_status_lying_down',
                 ],
                 targetEvent: PlayerCycleEvent::PLAYER_NEW_CYCLE,
@@ -3472,6 +3568,22 @@ abstract class ModifierConfigData
                 tagConstraints: [
                     ActionEnum::MOVE->value => ModifierRequirementEnum::ANY_TAGS,
                     SymptomEnum::FOAMING_MOUTH => ModifierRequirementEnum::NONE_TAGS,
+                ],
+            ),
+            new EventModifierConfigDto(
+                key: 'move_sneezing_16',
+                name: SymptomEnum::SNEEZING,
+                strategy: ModifierStrategyEnum::SYMPTOM_MODIFIER,
+                modifierRange: 'player',
+                modifierActivationRequirements: [
+                    'random_16',
+                ],
+                targetEvent: ActionEvent::POST_ACTION,
+                priority: ModifierPriorityEnum::AFTER_INITIAL_EVENT,
+                applyWhenTargeted: false,
+                tagConstraints: [
+                    ActionEnum::MOVE->value => ModifierRequirementEnum::ANY_TAGS,
+                    SymptomEnum::SNEEZING => ModifierRequirementEnum::NONE_TAGS,
                 ],
             ),
             new EventModifierConfigDto(

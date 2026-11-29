@@ -4,46 +4,46 @@
     <unit id="change.value.max.decrease">
       <segment id="description" state="translated">
         <source>change.value.max.decrease.description</source>
-        <target>Max {emote} **-{quantity}**.</target>
+        <target>Max {emote} **-{amount}**.</target>
       </segment>
     </unit>
     <unit id="change.variable.decrease_on_player.new.cycle">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_player.new.cycle.description</source>
         <target>{chance, select,
-                    100 {Each cycle, lose **{quantity}** {emote}.}
-                    other {Each cycle, a **{chance}%** chance, lose **{quantity}** {emote}.}
+                    100 {Each cycle, lose **{amount}** {emote}.}
+                    other {Each cycle, a **{chance}%** chance, lose **{amount}** {emote}.}
                 }</target>
       </segment>
     </unit>
     <unit id="change.variable.decrease_on_infection.player">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_infection.player.description</source>
-        <target>Lose **{quantity}** {emote} whenever you receive a spore.</target>
+        <target>Lose **{amount}** {emote} whenever you receive a spore.</target>
       </segment>
     </unit>
     <unit id="change.variable.decrease_on_post.action">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_post.action.description</source>
-        <target>For each **{action_name}** action, lose **{quantity}** {emote}.</target>
+        <target>For each **{action_name}** action, lose **{amount}** {emote}.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_move">
       <segment id="description" state="translated">
         <source>apply.cost_increase_move.description</source>
-        <target>Each move costs **{quantity}** :pm: more.</target>
+        <target>Each move costs **{amount}** :pm: more.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase">
       <segment id="description" state="translated">
         <source>apply.cost_increase.description</source>
-        <target>Each action costs **{quantity}** {emote} more.</target>
+        <target>Each action costs **{amount}** {emote} more.</target>
       </segment>
     </unit>
     <unit id="roll.action.percentage_decrease_shoot">
       <segment id="description" state="translated">
         <source>roll.action.percentage_decrease_shoot.description</source>
-        <target>Accuracy **-{quantity}%**.</target>
+        <target>Accuracy **-{amount}%**.</target>
       </segment>
     </unit>
     <unit id="biting_on_player.new.cycle">
@@ -61,9 +61,9 @@
     <unit id="roll.percentage_increase_cycle_disease">
       <segment id="description" state="translated">
         <source>roll.percentage_increase_cycle_disease.description</source>
-        <target>{quantity, select,
+        <target>{amount, select,
                     100 {Every cycle, fall ill.}
-                    other {Every cycle, **+{quantity}%** chance to fall ill.}
+                    other {Every cycle, **+{amount}%** chance to fall ill.}
                     }</target>
       </segment>
     </unit>
@@ -215,39 +215,39 @@
       <segment state="translated">
         <source>change.variable.increase_on_player.new.cycle.description</source>
         <target>{chance, select,
-                    100 {Every cycle, gain **{quantity}** {emote}.}
-                    other {Every cycle, **{chance}%** chance to gain **{quantity}** {emote}.}
+                    100 {Every cycle, gain **{amount}** {emote}.}
+                    other {Every cycle, **{chance}%** chance to gain **{amount}** {emote}.}
                 }</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_move_if_player_in_room_four_people">
       <segment id="description" state="translated">
         <source>apply.cost_increase_move_if_player_in_room_four_people.description</source>
-        <target>If there are at least **4** people in the room, each move costs **{quantity}** :pm: more.</target>
+        <target>If there are at least **4** people in the room, each move costs **{amount}** :pm: more.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_if_player_in_room_four_people">
       <segment id="description" state="translated">
         <source>apply.cost_increase_if_player_in_room_four_people.description</source>
-        <target>If there are at least **4** people in the room, each action costs **{quantity}** {emote} more.</target>
+        <target>If there are at least **4** people in the room, each action costs **{amount}** {emote} more.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_move_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
         <source>apply.cost_increase_move_if_item_in_room_schrodinger.description</source>
-        <target>Each move costs **{quantity}** :pm: more with a cat present in the room.</target>
+        <target>Each move costs **{amount}** :pm: more with a cat present in the room.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
         <source>apply.cost_increase_if_item_in_room_schrodinger.description</source>
-        <target>Each action costs **{quantity}** {emote} more with a cat present in the room.</target>
+        <target>Each action costs **{amount}** {emote} more with a cat present in the room.</target>
       </segment>
     </unit>
     <unit id="roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship">
       <segment id="description" state="translated">
         <source>roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship.description</source>
-        <target>**Shoot** actions are **{quantity}%** less likely to succeed.</target>
+        <target>**Shoot** actions are **{amount}%** less likely to succeed.</target>
       </segment>
     </unit>
   </file>

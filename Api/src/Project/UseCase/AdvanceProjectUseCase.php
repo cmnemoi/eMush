@@ -10,6 +10,7 @@ use Mush\Player\Entity\Player;
 use Mush\Project\Entity\Project;
 use Mush\Project\Event\ProjectEvent;
 use Mush\Project\Repository\ProjectRepositoryInterface;
+use Mush\Project\Service\GetPlayerEfficiencyForProjectService;
 
 final class AdvanceProjectUseCase
 {
@@ -17,11 +18,12 @@ final class AdvanceProjectUseCase
         private EventServiceInterface $eventService,
         private GetRandomIntegerServiceInterface $getRandomInteger,
         private ProjectRepositoryInterface $projectRepository,
+        private GetPlayerEfficiencyForProjectService $getPlayerEfficiencyForProjectService,
     ) {}
 
     public function execute(Player $player, Project $project, array $tags): void
     {
-        $efficiency = $player->getEfficiencyForProject($project);
+        $efficiency = $this->getPlayerEfficiencyForProjectService->execute($project, $player);
         $progress = $this->getRandomInteger->execute($efficiency->min, $efficiency->max);
 
         $project->makeProgressAndUpdateParticipationDate($progress);

@@ -20,6 +20,7 @@ use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Game\Enum\TitleEnum;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Game\Service\Random\RandomFloatService;
 use Mush\RoomLog\Entity\LogParameterInterface;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
@@ -34,6 +35,7 @@ final class UpgradeNeron extends AbstractAction
         ActionServiceInterface $actionService,
         ValidatorInterface $validator,
         private readonly UpdateNeronVersionService $updateNeronVersion,
+        private RandomFloatService $randomFloatService,
     ) {
         parent::__construct($eventService, $actionService, $validator);
     }
@@ -78,7 +80,11 @@ final class UpgradeNeron extends AbstractAction
 
     protected function checkResult(): ActionResult
     {
-        $upgradeIsSuccessful = $this->updateNeronVersion->execute($this->player->getDaedalus()->getId());
+        // base increase is 100/neron's version. Efficiency is a coef applied to this that usually goes from 1% to 100%.
+        // Base output is 100 (can't have float output) so it is divided by 100. Output can be modified by modifiers
+        $efficiency = ($this->getOutputQuantity() / 100) * $this->randomFloatService->generateBetween(0, 1);
+
+        $upgradeIsSuccessful = $this->updateNeronVersion->execute($this->player->getDaedalus()->getId(), $efficiency);
 
         return $upgradeIsSuccessful ? new Success() : new Fail();
     }

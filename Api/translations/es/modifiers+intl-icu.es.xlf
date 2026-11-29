@@ -4,46 +4,46 @@
     <unit id="change.value.max.decrease">
       <segment id="description" state="translated">
         <source>change.value.max.decrease.description</source>
-        <target>Max de {emote} **- {quantity}**.</target>
+        <target>Max de {emote} **- {amount}**.</target>
       </segment>
     </unit>
     <unit id="change.variable.decrease_on_player.new.cycle">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_player.new.cycle.description</source>
         <target>{chance, select,
-  100 {Cada ciclo, pierdes **{quantity}** {emote}}
-  other {Cada ciclo, **{chance}%** de probabilidades de perder **{quantity}** {emote}}
+  100 {Cada ciclo, pierdes **{amount}** {emote}}
+  other {Cada ciclo, **{chance}%** de probabilidades de perder **{amount}** {emote}}
   }.</target>
       </segment>
     </unit>
     <unit id="change.variable.decrease_on_infection.player">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_infection.player.description</source>
-        <target>Pierdes **{quantity}** {emote} cada vez que recibes una espora.</target>
+        <target>Pierdes **{amount}** {emote} cada vez que recibes una espora.</target>
       </segment>
     </unit>
     <unit id="change.variable.decrease_on_post.action">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_post.action.description</source>
-        <target>Por cada acción **{action_name}**, pierdes **{quantity}** {emote}.</target>
+        <target>Por cada acción **{action_name}**, pierdes **{amount}** {emote}.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_move">
       <segment id="description" state="translated">
         <source>apply.cost_increase_move.description</source>
-        <target>Cada desplazamiento consume **{quantity}** :pm: más.</target>
+        <target>Cada desplazamiento consume **{amount}** :pm: más.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase">
       <segment id="description" state="translated">
         <source>apply.cost_increase.description</source>
-        <target>Todas tus acciones consumen **{quantity}** {emote} más.</target>
+        <target>Todas tus acciones consumen **{amount}** {emote} más.</target>
       </segment>
     </unit>
     <unit id="roll.action.percentage_decrease_shoot">
       <segment id="description" state="translated">
         <source>roll.action.percentage_decrease_shoot.description</source>
-        <target>Precisión con armas de fuego **- {quantity}%**.</target>
+        <target>Precisión con armas de fuego **- {amount}%**.</target>
       </segment>
     </unit>
     <unit id="biting_on_player.new.cycle">
@@ -61,9 +61,9 @@
     <unit id="roll.percentage_increase_cycle_disease">
       <segment id="description" state="translated">
         <source>roll.percentage_increase_cycle_disease.description</source>
-        <target>{quantity, select,
+        <target>{amount, select,
   100 {Cada ciclo, te enfermas.}
-  other {Cada ciclo, **+{quantity}%** de enfermarte.}
+  other {Cada ciclo, **+{amount}%** de enfermarte.}
   }</target>
       </segment>
     </unit>
@@ -215,39 +215,39 @@
       <segment state="translated">
         <source>change.variable.increase_on_player.new.cycle.description</source>
         <target>{chance, select,
-  100 {Cada ciclo, ganas **{quantity}** {emote}.}
-  other {Cada ciclo **{chance}%** de probabilidades de ganar **{quantity}** {emote}.}
+  100 {Cada ciclo, ganas **{amount}** {emote}.}
+  other {Cada ciclo **{chance}%** de probabilidades de ganar **{amount}** {emote}.}
   }</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_move_if_player_in_room_four_people">
       <segment id="description" state="translated">
         <source>apply.cost_increase_move_if_player_in_room_four_people.description</source>
-        <target>Si hay al menos **4** personas en la sala, desplazarse consume **{quantity}** {emote} más.</target>
+        <target>Si hay al menos **4** personas en la sala, desplazarse consume **{amount}** {emote} más.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_if_player_in_room_four_people">
       <segment id="description" state="translated">
         <source>apply.cost_increase_if_player_in_room_four_people.description</source>
-        <target>Si hay al menos **4** personas en la sala, cada acción consume **{quantity}** {emote} más.</target>
+        <target>Si hay al menos **4** personas en la sala, cada acción consume **{amount}** {emote} más.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_move_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
         <source>apply.cost_increase_move_if_item_in_room_schrodinger.description</source>
-        <target>Cada desplazamiento consume **{quantity}** :pm: más si hay un gato en la sala.</target>
+        <target>Cada desplazamiento consume **{amount}** :pm: más si hay un gato en la sala.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
         <source>apply.cost_increase_if_item_in_room_schrodinger.description</source>
-        <target>Cada acción consume **{quantity}** {emote} más si hay un gato en la sala.</target>
+        <target>Cada acción consume **{amount}** {emote} más si hay un gato en la sala.</target>
       </segment>
     </unit>
     <unit id="roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship">
       <segment id="description" state="translated">
         <source>roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship.description</source>
-        <target>Las acciones **Disparar** tienen **{quantity}%** menos de ser exitosas.</target>
+        <target>Las acciones **Disparar** tienen **{amount}%** menos de ser exitosas.</target>
       </segment>
     </unit>
   </file>

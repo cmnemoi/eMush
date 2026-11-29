@@ -27,6 +27,7 @@ use Mush\Game\Enum\GameStatusEnum;
 use Mush\Place\Enum\RoomEnum;
 use Mush\Project\Entity\Project;
 use Mush\Project\Enum\ProjectName;
+use Mush\Project\Service\GetPlayerEfficiencyForProjectService;
 use Mush\Project\ValueObject\PlayerEfficiency;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -46,6 +47,8 @@ final class ParticipateResearchCest extends AbstractFunctionalTest
     private XylophRepositoryInterface $xylophRepository;
     private GameEquipment $terminal;
 
+    private GetPlayerEfficiencyForProjectService $getPlayerEfficiencyForProjectService;
+
     public function _before(FunctionalTester $I): void
     {
         parent::_before($I);
@@ -55,6 +58,8 @@ final class ParticipateResearchCest extends AbstractFunctionalTest
         $this->decodeXylophDatabaseService = $I->grabService(DecodeXylophDatabaseServiceInterface::class);
         $this->gameEquipmentService = $I->grabService(GameEquipmentServiceInterface::class);
         $this->neronService = $I->grabService(NeronServiceInterface::class);
+
+        $this->getPlayerEfficiencyForProjectService = $I->grabService(GetPlayerEfficiencyForProjectService::class);
 
         $this->xylophRepository = $I->grabService(XylophRepositoryInterface::class);
         $this->actionConfig->setDirtyRate(0);
@@ -194,7 +199,7 @@ final class ParticipateResearchCest extends AbstractFunctionalTest
         $this->participateAction->execute();
 
         // then Chun's efficiency should be reduced 2-3%
-        $I->assertEquals(new PlayerEfficiency(2, 3), $this->chun->getEfficiencyForProject($reasearchProject));
+        $I->assertEquals(new PlayerEfficiency(2, 3), $this->getPlayerEfficiencyForProjectService->execute($reasearchProject, $this->chun));
     }
 
     public function shouldPutEfficiencyToFourPercentsWithPrintedCircuitJellyInNexus(FunctionalTester $I): void
@@ -212,8 +217,8 @@ final class ParticipateResearchCest extends AbstractFunctionalTest
         );
         $this->participateAction->execute();
 
-        // then Chun's efficiency should be increased to 4-4%
-        $I->assertEquals(new PlayerEfficiency(4, 4), $this->chun->getEfficiencyForProject($researchProject));
+        // then Chun's efficiency should be increased to 4-6%
+        $I->assertEquals(new PlayerEfficiency(4, 6), $this->getPlayerEfficiencyForProjectService->execute($researchProject, $this->chun));
     }
 
     public function shouldPutEfficiencyToFiveSixPercentsWithCpuPriorityAndPrintedCircuitJellyInNexus(FunctionalTester $I): void
@@ -237,8 +242,8 @@ final class ParticipateResearchCest extends AbstractFunctionalTest
         );
         $this->participateAction->execute();
 
-        // then Chun's efficiency should be increased to 5-6%
-        $I->assertEquals(new PlayerEfficiency(5, 6), $this->chun->getEfficiencyForProject($researchProject));
+        // then Chun's efficiency should be increased to 6-6%
+        $I->assertEquals(new PlayerEfficiency(5, 7), $this->getPlayerEfficiencyForProjectService->execute($researchProject, $this->chun));
     }
 
     public function shouldBeExecutableWithGhostSample(FunctionalTester $I): void

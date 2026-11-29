@@ -14,6 +14,7 @@ use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\ToolItemEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Modifier\Enum\ModifierNameEnum;
+use Mush\Place\Enum\RoomEnum;
 use Mush\Project\Entity\Project;
 use Mush\Project\Enum\ProjectName;
 use Mush\Skill\Enum\SkillEnum;
@@ -39,6 +40,7 @@ final class DeletePlayerSkillServiceCest extends AbstractFunctionalTest
         parent::_before($I);
         $this->deletePlayerSkill = $I->grabService(DeletePlayerSkillService::class);
         $this->gameEquipmentService = $I->grabService(GameEquipmentServiceInterface::class);
+        $this->createExtraPlace(RoomEnum::NEXUS, $I, $this->daedalus);
     }
 
     public function shouldDeletePlaceRangedSkillModifiers(FunctionalTester $I): void

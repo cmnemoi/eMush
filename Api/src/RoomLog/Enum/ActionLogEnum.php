@@ -117,6 +117,7 @@ abstract class ActionLogEnum
     public const string SCAN_SUCCESS = 'scan_success';
     public const string SCAN_FAIL = 'scan_fail';
     public const string ANALYZE_PLANET_SUCCESS = 'analyze_planet_success';
+    public const string ANALYZE_PLANET_FAIL = 'analyze_planet_fail';
     public const string DELETE_PLANET_SUCCESS = 'delete_planet_success';
     public const string TAKEOFF_TO_PLANET_SUCCESS = 'takeoff_to_planet_success';
     public const string TAKEOFF_TO_PLANET_PATROL_SHIP_SUCCESS = 'takeoff_to_planet_patrol_ship_success';
@@ -485,6 +486,7 @@ abstract class ActionLogEnum
         ],
         ActionEnum::ANALYZE_PLANET->value => [
             ActionOutputEnum::SUCCESS => self::ANALYZE_PLANET_SUCCESS,
+            ActionOutputEnum::FAIL => self::ANALYZE_PLANET_FAIL,
         ],
         ActionEnum::DELETE_PLANET->value => [
             ActionOutputEnum::SUCCESS => self::DELETE_PLANET_SUCCESS,

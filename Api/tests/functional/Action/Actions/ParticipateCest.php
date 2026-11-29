@@ -16,14 +16,15 @@ use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Game\Enum\VisibilityEnum;
+use Mush\Place\Enum\RoomEnum;
 use Mush\Player\Entity\Player;
 use Mush\Project\Entity\Project;
 use Mush\Project\Enum\ProjectName;
+use Mush\Project\Service\GetPlayerEfficiencyForProjectService;
 use Mush\Project\ValueObject\PlayerEfficiency;
 use Mush\RoomLog\Entity\RoomLog;
 use Mush\RoomLog\Enum\ActionLogEnum;
 use Mush\Skill\Enum\SkillEnum;
-use Mush\Skill\UseCase\ChooseSkillUseCase;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Enum\SkillPointsEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -38,10 +39,10 @@ final class ParticipateCest extends AbstractFunctionalTest
     private Participate $participateAction;
     private Project $project;
     private GameEquipment $terminal;
-
-    private ChooseSkillUseCase $chooseSkillUseCase;
     private GameEquipmentServiceInterface $gameEquipmentService;
     private NeronServiceInterface $neronService;
+
+    private GetPlayerEfficiencyForProjectService $getPlayerEfficiencyForProjectService;
 
     public function _before(FunctionalTester $I): void
     {
@@ -53,9 +54,12 @@ final class ParticipateCest extends AbstractFunctionalTest
         $this->project = $this->daedalus->getProjectByName(ProjectName::TRAIL_REDUCER);
         $this->project->propose();
 
-        $this->chooseSkillUseCase = $I->grabService(ChooseSkillUseCase::class);
         $this->gameEquipmentService = $I->grabService(GameEquipmentServiceInterface::class);
         $this->neronService = $I->grabService(NeronServiceInterface::class);
+
+        $this->getPlayerEfficiencyForProjectService = $I->grabService(GetPlayerEfficiencyForProjectService::class);
+
+        $this->createExtraPlace(RoomEnum::NEXUS, $I, $this->daedalus);
 
         // given Chun is focused on NERON's cored terminal
         $this->terminal = $this->gameEquipmentService->createGameEquipmentFromName(
@@ -158,7 +162,7 @@ final class ParticipateCest extends AbstractFunctionalTest
         $this->participateAction->execute();
 
         // then Chun's efficiency should be reduced to 1-1%
-        $I->assertEquals(new PlayerEfficiency(1, 1), $this->chun->getEfficiencyForProject($this->project));
+        $I->assertEquals(new PlayerEfficiency(1, 1), $this->getPlayerEfficiencyForProjectService->execute($this->project, $this->chun));
     }
 
     public function shouldNotReduceEfficiencyForOtherProjects(FunctionalTester $I): void
@@ -176,7 +180,7 @@ final class ParticipateCest extends AbstractFunctionalTest
         $this->participateAction->execute();
 
         // then Chun's efficiency for the plasma shield project should not be reduced
-        $I->assertEquals(new PlayerEfficiency(1, 1), $this->chun->getEfficiencyForProject($otherProject));
+        $I->assertEquals(new PlayerEfficiency(1, 1), $this->getPlayerEfficiencyForProjectService->execute($otherProject, $this->chun));
     }
 
     public function shouldResetOtherPlayersEfficiencyForProject(FunctionalTester $I): void
@@ -194,7 +198,7 @@ final class ParticipateCest extends AbstractFunctionalTest
         $this->participateAction->execute();
 
         // then Chun's efficiency should be reset to 3-4%
-        $I->assertEquals(new PlayerEfficiency(3, 4), $this->chun->getEfficiencyForProject($this->project));
+        $I->assertEquals(new PlayerEfficiency(3, 4), $this->getPlayerEfficiencyForProjectService->execute($this->project, $this->chun));
     }
 
     public function shouldCreateANeronAnnouncementWhenProjectIsFinished(FunctionalTester $I): void
@@ -256,7 +260,7 @@ final class ParticipateCest extends AbstractFunctionalTest
         $this->participateAction->execute();
 
         // then Chun's efficiency should be 2-3%
-        $I->assertEquals(new PlayerEfficiency(2, 3), $this->chun->getEfficiencyForProject($this->project));
+        $I->assertEquals(new PlayerEfficiency(2, 3), $this->getPlayerEfficiencyForProjectService->execute($this->project, $this->chun));
     }
 
     public function shouldNotBeExecutableIfPlayerIsDirty(FunctionalTester $I): void
@@ -311,7 +315,7 @@ final class ParticipateCest extends AbstractFunctionalTest
         $this->participateAction->execute();
 
         // then Chun's efficiency for the other project should be reduced
-        $I->assertEquals(new PlayerEfficiency(0, 0), $this->chun->getEfficiencyForProject($otherProject));
+        $I->assertEquals(new PlayerEfficiency(0, 0), $this->getPlayerEfficiencyForProjectService->execute($otherProject, $this->chun));
     }
 
     public function shouldMakeCurrentProjectsUnproposedWhenAProjectIsFinished(FunctionalTester $I): void
@@ -660,13 +664,13 @@ final class ParticipateCest extends AbstractFunctionalTest
     {
         $I->assertEquals(
             expected: $efficiency,
-            actual: $this->kuanTi->getEfficiencyForProject($this->project),
+            actual: $this->getPlayerEfficiencyForProjectService->execute($this->project, $this->kuanTi),
         );
     }
 
     private function setPlayerProjectEfficiencyToZero(Player $player, Project $project): void
     {
-        for ($i = 0; $i < $player->getEfficiencyForProject($project)->max; ++$i) {
+        for ($i = 0; $i < $this->getPlayerEfficiencyForProjectService->execute($project, $player)->max; ++$i) {
             $project->addPlayerParticipation($player);
         }
     }

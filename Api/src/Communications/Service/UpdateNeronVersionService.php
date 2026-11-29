@@ -13,14 +13,13 @@ final readonly class UpdateNeronVersionService
 {
     public function __construct(
         private EventServiceInterface $eventService,
-        private NeronMinorVersionIncrementServiceInterface $neronMinorVersionIncrement,
         private NeronVersionRepositoryInterface $neronVersionRepository,
     ) {}
 
-    public function execute(int $daedalusId, ?int $fixedIncrement = null): bool
+    public function execute(int $daedalusId, float $efficiency = 1, ?int $fixedIncrement = null): bool
     {
         $neronVersion = $this->neronVersionRepository->findByDaedalusIdOrThrow($daedalusId);
-        $this->incrementNeronVersion($neronVersion, $fixedIncrement);
+        $this->incrementNeronVersion($neronVersion, $efficiency, $fixedIncrement);
 
         $this->eventService->callEvent(
             event: new NeronVersionUpdatedEvent($daedalusId, $neronVersion->majorHasBeenUpdated()),
@@ -30,11 +29,16 @@ final readonly class UpdateNeronVersionService
         return $neronVersion->majorHasBeenUpdated();
     }
 
-    private function incrementNeronVersion(NeronVersion $neronVersion, ?int $fixedIncrement): void
+    private function incrementNeronVersion(NeronVersion $neronVersion, float $efficiency, ?int $fixedIncrement): void
     {
-        $minorVersionIncrement = $fixedIncrement ?? $this->neronMinorVersionIncrement->generateFrom($neronVersion->getMajor());
+        $minorVersionIncrement = $fixedIncrement ?? $this->generateFrom($neronVersion->getMajor(), $efficiency);
         $neronVersion->increment($minorVersionIncrement);
 
         $this->neronVersionRepository->save($neronVersion);
+    }
+
+    private function generateFrom(int $neronMajorVersion, float $efficiency): int
+    {
+        return (int) ceil((100 / $neronMajorVersion) * $efficiency);
     }
 }

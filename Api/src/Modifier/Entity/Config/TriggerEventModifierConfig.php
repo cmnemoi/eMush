@@ -178,7 +178,21 @@ class TriggerEventModifierConfig extends EventModifierConfig
 
     public function getTranslationKey(): ?string
     {
-        return $this->triggeredEvent->getTranslationKey() . '_on_' . $this->targetEvent;
+        $key = $this->triggeredEvent->getTranslationKey() . '_on_' . $this->targetEvent;
+
+        $nonRandomRequirements = $this->getModifierActivationRequirements()
+            ->filter(static fn (ModifierActivationRequirement $modifierActivationRequirement) => $modifierActivationRequirement->getActivationRequirementName() !== 'random');
+
+        if ($nonRandomRequirements->isEmpty() === false) {
+            $key .= '_if';
+            foreach ($nonRandomRequirements as $requirement) {
+                if ($requirement->getActivationRequirement()) {
+                    $key .= '_' . $requirement->getActivationRequirementOrThrow();
+                }
+            }
+        }
+
+        return $key;
     }
 
     public function getTranslationParameters(): array

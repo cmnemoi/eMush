@@ -8,6 +8,7 @@ use Mush\Action\Enum\ActionEnum;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
+use Mush\Place\Enum\RoomEnum;
 use Mush\Project\Normalizer\ProjectNormalizer;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -33,6 +34,8 @@ final class ProjectNormalizerForPilgredCest extends AbstractFunctionalTest
         $this->projectNormalizer->setNormalizer($I->grabService(NormalizerInterface::class));
 
         $this->gameEquipmentService = $I->grabService(GameEquipmentServiceInterface::class);
+
+        $this->createExtraPlace(RoomEnum::NEXUS, $I, $this->daedalus);
 
         // given pilgred terminal in the room
         $this->terminal = $this->gameEquipmentService->createGameEquipmentFromName(

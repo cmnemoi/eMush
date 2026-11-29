@@ -6,12 +6,15 @@ namespace Mush\Action\Validator;
 
 use Mush\Action\Actions\AbstractAction;
 use Mush\Project\Entity\Project;
+use Mush\Project\Service\GetPlayerEfficiencyForProjectService;
 use Symfony\Component\HttpFoundation\File\Exception\UnexpectedTypeException;
 use Symfony\Component\Validator\Constraint;
 use Symfony\Component\Validator\ConstraintValidator;
 
 final class NoEfficiencyValidator extends ConstraintValidator
 {
+    public function __construct(private GetPlayerEfficiencyForProjectService $getPlayerEfficiencyForProjectService) {}
+
     public function validate($value, Constraint $constraint): void
     {
         $action = $value;
@@ -30,7 +33,7 @@ final class NoEfficiencyValidator extends ConstraintValidator
             throw new UnexpectedTypeException($project, Project::class);
         }
 
-        if ($player->efficiencyIsZeroForProject($project)) {
+        if ($this->getPlayerEfficiencyForProjectService->efficiencyIsZeroForProject($project, $player)) {
             $this->context->buildViolation($constraint->message)->addViolation();
         }
     }

@@ -12,6 +12,7 @@ use Mush\Action\Normalizer\ActionNormalizer;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
+use Mush\Place\Enum\RoomEnum;
 use Mush\Player\Entity\Player;
 use Mush\Project\Entity\Project;
 use Mush\Project\Enum\ProjectName;
@@ -265,6 +266,8 @@ final class ActionNormalizerCest extends AbstractFunctionalTest
 
     public function shouldShowCoreIconActionForITDesigner(FunctionalTester $I): void
     {
+        $this->createExtraPlace(RoomEnum::NEXUS, $I, $this->daedalus);
+
         $this->givenPlayerIsITExpert($I);
         $this->givenPlayerIsDesigner($I);
         $neronCore = $this->givenRoomHasNeronCore();
@@ -277,6 +280,8 @@ final class ActionNormalizerCest extends AbstractFunctionalTest
 
     public function shouldShowCoreIconActionForDesignerIT(FunctionalTester $I): void
     {
+        $this->createExtraPlace(RoomEnum::NEXUS, $I, $this->daedalus);
+
         $this->givenPlayerIsDesigner($I);
         $this->givenPlayerIsITExpert($I);
         $neronCore = $this->givenRoomHasNeronCore();

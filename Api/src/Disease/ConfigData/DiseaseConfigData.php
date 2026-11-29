@@ -37,6 +37,9 @@ class DiseaseConfigData
                 duration: [8, 12],
                 modifierConfigs: [
                     'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_30',
+                    'move_sneezing_16',
+                    'modifier_for_player_set_-1healthPoint_on_new_cycle_if_random_50',
+                    'modifier_for_player_x0.7_percentage_on_shoot_hunter_while_piloting',
                 ],
             ),
             new DiseaseConfigDto(
@@ -45,7 +48,11 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [8, 12],
                 modifierConfigs: [
-                    'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_20',
+                    'fitful_sleep_for_player_-1actionPoint_on_new_cycle_if_random_30_if_player_status_lying_down',
+                    'modifier_on_player_x0.5_on_decoding_rebel_signal',
+                    'modifier_on_player_x0.5_on_upgrading_neron',
+                    'modifier_on_player_-2_on_participate_action',
+                    'modifier_on_player_-1_sector_on_analyze_planet',
                 ],
             ),
             new DiseaseConfigDto(

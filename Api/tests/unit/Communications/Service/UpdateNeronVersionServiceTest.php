@@ -10,7 +10,6 @@ use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Factory\DaedalusFactory;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryNeronVersionRepository;
-use Mush\Tests\unit\Communications\TestDoubles\Service\FixedNeronMinorVersionIncrementService as FixedNeronMinorVersionIncrement;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -26,26 +25,19 @@ final class UpdateNeronVersionServiceTest extends TestCase
     {
         $this->daedalus = DaedalusFactory::createDaedalus();
         $this->neronVersionRepository = new InMemoryNeronVersionRepository();
-    }
 
-    public function testShouldThrowWhenGivenNegativeMinorIncrement(): void
-    {
-        $this->givenNeronVersionIs(1, 50);
-        $this->givenMinorVersionIncrementIs(-1);
-
-        $this->expectException(\InvalidArgumentException::class);
-
-        $this->whenUpdatingNeronVersion();
-
-        $this->thenNeronVersionShouldBe('1.50');
+        $eventService = self::createStub(EventServiceInterface::class);
+        $this->updateNeronVersion = new UpdateNeronVersionService(
+            $eventService,
+            $this->neronVersionRepository,
+        );
     }
 
     public function testShouldIncrementMajorWhenMinorExceeds100(): void
     {
         $this->givenNeronVersionIs(1, 99);
-        $this->givenMinorVersionIncrementIs(10);
 
-        $this->whenUpdatingNeronVersion();
+        $this->whenUpdatingNeronVersion(1); // add 100
 
         $this->thenNeronVersionShouldBe('2.00');
     }
@@ -53,9 +45,8 @@ final class UpdateNeronVersionServiceTest extends TestCase
     public function testShouldNotIncrementMajorIfMinorDoesNotReach100(): void
     {
         $this->givenNeronVersionIs(1, 98);
-        $this->givenMinorVersionIncrementIs(1);
 
-        $this->whenUpdatingNeronVersion();
+        $this->whenUpdatingNeronVersion(0.01); // add 1
 
         $this->thenNeronVersionShouldBe('1.99');
     }
@@ -63,9 +54,8 @@ final class UpdateNeronVersionServiceTest extends TestCase
     public function testShouldIncrementMajorWhenMinorReaches100(): void
     {
         $this->givenNeronVersionIs(1, 99);
-        $this->givenMinorVersionIncrementIs(1);
 
-        $this->whenUpdatingNeronVersion();
+        $this->whenUpdatingNeronVersion(0.01); // add 1
 
         $this->thenNeronVersionShouldBe('2.00');
     }
@@ -76,19 +66,9 @@ final class UpdateNeronVersionServiceTest extends TestCase
         $this->neronVersionRepository->save($neronVersion);
     }
 
-    private function givenMinorVersionIncrementIs(int $increment): void
+    private function whenUpdatingNeronVersion(float $efficiency): void
     {
-        $eventService = self::createStub(EventServiceInterface::class);
-        $this->updateNeronVersion = new UpdateNeronVersionService(
-            $eventService,
-            new FixedNeronMinorVersionIncrement($increment),
-            $this->neronVersionRepository,
-        );
-    }
-
-    private function whenUpdatingNeronVersion(): void
-    {
-        $this->updateNeronVersion->execute($this->daedalus->getId());
+        $this->updateNeronVersion->execute($this->daedalus->getId(), $efficiency);
     }
 
     private function thenNeronVersionShouldBe(string $expectedVersion): void

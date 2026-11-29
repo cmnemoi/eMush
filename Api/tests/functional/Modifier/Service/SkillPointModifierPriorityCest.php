@@ -11,6 +11,7 @@ use Mush\Action\Enum\ActionEnum;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
+use Mush\Place\Enum\RoomEnum;
 use Mush\Project\Enum\ProjectName;
 use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\SkillPointsEnum;
@@ -30,6 +31,7 @@ final class SkillPointModifierPriorityCest extends AbstractFunctionalTest
     {
         parent::_before($I);
         $this->gameEquipmentService = $I->grabService(GameEquipmentServiceInterface::class);
+        $this->createExtraPlace(RoomEnum::NEXUS, $I, $this->daedalus);
     }
 
     public function shouldITDesignerApplyCorePointsOverITPoints(FunctionalTester $I): void

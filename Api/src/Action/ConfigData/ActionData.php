@@ -2022,7 +2022,7 @@ class ActionData
             'types' => [ActionTypeEnum::ACTION_IT],
             'target' => ActionHolderEnum::PLANET,
             'scope' => ActionRangeEnum::ROOM,
-            'visibilities' => ['success' => VisibilityEnum::PUBLIC, 'fail' => VisibilityEnum::HIDDEN],
+            'visibilities' => ['success' => VisibilityEnum::PUBLIC, 'fail' => VisibilityEnum::PRIVATE],
             'actionPoint' => ['value' => 2, 'min_value' => 0, 'max_value' => null],
             'movementPoint' => ['value' => 0, 'min_value' => null, 'max_value' => 0],
             'moralPoint' => ['value' => 0, 'min_value' => 0, 'max_value' => null],
@@ -3159,7 +3159,7 @@ class ActionData
             'percentageDirtiness' => ['value' => 0, 'min_value' => 0, 'max_value' => 100],
             'percentageSuccess' => ['value' => 100, 'min_value' => 1, 'max_value' => 100],
             'percentageCritical' => ['value' => 0, 'min_value' => 0, 'max_value' => 100],
-            'outputQuantity' => ['value' => 0, 'min_value' => 0, 'max_value' => null],
+            'outputQuantity' => ['value' => 100, 'min_value' => 1, 'max_value' => null],
         ],
         [
             'name' => ActionEnum::DECODE_REBEL_SIGNAL->value,

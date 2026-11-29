@@ -1033,6 +1033,12 @@
         <target>**{character}** a effectué une analyse de {target_planet}.</target>
       </segment>
     </unit>
+    <unit id="analyze_planet_fail">
+      <segment id="analyze_planet_fail" state="translated">
+        <source>analyze_planet_fail</source>
+        <target>Vous n'avez rien pu trouver à cause de votre condition actuelle.</target>
+      </segment>
+    </unit>
     <unit id="delete_planet_success">
       <segment id="delete_planet_success" state="translated">
         <source>delete_planet_success</source>

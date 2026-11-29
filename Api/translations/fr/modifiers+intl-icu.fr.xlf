@@ -4,46 +4,55 @@
     <unit id="change.value.max.decrease">
       <segment id="description" state="translated">
         <source>change.value.max.decrease.description</source>
-        <target>Max {emote} **-{quantity}**.</target>
+        <target>Max {emote} **-{amount}**.</target>
       </segment>
     </unit>
     <unit id="change.variable.decrease_on_player.new.cycle">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_player.new.cycle.description</source>
         <target>{chance, select,
-                    100 {Chaque cycle, fait perdre **{quantity}** {emote}.}
-                    other {Chaque cycle, **{chance} %** de chances de perdre **{quantity}** {emote}.}
+                    100 {Chaque cycle, fait perdre **{amount}** {emote}.}
+                    other {Chaque cycle, **{chance} %** de chances de perdre **{amount}** {emote}.}
+                }</target>
+      </segment>
+    </unit>
+    <unit id="change.variable.decrease_on_player.new.cycle_if_lying_down">
+      <segment id="description" state="translated">
+        <source>change.variable.decrease_on_player.new.cycle_if_lying_down.description</source>
+        <target>{chance, select,
+                    100 {Chaque cycle, fait perdre **{amount}** {emote} si vous êtes allongé.}
+                    other {Chaque cycle, **{chance} %** de chances de perdre **{amount}** {emote} si vous êtes allongé.}
                 }</target>
       </segment>
     </unit>
     <unit id="change.variable.decrease_on_infection.player">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_infection.player.description</source>
-        <target>Recevoir une Spore fait perdre **{quantity}** {emote}.</target>
+        <target>Recevoir une Spore fait perdre **{amount}** {emote}.</target>
       </segment>
     </unit>
     <unit id="change.variable.decrease_on_post.action">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_post.action.description</source>
-        <target>À chaque action **{action_name}**, fait perdre **{quantity}** {emote}.</target>
+        <target>À chaque action **{action_name}**, fait perdre **{amount}** {emote}.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_move">
       <segment id="description" state="translated">
         <source>apply.cost_increase_move.description</source>
-        <target>Chaque déplacement coûte **{quantity}** :pm: de plus.</target>
+        <target>Chaque déplacement coûte **{amount}** :pm: de plus.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase">
       <segment id="description" state="translated">
         <source>apply.cost_increase.description</source>
-        <target>Chaque action coûte **{quantity}** {emote} de plus.</target>
+        <target>Chaque action coûte **{amount}** {emote} de plus.</target>
       </segment>
     </unit>
     <unit id="roll.action.percentage_decrease_shoot">
       <segment id="description" state="translated">
         <source>roll.action.percentage_decrease_shoot.description</source>
-        <target>Précision **-{quantity} %**.</target>
+        <target>Précision **-{amount} %**.</target>
       </segment>
     </unit>
     <unit id="biting_on_player.new.cycle">
@@ -61,9 +70,9 @@
     <unit id="roll.percentage_increase_cycle_disease">
       <segment id="description" state="translated">
         <source>roll.percentage_increase_cycle_disease.description</source>
-        <target>{quantity, select,
+        <target>{amount, select,
                     100 {Chaque cycle, fait tomber malade.}
-                    other {Chaque cycle, **+{quantity} %** de chances de tomber malade.}
+                    other {Chaque cycle, **+{amount} %** de chances de tomber malade.}
                     }</target>
       </segment>
     </unit>
@@ -215,39 +224,69 @@
       <segment state="translated">
         <source>change.variable.increase_on_player.new.cycle.description</source>
         <target>{chance, select,
-                    100 {Chaque cycle, fait gagner **{quantity}** {emote}.}
-                    other {Chaque cycle, **{chance}%** de chances de gagner **{quantity}** {emote}.}
+                    100 {Chaque cycle, fait gagner **{amount}** {emote}.}
+                    other {Chaque cycle, **{chance}%** de chances de gagner **{amount}** {emote}.}
                 }</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_move_if_player_in_room_four_people">
       <segment id="description" state="translated">
         <source>apply.cost_increase_move_if_player_in_room_four_people.description</source>
-        <target>S'il y a au moins **4** personnes dans la pièce, chaque déplacement coûte **{quantity}** :pm: de plus.</target>
+        <target>S'il y a au moins **4** personnes dans la pièce, chaque déplacement coûte **{amount}** :pm: de plus.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_if_player_in_room_four_people">
       <segment id="description" state="translated">
         <source>apply.cost_increase_if_player_in_room_four_people.description</source>
-        <target>S'il y a au moins **4** personnes dans la pièce, chaque action coûte **{quantity}** {emote} de plus.</target>
+        <target>S'il y a au moins **4** personnes dans la pièce, chaque action coûte **{amount}** {emote} de plus.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_move_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
         <source>apply.cost_increase_move_if_item_in_room_schrodinger.description</source>
-        <target>Chaque déplacement coûte **{quantity}** :pm: de plus si un chat est dans la pièce.</target>
+        <target>Chaque déplacement coûte **{amount}** :pm: de plus si un chat est dans la pièce.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
         <source>apply.cost_increase_if_item_in_room_schrodinger.description</source>
-        <target>Chaque action coûte **{quantity}** {emote} de plus si un chat est dans la pièce.</target>
+        <target>Chaque action coûte **{amount}** {emote} de plus si un chat est dans la pièce.</target>
       </segment>
     </unit>
     <unit id="roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship">
       <segment id="description" state="translated">
         <source>roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship.description</source>
-        <target>Les actions **Tirer** sont **{quantity}%** moins précises.</target>
+        <target>Les actions **Tirer** sont **{amount}%** moins précises.</target>
+      </segment>
+    </unit>
+    <unit id="roll.action.percentage_decrease_percentageSuccess_shoot_hunter_patrol_ship_shoot_random_hunter_patrol_ship">
+      <segment id="description" state="translated">
+        <source>roll.action.percentage_decrease_percentageSuccess_shoot_hunter_patrol_ship_shoot_random_hunter_patrol_ship.description</source>
+        <target>Vos tirs en patrouilleur sont **{amount}%** moins précis.</target>
+      </segment>
+    </unit>
+    <unit id="change.variable_decrease_project.efficiency">
+      <segment id="description" state="translated">
+        <source>change.variable_decrease_project.efficiency.description</source>
+        <target>Vos participations pour les recherches, les projets ou le PILGRED sont réduites de **{amount}%**.</target>
+      </segment>
+    </unit>
+    <unit id="get.output.quantity_decrease_outputQuantity_upgrade_neron">
+      <segment id="description" state="translated">
+        <source>get.output.quantity_decrease_outputQuantity_upgrade_neron.description</source>
+        <target>Votre efficacité pour mettre à jour NERON est réduite de **{amount}%**.</target>
+      </segment>
+    </unit>
+    <unit id="get.output.quantity_decrease_outputQuantity_decode_rebel_signal">
+      <segment id="description" state="translated">
+        <source>get.output.quantity_decrease_outputQuantity_decode_rebel_signal.description</source>
+        <target>Votre efficacité pour decoder les bases rebelles est réduite de **{amount}%**.</target>
+      </segment>
+    </unit>
+    <unit id="get.output.quantity_decrease_outputQuantity_analyze_planet.description">
+      <segment id="description" state="translated">
+        <source>get.output.quantity_decrease_outputQuantity_analyze_planet.description</source>
+        <target>Vos analyses de planète donnent **{amount}** secteur de moins.</target>
       </segment>
     </unit>
   </file>

@@ -14,14 +14,15 @@ use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Game\Enum\VisibilityEnum;
+use Mush\Place\Enum\RoomEnum;
 use Mush\Player\Entity\Player;
 use Mush\Project\Entity\Project;
 use Mush\Project\Enum\ProjectName;
+use Mush\Project\Service\GetPlayerEfficiencyForProjectService;
 use Mush\Project\ValueObject\PlayerEfficiency;
 use Mush\RoomLog\Entity\RoomLog;
 use Mush\RoomLog\Enum\ActionLogEnum;
 use Mush\Skill\Enum\SkillEnum;
-use Mush\Skill\UseCase\ChooseSkillUseCase;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Enum\SkillPointsEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -38,7 +39,7 @@ final class RepairPilgredCest extends AbstractFunctionalTest
     private GameEquipmentServiceInterface $gameEquipmentService;
 
     private GameEquipment $terminal;
-    private ChooseSkillUseCase $chooseSkillUseCase;
+    private GetPlayerEfficiencyForProjectService $getPlayerEfficiencyForProjectService;
 
     public function _before(FunctionalTester $I): void
     {
@@ -49,7 +50,9 @@ final class RepairPilgredCest extends AbstractFunctionalTest
 
         $this->gameEquipmentService = $I->grabService(GameEquipmentServiceInterface::class);
 
-        $this->chooseSkillUseCase = $I->grabService(ChooseSkillUseCase::class);
+        $this->getPlayerEfficiencyForProjectService = $I->grabService(GetPlayerEfficiencyForProjectService::class);
+
+        $this->createExtraPlace(RoomEnum::NEXUS, $I, $this->daedalus);
 
         // given Chun is focused on PILGRED terminal
         $this->terminal = $this->gameEquipmentService->createGameEquipmentFromName(
@@ -156,7 +159,7 @@ final class RepairPilgredCest extends AbstractFunctionalTest
         $this->repairPilgredAction->execute();
 
         // then Chun's efficiency should be reduced to 0
-        $I->assertEquals(new PlayerEfficiency(0, 0), $this->chun->getEfficiencyForProject($pilgredProject));
+        $I->assertEquals(new PlayerEfficiency(0, 0), $this->getPlayerEfficiencyForProjectService->execute($pilgredProject, $this->chun));
     }
 
     public function shouldNotReduceEfficiencyForOtherProjects(FunctionalTester $I): void
@@ -177,7 +180,7 @@ final class RepairPilgredCest extends AbstractFunctionalTest
         $this->repairPilgredAction->execute();
 
         // then Chun's efficiency for the plasma shield project should not be reduced
-        $I->assertEquals(new PlayerEfficiency(1, 1), $this->chun->getEfficiencyForProject($otherProject));
+        $I->assertEquals(new PlayerEfficiency(1, 1), $this->getPlayerEfficiencyForProjectService->execute($otherProject, $this->chun));
     }
 
     public function shouldResetOtherPlayersEfficiencyForProject(FunctionalTester $I): void
@@ -198,7 +201,7 @@ final class RepairPilgredCest extends AbstractFunctionalTest
         $this->repairPilgredAction->execute();
 
         // then Chun's efficiency should be reset to 1-1%
-        $I->assertEquals(new PlayerEfficiency(1, 1), $this->chun->getEfficiencyForProject($pilgredProject));
+        $I->assertEquals(new PlayerEfficiency(1, 1), $this->getPlayerEfficiencyForProjectService->execute($pilgredProject, $this->chun));
     }
 
     public function shouldCreateANeronAnnouncementWhenPilgredIsFinished(FunctionalTester $I): void
@@ -344,7 +347,7 @@ final class RepairPilgredCest extends AbstractFunctionalTest
 
     private function setPlayerProjectEfficiencyToZero(Player $player, Project $project): void
     {
-        for ($i = 0; $i < $player->getEfficiencyForProject($project)->max; ++$i) {
+        for ($i = 0; $i < $this->getPlayerEfficiencyForProjectService->execute($project, $player)->max; ++$i) {
             $project->addPlayerParticipation($player);
         }
     }

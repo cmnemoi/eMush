@@ -6,10 +6,10 @@ namespace Mush\Project\Normalizer;
 
 use Mush\Action\Enum\ActionHolderEnum;
 use Mush\Action\Normalizer\ActionHolderNormalizerTrait;
-use Mush\Equipment\Service\GearToolServiceInterface;
 use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\Project\Entity\Project;
+use Mush\Project\Service\GetPlayerEfficiencyForProjectService;
 use Mush\Skill\Enum\SkillEnum;
 use Mush\Triumph\Service\ChangeTriumphFromEventService;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
@@ -23,7 +23,7 @@ final class ProjectNormalizer implements NormalizerInterface, NormalizerAwareInt
 
     public function __construct(
         private readonly ChangeTriumphFromEventService $triumphFromEventService,
-        private readonly GearToolServiceInterface $gearToolService,
+        private readonly GetPlayerEfficiencyForProjectService $getPlayerEfficiencyForProjectService,
         private readonly TranslationServiceInterface $translationService
     ) {}
 
@@ -87,7 +87,7 @@ final class ProjectNormalizer implements NormalizerInterface, NormalizerAwareInt
         /** @var Player $currentPlayer */
         $currentPlayer = $context['currentPlayer'];
         $language = $project->getDaedalus()->getLanguage();
-        $playerEfficiency = $currentPlayer->getEfficiencyForProject($project);
+        $playerEfficiency = $this->getPlayerEfficiencyForProjectService->execute($project, $currentPlayer);
 
         return [
             'id' => $project->getId(),

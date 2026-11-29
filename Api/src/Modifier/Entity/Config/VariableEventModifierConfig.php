@@ -221,6 +221,8 @@ class VariableEventModifierConfig extends EventModifierConfig
             $key = $this->targetEvent . '_increase';
         }
 
+        $key .= '_' . $this->getTargetVariable();
+
         foreach (array_keys($this->tagConstraints) as $tagConstraint) {
             if ($this->tagConstraints[$tagConstraint] !== ModifierRequirementEnum::NONE_TAGS) {
                 $key .= '_' . $tagConstraint;
@@ -245,9 +247,9 @@ class VariableEventModifierConfig extends EventModifierConfig
         }
 
         if ($this->mode === VariableModifierModeEnum::MULTIPLICATIVE) {
-            $parameters['quantity'] = (1 - $this->delta) * 100;
+            $parameters['amount'] = (1 - $this->delta) * 100;
         } else {
-            $parameters['quantity'] = abs($this->delta);
+            $parameters['amount'] = abs($this->delta);
         }
 
         return $parameters;

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mush\Action\Actions;
 
 use Mush\Action\Entity\ActionResult\ActionResult;
+use Mush\Action\Entity\ActionResult\Fail;
 use Mush\Action\Entity\ActionResult\Success;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionImpossibleCauseEnum;
@@ -100,14 +101,26 @@ final class AnalyzePlanet extends AbstractAction
 
     protected function checkResult(): ActionResult
     {
-        return new Success();
+        $output = $this->getOutputQuantity();
+        if ($output > 0) {
+            $success = new Success();
+            $success->setQuantity($output);
+
+            return $success;
+        }
+
+        return new Fail();
     }
 
     protected function applyEffect(ActionResult $result): void
     {
+        if ($result instanceof Fail) {
+            return;
+        }
+
         /** @var Planet $planet */
         $planet = $this->target;
 
-        $this->planetService->revealPlanetSectors($planet, number: $this->getOutputQuantity());
+        $this->planetService->revealPlanetSectors($planet, number: $result->getQuantityOrThrow());
     }
 }

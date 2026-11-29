@@ -36,7 +36,6 @@ class ConsumableDiseaseConfigDataLoader extends ConfigDataLoader
                 ->setDiseasesName($diseaseCauseConfigData['diseasesName'])
                 ->setCuresName($diseaseCauseConfigData['curesName'])
                 ->setDiseasesChances($diseaseCauseConfigData['diseasesChances'])
-                ->setCuresChances($diseaseCauseConfigData['curesChances'])
                 ->setDiseasesDelayMin($diseaseCauseConfigData['diseasesDelayMin'])
                 ->setDiseasesDelayLength($diseaseCauseConfigData['diseasesDelayLength'])
                 ->setEffectNumber($diseaseCauseConfigData['effectNumber']);

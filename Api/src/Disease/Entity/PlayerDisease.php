@@ -47,6 +47,9 @@ class PlayerDisease implements ModifierProviderInterface
     #[ORM\Column(type: 'integer', nullable: false, options: ['default' => 1])]
     private int $healActionResistance = 1;
 
+    #[ORM\Column(type: 'boolean', nullable: false, options: ['default' => false])]
+    private bool $receivedMedication = false;
+
     public function __construct()
     {
         $this->modifierConfigs = new ArrayCollection();
@@ -116,7 +119,12 @@ class PlayerDisease implements ModifierProviderInterface
 
     public function decrementDuration(): self
     {
-        --$this->duration;
+        $amount = 1;
+        if ($this->receivedMedication) {
+            ++$amount;
+        }
+
+        $this->duration -= $amount;
 
         return $this;
     }
@@ -235,5 +243,17 @@ class PlayerDisease implements ModifierProviderInterface
         $modifier = $this->getAllModifierConfigs()->findFirst(static fn ($key, $modifierConfig): bool => $modifierConfig->getName() === $modifierName);
 
         return $modifier !== null;
+    }
+
+    public function hasReceivedMedication(): bool
+    {
+        return $this->receivedMedication;
+    }
+
+    public function setReceivedMedication(bool $receivedMedication): self
+    {
+        $this->receivedMedication = $receivedMedication;
+
+        return $this;
     }
 }

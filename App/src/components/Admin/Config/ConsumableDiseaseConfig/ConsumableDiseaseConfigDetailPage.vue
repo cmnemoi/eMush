@@ -45,15 +45,6 @@
             @remove-index="removeDiseasesChances"
         />
         <MapManager
-            :label="$t('admin.consumableDiseaseConfig.curesChances')"
-            :map="consumableDiseaseConfig.curesChances"
-            id="consumableDiseaseConfig_curesChances"
-            map-indexes-type="number"
-            map-values-type="number"
-            @add-tuple="addCuresChances"
-            @remove-index="removeCuresChances"
-        />
-        <MapManager
             :label="$t('admin.consumableDiseaseConfig.diseasesDelayMin')"
             :map="consumableDiseaseConfig.diseasesDelayMin"
             id="consumableDiseaseConfig_diseasesDelayMin"

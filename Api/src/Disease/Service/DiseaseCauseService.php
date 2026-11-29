@@ -9,13 +9,14 @@ use Mush\Disease\Entity\Config\DiseaseCauseConfig;
 use Mush\Disease\Entity\ConsumableDiseaseAttribute;
 use Mush\Disease\Entity\PlayerDisease;
 use Mush\Disease\Enum\DiseaseCauseEnum;
-use Mush\Disease\Enum\DiseaseStatusEnum;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\Random\D100RollServiceInterface;
 use Mush\Game\Service\Random\ProbaCollectionRandomElementServiceInterface;
 use Mush\Game\Service\RandomServiceInterface;
 use Mush\Player\Entity\Player;
+use Mush\RoomLog\Enum\LogEnum;
+use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Enum\EquipmentStatusEnum;
 
 final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
@@ -29,6 +30,7 @@ final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
         private ProbaCollectionRandomElementServiceInterface $probaCollectionRandomElement,
         private PlayerDiseaseServiceInterface $playerDiseaseService,
         private RandomServiceInterface $randomService,
+        private RoomLogServiceInterface $roomLogService,
     ) {}
 
     public function handleSpoiledFood(Player $player, GameEquipment $gameEquipment): void
@@ -59,8 +61,24 @@ final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
             /** @var ConsumableDiseaseAttribute $cure */
             foreach ($consumableEffect->getCures() as $cure) {
                 $disease = $player->getMedicalConditionByName($cure->getDisease());
-                if ($disease?->isActive() && $this->d100Roll->isSuccessful($cure->getRate())) {
-                    $this->playerDiseaseService->removePlayerDisease($disease, [DiseaseStatusEnum::DRUG_HEALED], new \DateTime(), VisibilityEnum::PUBLIC);
+                if ($disease && $disease->isActive()) {
+                    // make a log to inform the player
+                    if ($disease->hasReceivedMedication() === false) {
+                        $config = $disease->getDiseaseConfig();
+                        $this->roomLogService->createLog(
+                            LogEnum::DISEASE_TREATED_DRUG,
+                            $player->getPlace(),
+                            VisibilityEnum::PRIVATE,
+                            'event_log',
+                            $player,
+                            [$config->getLogKey() => $config->getLogName()],
+                            new \DateTime()
+                        );
+                    }
+
+                    // set disease as medicated
+                    $disease->setReceivedMedication(true);
+                    $this->playerDiseaseService->persist($disease);
                 }
             }
         }

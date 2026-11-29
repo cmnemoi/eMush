@@ -7,7 +7,6 @@ namespace Mush\RoomLog\Listener;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionTypeEnum;
 use Mush\Disease\Enum\DiseaseCauseEnum;
-use Mush\Disease\Enum\DiseaseStatusEnum;
 use Mush\Disease\Enum\MedicalConditionTypeEnum;
 use Mush\Disease\Event\DiseaseEvent;
 use Mush\Game\Enum\VisibilityEnum;
@@ -23,13 +22,11 @@ class DiseaseEventSubscriber implements EventSubscriberInterface
         ActionEnum::HEAL->value => LogEnum::DISEASE_CURED_PLAYER,
         ActionEnum::SELF_HEAL->value => LogEnum::DISEASE_CURED_PLAYER,
         ActionTypeEnum::ACTION_HEAL->value => LogEnum::DISEASE_CURED_PLAYER,
-        ActionEnum::CONSUME->value => LogEnum::DISEASE_CURED_DRUG,
         LogEnum::SURGERY_CRITICAL_SUCCESS => LogEnum::SURGERY_CRITICAL_SUCCESS,
         LogEnum::SURGERY_SUCCESS => LogEnum::SURGERY_SUCCESS,
         LogEnum::SELF_SURGERY_CRITICAL_SUCCESS => LogEnum::SELF_SURGERY_CRITICAL_SUCCESS,
         LogEnum::SELF_SURGERY_SUCCESS => LogEnum::SELF_SURGERY_SUCCESS,
         DiseaseCauseEnum::OVERRODE => LogEnum::DISEASE_OVERRIDDEN,
-        DiseaseStatusEnum::DRUG_HEALED => LogEnum::DISEASE_CURED_DRUG,
         SkillEnum::SHRINK->value => LogEnum::DISORDER_CURED_PLAYER,
     ];
 
@@ -37,8 +34,6 @@ class DiseaseEventSubscriber implements EventSubscriberInterface
         ActionEnum::HEAL->value => LogEnum::DISEASE_TREATED_PLAYER,
         ActionEnum::SELF_HEAL->value => LogEnum::DISEASE_TREATED_PLAYER,
         ActionTypeEnum::ACTION_HEAL->value => LogEnum::DISEASE_TREATED_PLAYER,
-        ActionEnum::CONSUME->value => LogEnum::DISEASE_TREATED_DRUG,
-        ActionEnum::CONSUME_DRUG->value => LogEnum::DISEASE_TREATED_DRUG,
         SkillEnum::SHRINK->value => LogEnum::DISORDER_TREATED_PLAYER,
     ];
     private RoomLogServiceInterface $roomLogService;

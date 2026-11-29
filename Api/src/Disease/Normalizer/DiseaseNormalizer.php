@@ -51,6 +51,8 @@ class DiseaseNormalizer implements NormalizerInterface
         );
 
         $description = $this->getModifierEffects($object, $description, $language);
+        $description = $this->getLength($object, $description, $language);
+        $description = $this->getMedicationEffect($object, $description, $language);
 
         return [
             'key' => $diseaseConfig->getDiseaseName(),
@@ -62,6 +64,7 @@ class DiseaseNormalizer implements NormalizerInterface
             ),
             'type' => $diseaseConfig->getType(),
             'description' => $description,
+            'medicated' => $object->hasReceivedMedication(),
         ];
     }
 
@@ -88,5 +91,40 @@ class DiseaseNormalizer implements NormalizerInterface
         }
 
         return $description;
+    }
+
+    private function getMedicationEffect(PlayerDisease $disease, string $description, string $language): string
+    {
+        if ($disease->hasReceivedMedication() === false) {
+            return $description;
+        }
+        $key = 'disease_medicated';
+
+        $medicationTakenText = $this->translationService->translate(
+            $key,
+            [],
+            'disease',
+            $language
+        );
+
+        return $description .= $medicationTakenText;
+    }
+
+    private function getLength(PlayerDisease $disease, string $description, string $language): string
+    {
+        if ($disease->isAPhysicalDisease() === false) {
+            return $description;
+        }
+        $key = 'disease_length';
+        $length = $disease->getDiseaseConfig()->getDuration();
+
+        $medicationTakenText = $this->translationService->translate(
+            $key,
+            ['min' => $length[0], 'max' => $length[1]],
+            'disease',
+            $language
+        );
+
+        return $description .= $medicationTakenText;
     }
 }

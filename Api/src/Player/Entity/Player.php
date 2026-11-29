@@ -481,19 +481,9 @@ class Player implements StatusHolderInterface, VisibleStatusHolderInterface, Log
         return $this->getMedicalConditions()->getActiveDiseases()->getByDiseaseType(MedicalConditionTypeEnum::DISORDER);
     }
 
-    public function getActiveDiseasesHealingAtCycleChange(): PlayerDiseaseCollection
-    {
-        return $this->getMedicalConditions()->getActiveDiseases()->filter(static fn (PlayerDisease $playerDisease) => $playerDisease->healsAtCycleChange());
-    }
-
     public function hasActiveDisorder(): bool
     {
         return $this->getActiveDisorders()->count() > 0;
-    }
-
-    public function hasActiveDiseaseHealingAtCycleChange(): bool
-    {
-        return $this->getActiveDiseasesHealingAtCycleChange()->count() > 0;
     }
 
     public function setMedicalConditions(Collection $medicalConditions): static

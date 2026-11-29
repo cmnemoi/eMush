@@ -121,20 +121,13 @@ final class PlayerDiseaseService implements PlayerDiseaseServiceInterface
 
     public function handleNewCycleForPlayer(Player $player, \DateTime $time): void
     {
-        // first, decrement a random active disease which heals at cycle change
-        if ($player->hasActiveDiseaseHealingAtCycleChange()) {
-            $playerDisease = $this->randomService->getRandomElement($player->getActiveDiseasesHealingAtCycleChange()->toArray());
-            $playerDisease->decrementDuration();
-            $this->persist($playerDisease);
-        }
-
-        // then, treat a random disorder by a shrink
+        // treat a random disorder by a shrink
         if ($player->hasActiveDisorder() && $player->isLaidDownInShrinkRoom()) {
             $disorder = $this->randomService->getRandomElement($player->getActiveDisorders()->toArray());
             $this->treatDisorder($disorder, $time);
         }
 
-        // finally, handle all player diseases as a whole
+        // then handle all player diseases as a whole
         foreach ($player->getMedicalConditions() as $playerDisease) {
             $this->handleNewCycle($playerDisease, $time);
         }
@@ -148,8 +141,8 @@ final class PlayerDiseaseService implements PlayerDiseaseServiceInterface
             return;
         }
 
-        // handle duration if disease is incubating
-        if ($playerDisease->isIncubating()) {
+        // handle duration
+        if ($playerDisease->isIncubating() || $playerDisease->healsAtCycleChange()) {
             $playerDisease->decrementDuration();
         }
 

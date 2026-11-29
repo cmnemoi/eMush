@@ -12,9 +12,7 @@ use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionImpossibleCauseEnum;
 use Mush\Disease\Entity\ConsumableDiseaseAttribute;
-use Mush\Disease\Entity\PlayerDisease;
 use Mush\Disease\Enum\DiseaseEnum;
-use Mush\Disease\Enum\DisorderEnum;
 use Mush\Disease\Enum\MedicalConditionTypeEnum;
 use Mush\Disease\Service\ConsumableDiseaseServiceInterface;
 use Mush\Disease\Service\PlayerDiseaseServiceInterface;
@@ -25,7 +23,6 @@ use Mush\Equipment\Enum\GameDrugEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Enum\VisibilityEnum;
-use Mush\Player\Entity\Player;
 use Mush\RoomLog\Entity\RoomLog;
 use Mush\RoomLog\Enum\LogEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
@@ -118,7 +115,8 @@ final class ConsumeDrugActionCest extends AbstractFunctionalTest
         $I->assertEquals(2, $terrence->getActionPoint());
         $I->assertEquals(3, $terrence->getMovementPoint());
         $I->assertEquals(0, $terrence->getSatiety());
-        $I->assertNull($terrence->getMedicalConditionByName(DiseaseEnum::COLD->toString()));
+        $cold = $terrence->getMedicalConditionByNameOrThrow(DiseaseEnum::COLD->toString());
+        $I->assertTrue($cold->hasReceivedMedication());
         $I->assertTrue($terrence->hasStatus(PlayerStatusEnum::MUSH));
         $I->seeInRepository(
             entity: RoomLog::class,
@@ -178,87 +176,6 @@ final class ConsumeDrugActionCest extends AbstractFunctionalTest
             expected: ActionImpossibleCauseEnum::CONSUME_DRUG_TWICE,
             actual: $this->consumeAction->cannotExecuteReason(),
         );
-    }
-
-    public function shouldDisplayTheRightLogsWhileHealingDisorder(FunctionalTester $I): void
-    {
-        // given a player with a depression
-        /** @var PlayerDisease $depression */
-        $depression = $this->playerDiseaseService->createDiseaseFromName(
-            DisorderEnum::DEPRESSION->toString(),
-            $this->player,
-            [],
-        );
-
-        // given player has a special drug which heals depression
-
-        $consumableDiseaseAttribute = new ConsumableDiseaseAttribute()
-            ->setDisease(DisorderEnum::DEPRESSION->toString())
-            ->setType(MedicalConditionTypeEnum::CURE);
-
-        $consumableDiseaseConfig = $this->consumableDiseaseService->findConsumableDiseases(GameDrugEnum::TWINOID, $this->daedalus);
-        $consumableDiseaseConfig->setDiseasesAttribute(new ArrayCollection([$consumableDiseaseAttribute]));
-
-        $drug = $this->gameEquipmentService->createGameEquipmentFromName(
-            GameDrugEnum::TWINOID,
-            $this->player,
-            [],
-            new \DateTime(),
-        );
-
-        // given the depression has 0 disease points so it will be healed by the drug
-        $depression->setHealActionResistance(0);
-
-        // when player consumes one drug
-        $this->consumeAction->loadParameters(
-            actionConfig: $this->consumeConfig,
-            actionProvider: $drug,
-            player: $this->player,
-            target: $drug
-        );
-        $this->consumeAction->execute();
-
-        // then the depression should not be there
-        $I->assertNull($this->player->getMedicalConditionByName(DisorderEnum::DEPRESSION->toString()));
-
-        // then I should not see the private healing log reserved to spontaneous healing
-        $I->dontSeeInRepository(
-            entity: RoomLog::class,
-            params: [
-                'place' => $this->player->getPlace()->getName(),
-                'playerInfo' => $this->player->getPlayerInfo(),
-                'log' => LogEnum::DISEASE_CURED,
-                'visibility' => VisibilityEnum::PRIVATE,
-            ],
-        );
-
-        // then I should see a public log saying that the player has been healed
-        /** @var RoomLog $healingLog */
-        $healingLog = $I->grabEntityFromRepository(
-            entity: RoomLog::class,
-            params: [
-                'place' => $this->player->getPlace()->getName(),
-                'log' => LogEnum::DISEASE_CURED_DRUG,
-                'visibility' => VisibilityEnum::PUBLIC,
-            ],
-        );
-
-        // then the healing log should have the right parameters
-        $I->assertEquals(
-            expected: [
-                'target_character' => $this->player->getLogName(),
-                'character_gender' => 'female', // player is Chun
-                'disease' => $depression->getDiseaseConfig()->getLogName(),
-            ],
-            actual: $healingLog->getParameters(),
-        );
-
-        // then player gets shrinker statistic for curing depression
-        $I->assertEquals(1, $this->pendingStatisticRepository->findByNameUserIdAndClosedDaedalusIdOrNull(
-            name: StatisticEnum::SHRINKER,
-            userId: $this->player->getUser()->getId(),
-            closedDaedalusId: $this->daedalus->getDaedalusInfo()->getClosedDaedalus()->getId()
-        )?->getCount());
     }
 
     public function shouldImproveDrugsTakenStatistic(FunctionalTester $I): void

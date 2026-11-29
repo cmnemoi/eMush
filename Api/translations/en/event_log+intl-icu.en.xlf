@@ -279,16 +279,6 @@
         <target>**{character}** has made progress in curing **{target_character}** of their disease, but the treatment must continue.</target>
       </segment>
     </unit>
-    <unit id="disease_cured_drug">
-      <segment state="translated">
-        <source>disease_cured_drug</source>
-        <target>{character_gender, select,
-                    male {**{target_character}** is relieved. He has managed to cure himself of his disease ({disease}).}
-                    female {**{target_character}** is relieved. She has managed to cure herself of her illness ({disease}).}
-                    other {**{target_character}** is relieved. They have managed to cure themself of their illness ({disease}).}
-                }</target>
-      </segment>
-    </unit>
     <unit id="disease_treated_drug">
       <segment state="translated">
         <source>disease_treated_drug</source>
@@ -296,7 +286,7 @@
                     male {**{character}** feels relieved but the treatment is insufficient. He will have to start again.}
                     female {**{character}** feels relieved but the treatment is insufficient. She will have to start again.}
                     other {**{character}** feels relieved but the treatment is insufficient. They will have to start again.}
-                }</target>
+                }[translation need update]</target>
       </segment>
     </unit>
     <unit id="disorder_treated_player">

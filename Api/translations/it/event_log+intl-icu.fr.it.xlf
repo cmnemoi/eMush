@@ -247,12 +247,6 @@
         <target>disease_treated_player</target>
       </segment>
     </unit>
-    <unit id="disease_cured_drug">
-      <segment state="translated">
-        <source>disease_cured_drug</source>
-        <target>disease_cured_drug</target>
-      </segment>
-    </unit>
     <unit id="disease_treated_drug">
       <segment state="translated">
         <source>disease_treated_drug</source>

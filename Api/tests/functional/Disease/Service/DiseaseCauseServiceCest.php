@@ -13,7 +13,6 @@ use Mush\Disease\Entity\ConsumableDiseaseAttribute;
 use Mush\Disease\Entity\PlayerDisease;
 use Mush\Disease\Enum\DiseaseCauseEnum;
 use Mush\Disease\Enum\DiseaseEnum;
-use Mush\Disease\Enum\DiseaseStatusEnum;
 use Mush\Disease\Enum\MedicalConditionTypeEnum;
 use Mush\Disease\Service\ConsumableDiseaseServiceInterface;
 use Mush\Disease\Service\DiseaseCauseServiceInterface;
@@ -28,6 +27,8 @@ use Mush\Place\Enum\RoomEnum;
 use Mush\Player\Entity\Config\CharacterConfig;
 use Mush\Player\Entity\Player;
 use Mush\Player\Entity\PlayerInfo;
+use Mush\RoomLog\Entity\RoomLog;
+use Mush\RoomLog\Enum\LogEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 use Mush\User\Entity\User;
@@ -120,15 +121,13 @@ final class DiseaseCauseServiceCest extends AbstractFunctionalTest
         ]);
     }
 
-    public function testHandleConsumableDoesNotHealIncubatingDisease(FunctionalTester $I): void
+    public function testHandleConsumableTreatDisease(FunctionalTester $I): void
     {
-        // given player has a incubating flu
+        // given player has a flu
         $flu = $this->playerDiseaseService->createDiseaseFromName(
             diseaseName: DiseaseEnum::FLU->toString(),
             player: $this->player,
             reasons: [],
-            delayMin: 1,
-            delayLength: 1,
         );
 
         // given I have a fruit healing the flu
@@ -149,11 +148,44 @@ final class DiseaseCauseServiceCest extends AbstractFunctionalTest
         // when I call handleConsumable on the player
         $this->diseaseCauseService->handleConsumable($this->player, $fluHealerFruit);
 
-        // then the flu should still be incubating
-        $I->assertNotNull($this->player->getMedicalConditionByName(DiseaseEnum::FLU->toString()));
-        $I->assertEquals(
-            expected: DiseaseStatusEnum::INCUBATING,
-            actual: $flu->getStatus()
+        // then the flu is set to have received medication
+        $I->assertTrue($flu->hasReceivedMedication());
+        // then player see a private log
+        $I->seeInRepository(RoomLog::class, ['playerInfo' => $this->player->getPlayerInfo(), 'log' => LogEnum::DISEASE_TREATED_DRUG]);
+    }
+
+    public function testHandleConsumableDoNotTreatIncubatingDisease(FunctionalTester $I): void
+    {
+        // given player has a incubating flu
+        $flu = $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DiseaseEnum::FLU->toString(),
+            player: $this->player,
+            reasons: [],
+            delayMin: 1,
+            delayLength: 1
         );
+
+        // given I have a fruit healing the flu
+        $consumableDiseaseAttribute = new ConsumableDiseaseAttribute()
+            ->setDisease(DiseaseEnum::FLU->toString())
+            ->setType(MedicalConditionTypeEnum::CURE);
+
+        $consumableDiseaseConfig = $this->consumableDiseaseService->findConsumableDiseases(GameFruitEnum::KUBINUS, $this->daedalus);
+        $consumableDiseaseConfig->setDiseasesAttribute(new ArrayCollection([$consumableDiseaseAttribute]));
+
+        $fluHealerFruit = $this->gameEquipmentService->createGameEquipmentFromName(
+            equipmentName: GameFruitEnum::KUBINUS,
+            equipmentHolder: $this->player,
+            reasons: [],
+            time: new \DateTime(),
+        );
+
+        // when I call handleConsumable on the player
+        $this->diseaseCauseService->handleConsumable($this->player, $fluHealerFruit);
+
+        // then the flu is not set to have received medication
+        $I->assertFalse($flu->hasReceivedMedication());
+        // then player do not see a private log
+        $I->dontSeeInRepository(RoomLog::class, ['playerInfo' => $this->player->getPlayerInfo(), 'log' => LogEnum::DISEASE_TREATED_DRUG]);
     }
 }

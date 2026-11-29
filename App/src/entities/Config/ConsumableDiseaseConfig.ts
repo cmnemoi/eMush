@@ -6,7 +6,6 @@ export type ConsumableDiseaseConfigData = {
     diseasesName?: Map<string, integer>;
     curesName?: Map<string, integer>;
     diseasesChances?: Map<integer, integer>;
-    curesChances?: Map<integer, integer>;
     diseasesDelayMin?: Map<integer, integer>;
     diseasesDelayLength?: Map<integer, integer>;
     effectNumber?: Map<integer, integer>;
@@ -20,7 +19,6 @@ export class ConsumableDiseaseConfig {
     public diseasesName: Map<string, integer>|null;
     public curesName: Map<string, integer>|null;
     public diseasesChances: Map<integer, integer>|null;
-    public curesChances: Map<integer, integer>|null;
     public diseasesDelayMin: Map<integer, integer>|null;
     public diseasesDelayLength: Map<integer, integer>|null;
     public effectNumber: Map<integer, integer>|null;
@@ -33,7 +31,6 @@ export class ConsumableDiseaseConfig {
         this.diseasesName = new Map();
         this.curesName = new Map();
         this.diseasesChances = new Map();
-        this.curesChances = new Map();
         this.diseasesDelayMin = new Map();
         this.diseasesDelayLength = new Map();
         this.effectNumber = new Map();
@@ -47,7 +44,6 @@ export class ConsumableDiseaseConfig {
             this.loadMapAttribute(object, 'diseasesName', this.diseasesName);
             this.loadMapAttribute(object, 'curesName', this.curesName);
             this.loadMapAttribute(object, 'diseasesChances', this.diseasesChances);
-            this.loadMapAttribute(object, 'curesChances', this.curesChances);
             this.loadMapAttribute(object, 'diseasesDelayMin', this.diseasesDelayMin);
             this.loadMapAttribute(object, 'diseasesDelayLength', this.diseasesDelayLength);
             this.loadMapAttribute(object, 'effectNumber', this.effectNumber);
@@ -63,7 +59,6 @@ export class ConsumableDiseaseConfig {
         this.encodeMapAttribute(data, 'diseasesName', this.diseasesName);
         this.encodeMapAttribute(data, 'curesName', this.curesName);
         this.encodeMapAttribute(data, 'diseasesChances', this.diseasesChances);
-        this.encodeMapAttribute(data, 'curesChances', this.curesChances);
         this.encodeMapAttribute(data, 'diseasesDelayMin', this.diseasesDelayMin);
         this.encodeMapAttribute(data, 'diseasesDelayLength', this.diseasesDelayLength);
         this.encodeMapAttribute(data, 'effectNumber', this.effectNumber);

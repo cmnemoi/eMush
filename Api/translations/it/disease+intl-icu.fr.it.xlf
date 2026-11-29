@@ -661,11 +661,5 @@
         <target>torn_tongue.description</target>
       </segment>
     </unit>
-    <unit id="mashed_leg.description">
-      <segment state="translated">
-        <source>mashed_leg.description</source>
-        <target>mashed_leg.description</target>
-      </segment>
-    </unit>
   </file>
 </xliff>

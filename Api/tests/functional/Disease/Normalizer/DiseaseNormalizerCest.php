@@ -12,6 +12,7 @@ use Mush\Disease\Enum\DisorderEnum;
 use Mush\Disease\Enum\MedicalConditionTypeEnum;
 use Mush\Disease\Normalizer\DiseaseNormalizer;
 use Mush\Disease\Service\PlayerDiseaseServiceInterface;
+use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 
@@ -23,12 +24,14 @@ final class DiseaseNormalizerCest extends AbstractFunctionalTest
     private DiseaseNormalizer $diseaseNormalizer;
     private PlayerDiseaseServiceInterface $playerDiseaseService;
     private PlayerDisease $playerDisease;
+    private TranslationServiceInterface $translationService;
 
     public function _before(FunctionalTester $I): void
     {
         parent::_before($I);
         $this->diseaseNormalizer = $I->grabService(DiseaseNormalizer::class);
         $this->playerDiseaseService = $I->grabService(PlayerDiseaseServiceInterface::class);
+        $this->translationService = $I->grabService(TranslationServiceInterface::class);
     }
 
     #[DataProvider('shouldNormalizeDiseaseDataProvider')]
@@ -61,12 +64,13 @@ final class DiseaseNormalizerCest extends AbstractFunctionalTest
 
     private function thenTheNormalizedDiseaseIsAsExpected(array $actualNormalizedDisease, array $expectedNormalizedDisease, FunctionalTester $I): void
     {
+        // check normalized key, name and type are good
         $I->assertEquals(
             expected: $expectedNormalizedDisease['key'],
             actual: $actualNormalizedDisease['key']
         );
         $I->assertEquals(
-            expected: $expectedNormalizedDisease['name'],
+            expected: $this->translationService->translate($expectedNormalizedDisease['name'], [], 'disease', 'fr'),
             actual: $actualNormalizedDisease['name']
         );
         $I->assertEquals(
@@ -74,14 +78,25 @@ final class DiseaseNormalizerCest extends AbstractFunctionalTest
             actual: $actualNormalizedDisease['type']
         );
 
-        // When we add a new modifier, this may change the order of the disease modifiers in its description.
-        // Therefore we just check that all expected modifiers are present in the description, instead of an exact match.
-        $expectedDescriptionParts = explode('//', $expectedNormalizedDisease['description']);
-        foreach ($expectedDescriptionParts as $expectedDescriptionPart) {
-            $I->assertStringContainsString(
-                needle: $expectedDescriptionPart,
-                haystack: $actualNormalizedDisease['description']
-            );
+        // we verify that all modifiers are in the description
+        foreach ($this->playerDisease->getAllModifierConfigs() as $modifier) {
+            $expectedString = $this->translationService->translate($modifier->getTranslationKey() . '.description', $modifier->getTranslationParameters(), 'modifiers', 'fr');
+
+            $I->assertStringContainsString($expectedString, $actualNormalizedDisease['description']);
+        }
+
+        // we verify the translated description of the disease is in the description
+        $expectedDescription = $this->translationService->translate($expectedNormalizedDisease['description'], [], 'disease', 'fr');
+
+        $I->assertStringContainsString($expectedDescription, $actualNormalizedDisease['description']);
+
+        // if physical disease we make sure the expected length is in the description too
+        if ($this->playerDisease->isAPhysicalDisease()) {
+            $length = $this->playerDisease->getDiseaseConfig()->getDuration();
+
+            $expectedDuration = $this->translationService->translate('disease_length', ['min' => $length[0], 'max' => $length[1]], 'disease', 'fr');
+
+            $I->assertStringContainsString($expectedDuration, $actualNormalizedDisease['description']);
         }
     }
 
@@ -100,27 +115,27 @@ final class DiseaseNormalizerCest extends AbstractFunctionalTest
         return [
             'flu' => [
                 'diseaseKey' => DiseaseEnum::FLU->toString(),
-                'diseaseName' => 'Grippe',
+                'diseaseName' => DiseaseEnum::FLU->toString() . '.name',
                 'diseaseType' => MedicalConditionTypeEnum::DISEASE,
-                'diseaseDescription' => 'Variante sévère de la grippe du poney... Irritable, autoritaire, mal de crâne, rhume, courbatures, rien ne vous est épargné. Attention à ne pas trop laisser traîner, on ne sait jamais.//Chaque cycle, **40 %** de chances de rendre sale.//Max :hp: **-2**.//Max :pmo: **-2**.//Chaque cycle, **10 %** de chances de perdre **1** :hp:.//Chaque cycle, **20 %** de chances de perdre **1** :pa:.//Fait subir le symptôme **Vomissements**.//Fait subir le symptôme **Nausée**.',
+                'diseaseDescription' => DiseaseEnum::FLU->toString() . '.description',
             ],
             'agoraphobia' => [
                 'diseaseKey' => DisorderEnum::AGORAPHOBIA->toString(),
-                'diseaseName' => 'Agoraphobie',
+                'diseaseName' => DisorderEnum::AGORAPHOBIA->toString() . '.name',
                 'diseaseType' => MedicalConditionTypeEnum::DISORDER,
-                'diseaseDescription' => 'Vous êtes effrayé par la foule et les grands espaces, vous avez, en plus, des vertiges incontrôlables... Dans l\'espace, ça ne va pas le faire.//S\'il y a au moins **4** personnes dans la pièce, chaque action coûte **1** :pa: de plus.//S\'il y a au moins **4** personnes dans la pièce, chaque déplacement coûte **1** :pm: de plus.//Impossible de **piloter**.',
+                'diseaseDescription' => DisorderEnum::AGORAPHOBIA->toString() . '.description',
             ],
             'gastroenteritis' => [
                 'diseaseKey' => DiseaseEnum::GASTROENTERIS->toString(),
-                'diseaseName' => 'Gastro-entérite',
+                'diseaseName' => DiseaseEnum::GASTROENTERIS->toString() . '.name',
                 'diseaseType' => MedicalConditionTypeEnum::DISEASE,
-                'diseaseDescription' => 'Y a-t-il vraiment besoin de faire un dessin, de parler de l\'odeur ou des spasmes de l\'estomac ?//Max :hp: **-1**.//Chaque cycle, fait perdre **1** :pm:.//Chaque cycle, **16 %** de chances de perdre **1** :hp:.//À chaque action **Consommer**, fait perdre **1** :pa:.//Fait subir le symptôme **Vomissements**.//Fait subir le symptôme **Nausée**.//Chaque cycle, rend sale.',
+                'diseaseDescription' => DiseaseEnum::GASTROENTERIS->toString() . '.description',
             ],
             'paranoia' => [
                 'diseaseKey' => DisorderEnum::PARANOIA->toString(),
-                'diseaseName' => 'Crise paranoïaque',
+                'diseaseName' => DisorderEnum::PARANOIA->toString() . '.name',
                 'diseaseType' => MedicalConditionTypeEnum::DISORDER,
-                'diseaseDescription' => 'Vous avez peur pour votre vie et éventuellement le faites savoir.//Max :pmo: **-3**.//Vos messages sont parfois modifiés, et vous vous en rendez compte... de temps en temps.',
+                'diseaseDescription' => DisorderEnum::PARANOIA->toString() . '.description',
             ],
         ];
     }

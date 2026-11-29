@@ -38,6 +38,7 @@ use Mush\Game\Service\RandomServiceInterface;
 use Mush\Modifier\Entity\Config\DirectModifierConfig;
 use Mush\Place\Entity\Place;
 use Mush\Player\Factory\PlayerFactory;
+use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Tests\unit\Modifier\TestDoubles\InMemoryModifierConfigRepository;
 
 /**
@@ -80,7 +81,8 @@ final class SelfSurgeryActionTest extends AbstractActionTest
             d100Roll: self::createStub(D100RollServiceInterface::class),
             probaCollectionRandomElement: $probaCollectionRandomElementService,
             playerDiseaseService: $playerDiseaseService,
-            randomService: $this->randomService
+            randomService: $this->randomService,
+            roomLogService: self::createStub(RoomLogServiceInterface::class),
         );
 
         $this->actionHandler = new SelfSurgery(

@@ -80,11 +80,6 @@ class ConsumableDiseaseConfig
     #[Groups(['consumable_disease_config_read', 'consumable_disease_config_write'])]
     private array $diseasesChances;
 
-    // Store the chance (value) for the disease to appear (key)
-    #[ORM\Column(type: 'array', nullable: false)]
-    #[Groups(['consumable_disease_config_read', 'consumable_disease_config_write'])]
-    private array $curesChances;
-
     // Store the min delay (value) for the disease to appear (key)
     #[ORM\Column(type: 'array', nullable: false)]
     #[Groups(['consumable_disease_config_read', 'consumable_disease_config_write'])]
@@ -106,7 +101,6 @@ class ConsumableDiseaseConfig
     {
         $this->consumableAttributes = new ArrayCollection();
         $this->diseasesChances = [];
-        $this->curesChances = [];
         $this->diseasesDelayMin = [];
         $this->diseasesDelayLength = [];
         $this->effectNumber = [];
@@ -180,18 +174,6 @@ class ConsumableDiseaseConfig
     public function setDiseasesChances(array $diseasesChances): self
     {
         $this->diseasesChances = $diseasesChances;
-
-        return $this;
-    }
-
-    public function getCuresChances(): ProbaCollection
-    {
-        return new ProbaCollection($this->curesChances);
-    }
-
-    public function setCuresChances(array $curesChances): self
-    {
-        $this->curesChances = $curesChances;
 
         return $this;
     }

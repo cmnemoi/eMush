@@ -315,24 +315,10 @@
         <target>**{character}** a progressé sur les soins de la maladie de **{target_character}** mais il faudra continuer le traitement.</target>
       </segment>
     </unit>
-    <unit id="disease_cured_drug">
-      <segment state="translated">
-        <source>disease_cured_drug</source>
-        <target>{character_gender, select,
-                    male {**{target_character}** est soulagé. Il a réussi à se guérir de sa maladie ({disease}).}
-                    female {**{target_character}** est soulagée. Elle a réussi à se guérir de sa maladie ({disease}).}
-                    other {**{target_character}** est soulagé·e. Iel a réussi à se guérir de sa maladie ({disease}).}
-                }</target>
-      </segment>
-    </unit>
     <unit id="disease_treated_drug">
       <segment state="translated">
         <source>disease_treated_drug</source>
-        <target>{character_gender, select,
-                    male {**{character}** se sent soulagé mais le traitement est insuffisant. Il faudra recommencer.}
-                    female {**{character}** se sent soulagée mais le traitement est insuffisant. Il faudra recommencer.}
-                    other {**{character}** se sent mieux mais le traitement est insuffisant. Il faudra recommencer.}
-                }</target>
+        <target>Vous avez pris un médicament pour votre maladie ({disease}) et vous avez bon espoir qu'elle va guérir plus rapidement. Maintenant il ne reste plus qu'à attendre...</target>
       </segment>
     </unit>
     <unit id="disorder_treated_player">

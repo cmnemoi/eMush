@@ -40,15 +40,15 @@
       </segment>
       <segment id="delayed_cure_info_with_range" state="translated">
         <source>delayed_cure_info_with_range</source>
-        <target>Cures {diseaseName} within {start} to {end} cycles</target>
+        <target>Cures {diseaseName} within {start} to {end} cycles [translation need update]</target>
       </segment>
       <segment id="delayed_cure_info" state="translated">
         <source>delayed_cure_info</source>
-        <target>Cures the disease {diseaseName} in {start} cycles</target>
+        <target>Cures the disease {diseaseName} in {start} cycles [translation need update]</target>
       </segment>
       <segment id="cure_info" state="translated">
         <source>cure_info</source>
-        <target>Cures the disease {diseaseName}</target>
+        <target>Cures the disease {diseaseName} [translation need update]</target>
       </segment>
     </unit>
     <unit id="orientation">

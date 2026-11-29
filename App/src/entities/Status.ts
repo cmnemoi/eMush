@@ -7,6 +7,7 @@ export type StatusData = {
     isPrivate?: boolean;
     target?: { "key" : string, "id" : number } | null;
     type?: string;
+    medicated?: boolean;
 };
 
 export class Status {
@@ -18,6 +19,7 @@ export class Status {
     public isPrivate : boolean|null;
     public target : { "key" : string, "id" : number } | null;
     public diseaseType : string | null;
+    public isMedicated! : boolean;
 
     constructor() {
         this.name = null;
@@ -26,6 +28,7 @@ export class Status {
         this.isPrivate = null;
         this.target = null;
         this.diseaseType = null;
+        this.isMedicated = false;
     }
 
     load(object: StatusData): Status {
@@ -40,6 +43,9 @@ export class Status {
 
             if (object.hasOwnProperty('type')) {
                 this.diseaseType = object.type;
+            }
+            if (object.hasOwnProperty('medicated')) {
+                this.isMedicated = object.medicated;
             }
         }
         return this;

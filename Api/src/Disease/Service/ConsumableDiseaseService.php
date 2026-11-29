@@ -200,12 +200,16 @@ class ConsumableDiseaseService implements ConsumableDiseaseServiceInterface
     {
         $ConsumableDiseaseAttribute = new ConsumableDiseaseAttribute();
 
-        $rates = $type === MedicalConditionTypeEnum::DISEASE ? $config->getDiseasesChances() : $config->getCuresChances();
+        $rates = $config->getDiseasesChances();
 
         $ConsumableDiseaseAttribute
             ->setDisease($diseaseName)
             ->setType($type)
-            ->setRate((int) $this->randomService->getSingleRandomElementFromProbaCollection($rates));
+            ->setRate(
+                $type === MedicalConditionTypeEnum::DISEASE
+                ? (int) $this->randomService->getSingleRandomElementFromProbaCollection($rates)
+                : 100
+            );
 
         if ($type === MedicalConditionTypeEnum::DISEASE) {
             $delay = (int) $this->randomService->getSingleRandomElementFromProbaCollection($config->getDiseasesDelayMin());

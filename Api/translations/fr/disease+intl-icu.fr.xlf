@@ -661,10 +661,16 @@
         <target>Votre langue est réduite à un amas flasque sans vie.</target>
       </segment>
     </unit>
-    <unit id="mashed_leg.description">
+    <unit id="disease_medicated">
       <segment state="translated">
-        <source>mashed_leg.description</source>
-        <target>Vous n'avez plus l'usage de vos jambes, dommage, ça peut servir.</target>
+        <source>disease_medicated</source>
+        <target>//*Vous avez pris un médicament pour cette maladie.*</target>
+      </segment>
+    </unit>
+    <unit id="disease_length">
+      <segment state="translated">
+        <source>disease_length</source>
+        <target>////Cette maladie dure typiquement entre {min} et {max} cycles sans traitement.</target>
       </segment>
     </unit>
   </file>

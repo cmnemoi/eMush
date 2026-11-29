@@ -108,7 +108,6 @@ final class ConsumableDiseaseServiceTest extends TestCase
             ->setEffectNumber([1 => 1, 2 => 10])
             ->setDiseasesName(['Disease 1' => 5, 'Disease 2' => 10])
             ->setCuresName(['Disease 1' => 10])
-            ->setCuresChances([30 => 1, 45 => 2])
             ->setDiseasesChances([20 => 1, 25 => 2])
             ->setDiseasesDelayMin([0 => 1])
             ->setCauseName('name');
@@ -144,17 +143,6 @@ final class ConsumableDiseaseServiceTest extends TestCase
                 && $number === 1
             ))
             ->andReturn(['Disease 1'])
-            ->once();
-        $this->randomService
-            ->shouldReceive('getSingleRandomElementFromProbaCollection')
-            ->withArgs(static fn ($probaCollection) => (
-                $probaCollection instanceof ProbaCollection
-                && \array_key_exists(30, $probaCollection->toArray())
-                && $probaCollection->toArray()[30] === 1
-                && \array_key_exists(45, $probaCollection->toArray())
-                && $probaCollection->toArray()[45] === 2
-            ))
-            ->andReturn(45)
             ->once();
 
         // then the disease
@@ -217,7 +205,6 @@ final class ConsumableDiseaseServiceTest extends TestCase
             ->setEffectNumber([1 => 1])
             ->setDiseasesName(['Disease 1' => 5])
             ->setCuresName([])
-            ->setCuresChances([])
             ->setDiseasesChances([20 => 1])
             ->setDiseasesDelayMin([1 => 1])
             ->setDiseasesDelayLength([5 => 1, 8 => 5])
@@ -314,7 +301,6 @@ final class ConsumableDiseaseServiceTest extends TestCase
             ->setEffectNumber([1 => 1])
             ->setDiseasesName(['Disease 1' => 5])
             ->setCuresName([])
-            ->setCuresChances([])
             ->setDiseasesChances([100 => 1])
             ->setDiseasesDelayMin([1 => 1])
             ->setDiseasesDelayLength([5 => 1, 8 => 5])
@@ -400,7 +386,6 @@ final class ConsumableDiseaseServiceTest extends TestCase
             ->setEffectNumber([1 => 1])
             ->setCuresName(['Disease 1' => 5])
             ->setDiseasesName([])
-            ->setCuresChances([30 => 1])
             ->setDiseasesChances([])
             ->setDiseasesDelayMin([1 => 1])
             ->setDiseasesDelayLength([5 => 1, 8 => 5])
@@ -434,15 +419,6 @@ final class ConsumableDiseaseServiceTest extends TestCase
                 && $number === 1
             ))
             ->andReturn(['Disease 1'])
-            ->once();
-        $this->randomService
-            ->shouldReceive('getSingleRandomElementFromProbaCollection')
-            ->withArgs(static fn ($probaCollection) => (
-                $probaCollection instanceof ProbaCollection
-                && \array_key_exists(30, $probaCollection->toArray())
-                && $probaCollection->toArray()[30] === 1
-            ))
-            ->andReturn(30)
             ->once();
 
         $this->entityManager

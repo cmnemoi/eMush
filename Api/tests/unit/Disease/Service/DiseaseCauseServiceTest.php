@@ -9,15 +9,12 @@ use Mockery;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Entity\DaedalusInfo;
 use Mush\Daedalus\Factory\DaedalusFactory;
-use Mush\Disease\ConfigData\DiseaseConfigData;
 use Mush\Disease\Entity\Config\DiseaseCauseConfig;
 use Mush\Disease\Entity\Config\DiseaseConfig;
 use Mush\Disease\Entity\ConsumableDisease;
 use Mush\Disease\Entity\ConsumableDiseaseAttribute;
-use Mush\Disease\Entity\PlayerDisease;
 use Mush\Disease\Enum\DiseaseCauseEnum;
 use Mush\Disease\Enum\DiseaseEnum;
-use Mush\Disease\Enum\MedicalConditionTypeEnum;
 use Mush\Disease\Repository\InMemoryPlayerDiseaseRepository;
 use Mush\Disease\Service\ConsumableDiseaseServiceInterface;
 use Mush\Disease\Service\DiseaseCauseService;
@@ -36,6 +33,7 @@ use Mush\Modifier\Entity\Config\EventModifierConfig;
 use Mush\Place\Entity\Place;
 use Mush\Player\Entity\Player;
 use Mush\Player\Factory\PlayerFactory;
+use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Entity\Config\StatusConfig;
 use Mush\Status\Entity\Status;
 use Mush\Status\Enum\EquipmentStatusEnum;
@@ -85,7 +83,8 @@ final class DiseaseCauseServiceTest extends TestCase
             d100Roll: $this->d100Roll,
             probaCollectionRandomElement: $this->probaCollectionRandomElement,
             playerDiseaseService: $this->playerDiseaseService,
-            randomService: $randomService
+            randomService: $randomService,
+            roomLogService: self::createStub(RoomLogServiceInterface::class),
         );
     }
 
@@ -176,48 +175,6 @@ final class DiseaseCauseServiceTest extends TestCase
         $this->diseaseCauseService->handleConsumable($player, $gameEquipment);
 
         self::assertNotNull($player->getMedicalConditionByName(DiseaseEnum::FOOD_POISONING->toString())?->getId());
-    }
-
-    public function testConsumableWithCures(): void
-    {
-        $daedalus = DaedalusFactory::createDaedalus();
-
-        $player = PlayerFactory::createPlayer();
-        $player->setDaedalus($daedalus);
-
-        $diseaseName = DiseaseEnum::FOOD_POISONING->toString();
-        $gameEquipment = new GameEquipment(new Place());
-        $gameEquipment->setName($diseaseName);
-
-        $cure = new ConsumableDiseaseAttribute();
-        $cure
-            ->setType(MedicalConditionTypeEnum::CURE)
-            ->setDisease($diseaseName);
-
-        $consumableDisease = new ConsumableDisease();
-        $consumableDisease
-            ->setDiseasesAttribute(new ArrayCollection([$cure]));
-
-        $this->consumableDiseaseService
-            ->shouldReceive('findConsumableDiseases')
-            ->andReturn($consumableDisease)
-            ->once();
-
-        $this->d100Roll->makeSuccessful();
-
-        // given player has a disease healed by the consumable
-        $playerDisease = new PlayerDisease();
-        $playerDisease
-            ->setPlayer($player)
-            ->setDiseaseConfig(DiseaseConfig::fromDto(DiseaseConfigData::getByName(DiseaseEnum::FOOD_POISONING->toString())));
-        $player->addMedicalCondition($playerDisease);
-        $this->playerDiseaseRepository->save($playerDisease);
-
-        // when consumable is handled
-        $this->diseaseCauseService->handleConsumable($player, $gameEquipment);
-
-        // then player should not have the disease
-        self::assertNull($player->getMedicalConditionByName($diseaseName)?->getId(), 'Player should not have the disease');
     }
 
     public function testHandleDiseaseForCause(): void

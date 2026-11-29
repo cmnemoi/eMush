@@ -661,11 +661,5 @@
         <target>Your tongue is reduced to a lifeless flaccid mass.</target>
       </segment>
     </unit>
-    <unit id="mashed_leg.description">
-      <segment state="translated">
-        <source>mashed_leg.description</source>
-        <target>You no longer have the use of your legs, too bad, they were quite useful.</target>
-      </segment>
-    </unit>
   </file>
 </xliff>

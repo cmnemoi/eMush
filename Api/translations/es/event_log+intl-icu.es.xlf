@@ -272,16 +272,10 @@
         <target>**{character}** ha hecho un progreso en curar a **{target_character}** de su enfermedad, pero el tratamiento debe continuar.</target>
       </segment>
     </unit>
-    <unit id="disease_cured_drug">
-      <segment state="translated">
-        <source>disease_cured_drug</source>
-        <target>**{target_character}** se siente mejor. Ha logrado curar su propia enfermedad ({disease}).</target>
-      </segment>
-    </unit>
     <unit id="disease_treated_drug">
       <segment state="translated">
         <source>disease_treated_drug</source>
-        <target>**{target_character}** se siente mejor, pero el tratamiento es insuficiente. Tendrá que empezar de nuevo.</target>
+        <target>**{target_character}** se siente mejor, pero el tratamiento es insuficiente. Tendrá que empezar de nuevo.[translation need update]</target>
       </segment>
     </unit>
     <unit id="disorder_treated_player">

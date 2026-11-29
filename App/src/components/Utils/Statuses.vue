@@ -55,7 +55,7 @@ export default defineComponent ({
                 case "disease":
                     switch (status.diseaseType) {
                     case "disease":
-                        return getImgUrl('status/disease.png');
+                        return status.isMedicated ? getImgUrl('status/disease_medicated.png') : getImgUrl('status/disease.png');
                     case "disorder":
                         return getImgUrl('status/disorder.png');
                     case "injury":

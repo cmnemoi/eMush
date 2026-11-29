@@ -661,11 +661,5 @@
         <target>Tu lengua parece haber pasado por las manos de un cocinero japones.</target>
       </segment>
     </unit>
-    <unit id="mashed_leg.description">
-      <segment state="translated">
-        <source>mashed_leg.description</source>
-        <target>Ya no puedes usar tus piernas, qué lástima, eran bastante útiles.</target>
-      </segment>
-    </unit>
   </file>
 </xliff>

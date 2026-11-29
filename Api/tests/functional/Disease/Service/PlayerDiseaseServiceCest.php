@@ -6,6 +6,8 @@ namespace Mush\Tests\functional\Disease\Service;
 
 use Mush\Action\Enum\ActionEnum;
 use Mush\Disease\Enum\DiseaseEnum;
+use Mush\Disease\Enum\DisorderEnum;
+use Mush\Disease\Enum\InjuryEnum;
 use Mush\Disease\Service\PlayerDiseaseServiceInterface;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\RoomLog\Entity\RoomLog;
@@ -123,5 +125,78 @@ final class PlayerDiseaseServiceCest extends AbstractFunctionalTest
                 'visibility' => VisibilityEnum::PRIVATE,
             ]
         );
+    }
+
+    public function testHandleDiseasesNewCycle(FunctionalTester $I): void
+    {
+        // given we have a normal disease
+        $cold = $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DiseaseEnum::COLD->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+        $cold->getDiseaseConfig()->setNaturalHeal(true);
+        $cold->setDuration(3);
+
+        // given we have a normal disease which was medicated
+        $flu = $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DiseaseEnum::FLU->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+        $flu->getDiseaseConfig()->setNaturalHeal(true);
+        $flu->setDuration(3);
+        $flu->setReceivedMedication(true);
+
+        // given we have a disease set to not heal naturally
+        $acidReflux = $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DiseaseEnum::ACID_REFLUX->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+        $acidReflux->getDiseaseConfig()->setNaturalHeal(false);
+        $acidReflux->setDuration(3);
+
+        // given we have a disease ready to be healed
+        $fungicInfection = $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DiseaseEnum::FUNGIC_INFECTION->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+        $fungicInfection->getDiseaseConfig()->setNaturalHeal(true);
+        $fungicInfection->setDuration(1);
+
+        // given we have a normal disorder
+        $crabism = $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DisorderEnum::CRABISM->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+        $crabism->getDiseaseConfig()->setNaturalHeal(true);
+        $crabism->setDuration(3);
+
+        // given we have a normal injury
+        $brokenLegs = $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: InjuryEnum::BROKEN_LEG->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+        $brokenLegs->getDiseaseConfig()->setNaturalHeal(true); // to verify that it doesn't heal even if it is true
+        $brokenLegs->setDuration(3);
+
+        // when a new cycle happen
+        $this->playerDiseaseService->handleNewCycleForPlayer($this->player, new \DateTime());
+
+        $I->assertEquals(2, $cold->getDuration(), 'Disease should have lost 1 duration.');
+
+        $I->assertEquals(1, $flu->getDuration(), 'Medicated disease should have lost 2 duration.');
+
+        $I->assertEquals(3, $acidReflux->getDuration(), 'The disease should have not lost any duration.');
+
+        $I->assertFalse($this->player->getMedicalConditions()->contains($fungicInfection), 'Disease should have healed.');
+
+        $I->assertEquals(2, $crabism->getDuration(), 'Disorder should have lost 1 duration.');
+
+        $I->assertEquals(3, $brokenLegs->getDuration(), 'Injuries should not loose any duration.');
     }
 }

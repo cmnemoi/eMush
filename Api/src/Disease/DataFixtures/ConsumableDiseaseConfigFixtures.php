@@ -28,7 +28,6 @@ class ConsumableDiseaseConfigFixtures extends Fixture implements DependentFixtur
                 ->setDiseasesName($consumableDiseaseConfigData['diseasesName'])
                 ->setCuresName($consumableDiseaseConfigData['curesName'])
                 ->setDiseasesChances($consumableDiseaseConfigData['diseasesChances'])
-                ->setCuresChances($consumableDiseaseConfigData['curesChances'])
                 ->setDiseasesDelayMin($consumableDiseaseConfigData['diseasesDelayMin'])
                 ->setDiseasesDelayLength($consumableDiseaseConfigData['diseasesDelayLength'])
                 ->setEffectNumber($consumableDiseaseConfigData['effectNumber']);

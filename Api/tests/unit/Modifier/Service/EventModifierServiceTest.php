@@ -26,7 +26,7 @@ use Mush\Modifier\Service\EventModifierService;
 use Mush\Modifier\Service\ModifierHandlerServiceInterface;
 use Mush\Modifier\Service\ModifierRequirementServiceInterface;
 use Mush\Place\Entity\Place;
-use Mush\Player\Entity\Player;
+use Mush\Player\Factory\PlayerFactory;
 use Mush\Status\Entity\Attempt;
 use Mush\Status\Entity\Config\ChargeStatusConfig;
 use Mush\Status\Enum\StatusEnum;
@@ -70,10 +70,10 @@ final class EventModifierServiceTest extends TestCase
     public function testComputeAttemptIncrease(): void
     {
         $daedalus = new Daedalus();
-        $room = new Place();
+        $room = new Place()->setName('laboratory');
         $room->setDaedalus($daedalus);
-        $player = new Player();
-        $player->setDaedalus($daedalus)->setPlace($room);
+        $player = PlayerFactory::createPlayerByNameAndDaedalus('chun', $daedalus);
+        $player->setPlace($room);
 
         $action = new ActionConfig();
         $action
@@ -116,10 +116,10 @@ final class EventModifierServiceTest extends TestCase
     public function testComputeAttemptIncreaseWrongAction(): void
     {
         $daedalus = new Daedalus();
-        $room = new Place();
+        $room = new Place()->setName('laboratory');
         $room->setDaedalus($daedalus);
-        $player = new Player();
-        $player->setDaedalus($daedalus)->setPlace($room);
+        $player = PlayerFactory::createPlayerByNameAndDaedalus('chun', $daedalus);
+        $player->setPlace($room);
 
         $action = new ActionConfig();
         $action
@@ -149,10 +149,10 @@ final class EventModifierServiceTest extends TestCase
     public function testApplyOneModifier(): void
     {
         $daedalus = DaedalusFactory::createDaedalus();
-        $room = new Place();
+        $room = new Place()->setName('laboratory');
         $room->setDaedalus($daedalus);
-        $player = new Player();
-        $player->setDaedalus($daedalus)->setPlace($room);
+        $player = PlayerFactory::createPlayerByNameAndDaedalus('chun', $daedalus);
+        $player->setPlace($room);
 
         $time = new \DateTime();
         $event = new DaedalusEvent($daedalus, ['tag1', 'tag2'], $time);
@@ -193,10 +193,10 @@ final class EventModifierServiceTest extends TestCase
     public function testModifierNonRelevantTargetEvent(): void
     {
         $daedalus = new Daedalus();
-        $room = new Place();
+        $room = new Place()->setName('laboratory');
         $room->setDaedalus($daedalus);
-        $player = new Player();
-        $player->setDaedalus($daedalus)->setPlace($room);
+        $player = PlayerFactory::createPlayerByNameAndDaedalus('chun', $daedalus);
+        $player->setPlace($room);
 
         $time = new \DateTime();
         $event = new DaedalusEvent($daedalus, ['tag1', 'tag2'], $time);
@@ -226,10 +226,10 @@ final class EventModifierServiceTest extends TestCase
     public function testModifierNonRelevantTag(): void
     {
         $daedalus = new Daedalus();
-        $room = new Place();
+        $room = new Place()->setName('laboratory');
         $room->setDaedalus($daedalus);
-        $player = new Player();
-        $player->setDaedalus($daedalus)->setPlace($room);
+        $player = PlayerFactory::createPlayerByNameAndDaedalus('chun', $daedalus);
+        $player->setPlace($room);
 
         $time = new \DateTime();
         $event = new DaedalusEvent($daedalus, ['tag1', 'tag2'], $time);
@@ -260,10 +260,10 @@ final class EventModifierServiceTest extends TestCase
     public function testModifierNonRelevantModifierRequirement(): void
     {
         $daedalus = new Daedalus();
-        $room = new Place();
+        $room = new Place()->setName('laboratory');
         $room->setDaedalus($daedalus);
-        $player = new Player();
-        $player->setDaedalus($daedalus)->setPlace($room);
+        $player = PlayerFactory::createPlayerByNameAndDaedalus('chun', $daedalus);
+        $player->setPlace($room);
 
         $time = new \DateTime();
         $event = new DaedalusEvent($daedalus, ['tag1', 'tag2'], $time);
@@ -295,10 +295,10 @@ final class EventModifierServiceTest extends TestCase
     public function testApplyTwoModifiers(): void
     {
         $daedalus = new Daedalus();
-        $room = new Place();
+        $room = new Place()->setName('laboratory');
         $room->setDaedalus($daedalus);
-        $player = new Player();
-        $player->setDaedalus($daedalus)->setPlace($room);
+        $player = PlayerFactory::createPlayerByNameAndDaedalus('chun', $daedalus);
+        $player->setPlace($room);
 
         $time = new \DateTime();
         $event = new DaedalusEvent($daedalus, ['tag1', 'tag2'], $time);

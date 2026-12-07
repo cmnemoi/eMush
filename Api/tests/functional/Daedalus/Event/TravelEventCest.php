@@ -12,6 +12,8 @@ use Mush\Chat\Entity\Message;
 use Mush\Chat\Enum\NeronMessageEnum;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Event\DaedalusEvent;
+use Mush\Disease\Enum\DiseaseEnum;
+use Mush\Disease\Service\PlayerDiseaseServiceInterface;
 use Mush\Equipment\Entity\Config\EquipmentConfig;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\EquipmentEnum;
@@ -145,10 +147,10 @@ final class TravelEventCest extends AbstractFunctionalTest
         $this->daedalus->setOxygen(10);
 
         // given an exploration is ongoing
-        $this->createExploration($I);
+        $planet = $this->createExploration($I);
 
         // given there is an oxygen sector with an oxygen event
-        $oxygenSector = $this->planet->getSectors()->filter(static fn (PlanetSector $sector) => $sector->getName() === PlanetSectorEnum::OXYGEN)->first();
+        $oxygenSector = $planet->getSectors()->filter(static fn (PlanetSector $sector) => $sector->getName() === PlanetSectorEnum::OXYGEN)->first();
 
         /** @var PlanetSectorEventConfig $oxygenEventConfig */
         $oxygenEventConfig = $I->grabEntityFromRepository(PlanetSectorEventConfig::class, ['name' => PlanetSectorEvent::OXYGEN . '_8']);
@@ -397,6 +399,25 @@ final class TravelEventCest extends AbstractFunctionalTest
         $I->assertCount(1, $this->daedalus->getHuntersAroundDaedalus()->getAllHuntersByType(HunterEnum::HUNTER));
     }
 
+    // also test extreme tinitus new effect
+    public function daedalusEventsTriggerModifiersForAlivePlayers(FunctionalTester $I): void
+    {
+        // given chun is full health and moral
+        $this->chun->setHealthPoint(14);
+        $this->chun->setMoralPoint(14);
+
+        // given she has a disease with modifiers that reduce health and moral when the event daedalus traveled is called
+        $diseaseService = $I->grabService(PlayerDiseaseServiceInterface::class);
+        $diseaseService->createDiseaseFromName(DiseaseEnum::EXTREME_TINNITUS->toString(), $this->chun);
+
+        // when the event daedalus traveled is called
+        $this->launchTravel();
+
+        // then she has lost 2 health and moral (-3max moral too)
+        $I->assertEquals(12, $this->chun->getHealthPoint());
+        $I->assertEquals(9, $this->chun->getMoralPoint());
+    }
+
     public function testHunterAfterMultipleTravelsDoesNotShootRightAway(FunctionalTester $I): void
     {
         // given a hunter is spawn
@@ -451,7 +472,7 @@ final class TravelEventCest extends AbstractFunctionalTest
         $I->assertNull($this->daedalus->getExploration());
     }
 
-    private function createExploration(FunctionalTester $I): void
+    private function createExploration(FunctionalTester $I): Planet
     {
         // given there is Icarus Bay on this Daedalus
         $icarusBay = $this->createExtraPlace(RoomEnum::ICARUS_BAY, $I, $this->daedalus);
@@ -462,11 +483,11 @@ final class TravelEventCest extends AbstractFunctionalTest
         // given there is the Icarus ship in Icarus Bay
         /** @var EquipmentConfig $icarusConfig */
         $icarusConfig = $I->grabEntityFromRepository(EquipmentConfig::class, ['equipmentName' => EquipmentEnum::ICARUS]);
-        $this->icarus = new GameEquipment($icarusBay);
-        $this->icarus
+        $icarus = new GameEquipment($icarusBay);
+        $icarus
             ->setName(EquipmentEnum::ICARUS)
             ->setEquipment($icarusConfig);
-        $I->haveInRepository($this->icarus);
+        $I->haveInRepository($icarus);
 
         // given a planet with oxygen is found
         $planetName = new PlanetName();
@@ -474,29 +495,29 @@ final class TravelEventCest extends AbstractFunctionalTest
         $planetName->setFourthSyllable(1);
         $I->haveInRepository($planetName);
 
-        $this->planet = new Planet($this->player);
-        $this->planet
+        $planet = new Planet($this->player);
+        $planet
             ->setName($planetName)
             ->setSize(3);
-        $I->haveInRepository($this->planet);
+        $I->haveInRepository($planet);
 
         $desertSectorConfig = $I->grabEntityFromRepository(PlanetSectorConfig::class, ['name' => PlanetSectorEnum::DESERT . '_default']);
-        $desertSector = new PlanetSector($desertSectorConfig, $this->planet);
+        $desertSector = new PlanetSector($desertSectorConfig, $planet);
         $I->haveInRepository($desertSector);
 
         $seismicSectorConfig = $I->grabEntityFromRepository(PlanetSectorConfig::class, ['name' => PlanetSectorEnum::SEISMIC_ACTIVITY . '_default']);
-        $seismicSector = new PlanetSector($seismicSectorConfig, $this->planet);
+        $seismicSector = new PlanetSector($seismicSectorConfig, $planet);
         $I->haveInRepository($seismicSector);
 
         $oxygenSectorConfig = $I->grabEntityFromRepository(PlanetSectorConfig::class, ['name' => PlanetSectorEnum::OXYGEN . '_default']);
-        $oxygenSector = new PlanetSector($oxygenSectorConfig, $this->planet);
+        $oxygenSector = new PlanetSector($oxygenSectorConfig, $planet);
         $I->haveInRepository($oxygenSector);
 
         $hydroCarbonSectorConfig = $I->grabEntityFromRepository(PlanetSectorConfig::class, ['name' => PlanetSectorEnum::HYDROCARBON . '_default']);
-        $hydroCarbonSector = new PlanetSector($hydroCarbonSectorConfig, $this->planet);
+        $hydroCarbonSector = new PlanetSector($hydroCarbonSectorConfig, $planet);
         $I->haveInRepository($hydroCarbonSector);
 
-        $this->planet->setSectors(new ArrayCollection([$desertSector, $seismicSector, $oxygenSector, $hydroCarbonSector]));
+        $planet->setSectors(new ArrayCollection([$desertSector, $seismicSector, $oxygenSector, $hydroCarbonSector]));
 
         // given the Daedalus is in orbit around the planet
         $this->statusService->createStatusFromName(
@@ -509,10 +530,12 @@ final class TravelEventCest extends AbstractFunctionalTest
         // given there is an exploration with an explorator
         $this->explorationService->createExploration(
             players: new PlayerCollection([$this->player]),
-            explorationShip: $this->icarus,
+            explorationShip: $icarus,
             numberOfSectorsToVisit: 2,
             reasons: ['test'],
         );
+
+        return $planet;
     }
 
     private function createExplorationWithRope(FunctionalTester $I): void
@@ -526,11 +549,11 @@ final class TravelEventCest extends AbstractFunctionalTest
         // given there is the Icarus ship in Icarus Bay
         /** @var EquipmentConfig $icarusConfig */
         $icarusConfig = $I->grabEntityFromRepository(EquipmentConfig::class, ['equipmentName' => EquipmentEnum::ICARUS]);
-        $this->icarus = new GameEquipment($icarusBay);
-        $this->icarus
+        $icarus = new GameEquipment($icarusBay);
+        $icarus
             ->setName(EquipmentEnum::ICARUS)
             ->setEquipment($icarusConfig);
-        $I->haveInRepository($this->icarus);
+        $I->haveInRepository($icarus);
 
         // given a planet with oxygen is found
         $planetName = new PlanetName();
@@ -538,29 +561,29 @@ final class TravelEventCest extends AbstractFunctionalTest
         $planetName->setFourthSyllable(1);
         $I->haveInRepository($planetName);
 
-        $this->planet = new Planet($this->player);
-        $this->planet
+        $planet = new Planet($this->player);
+        $planet
             ->setName($planetName)
             ->setSize(3);
-        $I->haveInRepository($this->planet);
+        $I->haveInRepository($planet);
 
         $desertSectorConfig = $I->grabEntityFromRepository(PlanetSectorConfig::class, ['name' => PlanetSectorEnum::DESERT . '_default']);
-        $desertSector = new PlanetSector($desertSectorConfig, $this->planet);
+        $desertSector = new PlanetSector($desertSectorConfig, $planet);
         $I->haveInRepository($desertSector);
 
         $seismicSectorConfig = $I->grabEntityFromRepository(PlanetSectorConfig::class, ['name' => PlanetSectorEnum::SEISMIC_ACTIVITY . '_default']);
-        $seismicSector = new PlanetSector($seismicSectorConfig, $this->planet);
+        $seismicSector = new PlanetSector($seismicSectorConfig, $planet);
         $I->haveInRepository($seismicSector);
 
         $oxygenSectorConfig = $I->grabEntityFromRepository(PlanetSectorConfig::class, ['name' => PlanetSectorEnum::OXYGEN . '_default']);
-        $oxygenSector = new PlanetSector($oxygenSectorConfig, $this->planet);
+        $oxygenSector = new PlanetSector($oxygenSectorConfig, $planet);
         $I->haveInRepository($oxygenSector);
 
         $hydroCarbonSectorConfig = $I->grabEntityFromRepository(PlanetSectorConfig::class, ['name' => PlanetSectorEnum::HYDROCARBON . '_default']);
-        $hydroCarbonSector = new PlanetSector($hydroCarbonSectorConfig, $this->planet);
+        $hydroCarbonSector = new PlanetSector($hydroCarbonSectorConfig, $planet);
         $I->haveInRepository($hydroCarbonSector);
 
-        $this->planet->setSectors(new ArrayCollection([$desertSector, $seismicSector, $oxygenSector, $hydroCarbonSector]));
+        $planet->setSectors(new ArrayCollection([$desertSector, $seismicSector, $oxygenSector, $hydroCarbonSector]));
 
         // given the Daedalus is in orbit around the planet
         $this->statusService->createStatusFromName(
@@ -581,7 +604,7 @@ final class TravelEventCest extends AbstractFunctionalTest
         // given there is an exploration with an explorator
         $this->explorationService->createExploration(
             players: new PlayerCollection([$this->player]),
-            explorationShip: $this->icarus,
+            explorationShip: $icarus,
             numberOfSectorsToVisit: 2,
             reasons: ['test'],
         );
@@ -622,5 +645,15 @@ final class TravelEventCest extends AbstractFunctionalTest
             );
             $this->eventService->callEvent($daedalusEvent, DaedalusEvent::TRAVEL_FINISHED);
         }
+    }
+
+    private function launchTravel(): void
+    {
+        $daedalusEvent = new DaedalusEvent(
+            daedalus: $this->daedalus,
+            tags: [],
+            time: new \DateTime()
+        );
+        $this->eventService->callEvent($daedalusEvent, DaedalusEvent::TRAVEL_LAUNCHED);
     }
 }

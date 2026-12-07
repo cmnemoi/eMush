@@ -247,7 +247,7 @@ class VariableEventModifierConfig extends EventModifierConfig
         }
 
         if ($this->mode === VariableModifierModeEnum::MULTIPLICATIVE) {
-            $parameters['amount'] = (1 - $this->delta) * 100;
+            $parameters['amount'] = abs((1 - $this->delta) * 100);
         } else {
             $parameters['amount'] = abs($this->delta);
         }

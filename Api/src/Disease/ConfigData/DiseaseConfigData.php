@@ -61,7 +61,8 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [12, 20],
                 modifierConfigs: [
-                    'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_10',
+                    'player_minus_15_percentage_on_actions',
+                    'low_energy_action_failed_random_25',
                 ],
             ),
             new DiseaseConfigDto(
@@ -70,8 +71,9 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [12, 20],
                 modifierConfigs: [
-                    'direct_modifier_player_-2_max_moralPoint',
-                    'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_16',
+                    'direct_modifier_player_-3_max_moralPoint',
+                    'modifier_for_player_set_-2health_on_travel',
+                    'modifier_for_player_set_-2moral_on_travel',
                 ],
             ),
             new DiseaseConfigDto(
@@ -177,7 +179,9 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [12, 20],
                 modifierConfigs: [
-                    'cat_sneezing_on_move_random16',
+                    'cat_sneezing_on_move',
+                    'player_x3_percentage_on_clumsiness_if_cat_in_room',
+                    'modifier_for_player_set_-1moral_on_move_if_cat_in_room',
                     'cat_allergy_on_take_schrodinger',
                 ],
             ),
@@ -188,6 +192,8 @@ class DiseaseConfigData
                 duration: [12, 20],
                 modifierConfigs: [
                     'breakouts_on_move',
+                    'cycle_dirtiness_random_10',
+                    'modifier_for_player_set_-6health_on_shower',
                 ],
             ),
             new DiseaseConfigDto(

@@ -415,6 +415,12 @@
         <target>:pill: **{character}** bave vraiment beaucoup, ça commence à paraître suspect...</target>
       </segment>
     </unit>
+    <unit id="low_energy">
+      <segment id="low_energy" state="translated">
+        <source>low_energy</source>
+        <target>:ill: **{character}** semble vraiment {character_gender, select, male {mou} female {molle} other {amorphe}} en ce moment...</target>
+      </segment>
+    </unit>
     <unit id="cat_allergy">
       <segment id="cat_allergy" state="translated">
         <source>cat_allergy</source>

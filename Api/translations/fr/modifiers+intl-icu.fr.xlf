@@ -283,10 +283,40 @@
         <target>Votre efficacité pour decoder les bases rebelles est réduite de **{amount}%**.</target>
       </segment>
     </unit>
-    <unit id="get.output.quantity_decrease_outputQuantity_analyze_planet.description">
+    <unit id="get.output.quantity_decrease_outputQuantity_analyze_planet">
       <segment id="description" state="translated">
         <source>get.output.quantity_decrease_outputQuantity_analyze_planet.description</source>
         <target>Vos analyses de planète donnent **{amount}** secteur de moins.</target>
+      </segment>
+    </unit>
+    <unit id="low_energy_on_post.action">
+      <segment id="description" state="translated">
+        <source>low_energy_on_post.action.description</source>
+        <target>Fait subir le symptôme **Fatigue Chronique**.</target>
+      </segment>
+    </unit>
+    <unit id="roll.action.percentage_decrease_percentageSuccess">
+      <segment id="description" state="translated">
+        <source>roll.action.percentage_decrease_percentageSuccess.description</source>
+        <target>Toute vos actions sont **{amount}%** moins précises...</target>
+      </segment>
+    </unit>
+    <unit id="roll.action.percentage_increase_percentageInjury_if_item_in_room_schrodinger">
+      <segment id="description" state="translated">
+        <source>roll.action.percentage_increase_percentageInjury_if_item_in_room_schrodinger.description</source>
+        <target>Vous avez **{amount}%** de chance de vous blesser en plus quand un chat est dans la pièce.</target>
+      </segment>
+    </unit>
+    <unit id="change.variable.decrease_on_post.action_if_schrodinger">
+      <segment id="description" state="translated">
+        <source>change.variable.decrease_on_post.action_if_schrodinger.description</source>
+        <target>Vous perdez **{amount}** {emote} après un déplacement si un chat est dans la pièce.</target>
+      </segment>
+    </unit>
+    <unit id="change.variable.decrease_on_travel.launched">
+      <segment id="description" state="translated">
+        <source>change.variable.decrease_on_travel.launched.description</source>
+        <target>Vous perdez **{amount}** {emote} à chaque déplacement du Daedalus.</target>
       </segment>
     </unit>
   </file>

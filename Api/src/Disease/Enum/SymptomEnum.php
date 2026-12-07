@@ -24,4 +24,5 @@ abstract class SymptomEnum
     public const string SEPTICEMIA = 'septicemia';
     public const string SNEEZING = 'sneezing';
     public const string VOMITING = 'vomiting';
+    public const string LOW_ENERGY = 'low_energy';
 }

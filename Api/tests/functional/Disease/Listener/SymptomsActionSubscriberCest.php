@@ -6,6 +6,7 @@ namespace Mush\Tests\functional\Disease\Listener;
 
 use Mush\Action\Actions\Consume;
 use Mush\Action\Actions\Move;
+use Mush\Action\Actions\Repair;
 use Mush\Action\Actions\Take;
 use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Enum\ActionEnum;
@@ -17,6 +18,7 @@ use Mush\Disease\Enum\SymptomEnum;
 use Mush\Disease\Service\PlayerDiseaseServiceInterface;
 use Mush\Equipment\Entity\Config\EquipmentConfig;
 use Mush\Equipment\Entity\Door;
+use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\GameRationEnum;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Enum\WeaponEventEnum;
@@ -25,6 +27,7 @@ use Mush\Modifier\Entity\Config\ModifierActivationRequirement;
 use Mush\Modifier\Enum\ModifierRequirementEnum;
 use Mush\Place\Enum\RoomEnum;
 use Mush\RoomLog\Entity\RoomLog;
+use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 
@@ -288,6 +291,32 @@ final class SymptomsActionSubscriberCest extends AbstractFunctionalTest
 
         $this->thenModeratorsSeeTheFollowingLogInPlayerRoom(SymptomEnum::PSYCHOTIC_ATTACKS, $I);
         $this->thenPlayerHasShotAtPlayer2($I);
+    }
+
+    public function lowEnergySymptomShouldLeaveLogWhenActionIsFailed(FunctionalTester $I): void
+    {
+        // given Chun has vitamin deficiency
+        $this->playerDiseaseService->createDiseaseFromName(DiseaseEnum::VITAMIN_DEFICIENCY->toString(), $this->chun);
+        // given there is a broken fuel tank to repair
+        $fuelTank = $this->createEquipment(EquipmentEnum::FUEL_TANK, $this->chun->getPlace());
+        $this->createStatusOn(EquipmentStatusEnum::BROKEN, $fuelTank);
+
+        // when Chun repair with 0% success
+        $repair = $I->grabService(Repair::class);
+        $repair->loadParameters(
+            actionConfig: $I->grabEntityFromRepository(ActionConfig::class, ['name' => 'repair_percent_1'])->setSuccessRate(0),
+            actionProvider: $fuelTank,
+            player: $this->chun,
+            target: $fuelTank,
+        );
+
+        $repair->execute();
+
+        // we should see a low energy log
+        $I->seeInRepository(RoomLog::class, [
+            'log' => SymptomEnum::LOW_ENERGY,
+            'visibility' => 'public',
+        ]);
     }
 
     // biting happens on cycle change, not on action -- no test needed here (go see Api/tests/functional/Disease/Event/PlayerEventCest.php)

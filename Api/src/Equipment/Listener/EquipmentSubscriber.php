@@ -89,7 +89,6 @@ class EquipmentSubscriber implements EventSubscriberInterface
     public function onEquipmentDestroyed(EquipmentEvent $event): void
     {
         $this->createHydropotIfPlantIsDestroyedByFire($event);
-        $this->createAlienSteakIfChickenIsKilled($event);
 
         $this->eventService->callEvent($event, EquipmentEvent::EQUIPMENT_DELETE);
     }
@@ -97,6 +96,7 @@ class EquipmentSubscriber implements EventSubscriberInterface
     public function beforeEquipmentDestroyed(EquipmentEvent $event): void
     {
         $this->removeQueuedItemsIfTabulatrixDestroyed($event);
+        $this->createAlienSteakIfChickenIsKilled($event);
     }
 
     public function onEquipmentDelete(EquipmentEvent $event): void
@@ -189,12 +189,15 @@ class EquipmentSubscriber implements EventSubscriberInterface
             time: $event->getTime(),
         );
 
-        if ($event->hasTag(EquipmentStatusEnum::CHICKEN_INFECTED)) {
+        $infectedStatus = $gameEquipment->getStatusByName(EquipmentStatusEnum::CHICKEN_INFECTED);
+        if ($infectedStatus) {
+            $mush = $infectedStatus->getPlayerTargetOrThrow();
             $this->statusService->createOrIncrementChargeStatus(
                 name: EquipmentStatusEnum::CONTAMINATED,
                 holder: $steak,
                 tags: $event->getTags(),
                 time: $event->getTime(),
+                target: $mush
             );
         }
     }

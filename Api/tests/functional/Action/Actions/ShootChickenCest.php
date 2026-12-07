@@ -63,6 +63,7 @@ final class ShootChickenCest extends AbstractFunctionalTest
         $this->whenPlayerShoots();
 
         $steak = $this->player->getPlace()->getEquipmentByName(GameRationEnum::ALIEN_STEAK);
+        $I->assertNotNull($steak);
         $I->assertEquals(1, $steak->getChargeStatusByNameOrThrow(EquipmentStatusEnum::CONTAMINATED)->getCharge());
     }
 

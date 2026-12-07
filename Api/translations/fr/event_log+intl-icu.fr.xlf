@@ -222,7 +222,7 @@
     <unit id="plant_maturity">
       <segment state="translated">
         <source>plant_maturity</source>
-        <target>{target_equipment_gender, select,
+        <target>{equipment_gender, select,
                     male {Un **{equipment}** est arrivé à maturité ! Enfin !}
                     female {Une **{equipment}** est arrivée à maturité ! Enfin !}
                     other {Un.e **{equipment}** est arrivé.e à maturité ! Enfin !}
@@ -232,16 +232,16 @@
     <unit id="plant_death">
       <segment state="translated">
         <source>plant_death</source>
-        <target>{target_equipment_first_letter, select,
-                    vowel {{target_equipment_gender, select,
-                        male {L'**{target_equipment}** est mort... snif !}
-                        female {L'**{target_equipment}** est morte... snif !}
-                        other {L'**{target_equipment}** est mort.e... snif !}
+        <target>{equipment_first_letter, select,
+                    vowel {{equipment_gender, select,
+                        male {L'**{equipment}** est mort... snif !}
+                        female {L'**{equipment}** est morte... snif !}
+                        other {L'**{equipment}** est mort.e... snif !}
                     }}
-                    other {{target_equipment_gender, select,
-                        male {Le **{target_equipment}** est mort... snif !}
-                        female {La **{target_equipment}** est morte... snif !}
-                        other {Lea **{target_equipment}** est mort.e... snif !}
+                    other {{equipment_gender, select,
+                        male {Le **{equipment}** est mort... snif !}
+                        female {La **{equipment}** est morte... snif !}
+                        other {Lea **{equipment}** est mort.e... snif !}
                     }}
                 }</target>
       </segment>

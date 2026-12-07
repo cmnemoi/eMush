@@ -116,7 +116,7 @@ class StatusService implements StatusServiceInterface
 
         $equipmentToDelete = $initialEvent->getGameEquipmentToDelete();
         if ($equipmentToDelete) {
-            $this->deleteEquipmentService->execute($equipmentToDelete, VisibilityEnum::HIDDEN, $tags, $time);
+            $this->deleteEquipmentService->execute($equipmentToDelete, VisibilityEnum::PUBLIC, $initialEvent->getTags(), $time);
         }
 
         $statusEvent = new StatusEvent(

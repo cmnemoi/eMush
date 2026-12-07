@@ -11,6 +11,8 @@ use Mush\Game\Enum\EventEnum;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Place\Enum\RoomEnum;
 use Mush\Project\Enum\ProjectName;
+use Mush\RoomLog\Entity\RoomLog;
+use Mush\RoomLog\Enum\PlantLogEnum;
 use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -102,5 +104,14 @@ final class PlantIncidentCest extends AbstractFunctionalTest
 
         // the plant die when the disease has run out of time
         $I->assertFalse($laboratory->hasEquipmentByName(GamePlantEnum::BANANA_TREE));
+        // we see a public log
+        $log = $I->grabEntityFromRepository(RoomLog::class, [
+            'visibility' => 'public',
+            'log' => PlantLogEnum::PLANT_DEATH,
+        ]);
+
+        // with the right parameters
+        $I->assertArrayHasKey('item', $log->getParameters());
+        $I->assertContains('banana_tree', $log->getParameters());
     }
 }

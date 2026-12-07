@@ -201,9 +201,9 @@
     <unit id="plant_death">
       <segment state="translated">
         <source>plant_death</source>
-        <target>{target_equipment_gender, select,
-                        male {Un **{target_equipment}** ha muerto... ¡snif!}
-                        female {Una **{target_equipment}** ha muerto... ¡snif!}
+        <target>{equipment_gender, select,
+                        male {Un **{equipment}** ha muerto... ¡snif!}
+                        female {Una **{equipment}** ha muerto... ¡snif!}
                         other {invalid gender input}
 }</target>
       </segment>

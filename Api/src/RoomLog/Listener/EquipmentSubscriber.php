@@ -23,6 +23,7 @@ use Mush\RoomLog\Enum\ActionLogEnum;
 use Mush\RoomLog\Enum\LogEnum;
 use Mush\RoomLog\Enum\PlantLogEnum;
 use Mush\RoomLog\Service\RoomLogServiceInterface;
+use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -43,6 +44,7 @@ class EquipmentSubscriber implements EventSubscriberInterface
     private const DESTRUCTION_LOG_MAP = [
         GearItemEnum::INVERTEBRATE_SHELL => LogEnum::INVERTEBRATE_SHELL_EXPLOSION,
         EventEnum::FIRE => LogEnum::EQUIPMENT_DESTROYED,
+        EquipmentStatusEnum::PLANT_DISEASED => PlantLogEnum::PLANT_DEATH,
         PlantLogEnum::PLANT_DEATH => PlantLogEnum::PLANT_DEATH,
         EndCauseEnum::ASPHYXIA => LogEnum::OXY_LOW_USE_CAPSULE,
         PlanetSectorEvent::ITEM_LOST => LogEnum::LOST_ITEM_IN_EXPLORATION,

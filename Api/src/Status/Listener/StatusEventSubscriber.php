@@ -15,7 +15,6 @@ use Mush\Game\Enum\EventEnum;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Player\Entity\Player;
-use Mush\RoomLog\Enum\PlantLogEnum;
 use Mush\RoomLog\Enum\StatusEventLogEnum;
 use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Entity\Status;
@@ -264,15 +263,6 @@ final class StatusEventSubscriber implements EventSubscriberInterface
         if (!$holder->isAPlant() || !$event->hasTag(EventEnum::NEW_CYCLE)) {
             return;
         }
-
-        $this->roomLogService->createLog(
-            PlantLogEnum::PLANT_DEATH,
-            $holder->getPlace(),
-            VisibilityEnum::PUBLIC,
-            'event_log',
-            parameters: ['target_equipment' => $holder->getName()],
-            dateTime: $event->getTime()
-        );
 
         $event->setGameEquipmentToDelete($holder);
     }

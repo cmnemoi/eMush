@@ -25,6 +25,12 @@ use Symfony\Component\HttpFoundation\Request;
 final class OpenTelemetry
 {
     /**
+     * Deprecated by the OpenTelemetry conventions in favor of `deployment.environment.name`, but required by Eternaltwin:
+     * it rejects traces where this attribute does not match the channel of the OAuth client.
+     */
+    private const string DEPLOYMENT_ENVIRONMENT = 'deployment.environment';
+
+    /**
      * Ensure that the global OpenTelemetry context is registered.
      *
      * If the global OpenTelemetry context is already registered, this call has no effect.
@@ -45,7 +51,8 @@ final class OpenTelemetry
 
         $resource = ResourceInfoFactory::emptyResource()->merge(ResourceInfo::create(Attributes::create([
             ResourceAttributes::SERVICE_NAME => $config->appName,
-            ResourceAttributes::DEPLOYMENT_ENVIRONMENT_NAME => $config->appEnv,
+            self::DEPLOYMENT_ENVIRONMENT => $config->channel,
+            ResourceAttributes::DEPLOYMENT_ENVIRONMENT_NAME => $config->channel,
         ])));
         $spanExporter = new SpanExporter(
             PsrTransportFactory::discover()

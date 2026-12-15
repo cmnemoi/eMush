@@ -311,7 +311,10 @@ class User implements UserInterface
 
     public function updateLastActivityDate(): self
     {
-        $this->lastActivityAt = new \DateTime();
+        $hoursSinceLastActivity = intdiv((new \DateTime())->getTimestamp() - $this->lastActivityAt->getTimestamp(), 3600);
+        if ($hoursSinceLastActivity > 0) {
+            $this->lastActivityAt = new \DateTime();
+        }
 
         return $this;
     }

@@ -162,7 +162,7 @@ front-test:
     
 # Generate a CHANGELOG.md file and create a new release on GitLab while merging to master
 generate-changelog:
-  image: node:lts
+  image: node:26.15.1
   stage: release
   needs:
     - job: front-test

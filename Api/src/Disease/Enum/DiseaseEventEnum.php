@@ -10,6 +10,7 @@ enum DiseaseEventEnum: string
     case ADD_CRITICAL_HAEMORRHAGE_100 = 'disease_add_critical_heamorrhage_100';
     case ADD_HAEMORRHAGE_20 = 'disease_add_heamorrhage_20';
     case DEAL_6_DMG_ADD_BURN = 'deal_6_dmg_add_burn';
+    case DEAL_6_DMG = 'deal_6_dmg';
     case NONE = 'none';
 
     public function toConfigKey(string $configKey): string

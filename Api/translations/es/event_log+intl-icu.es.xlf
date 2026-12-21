@@ -323,7 +323,7 @@
     <unit id="vomiting">
       <segment id="vomiting" state="translated">
         <source>vomiting</source>
-        <target>:ill: **{character}** vomita su comida. Puajjj...</target>
+        <target>:ill: **{character}** vomita su comida. Puajjj...[translation need update]</target>
       </segment>
     </unit>
     <unit id="sneezing">

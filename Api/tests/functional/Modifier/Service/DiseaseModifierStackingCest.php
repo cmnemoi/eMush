@@ -27,11 +27,11 @@ final class DiseaseModifierStackingCest extends AbstractFunctionalTest
     public function shouldStackVariableModifierEffects(FunctionalTester $I): void
     {
         $this->givenPlayerAttractsFlu();
-        $this->thenPlayerShouldHaveTheFollowingMaxMorale($this->player->getCharacterConfig()->getMaxMoralPoint() - 2, $I);
-        $this->thenPlayerShouldHaveTheFollowingMaxHealth($this->player->getCharacterConfig()->getMaxHealthPoint() - 2, $I);
+        $this->thenPlayerShouldHaveTheFollowingMaxMorale($this->player->getCharacterConfig()->getMaxMoralPoint() - 3, $I);
+        $this->thenPlayerShouldHaveTheFollowingMaxHealth($this->player->getCharacterConfig()->getMaxHealthPoint() - 3, $I);
         $this->givenPlayerAttractsFungicInfection();
-        $this->thenPlayerShouldHaveTheFollowingMaxMorale($this->player->getCharacterConfig()->getMaxMoralPoint() - 4, $I);
-        $this->thenPlayerShouldHaveTheFollowingMaxHealth($this->player->getCharacterConfig()->getMaxHealthPoint() - 4, $I);
+        $this->thenPlayerShouldHaveTheFollowingMaxMorale($this->player->getCharacterConfig()->getMaxMoralPoint() - 5, $I);
+        $this->thenPlayerShouldHaveTheFollowingMaxHealth($this->player->getCharacterConfig()->getMaxHealthPoint() - 5, $I);
     }
 
     private function givenPlayerAttractsFlu(): void

@@ -96,12 +96,11 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [8, 12],
                 modifierConfigs: [
-                    'direct_modifier_player_-2_max_healthPoint',
-                    'direct_modifier_player_-2_max_moralPoint',
-                    'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_20',
-                    'modifier_for_player_set_-1healthPoint_on_new_cycle_if_random_10',
+                    'direct_modifier_player_-3_max_healthPoint',
+                    'direct_modifier_player_-3_max_moralPoint',
+                    'modifier_for_player_set_-1healthPoint_on_new_cycle_if_random_30',
                     'cycle_dirtiness_random_40',
-                    'vomiting_move_random_40',
+                    'vomiting_move_random_8',
                     'vomiting_consume',
                     'modifier_for_player_set_-1movementPoint_on_new_cycle_if_random_30',
                 ],
@@ -127,13 +126,14 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [8, 12],
                 modifierConfigs: [
-                    'direct_modifier_player_-1_max_healthPoint',
+                    'direct_modifier_player_-2_max_moralPoint',
                     'modifier_for_player_set_-1actionPoint_on_post.action_if_reason_consume',
                     'modifier_for_player_set_-1movementPoint_on_new_cycle',
-                    'modifier_for_player_set_-1healthPoint_on_new_cycle_if_random_16',
+                    'modifier_for_player_set_-1healthPoint_on_new_cycle_if_random_30',
                     'cycle_dirtiness',
-                    'vomiting_move_random_40',
+                    'vomiting_move_random_16',
                     'vomiting_consume',
+                    'prevent_piloting_actions',
                 ],
             ),
             new DiseaseConfigDto(
@@ -166,8 +166,8 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [20, 32],
                 modifierConfigs: [
-                    'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_10',
-                    'modifier_for_player_set_-4healthPoint_on_infection.player',
+                    'on_player_mush_action_cost_zero',
+                    'oedema_on_receiving_spore',
                 ],
             ),
             new DiseaseConfigDto(
@@ -225,15 +225,14 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [20, 32],
                 modifierConfigs: [
-                    'modifier_for_player_set_-4healthPoint_on_infection.player',
-                    'mush_sneezing',
+                    'death_on_receiving_spore',
                 ],
             ),
             new DiseaseConfigDto(
                 key: DiseaseEnum::QUINCKS_OEDEMA->toConfigKey('default'),
                 name: DiseaseEnum::QUINCKS_OEDEMA->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [1, 3],
+                duration: [2, 4],
                 modifierConfigs: [
                     'direct_modifier_player_-4_max_healthPoint',
                     'modifier_for_player_+1movementPoint_on_move',
@@ -248,16 +247,19 @@ class DiseaseConfigData
                 modifierConfigs: [
                     'on_player_-3_satiety_on_new_cycle',
                     'on_player_x0.5_AP_on_consume_action',
+                    'empty_stomach_on_consume_random_50',
                 ],
             ),
             new DiseaseConfigDto(
                 key: DiseaseEnum::SEPSIS->toConfigKey('default'),
                 name: DiseaseEnum::SEPSIS->toString(),
                 type: MedicalConditionTypeEnum::DISEASE,
-                duration: [1, 3],
+                duration: [2, 4],
                 modifierConfigs: [
                     'modifier_for_player_set_-4healthPoint_on_new_cycle',
+                    'modifier_for_player_set_-1moralPoint_on_new_cycle',
                 ],
+                eventWhenAppeared: DiseaseEventEnum::DEAL_6_DMG->toString()
             ),
             new DiseaseConfigDto(
                 key: DiseaseEnum::FOOD_POISONING->toConfigKey('default'),
@@ -265,10 +267,12 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [8, 12],
                 modifierConfigs: [
-                    'direct_modifier_player_-1_max_healthPoint',
-                    'vomiting_consume',
-                    'vomiting_move_random_40',
                     'modifier_for_target_player_-1healthPoint_on_everything',
+                    'direct_modifier_player_-3_max_healthPoint',
+                    'direct_modifier_player_-3_max_moralPoint',
+                    'vomiting_move_random_16',
+                    'on_player_not_mush_1_more_spore_on_receiving_one',
+                    'prevent_consume_actions',
                 ],
             ),
             new DiseaseConfigDto(
@@ -280,6 +284,7 @@ class DiseaseConfigData
                     'direct_modifier_player_-2_max_healthPoint',
                     'direct_modifier_player_-2_max_moralPoint',
                     'cycle_dirtiness',
+                    'on_player_not_mush_1_more_spore_on_receiving_one',
                 ],
             ),
             new DiseaseConfigDto(
@@ -289,7 +294,8 @@ class DiseaseConfigData
                 duration: [12, 20],
                 modifierConfigs: [
                     'modifier_for_player_+1satiety_on_new_cycle',
-                    'vomiting_move_random_40',
+                    'vomiting_move_random_16',
+                    'prevent_piloting_actions',
                 ],
             ),
             new DiseaseConfigDto(

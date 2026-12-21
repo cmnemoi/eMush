@@ -54,6 +54,8 @@ abstract class EndCauseEnum
     public const string MANKAROG = 'mankarog';
     public const string PATROL_SHIP_EXPLOSION = 'patrol_ship_explosion';
     public const string BABY_SKINNER_BITE = 'baby_skinner_bite';
+    public const string ALLERGY_SPORE = 'allergy_spore';
+
     public const string NO_INFIRMERIE = 'no_infirmerie'; // cause of death lost in a bug
 
     public const array DEATH_CAUSE_MAP = [
@@ -115,6 +117,7 @@ abstract class EndCauseEnum
         PlayerStatusEnum::STARVING => self::STARVATION,
         ActionEnum::TRAVEL_TO_EDEN->value => self::EDEN,
         ItemEnum::TREASURE_HUNT_PET => self::BABY_SKINNER_BITE,
+        self::ALLERGY_SPORE => self::ALLERGY_SPORE,
     ];
 
     public static function getAll(): array
@@ -169,6 +172,7 @@ abstract class EndCauseEnum
             self::SUICIDE,
             self::SUPER_NOVA,
             self::BABY_SKINNER_BITE,
+            self::ALLERGY_SPORE,
         ]);
     }
 

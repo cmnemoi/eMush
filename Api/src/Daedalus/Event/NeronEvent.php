@@ -7,7 +7,7 @@ namespace Mush\Daedalus\Event;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Entity\Neron;
 
-final class NeronEvent extends DaedalusEvent
+final class NeronEvent extends DaedalusCycleEvent
 {
     public const string CPU_PRIORITY_CHANGED = 'cpu.priority.changed';
     public const string INHIBITION_TOGGLED = 'inhibition.toggled';

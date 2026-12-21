@@ -128,7 +128,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>mush_allergy.description</source>
-        <target>El contacto con los Mushs te provocan erupciones feas y dolorosas</target>
+        <target>El contacto con los Mushs te provocan erupciones feas y dolorosas[translation need update]</target>
       </segment>
     </unit>
     <unit id="quincks_oedema">

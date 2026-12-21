@@ -350,7 +350,7 @@
     <unit id="vomiting">
       <segment id="vomiting" state="translated">
         <source>vomiting</source>
-        <target>:ill: **{character}** is vomiting their meal. Not exactly appetizing...</target>
+        <target>:ill: **{character}** is vomiting their meal. Not exactly appetizing...[translation need update]</target>
       </segment>
     </unit>
     <unit id="sneezing">

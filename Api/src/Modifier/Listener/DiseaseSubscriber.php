@@ -55,6 +55,7 @@ class DiseaseSubscriber implements EventSubscriberInterface
             DiseaseEventEnum::ADD_HAEMORRHAGE_20->toString() => $this->handleAddHaemorrhage($disease),
             DiseaseEventEnum::DEAL_6_DMG_ADD_BURN->toString() => $this->handleOedema($disease),
             DiseaseEventEnum::DROP_HEAVY_ITEMS->toString() => $this->handleDropHeavyItems($event),
+            DiseaseEventEnum::DEAL_6_DMG->toString() => $this->handleDamage($disease, 6),
             default => null
         };
     }
@@ -76,6 +77,18 @@ class DiseaseSubscriber implements EventSubscriberInterface
             PlayerVariableEnum::HEALTH_POINT,
             -6,
             [$disease->getName(), DiseaseEnum::CAT_ALLERGY->toString()],
+            new \DateTime()
+        );
+        $this->eventService->callEvent($damageEvent, VariableEventInterface::CHANGE_VARIABLE);
+    }
+
+    private function handleDamage(PlayerDisease $disease, int $damage): void
+    {
+        $damageEvent = new PlayerVariableEvent(
+            $disease->getPlayer(),
+            PlayerVariableEnum::HEALTH_POINT,
+            -$damage,
+            [$disease->getName()],
             new \DateTime()
         );
         $this->eventService->callEvent($damageEvent, VariableEventInterface::CHANGE_VARIABLE);

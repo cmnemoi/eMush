@@ -235,6 +235,24 @@
         <target>Ce maudit chat vous a encore blessé, mais pas de la façon habituelle et pas avec la même intensité.</target>
       </segment>
     </unit>
+    <unit id="allergy_spore">
+      <segment id="name" state="translated">
+        <source>allergy_spore.name</source>
+        <target>Choc Anaphylactique</target>
+      </segment>
+      <segment id="short_name" state="translated">
+        <source>allergy_spore.short_name</source>
+        <target>Câlin avec un allergène</target>
+      </segment>
+      <segment id="category" state="translated">
+        <source>allergy_spore.category</source>
+        <target>Vous êtes mort !</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>allergy_spore.description</source>
+        <target>Vous servir de votre corps comme d'une Myco-Alarme n'était pas très malin.</target>
+      </segment>
+    </unit>
     <unit id="self_extracted">
       <segment id="name" state="translated">
         <source>self_extracted.name</source>

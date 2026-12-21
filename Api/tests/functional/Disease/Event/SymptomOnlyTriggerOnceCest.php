@@ -44,7 +44,7 @@ final class SymptomOnlyTriggerOnceCest extends AbstractFunctionalTest
 
         // given player has another disease with vomiting symptom on consume
         $disease2 = $this->playerDiseaseService->createDiseaseFromName(
-            diseaseName: DiseaseEnum::FOOD_POISONING->toString(),
+            diseaseName: DiseaseEnum::ACID_REFLUX->toString(),
             player: $this->player,
             reasons: [],
         );
@@ -65,7 +65,6 @@ final class SymptomOnlyTriggerOnceCest extends AbstractFunctionalTest
         $logs = $I->grabEntitiesFromRepository(
             entity: RoomLog::class,
             params: [
-                'playerInfo' => $this->player->getPlayerInfo(),
                 'place' => $this->player->getPlace()->getLogName(),
                 'log' => SymptomEnum::VOMITING,
             ]

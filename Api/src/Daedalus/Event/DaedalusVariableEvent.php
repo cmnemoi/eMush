@@ -8,7 +8,7 @@ use Mush\Daedalus\Entity\Daedalus;
 use Mush\Game\Entity\GameVariable;
 use Mush\Game\Event\VariableEventInterface;
 
-class DaedalusVariableEvent extends DaedalusEvent implements VariableEventInterface
+class DaedalusVariableEvent extends DaedalusCycleEvent implements VariableEventInterface
 {
     private float $quantity;
     private string $variableName;

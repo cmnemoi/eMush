@@ -382,7 +382,7 @@
     <unit id="vomiting">
       <segment id="vomiting" state="translated">
         <source>vomiting</source>
-        <target>:ill: **{character}** vomit son repas. Pas très ragoutant…</target>
+        <target>:ill: **{character}** vomit son repas{target_character, select, null {} other { sur **{target_character}** qui passait malencontreusement par ici}}. Pas très ragoûtant...</target>
       </segment>
     </unit>
     <unit id="sneezing">
@@ -419,6 +419,18 @@
       <segment id="low_energy" state="translated">
         <source>low_energy</source>
         <target>:ill: **{character}** semble vraiment {character_gender, select, male {mou} female {molle} other {amorphe}} en ce moment...</target>
+      </segment>
+    </unit>
+    <unit id="empty_stomach">
+      <segment id="empty_stomach" state="translated">
+        <source>empty_stomach</source>
+        <target>:ill: Le ventre de **{character}** fait des bruits inquiétants...</target>
+      </segment>
+    </unit>
+    <unit id="spore_allergy_deadly">
+      <segment id="spore_allergy_deadly" state="translated">
+        <source>spore_allergy_deadly</source>
+        <target>:ill: **{target_character}** se gonfle soudainement comme un poisson globe.</target>
       </segment>
     </unit>
     <unit id="cat_allergy">

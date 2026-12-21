@@ -66,17 +66,6 @@ final class InfectCest extends AbstractFunctionalTest
         $this->thenActionShouldBeExecutable($I);
     }
 
-    public function mushAllergyShouldRemoveHealthPointsToTargetPlayer(FunctionalTester $I): void
-    {
-        $this->givenPlayerHasMushAllergy();
-
-        $this->givenPlayerHasHealthPoints(10);
-
-        $this->whenKuanTiInfectsPlayer();
-
-        $this->thenPlayerShouldHaveHealthPoints(6, $I);
-    }
-
     public function mushovoreBacteriaShouldPreventPlayersToTurnMushAtThreeSpores(FunctionalTester $I): void
     {
         $this->givenMushovoreBacteriaIsCompleted($I);

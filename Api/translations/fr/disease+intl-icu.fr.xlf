@@ -128,7 +128,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>mush_allergy.description</source>
-        <target>Le contact au Mush vous donne des pustules horribles et douloureuses.</target>
+        <target>Il y a un débat très intense qui anime les scientifiques sur l'espérance de vie des hôtes du Mush. Vous en êtes complètement exclus. Pour vous, tout le monde s'accorde sur la durée de 2min.</target>
       </segment>
     </unit>
     <unit id="quincks_oedema">

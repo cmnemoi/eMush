@@ -122,10 +122,14 @@ class PlayerVariableSubscriber implements EventSubscriberInterface
             return;
         }
 
+        $sporeEvent = new PlayerVariableEvent($player, PlayerVariableEnum::SPORE, $playerEvent->getQuantity(), $playerEvent->getTags(), $playerEvent->getTime());
+        $sporeEvent->setAuthor($playerEvent->getAuthor());
+        $sporeEvent->setGameEquipment($playerEvent->getGameEquipment());
+
         if ($player->getVariableByName(PlayerVariableEnum::SPORE)->isMax() && !$player->isMush()) {
-            $this->eventService->callEvent($playerEvent, PlayerEvent::CONVERSION_PLAYER);
+            $this->eventService->callEvent($sporeEvent, PlayerEvent::CONVERSION_PLAYER);
         } elseif ($playerEvent->getRoundedQuantity() > 0) {
-            $this->eventService->callEvent($playerEvent, PlayerEvent::INFECTION_PLAYER);
+            $this->eventService->callEvent($sporeEvent, PlayerEvent::INFECTION_PLAYER);
         }
     }
 

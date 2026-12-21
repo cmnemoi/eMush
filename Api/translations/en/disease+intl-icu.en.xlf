@@ -128,7 +128,7 @@
       </segment>
       <segment id="description" state="translated">
         <source>mush_allergy.description</source>
-        <target>Contact with Mush gives you horrible, painful blisters.</target>
+        <target>Contact with Mush gives you horrible, painful blisters.[translation need update]</target>
       </segment>
     </unit>
     <unit id="quincks_oedema">

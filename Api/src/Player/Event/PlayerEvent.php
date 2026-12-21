@@ -126,7 +126,7 @@ class PlayerEvent extends PlayerCycleEvent implements LoggableEventInterface, Tr
         return $title;
     }
 
-    public function setGameEquipment(GameEquipment $gameEquipment): void
+    public function setGameEquipment(?GameEquipment $gameEquipment): void
     {
         $this->gameEquipment = $gameEquipment;
     }
@@ -137,6 +137,11 @@ class PlayerEvent extends PlayerCycleEvent implements LoggableEventInterface, Tr
             throw new \Exception('Event do not have gameEquipment set.');
         }
 
+        return $this->gameEquipment;
+    }
+
+    public function getGameEquipment(): ?GameEquipment
+    {
         return $this->gameEquipment;
     }
 

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mush\Tests\functional\Disease\Listener;
 
 use Mush\Action\Actions\Consume;
+use Mush\Action\Actions\Infect;
 use Mush\Action\Actions\Move;
 use Mush\Action\Actions\Repair;
 use Mush\Action\Actions\Take;
@@ -28,6 +29,7 @@ use Mush\Modifier\Enum\ModifierRequirementEnum;
 use Mush\Place\Enum\RoomEnum;
 use Mush\RoomLog\Entity\RoomLog;
 use Mush\Status\Enum\EquipmentStatusEnum;
+use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 
@@ -151,29 +153,9 @@ final class SymptomsActionSubscriberCest extends AbstractFunctionalTest
         $this->thenISeeTheFollowingLogInPlayerRoom(SymptomEnum::SNEEZING, $I);
     }
 
-    public function testMushSneezingSymptom(FunctionalTester $I): void
-    {
-        $this->givenPlayerHasDisease(DiseaseEnum::MUSH_ALLERGY->toString());
-
-        // given mush_sneezing does not have random_16 requirement
-        $this->player->getModifiers()
-            ->getByModifierNameOrThrow(SymptomEnum::SNEEZING)->getEventModifierConfigOrThrow()
-            ->setModifierActivationRequirements([
-                $I->grabEntityFromRepository(ModifierActivationRequirement::class, ['name' => 'player_in_room_mush']),
-            ]);
-
-        // given player2 is Mush in medlab
-        $this->convertPlayerToMush($I, $this->player2);
-        $this->player2->setPlace($this->daedalus->getPlaceByName(RoomEnum::MEDLAB));
-
-        $this->move->execute();
-
-        $this->thenISeeTheFollowingLogInPlayerRoom(SymptomEnum::SNEEZING, $I);
-    }
-
     public function testVomitingOnConsumeSymptom(FunctionalTester $I): void
     {
-        $this->givenPlayerHasDisease(DiseaseEnum::FOOD_POISONING->toString());
+        $this->givenPlayerHasDisease(DiseaseEnum::ACID_REFLUX->toString());
 
         $consume = $I->grabService(Consume::class);
 
@@ -189,16 +171,15 @@ final class SymptomsActionSubscriberCest extends AbstractFunctionalTest
         $consume->execute();
 
         $this->thenISeeTheFollowingLogInPlayerRoom(SymptomEnum::VOMITING, $I);
+
+        $I->assertTrue($this->player->hasStatus(PlayerStatusEnum::DIRTY));
+        // kuan ti should also be dirty as he is in the same room
+        $I->assertTrue($this->kuanTi->hasStatus(PlayerStatusEnum::DIRTY));
     }
 
     public function testVomitingOnMoveSymptom(FunctionalTester $I): void
     {
         $this->givenPlayerHasDisease(DiseaseEnum::SLIGHT_NAUSEA->toString());
-
-        // given vomiting_move_random_40 does not have random_40 requirement
-        $this->player->getModifiers()
-            ->getByModifierNameOrThrow(SymptomEnum::VOMITING)->getEventModifierConfigOrThrow()
-            ->setModifierActivationRequirements([]);
 
         $this->move->execute();
 
@@ -319,6 +300,93 @@ final class SymptomsActionSubscriberCest extends AbstractFunctionalTest
         ]);
     }
 
+    public function mushAllergyDeadlyShouldKillPlayerOnReceivingSpore(FunctionalTester $I): void
+    {
+        // given Kuan Ti has mush allergy
+        $this->playerDiseaseService->createDiseaseFromName(DiseaseEnum::MUSH_ALLERGY->toString(), $this->kuanTi);
+
+        // given chun is mush with spores
+        $this->convertPlayerToMush($I, $this->chun);
+        $this->chun->setSpores(1);
+
+        // when Chun infect kuan ti
+        $infect = $I->grabService(Infect::class);
+        $infect->loadParameters(
+            actionConfig: $I->grabEntityFromRepository(ActionConfig::class, ['name' => 'infect']),
+            actionProvider: $this->kuanTi,
+            player: $this->chun,
+            target: $this->kuanTi,
+        );
+
+        $infect->execute();
+
+        // we should see a spore allergy log
+        $I->seeInRepository(RoomLog::class, [
+            'log' => SymptomEnum::SPORE_ALLERGY_DEADLY,
+            'visibility' => 'public',
+        ]);
+
+        // kuan ti should be dead
+        $I->assertTrue($this->kuanTi->isDead());
+    }
+
+    public function mushAllergyDeadlyShouldKillPlayerOnReceivingSporeEvenIfConverted(FunctionalTester $I): void
+    {
+        // given Kuan Ti has mush allergy
+        $this->playerDiseaseService->createDiseaseFromName(DiseaseEnum::MUSH_ALLERGY->toString(), $this->kuanTi);
+
+        // given chun is mush with spores
+        $this->convertPlayerToMush($I, $this->chun);
+        $this->chun->setSpores(1);
+
+        // given kuan ti is ready to be converted
+        $this->kuanTi->setSpores(2);
+
+        // when Chun infect kuan ti
+        $infect = $I->grabService(Infect::class);
+        $infect->loadParameters(
+            actionConfig: $I->grabEntityFromRepository(ActionConfig::class, ['name' => 'infect']),
+            actionProvider: $this->kuanTi,
+            player: $this->chun,
+            target: $this->kuanTi,
+        );
+
+        $infect->execute();
+
+        // we should see a spore allergy log
+        $I->seeInRepository(RoomLog::class, [
+            'log' => SymptomEnum::SPORE_ALLERGY_DEADLY,
+            'visibility' => 'public',
+        ]);
+
+        // kuan ti should be dead
+        $I->assertTrue($this->kuanTi->isDead());
+    }
+
+    public function mushAllergyNOTDeadlyShouldGivePlayerOedemaOnReceivingSpore(FunctionalTester $I): void
+    {
+        // given Kuan Ti has mush allergy
+        $this->playerDiseaseService->createDiseaseFromName(DiseaseEnum::BLACK_BITE->toString(), $this->kuanTi);
+
+        // given chun is mush with spores
+        $this->convertPlayerToMush($I, $this->chun);
+        $this->chun->setSpores(1);
+
+        // when Chun infect kuan ti
+        $infect = $I->grabService(Infect::class);
+        $infect->loadParameters(
+            actionConfig: $I->grabEntityFromRepository(ActionConfig::class, ['name' => 'infect']),
+            actionProvider: $this->kuanTi,
+            player: $this->chun,
+            target: $this->kuanTi,
+        );
+
+        $infect->execute();
+
+        // kuan ti should have oedema
+        $I->assertTrue($this->kuanTi->hasMedicalConditionByName(DiseaseEnum::QUINCKS_OEDEMA->toString()));
+    }
+
     // biting happens on cycle change, not on action -- no test needed here (go see Api/tests/functional/Disease/Event/PlayerEventCest.php)
 
     private function givenPlayerHasDisease(string $diseaseName): PlayerDisease
@@ -336,7 +404,6 @@ final class SymptomsActionSubscriberCest extends AbstractFunctionalTest
             RoomLog::class,
             [
                 'place' => $this->player->getPlace()->getLogName(),
-                'playerInfo' => $this->player->getPlayerInfo()->getId(),
                 'log' => $logKey,
                 'visibility' => VisibilityEnum::PUBLIC,
             ]

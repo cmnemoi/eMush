@@ -15,6 +15,12 @@ class ModifierActivationRequirementData
 
     public static array $dataArray = [
         [
+            'name' => 'random_8',
+            'activationRequirementName' => 'random',
+            'activationRequirement' => null,
+            'value' => 8,
+        ],
+        [
             'name' => 'random_10',
             'activationRequirementName' => 'random',
             'activationRequirement' => null,

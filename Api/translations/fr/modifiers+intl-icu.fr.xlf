@@ -172,6 +172,12 @@
         <target>Impossible de **réparer**.</target>
       </segment>
     </unit>
+    <unit id="prevent_consume_actions_on_pre.action">
+      <segment id="description" state="translated">
+        <source>prevent_consume_actions_on_pre.action.description</source>
+        <target>Impossible de **Consommer de la nourriture**.(N'inclut pas les médicaments)</target>
+      </segment>
+    </unit>
     <unit id="prevent_shoot_on_pre.action">
       <segment id="description" state="translated">
         <source>prevent_shoot_on_pre.action.description</source>
@@ -304,6 +310,24 @@
         <target>Fait subir le symptôme **Fatigue Chronique**.</target>
       </segment>
     </unit>
+    <unit id="empty_stomach_on_post.action">
+      <segment id="description" state="translated">
+        <source>empty_stomach_on_post.action.description</source>
+        <target>Fait subir le symptôme **Estomac Vide**.</target>
+      </segment>
+    </unit>
+    <unit id="spore_allergy_deadly_on_change.variable">
+      <segment id="description" state="translated">
+        <source>spore_allergy_deadly_on_change.variable.description</source>
+        <target>Fait subir le symptôme **Mort Violente** au moindre contact avec une spore.</target>
+      </segment>
+    </unit>
+    <unit id="spore_allergy_on_change.variable">
+      <segment id="description" state="translated">
+        <source>spore_allergy_on_change.variable.description</source>
+        <target>Fait subir le symptôme **Réaction Allergique** au moindre contact avec une spore.</target>
+      </segment>
+    </unit>
     <unit id="roll.action.percentage_decrease_percentageSuccess">
       <segment id="description" state="translated">
         <source>roll.action.percentage_decrease_percentageSuccess.description</source>
@@ -350,6 +374,18 @@
       <segment id="description" state="translated">
         <source>change.variable_decrease_satiety_new_cycle.description</source>
         <target>Vous perdez **{amount}** de satiété :st_belly_full: supplémentaire chaque cycle.</target>
+      </segment>
+    </unit>
+    <unit id="change.variable_increase_spore_if_player_is_not_mush">
+      <segment id="description" state="translated">
+        <source>change.variable_increase_spore_if_player_is_not_mush.description</source>
+        <target>Quand vous recevez une spore :spore: vous en recevez **{amount}** de plus.</target>
+      </segment>
+    </unit>
+    <unit id="apply.cost_set_value_actionPoint_action_mush_if_player_is_not_mush">
+      <segment id="description" state="translated">
+        <source>apply.cost_set_value_actionPoint_action_mush_if_player_is_not_mush.description</source>
+        <target>Les actions Mush à votre encontre sont **gratuites**.</target>
       </segment>
     </unit>
   </file>

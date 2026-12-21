@@ -9,7 +9,9 @@ use Mush\Action\Entity\ActionResult\Success;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionImpossibleCauseEnum;
 use Mush\Action\Service\ActionServiceInterface;
+use Mush\Action\Validator\ClassConstraint;
 use Mush\Action\Validator\GameVariableLevel;
+use Mush\Action\Validator\HasSkill;
 use Mush\Action\Validator\HasStatus;
 use Mush\Action\Validator\PlaceType;
 use Mush\Game\Event\VariableEventInterface;
@@ -18,6 +20,7 @@ use Mush\Place\Enum\PlaceTypeEnum;
 use Mush\Player\Enum\PlayerVariableEnum;
 use Mush\Player\Event\PlayerVariableEvent;
 use Mush\RoomLog\Entity\LogParameterInterface;
+use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\PlaceStatusEnum;
 use Mush\Status\Service\StatusServiceInterface;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
@@ -42,6 +45,10 @@ final class TrapCloset extends AbstractAction
 
     public static function loadValidatorMetadata(ClassMetadata $metadata): void
     {
+        $metadata->addConstraint(new HasSkill([
+            'skill' => SkillEnum::TRAPPER,
+            'groups' => [ClassConstraint::VISIBILITY],
+        ]));
         $metadata->addConstraint(
             new GameVariableLevel([
                 'variableName' => PlayerVariableEnum::SPORE,

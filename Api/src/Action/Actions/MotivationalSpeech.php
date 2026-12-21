@@ -6,9 +6,12 @@ namespace Mush\Action\Actions;
 
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionImpossibleCauseEnum;
+use Mush\Action\Validator\ClassConstraint;
+use Mush\Action\Validator\HasSkill;
 use Mush\Action\Validator\HasStatus;
 use Mush\Action\Validator\PlaceType;
 use Mush\Player\Enum\PlayerVariableEnum;
+use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
 
@@ -28,6 +31,10 @@ final class MotivationalSpeech extends AbstractSpeech
 
     public static function loadValidatorMetadata(ClassMetadata $metadata): void
     {
+        $metadata->addConstraint(new HasSkill([
+            'skill' => SkillEnum::LEADER,
+            'groups' => [ClassConstraint::VISIBILITY],
+        ]));
         $metadata->addConstraint(new HasStatus([
             'status' => PlayerStatusEnum::GAGGED,
             'contain' => false,

@@ -314,6 +314,7 @@ final class RepairActionCest extends AbstractFunctionalTest
             tags: [],
             time: new \DateTime()
         );
+        $this->repairActionConfig = $door->getActionConfigByNameOrThrow(ActionEnum::REPAIR);
 
         return $door;
     }

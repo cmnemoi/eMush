@@ -8,10 +8,14 @@ use Mush\Action\Entity\ActionResult\ActionResult;
 use Mush\Action\Entity\ActionResult\Success;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Service\ActionServiceInterface;
+use Mush\Action\Validator\ClassConstraint;
+use Mush\Action\Validator\HasSkill;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\RoomLog\Entity\LogParameterInterface;
+use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Service\StatusServiceInterface;
+use Symfony\Component\Validator\Mapping\ClassMetadata;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
 final class NeronDepress extends AbstractAction
@@ -25,6 +29,14 @@ final class NeronDepress extends AbstractAction
         private StatusServiceInterface $statusService,
     ) {
         parent::__construct($eventService, $actionService, $validator);
+    }
+
+    public static function loadValidatorMetadata(ClassMetadata $metadata): void
+    {
+        $metadata->addConstraint(new HasSkill([
+            'skill' => SkillEnum::NERON_DEPRESSION,
+            'groups' => [ClassConstraint::VISIBILITY],
+        ]));
     }
 
     public function support(?LogParameterInterface $target, array $parameters): bool

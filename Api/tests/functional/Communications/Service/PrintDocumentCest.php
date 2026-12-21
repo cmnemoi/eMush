@@ -393,7 +393,7 @@ final class PrintDocumentCest extends AbstractFunctionalTest
     private function whenPlayerFixesTabulatrix(FunctionalTester $I): void
     {
         $repairAction = $I->grabService(Repair::class);
-        $actionConfig = $I->grabEntityFromRepository(ActionConfig::class, ['name' => ActionEnum::REPAIR->value . '_percent_12']);
+        $actionConfig = $this->tabulatrix->getActionConfigByNameOrThrow(ActionEnum::REPAIR);
         $actionConfig->setSuccessRate(100);
 
         $repairAction->loadParameters(
@@ -424,7 +424,7 @@ final class PrintDocumentCest extends AbstractFunctionalTest
     private function whenPlayerDismantlesTabulatrix(FunctionalTester $I): void
     {
         $dismantleAction = $I->grabService(Disassemble::class);
-        $actionConfig = $I->grabEntityFromRepository(ActionConfig::class, ['name' => ActionEnum::DISASSEMBLE->value . '_percent_25_cost_3']);
+        $actionConfig = $this->tabulatrix->getActionConfigByNameOrThrow(ActionEnum::DISASSEMBLE);
         $actionConfig->setSuccessRate(100);
 
         $dismantleAction->loadParameters(

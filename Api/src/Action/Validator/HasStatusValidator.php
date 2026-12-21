@@ -62,7 +62,8 @@ class HasStatusValidator extends ConstraintValidator
 
     private function checkCharges(?Status $status, HasStatus $constraint): bool
     {
-        if ($constraint->charge === HasStatus::ANY_CHARGE) {
+        // A missing status is already reported by the presence check: there is no charge to check.
+        if ($constraint->charge === HasStatus::ANY_CHARGE || $status === null) {
             return true;
         }
 

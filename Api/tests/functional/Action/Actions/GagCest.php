@@ -10,8 +10,8 @@ use Mush\Action\Actions\Gag;
 use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionImpossibleCauseEnum;
+use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\ToolItemEnum;
-use Mush\Equipment\Service\DeleteEquipmentServiceInterface;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -24,8 +24,8 @@ final class GagCest extends AbstractFunctionalTest
 {
     private ActionConfig $actionConfig;
     private Gag $gag;
-    private DeleteEquipmentServiceInterface $deleteEquipmentService;
     private GameEquipmentServiceInterface $gameEquipmentService;
+    private GameEquipment $ductTape;
 
     private PendingStatisticRepositoryInterface $pendingStatisticRepository;
 
@@ -34,7 +34,6 @@ final class GagCest extends AbstractFunctionalTest
         parent::_before($I);
         $this->actionConfig = $I->grabEntityFromRepository(ActionConfig::class, ['name' => ActionEnum::GAG->value]);
         $this->gag = $I->grabService(Gag::class);
-        $this->deleteEquipmentService = $I->grabService(DeleteEquipmentServiceInterface::class);
         $this->gameEquipmentService = $I->grabService(GameEquipmentServiceInterface::class);
 
         $this->pendingStatisticRepository = $I->grabService(PendingStatisticRepositoryInterface::class);
@@ -42,9 +41,9 @@ final class GagCest extends AbstractFunctionalTest
         $this->givenPlayerHasDuctTape();
     }
 
-    public function shouldNotBeVisibleIfPlayerDoesNotHaveDuctTape(FunctionalTester $I): void
+    public function shouldNotBeVisibleIfPlayerDoesNotCarryDuctTape(FunctionalTester $I): void
     {
-        $this->givenPlayerDoesNotHaveDuctTape();
+        $this->givenDuctTapeIsOnTheShelf();
 
         $this->whenPlayerTriesToGagPlayer2();
 
@@ -93,7 +92,7 @@ final class GagCest extends AbstractFunctionalTest
 
     private function givenPlayerHasDuctTape(): void
     {
-        $this->gameEquipmentService->createGameEquipmentFromName(
+        $this->ductTape = $this->gameEquipmentService->createGameEquipmentFromName(
             equipmentName: ToolItemEnum::DUCT_TAPE,
             equipmentHolder: $this->player,
             reasons: [],
@@ -101,12 +100,9 @@ final class GagCest extends AbstractFunctionalTest
         );
     }
 
-    private function givenPlayerDoesNotHaveDuctTape(): void
+    private function givenDuctTapeIsOnTheShelf(): void
     {
-        $ductTape = $this->player->getEquipmentByName(ToolItemEnum::DUCT_TAPE);
-        if ($ductTape !== null) {
-            $this->deleteEquipmentService->execute($ductTape);
-        }
+        $this->ductTape->setHolder($this->player->getPlace());
     }
 
     private function givenPlayer2IsGagged(): void
@@ -130,7 +126,7 @@ final class GagCest extends AbstractFunctionalTest
     {
         $this->gag->loadParameters(
             actionConfig: $this->actionConfig,
-            actionProvider: $this->player,
+            actionProvider: $this->ductTape,
             player: $this->player,
             target: $this->player2,
         );

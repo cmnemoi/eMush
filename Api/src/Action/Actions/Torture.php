@@ -9,6 +9,7 @@ use Mush\Action\Entity\ActionResult\Success;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Service\ActionServiceInterface;
 use Mush\Action\Validator\ClassConstraint;
+use Mush\Action\Validator\HasSkill;
 use Mush\Action\Validator\PlayerCanAffordSpecialistPoints;
 use Mush\Action\Validator\Reach;
 use Mush\Equipment\Enum\ReachEnum;
@@ -18,6 +19,7 @@ use Mush\Player\Enum\PlayerVariableEnum;
 use Mush\Player\Service\RemoveHealthFromPlayerServiceInterface;
 use Mush\RoomLog\Entity\LogParameterInterface;
 use Mush\RoomLog\Service\ActionHistoryRevealLogService;
+use Mush\Skill\Enum\SkillEnum;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 
@@ -37,6 +39,10 @@ final class Torture extends AbstractAction
 
     public static function loadValidatorMetadata(ClassMetadata $metadata): void
     {
+        $metadata->addConstraint(new HasSkill([
+            'skill' => SkillEnum::TORTURER,
+            'groups' => [ClassConstraint::VISIBILITY],
+        ]));
         $metadata->addConstraints([
             new Reach([
                 'reach' => ReachEnum::ROOM,

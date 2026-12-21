@@ -9,6 +9,8 @@ use Mush\Action\Entity\ActionResult\Success;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionImpossibleCauseEnum;
 use Mush\Action\Service\ActionServiceInterface;
+use Mush\Action\Validator\ClassConstraint;
+use Mush\Action\Validator\HasSkill;
 use Mush\Action\Validator\HasStatus;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\RoomLog\Entity\LogParameterInterface;
@@ -36,6 +38,10 @@ final class AdaptEpigenetics extends AbstractAction
 
     public static function loadValidatorMetadata(ClassMetadata $metadata): void
     {
+        $metadata->addConstraint(new HasSkill([
+            'skill' => SkillEnum::EPIGENETICS,
+            'groups' => [ClassConstraint::VISIBILITY],
+        ]));
         $metadata->addConstraints([
             new HasStatus([
                 'status' => PlayerStatusEnum::HAS_ADAPTED_EPIGENETICS,

@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Mush\Action\Actions\Disassemble;
 use Mush\Action\Actions\Sabotage;
 use Mush\Action\Entity\ActionConfig;
+use Mush\Action\Enum\ActionEnum;
 use Mush\Chat\Entity\Channel;
 use Mush\Chat\Enum\ChannelScopeEnum;
 use Mush\Daedalus\Entity\Daedalus;
@@ -55,7 +56,6 @@ final class CycleEventCest extends AbstractFunctionalTest
     private Sabotage $sabotageAction;
 
     private ActionConfig $dismantleActionConfig;
-    private ActionConfig $sabotageActionConfig;
 
     private EventServiceInterface $eventService;
     private GameEquipmentServiceInterface $equipmentService;
@@ -74,8 +74,6 @@ final class CycleEventCest extends AbstractFunctionalTest
         $this->dismantleActionConfig->setSuccessRate(100);
         $this->dismantleAction = $I->grabService(Disassemble::class);
 
-        $this->sabotageActionConfig = $I->grabEntityFromRepository(ActionConfig::class, ['name' => 'sabotage_percent_12']);
-        $this->sabotageActionConfig->setSuccessRate(100);
         $this->sabotageAction = $I->grabService(Sabotage::class);
     }
 
@@ -625,7 +623,7 @@ final class CycleEventCest extends AbstractFunctionalTest
     private function whenKuanTiBreaks(GameEquipment $gameEquipment): void
     {
         $this->sabotageAction->loadParameters(
-            actionConfig: $this->sabotageActionConfig,
+            actionConfig: $gameEquipment->getActionConfigByNameOrThrow(ActionEnum::SABOTAGE)->setSuccessRate(100),
             actionProvider: $gameEquipment,
             player: $this->kuanTi,
             target: $gameEquipment

@@ -285,7 +285,7 @@ final class SymptomsActionSubscriberCest extends AbstractFunctionalTest
         // when Chun repair with 0% success
         $repair = $I->grabService(Repair::class);
         $repair->loadParameters(
-            actionConfig: $I->grabEntityFromRepository(ActionConfig::class, ['name' => 'repair_percent_1'])->setSuccessRate(0),
+            actionConfig: $fuelTank->getActionConfigByNameOrThrow(ActionEnum::REPAIR)->setSuccessRate(0),
             actionProvider: $fuelTank,
             player: $this->chun,
             target: $fuelTank,

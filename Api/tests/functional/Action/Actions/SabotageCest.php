@@ -6,6 +6,7 @@ namespace Mush\Tests\functional\Action\Actions;
 
 use Mush\Action\Actions\Sabotage;
 use Mush\Action\Entity\ActionConfig;
+use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionImpossibleCauseEnum;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Entity\GameItem;
@@ -213,6 +214,7 @@ final class SabotageCest extends AbstractFunctionalTest
             reasons: [],
             time: new \DateTime(),
         );
+        $this->sabotageActionConfig = $this->camera->getActionConfigByNameOrThrow(ActionEnum::SABOTAGE);
     }
 
     private function givenCustomSabotageConfigRewardsWithTriumph(int $quantity): void

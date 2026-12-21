@@ -195,7 +195,7 @@ final class ActionSideEffectServiceCest extends AbstractFunctionalTest
 
         $this->petCatAction->loadParameters(
             actionConfig: $this->action,
-            actionProvider: $this->player1,
+            actionProvider: $cat,
             player: $this->player1,
             target: $cat,
         );

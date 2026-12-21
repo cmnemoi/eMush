@@ -470,11 +470,13 @@ final class ConsumeActionCest extends AbstractFunctionalTest
 
     private function whenKuanTiConsumesTheRation(): void
     {
+        $ration = $this->kuanTi->getEquipmentByName(GameRationEnum::STANDARD_RATION);
+
         $this->consumeAction->loadParameters(
-            actionConfig: $this->consumeConfig,
-            actionProvider: $this->kuanTi->getEquipmentByName(GameRationEnum::STANDARD_RATION),
+            actionConfig: $ration->getActionConfigByNameOrThrow(ActionEnum::CONSUME),
+            actionProvider: $ration,
             player: $this->kuanTi,
-            target: $this->kuanTi->getEquipmentByName(GameRationEnum::STANDARD_RATION),
+            target: $ration,
         );
         $this->consumeAction->execute();
     }

@@ -9,6 +9,8 @@ use Mush\Action\Entity\ActionResult\Success;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionImpossibleCauseEnum;
 use Mush\Action\Service\ActionServiceInterface;
+use Mush\Action\Validator\ClassConstraint;
+use Mush\Action\Validator\HasSkill;
 use Mush\Action\Validator\NumberPlayersAliveInRoom;
 use Mush\Game\Exception\GameException;
 use Mush\Game\Service\EventServiceInterface;
@@ -40,6 +42,10 @@ final class Learn extends AbstractAction
 
     public static function loadValidatorMetadata(ClassMetadata $metadata): void
     {
+        $metadata->addConstraint(new HasSkill([
+            'skill' => SkillEnum::APPRENTICE,
+            'groups' => [ClassConstraint::VISIBILITY],
+        ]));
         $metadata->addConstraint(
             new NumberPlayersAliveInRoom([
                 'mode' => NumberPlayersAliveInRoom::LESS_THAN,

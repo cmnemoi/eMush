@@ -267,14 +267,6 @@ class EventConfigData
         ],
         [
             'type' => 'variable_event_config',
-            'quantity' => -1,
-            'targetVariable' => PlayerVariableEnum::SATIETY,
-            'variableHolderClass' => ModifierHolderClassEnum::PLAYER,
-            'eventName' => VariableEventInterface::CHANGE_VARIABLE,
-            'name' => 'change.variable_player_-1_satiety',
-        ],
-        [
-            'type' => 'variable_event_config',
             'quantity' => 1,
             'targetVariable' => PlayerVariableEnum::SATIETY,
             'variableHolderClass' => ModifierHolderClassEnum::PLAYER,

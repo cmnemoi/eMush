@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mush\Modifier\Listener;
 
+use Mush\Game\Enum\EventPriorityEnum;
 use Mush\Modifier\Entity\Config\DirectModifierConfig;
 use Mush\Modifier\Service\ModifierCreationService;
 use Mush\Modifier\Service\ModifierListenerService\DeletePlayerRelatedModifiersService;
@@ -24,7 +25,7 @@ final class PlayerEventSubscriber implements EventSubscriberInterface
     {
         return [
             PlayerChangedPlaceEvent::class => 'onChangedPlace',
-            PlayerEvent::NEW_PLAYER => 'appliesDirectModifiers',
+            PlayerEvent::NEW_PLAYER => ['appliesDirectModifiers', EventPriorityEnum::HIGHEST],
             PlayerEvent::DEATH_PLAYER => ['deletePlayerRelatedModifiers'],
         ];
     }

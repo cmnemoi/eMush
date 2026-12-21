@@ -67,13 +67,10 @@
         <target>Fait subir le symptôme **Éruptions**.</target>
       </segment>
     </unit>
-    <unit id="roll.percentage_increase_cycle_disease">
+    <unit id="roll.percentage_increase_percentageSuccess_cycle_disease">
       <segment id="description" state="translated">
-        <source>roll.percentage_increase_cycle_disease.description</source>
-        <target>{amount, select,
-                    100 {Chaque cycle, fait tomber malade.}
-                    other {Chaque cycle, **+{amount} %** de chances de tomber malade.}
-                    }</target>
+        <source>roll.percentage_increase_percentageSuccess_cycle_disease.description</source>
+        <target>Augmente vos chances de tomber malade au changement de cycle.</target>
       </segment>
     </unit>
     <unit id="prevent_move_on_pre.action">
@@ -161,6 +158,18 @@
       <segment id="description" state="translated">
         <source>prevent_piloting_on_pre.action.description</source>
         <target>Impossible de **piloter**.</target>
+      </segment>
+    </unit>
+    <unit id="prevent_cook_on_pre.action">
+      <segment id="description" state="translated">
+        <source>prevent_cook_on_pre.action.description</source>
+        <target>Impossible de **cuisiner**.</target>
+      </segment>
+    </unit>
+    <unit id="prevent_repair_on_pre.action">
+      <segment id="description" state="translated">
+        <source>prevent_repair_on_pre.action.description</source>
+        <target>Impossible de **réparer**.</target>
       </segment>
     </unit>
     <unit id="prevent_shoot_on_pre.action">
@@ -317,6 +326,30 @@
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_travel.launched.description</source>
         <target>Vous perdez **{amount}** {emote} à chaque déplacement du Daedalus.</target>
+      </segment>
+    </unit>
+    <unit id="change.variable_increase_healthPoint_hit_attack">
+      <segment id="description" state="translated">
+        <source>change.variable_increase_healthPoint_hit_attack.description</source>
+        <target>Vos attaques au corps à corps infligent **{amount, plural, =1 {# dégât} other {# dégâts}}** de moins.</target>
+      </segment>
+    </unit>
+    <unit id="change.variable_decrease_healthPoint">
+      <segment id="description" state="translated">
+        <source>change.variable_decrease_healthPoint.description</source>
+        <target>Vous subissez **{amount, plural, =1 {# dégât} other {# dégâts}}** supplémentaire qu'importe l'origine.</target>
+      </segment>
+    </unit>
+    <unit id="change.variable_decrease_actionPoint_consume">
+      <segment id="description" state="translated">
+        <source>change.variable_decrease_actionPoint_consume.description</source>
+        <target>Vous gagnez **{amount}%** de :pa: en moins en consommant de la nourriture.</target>
+      </segment>
+    </unit>
+    <unit id="change.variable_decrease_satiety_new_cycle">
+      <segment id="description" state="translated">
+        <source>change.variable_decrease_satiety_new_cycle.description</source>
+        <target>Vous perdez **{amount}** de satiété :st_belly_full: supplémentaire chaque cycle.</target>
       </segment>
     </unit>
   </file>

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Mush\Tests\functional\Disease\Event;
 
+use Mush\Disease\Entity\Config\DiseaseConfig;
 use Mush\Disease\Enum\DiseaseEnum;
 use Mush\Disease\Enum\DisorderEnum;
 use Mush\Disease\Enum\SymptomEnum;
@@ -146,6 +147,11 @@ final class PlayerEventCest extends AbstractFunctionalTest
 
     public function testDiseaseDoesNotActTwiceOnPlayerNewCycleEvent(FunctionalTester $I): void
     {
+        // modify cold disease to have a modifier that remove AP
+        /** @var DiseaseConfig $diseaseConfig */
+        $diseaseConfig = $I->grabEntityFromRepository(DiseaseConfig::class, ['diseaseName' => DiseaseEnum::COLD->value]);
+        $diseaseConfig->setModifierConfigs(['modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_30']);
+
         // given player has a disease
         $disease = $this->playerDiseaseService->createDiseaseFromName(
             diseaseName: DiseaseEnum::COLD->toString(),
@@ -163,13 +169,6 @@ final class PlayerEventCest extends AbstractFunctionalTest
         $disease2->setDuration(10);
 
         $initialAP = $this->player->getActionPoint();
-
-        // given the modifier of the disease always triggers at cycle change
-        // note : this modifier removes 1 AP to the player
-        /** @var TriggerEventModifierConfig $modifierConfig */
-        $modifierConfig = $disease->getModifierConfigs()->first();
-        $modifierConfig->setModifierActivationRequirements([]);
-        $I->haveInRepository($modifierConfig);
 
         // when player has a new cycle
         $playerEvent = new PlayerEvent(

@@ -27,7 +27,9 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [8, 12],
                 modifierConfigs: [
-                    'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_20',
+                    'modifier_for_player_set_-1movementPoint_on_new_cycle_if_random_30',
+                    'direct_modifier_player_-3_max_moralPoint',
+                    'modifier_for_player_+1healthPoint_on_hit_or_attack',
                 ],
             ),
             new DiseaseConfigDto(
@@ -83,8 +85,9 @@ class DiseaseConfigData
                 duration: [12, 20],
                 modifierConfigs: [
                     'modifier_for_player_set_-2actionPoint_on_post.action_if_reason_consume',
+                    'modifier_for_player_set_-2healthPoint_on_post.action_if_reason_consume',
+                    'modifier_for_player_set_-2moralPoint_on_post.action_if_reason_consume',
                     'vomiting_consume',
-                    'vomiting_move_random_40',
                 ],
             ),
             new DiseaseConfigDto(
@@ -100,6 +103,7 @@ class DiseaseConfigData
                     'cycle_dirtiness_random_40',
                     'vomiting_move_random_40',
                     'vomiting_consume',
+                    'modifier_for_player_set_-1movementPoint_on_new_cycle_if_random_30',
                 ],
             ),
             new DiseaseConfigDto(
@@ -108,9 +112,13 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [12, 20],
                 modifierConfigs: [
-                    'direct_modifier_player_-1_max_healthPoint',
-                    'direct_modifier_player_-1_max_moralPoint',
+                    'direct_modifier_player_-3_max_healthPoint',
+                    'direct_modifier_player_-3_max_moralPoint',
                     'modifier_for_player_set_-1movementPoint_on_new_cycle_if_random_50',
+                    'fitful_sleep_for_player_-1actionPoint_on_new_cycle_if_random_30_if_player_status_lying_down',
+                    'breakouts_on_move',
+                    'prevent_repair',
+                    'prevent_cook',
                 ],
             ),
             new DiseaseConfigDto(
@@ -136,8 +144,8 @@ class DiseaseConfigData
                 modifierConfigs: [
                     'direct_modifier_player_-2_max_healthPoint',
                     'direct_modifier_player_-2_max_moralPoint',
-                    'modifier_for_player_set_-1healthPoint_on_new_cycle_if_random_50',
-                    'modifier_for_player_set_-2actionPoint_on_new_cycle_if_random_40',
+                    'modifier_for_player_set_-2healthPoint_on_new_cycle_if_random_50',
+                    'modifier_for_player_set_-1movementPoint_on_new_cycle_if_random_40',
                 ],
             ),
             new DiseaseConfigDto(
@@ -146,10 +154,10 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [20, 32],
                 modifierConfigs: [
-                    'direct_modifier_player_-2_max_moralPoint',
-                    'modifier_for_player_set_-2actionPoint_on_new_cycle_if_random_40',
-                    'modifier_for_player_x0.9percentage_on_action_shoot',
+                    'direct_modifier_player_-3_max_moralPoint',
+                    'direct_modifier_player_-3_max_healthPoint',
                     'breakouts_on_move',
+                    'modifier_for_target_player_-2healthPoint_on_everything',
                 ],
             ),
             new DiseaseConfigDto(
@@ -168,9 +176,10 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [8, 12],
                 modifierConfigs: [
-                    'modifier_for_player_set_-1actionPoint_on_new_cycle_if_random_20',
-                    'modifier_for_player_+10percentage_on_cycle_disease',
-                    'fitful_sleep_for_player_-1actionPoint_on_new_cycle_if_random_16_if_player_status_lying_down',
+                    'modifier_for_player_+100percentage_on_cycle_disease',
+                    'fitful_sleep_for_player_-1actionPoint_on_new_cycle_if_random_30_if_player_status_lying_down',
+                    'cycle_dirtiness_random_10',
+                    'modifier_for_player_set_-1movementPoint_on_new_cycle_if_random_50',
                 ],
             ),
             new DiseaseConfigDto(
@@ -207,6 +216,7 @@ class DiseaseConfigData
                     'drooling_on_move',
                     'biting_on_cycle',
                     'psychotic_attacks_on_move',
+                    'modifier_for_target_player_-1healthPoint_on_everything',
                 ],
             ),
             new DiseaseConfigDto(
@@ -236,7 +246,8 @@ class DiseaseConfigData
                 type: MedicalConditionTypeEnum::DISEASE,
                 duration: [20, 32],
                 modifierConfigs: [
-                    'modifier_for_player_set_-1satiety_on_new_cycle',
+                    'on_player_-3_satiety_on_new_cycle',
+                    'on_player_x0.5_AP_on_consume_action',
                 ],
             ),
             new DiseaseConfigDto(
@@ -257,6 +268,7 @@ class DiseaseConfigData
                     'direct_modifier_player_-1_max_healthPoint',
                     'vomiting_consume',
                     'vomiting_move_random_40',
+                    'modifier_for_target_player_-1healthPoint_on_everything',
                 ],
             ),
             new DiseaseConfigDto(

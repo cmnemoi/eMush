@@ -13,34 +13,28 @@
         <target>change.variable.decrease_on_player.new.cycle.description</target>
       </segment>
     </unit>
-    <unit id="change.variable.decrease_on_infection.player">
-      <segment id="description" state="translated">
-        <source>change.variable.decrease_on_infection.player.description</source>
-        <target>change.variable.decrease_on_infection.player.description</target>
-      </segment>
-    </unit>
     <unit id="change.variable.decrease_on_post.action">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_post.action.description</source>
         <target>change.variable.decrease_on_post.action.description</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_move">
+    <unit id="apply.cost_increase_movementPoint_move">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_move.description</source>
-        <target>apply.cost_increase_move.description</target>
+        <source>apply.cost_increase_movementPoint_move.description</source>
+        <target>apply.cost_increase_movementPoint_move.description</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase">
+    <unit id="apply.cost_increase_actionPoint">
       <segment id="description" state="translated">
-        <source>apply.cost_increase.description</source>
-        <target>apply.cost_increase.description</target>
+        <source>apply.cost_increase_actionPoint.description</source>
+        <target>apply.cost_increase_actionPoint.description</target>
       </segment>
     </unit>
-    <unit id="roll.action.percentage_decrease_shoot">
+    <unit id="roll.action.percentage_decrease_percentageSuccess_shoot">
       <segment id="description" state="translated">
-        <source>roll.action.percentage_decrease_shoot.description</source>
-        <target>roll.action.percentage_decrease_shoot.description</target>
+        <source>roll.action.percentage_decrease_percentageSuccess_shoot.description</source>
+        <target>roll.action.percentage_decrease_percentageSuccess_shoot.description</target>
       </segment>
     </unit>
     <unit id="biting_on_player.new.cycle">
@@ -53,12 +47,6 @@
       <segment id="description" state="translated">
         <source>breakouts_on_post.action.description</source>
         <target>breakouts_on_post.action.description</target>
-      </segment>
-    </unit>
-    <unit id="roll.percentage_increase_cycle_disease">
-      <segment id="description" state="translated">
-        <source>roll.percentage_increase_cycle_disease.description</source>
-        <target>roll.percentage_increase_cycle_disease.description</target>
       </segment>
     </unit>
     <unit id="prevent_move_on_pre.action">
@@ -205,34 +193,34 @@
         <target>change.variable.increase_on_player.new.cycle.description</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_move_if_player_in_room_four_people">
+    <unit id="apply.cost_increase_movementPoint_move_if_player_in_room_four_people">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_move_if_player_in_room_four_people.description</source>
-        <target>apply.cost_increase_move_if_player_in_room_four_people.description</target>
+        <source>apply.cost_increase_movementPoint_move_if_player_in_room_four_people.description</source>
+        <target>apply.cost_increase_movementPoint_move_if_player_in_room_four_people.description</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_if_player_in_room_four_people">
+    <unit id="apply.cost_increase_actionPoint_if_player_in_room_four_people">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_if_player_in_room_four_people.description</source>
-        <target>apply.cost_increase_if_player_in_room_four_people.description</target>
+        <source>apply.cost_increase_actionPoint_if_player_in_room_four_people.description</source>
+        <target>apply.cost_increase_actionPoint_if_player_in_room_four_people.description</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_move_if_item_in_room_schrodinger">
+    <unit id="apply.cost_increase_movementPoint_move_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_move_if_item_in_room_schrodinger.description</source>
-        <target>apply.cost_increase_move_if_item_in_room_schrodinger.description</target>
+        <source>apply.cost_increase_movementPoint_move_if_item_in_room_schrodinger.description</source>
+        <target>apply.cost_increase_movementPoint_move_if_item_in_room_schrodinger.description</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_if_item_in_room_schrodinger.description</source>
-        <target>apply.cost_increase_if_item_in_room_schrodinger.description</target>
+        <source>apply.cost_increase_actionPoint_if_item_in_room_schrodinger.description</source>
+        <target>apply.cost_increase_actionPoint_if_item_in_room_schrodinger</target>
       </segment>
     </unit>
     <unit id="roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship">
       <segment id="description" state="initial">
-        <source>roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship.description</source>
-        <target>roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship.description</target>
+        <source>roll.action.percentage_decrease_percentageSuccess_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship.description</source>
+        <target>roll.action.percentage_decrease_percentageSuccess_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship</target>
       </segment>
     </unit>
   </file>

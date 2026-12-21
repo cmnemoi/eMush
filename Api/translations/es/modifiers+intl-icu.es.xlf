@@ -16,33 +16,27 @@
   }.</target>
       </segment>
     </unit>
-    <unit id="change.variable.decrease_on_infection.player">
-      <segment id="description" state="translated">
-        <source>change.variable.decrease_on_infection.player.description</source>
-        <target>Pierdes **{amount}** {emote} cada vez que recibes una espora.</target>
-      </segment>
-    </unit>
     <unit id="change.variable.decrease_on_post.action">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_post.action.description</source>
         <target>Por cada acción **{action_name}**, pierdes **{amount}** {emote}.</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_move">
+    <unit id="apply.cost_increase_movementPoint_move">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_move.description</source>
+        <source>apply.cost_increase_movementPoint_move.description</source>
         <target>Cada desplazamiento consume **{amount}** :pm: más.</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase">
+    <unit id="apply.cost_increase_actionPoint">
       <segment id="description" state="translated">
-        <source>apply.cost_increase.description</source>
+        <source>apply.cost_increase_actionPoint.description</source>
         <target>Todas tus acciones consumen **{amount}** {emote} más.</target>
       </segment>
     </unit>
-    <unit id="roll.action.percentage_decrease_shoot">
+    <unit id="roll.action.percentage_decrease_percentageSuccess_shoot">
       <segment id="description" state="translated">
-        <source>roll.action.percentage_decrease_shoot.description</source>
+        <source>roll.action.percentage_decrease_percentageSuccess_shoot.description</source>
         <target>Precisión con armas de fuego **- {amount}%**.</target>
       </segment>
     </unit>
@@ -56,15 +50,6 @@
       <segment id="description" state="translated">
         <source>breakouts_on_post.action.description</source>
         <target>Provoca el síntoma **Erupciones**.</target>
-      </segment>
-    </unit>
-    <unit id="roll.percentage_increase_cycle_disease">
-      <segment id="description" state="translated">
-        <source>roll.percentage_increase_cycle_disease.description</source>
-        <target>{amount, select,
-  100 {Cada ciclo, te enfermas.}
-  other {Cada ciclo, **+{amount}%** de enfermarte.}
-  }</target>
       </segment>
     </unit>
     <unit id="prevent_move_on_pre.action">
@@ -220,33 +205,33 @@
   }</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_move_if_player_in_room_four_people">
+    <unit id="apply.cost_increase_movementPoint_move_if_player_in_room_four_people">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_move_if_player_in_room_four_people.description</source>
+        <source>apply.cost_increase_movementPoint_move_if_player_in_room_four_people.description</source>
         <target>Si hay al menos **4** personas en la sala, desplazarse consume **{amount}** {emote} más.</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_if_player_in_room_four_people">
+    <unit id="apply.cost_increase_actionPoint_if_player_in_room_four_people">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_if_player_in_room_four_people.description</source>
+        <source>apply.cost_increase_actionPoint_if_player_in_room_four_people.description</source>
         <target>Si hay al menos **4** personas en la sala, cada acción consume **{amount}** {emote} más.</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_move_if_item_in_room_schrodinger">
+    <unit id="apply.cost_increase_movementPoint_move_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_move_if_item_in_room_schrodinger.description</source>
+        <source>apply.cost_increase_movementPoint_move_if_item_in_room_schrodinger.description</source>
         <target>Cada desplazamiento consume **{amount}** :pm: más si hay un gato en la sala.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_if_item_in_room_schrodinger.description</source>
+        <source>apply.cost_increase_actionPoint_if_item_in_room_schrodinger.description</source>
         <target>Cada acción consume **{amount}** {emote} más si hay un gato en la sala.</target>
       </segment>
     </unit>
     <unit id="roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship">
       <segment id="description" state="translated">
-        <source>roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship.description</source>
+        <source>roll.action.percentage_decrease_percentageSuccess_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_shipdescription</source>
         <target>Las acciones **Disparar** tienen **{amount}%** menos de ser exitosas.</target>
       </segment>
     </unit>

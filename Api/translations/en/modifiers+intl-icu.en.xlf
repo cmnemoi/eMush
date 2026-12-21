@@ -16,33 +16,27 @@
                 }</target>
       </segment>
     </unit>
-    <unit id="change.variable.decrease_on_infection.player">
-      <segment id="description" state="translated">
-        <source>change.variable.decrease_on_infection.player.description</source>
-        <target>Lose **{amount}** {emote} whenever you receive a spore.</target>
-      </segment>
-    </unit>
     <unit id="change.variable.decrease_on_post.action">
       <segment id="description" state="translated">
         <source>change.variable.decrease_on_post.action.description</source>
         <target>For each **{action_name}** action, lose **{amount}** {emote}.</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_move">
+    <unit id="apply.cost_increase_movementPoint_move">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_move.description</source>
+        <source>apply.cost_increase_movementPoint_move.description</source>
         <target>Each move costs **{amount}** :pm: more.</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase">
+    <unit id="apply.cost_increase_actionPoint">
       <segment id="description" state="translated">
-        <source>apply.cost_increase.description</source>
+        <source>apply.cost_increase_actionPoint.description</source>
         <target>Each action costs **{amount}** {emote} more.</target>
       </segment>
     </unit>
-    <unit id="roll.action.percentage_decrease_shoot">
+    <unit id="roll.action.percentage_decrease_percentageSuccess_shoot">
       <segment id="description" state="translated">
-        <source>roll.action.percentage_decrease_shoot.description</source>
+        <source>roll.action.percentage_decrease_percentageSuccess_shoot.description</source>
         <target>Accuracy **-{amount}%**.</target>
       </segment>
     </unit>
@@ -56,15 +50,6 @@
       <segment id="description" state="translated">
         <source>breakouts_on_post.action.description</source>
         <target>Gives the symptom **Breakouts**.</target>
-      </segment>
-    </unit>
-    <unit id="roll.percentage_increase_cycle_disease">
-      <segment id="description" state="translated">
-        <source>roll.percentage_increase_cycle_disease.description</source>
-        <target>{amount, select,
-                    100 {Every cycle, fall ill.}
-                    other {Every cycle, **+{amount}%** chance to fall ill.}
-                    }</target>
       </segment>
     </unit>
     <unit id="prevent_move_on_pre.action">
@@ -220,33 +205,33 @@
                 }</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_move_if_player_in_room_four_people">
+    <unit id="apply.cost_increase_movementPoint_move_if_player_in_room_four_people">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_move_if_player_in_room_four_people.description</source>
+        <source>apply.cost_increase_movementPoint_move_if_player_in_room_four_people.description</source>
         <target>If there are at least **4** people in the room, each move costs **{amount}** :pm: more.</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_if_player_in_room_four_people">
+    <unit id="apply.cost_increase_actionPoint_if_player_in_room_four_people">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_if_player_in_room_four_people.description</source>
+        <source>apply.cost_increase_actionPoint_if_player_in_room_four_people.description</source>
         <target>If there are at least **4** people in the room, each action costs **{amount}** {emote} more.</target>
       </segment>
     </unit>
-    <unit id="apply.cost_increase_move_if_item_in_room_schrodinger">
+    <unit id="apply.cost_increase_movementPoint_move_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_move_if_item_in_room_schrodinger.description</source>
+        <source>apply.cost_increase_movementPoint_move_if_item_in_room_schrodinger.description</source>
         <target>Each move costs **{amount}** :pm: more with a cat present in the room.</target>
       </segment>
     </unit>
     <unit id="apply.cost_increase_if_item_in_room_schrodinger">
       <segment id="description" state="translated">
-        <source>apply.cost_increase_if_item_in_room_schrodinger.description</source>
+        <source>apply.cost_increase_actionPoint_if_item_in_room_schrodinger.description</source>
         <target>Each action costs **{amount}** {emote} more with a cat present in the room.</target>
       </segment>
     </unit>
     <unit id="roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship">
       <segment id="description" state="translated">
-        <source>roll.action.percentage_decrease_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship.description</source>
+        <source>roll.action.percentage_decrease_percentageSuccess_shoot_shoot_equipment_shoot_hunter_shoot_hunter_patrol_ship_shoot_random_hunter_shoot_random_hunter_patrol_ship.description</source>
         <target>**Shoot** actions are **{amount}%** less likely to succeed.</target>
       </segment>
     </unit>

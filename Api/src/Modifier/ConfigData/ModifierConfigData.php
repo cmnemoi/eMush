@@ -2603,6 +2603,21 @@ abstract class ModifierConfigData
                 eventActivationRequirements: [],
             ),
             new TriggerEventModifierConfigDto(
+                key: 'modifier_for_player_set_-1movementPoint_on_new_cycle_if_random_40',
+                name: null,
+                strategy: ModifierStrategyEnum::ADD_EVENT,
+                modifierRange: 'player',
+                modifierActivationRequirements: [
+                    'random_40',
+                ],
+                targetEvent: 'player.new.cycle',
+                priority: ModifierPriorityEnum::AFTER_INITIAL_EVENT,
+                applyWhenTargeted: true,
+                tagConstraints: [],
+                triggeredEvent: 'change.variable_player_-1_movementPoint',
+                eventActivationRequirements: [],
+            ),
+            new TriggerEventModifierConfigDto(
                 key: 'modifier_for_player_set_-1healthPoint_on_new_cycle_if_random_30',
                 name: null,
                 strategy: ModifierStrategyEnum::ADD_EVENT,

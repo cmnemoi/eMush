@@ -28,6 +28,9 @@ class ConsumableDisease
     #[ORM\OneToMany(targetEntity: ConsumableDiseaseAttribute::class, mappedBy: 'consumableDisease', cascade: ['all'])]
     private Collection $diseaseAttributes;
 
+    #[ORM\Column(type: 'integer', nullable: false, options: ['default' => 0])]
+    private int $healthyDuration = 0;
+
     public function __construct()
     {
         $this->diseaseAttributes = new ArrayCollection();
@@ -84,6 +87,18 @@ class ConsumableDisease
         if (!$this->diseaseAttributes->contains($diseaseAttribute)) {
             $this->diseaseAttributes->add($diseaseAttribute);
         }
+
+        return $this;
+    }
+
+    public function getHealthyDuration(): int
+    {
+        return $this->healthyDuration;
+    }
+
+    public function setHealthyDuration(int $healthyDuration): static
+    {
+        $this->healthyDuration = $healthyDuration;
 
         return $this;
     }

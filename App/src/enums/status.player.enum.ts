@@ -44,6 +44,7 @@ export enum StatusPlayerNameEnum {
     SPORE_SUCKER_USED = 'spore_sucker_used',
     PROTECTED_BY_PET = 'protected_by_pet',
     CAT_OWNER = 'cat_owner',
+    HEALTHY_FOOD = 'healthy_food',
 };
 
 export const statusPlayerEnum: {[index: string]: {icon: string}} = {
@@ -163,6 +164,9 @@ export const statusPlayerEnum: {[index: string]: {icon: string}} = {
     },
     [StatusPlayerNameEnum.IS_ANONYMOUS]: {
         'icon': getImgUrl('status/is_anonymous.png')
+    },
+    [StatusPlayerNameEnum.HEALTHY_FOOD]: {
+        'icon': getImgUrl('status/healthy_food.png')
     },
     [StatusPlayerNameEnum.MANKIND_ONLY_HOPE_STATUS]: {
         'icon': getImgUrl('ui_icons/beta_icon_small.png')

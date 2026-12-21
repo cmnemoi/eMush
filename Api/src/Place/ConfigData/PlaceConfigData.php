@@ -12,7 +12,7 @@ use Mush\Place\Enum\RoomEnum;
 /** @codeCoverageIgnore */
 class PlaceConfigData
 {
-    public static $dataArray = [
+    public static array $dataArray = [
         [
             'name' => 'bridge_default',
             'placeName' => 'bridge',

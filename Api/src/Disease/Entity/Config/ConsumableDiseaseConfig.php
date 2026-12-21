@@ -71,10 +71,6 @@ class ConsumableDiseaseConfig
     #[Groups(['consumable_disease_config_read', 'consumable_disease_config_write'])]
     private array $diseasesName = [];
 
-    #[ORM\Column(type: 'array', nullable: false)]
-    #[Groups(['consumable_disease_config_read', 'consumable_disease_config_write'])]
-    private array $curesName = [];
-
     // Store the chance (value) for the disease to appear (key)
     #[ORM\Column(type: 'array', nullable: false)]
     #[Groups(['consumable_disease_config_read', 'consumable_disease_config_write'])]
@@ -93,6 +89,10 @@ class ConsumableDiseaseConfig
     #[ORM\Column(type: 'array', nullable: false)]
     #[Groups(['consumable_disease_config_read', 'consumable_disease_config_write'])]
     private array $effectNumber;
+
+    #[ORM\Column(type: 'integer', nullable: false, options: ['default' => 0])]
+    #[Groups(['consumable_disease_config_read', 'consumable_disease_config_write'])]
+    private int $healthyFood = 0;
 
     #[ORM\OneToMany(targetEntity: ConsumableDiseaseAttribute::class, mappedBy: 'consumableDiseaseConfig', cascade: ['persist'])]
     private Collection $consumableAttributes;
@@ -135,6 +135,18 @@ class ConsumableDiseaseConfig
         return $this;
     }
 
+    public function getHealthyFood(): int
+    {
+        return $this->healthyFood;
+    }
+
+    public function setHealthyFood(int $healthyFood): self
+    {
+        $this->healthyFood = $healthyFood;
+
+        return $this;
+    }
+
     public function appendConfigKeyToName(string $configName): self
     {
         $this->name = $this->causeName . '_' . $configName;
@@ -150,18 +162,6 @@ class ConsumableDiseaseConfig
     public function setDiseasesName(array $diseasesName): self
     {
         $this->diseasesName = $diseasesName;
-
-        return $this;
-    }
-
-    public function getCuresName(): array
-    {
-        return $this->curesName;
-    }
-
-    public function setCuresName(array $curesName): self
-    {
-        $this->curesName = $curesName;
 
         return $this;
     }

@@ -6,41 +6,49 @@ namespace Mush\Disease\ConfigData;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Mush\Disease\Entity\Config\ConsumableDiseaseConfig;
+use Mush\Disease\Entity\Config\DiseaseCauseConfig;
 use Mush\Disease\Repository\ConsumableDiseaseConfigRepository;
+use Mush\Disease\Repository\DiseaseCauseConfigRepository;
 use Mush\Game\ConfigData\ConfigDataLoader;
 
 class ConsumableDiseaseConfigDataLoader extends ConfigDataLoader
 {
-    private ConsumableDiseaseConfigRepository $diseaseCauseConfigRepository;
-
     public function __construct(
         EntityManagerInterface $entityManager,
-        ConsumableDiseaseConfigRepository $diseaseCauseConfigRepository
+        private ConsumableDiseaseConfigRepository $consumableDiseaseConfigRepository,
+        private DiseaseCauseConfigRepository $diseaseCauseConfigRepository,
     ) {
         parent::__construct($entityManager);
-        $this->diseaseCauseConfigRepository = $diseaseCauseConfigRepository;
     }
 
     public function loadConfigsData(): void
     {
-        foreach (ConsumableDiseaseConfigData::$dataArray as $diseaseCauseConfigData) {
-            $diseaseCauseConfig = $this->diseaseCauseConfigRepository->findOneBy(['name' => $diseaseCauseConfigData['name']]);
+        foreach (ConsumableDiseaseConfigData::$dataArray as $consumableDiseaseConfigData) {
+            /** @var ?ConsumableDiseaseConfig $consumableDiseaseConfig */
+            $consumableDiseaseConfig = $this->consumableDiseaseConfigRepository->findOneBy(['name' => $consumableDiseaseConfigData['name']]);
 
-            if ($diseaseCauseConfig === null) {
-                $diseaseCauseConfig = new ConsumableDiseaseConfig();
+            if ($consumableDiseaseConfig === null) {
+                $consumableDiseaseConfig = new ConsumableDiseaseConfig();
             }
 
-            $diseaseCauseConfig
-                ->setName($diseaseCauseConfigData['name'])
-                ->setCauseName($diseaseCauseConfigData['causeName'])
-                ->setDiseasesName($diseaseCauseConfigData['diseasesName'])
-                ->setCuresName($diseaseCauseConfigData['curesName'])
-                ->setDiseasesChances($diseaseCauseConfigData['diseasesChances'])
-                ->setDiseasesDelayMin($diseaseCauseConfigData['diseasesDelayMin'])
-                ->setDiseasesDelayLength($diseaseCauseConfigData['diseasesDelayLength'])
-                ->setEffectNumber($diseaseCauseConfigData['effectNumber']);
+            $consumableDiseaseConfig
+                ->setName($consumableDiseaseConfigData['name'])
+                ->setCauseName($consumableDiseaseConfigData['causeName'])
+                ->setDiseasesChances($consumableDiseaseConfigData['diseasesChances'])
+                ->setDiseasesDelayMin($consumableDiseaseConfigData['diseasesDelayMin'])
+                ->setDiseasesDelayLength($consumableDiseaseConfigData['diseasesDelayLength'])
+                ->setEffectNumber($consumableDiseaseConfigData['effectNumber'])
+                ->setHealthyFood($consumableDiseaseConfigData['healthyFood']);
 
-            $this->entityManager->persist($diseaseCauseConfig);
+            if ($consumableDiseaseConfigData['diseaseCause'] !== null) {   /** @var ?DiseaseCauseConfig $cause */
+                $cause = $this->diseaseCauseConfigRepository->findOneBy(['causeName' => $consumableDiseaseConfigData['diseaseCause']]);
+                if ($cause === null) {
+                    throw new \Exception("Disease cause config {$consumableDiseaseConfigData['diseaseCause']} set by {$consumableDiseaseConfig->getName()} do not exist.");
+                }
+                $consumableDiseaseConfig->setDiseasesName($cause->getDiseases()->toArray());
+            }
+
+            $this->entityManager->persist($consumableDiseaseConfig);
         }
         $this->entityManager->flush();
     }

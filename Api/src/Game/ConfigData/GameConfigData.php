@@ -357,6 +357,7 @@ class GameConfigData
                     DaedalusStatusEnum::DISEASE_INCIDENT_COOLDOWN . '_default',
                     PlayerStatusEnum::ATTEMPT_DETACHED . '_default',
                     PlayerStatusEnum::ANONYMUSH_TEMPORARY . '_default',
+                    PlayerStatusEnum::HEALTHY_FOOD . '_default',
                 ],
                 'triumphConfigs' => array_map(static fn (TriumphConfigDto $triumphConfig) => $triumphConfig->name->toConfigKey('default'), TriumphConfigData::getAll()),
                 'hunterConfigs' => [

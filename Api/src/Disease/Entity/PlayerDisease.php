@@ -17,6 +17,7 @@ use Mush\Modifier\Entity\ModifierProviderInterface;
 use Mush\Modifier\Enum\ModifierStrategyEnum;
 use Mush\Player\Entity\Player;
 use Mush\Status\Entity\ChargeStatus;
+use Mush\Status\Enum\PlayerStatusEnum;
 
 #[ORM\Entity]
 #[ORM\Table(name: 'disease_player')]
@@ -121,6 +122,10 @@ class PlayerDisease implements ModifierProviderInterface
     {
         $amount = 1;
         if ($this->receivedMedication) {
+            ++$amount;
+        }
+
+        if ($this->isActive() && $this->player->hasStatus(PlayerStatusEnum::HEALTHY_FOOD)) {
             ++$amount;
         }
 

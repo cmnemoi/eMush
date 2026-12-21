@@ -7,6 +7,7 @@ namespace Mush\Achievement\Listener;
 use Mush\Achievement\Enum\StatisticEnum;
 use Mush\Achievement\Services\UpdatePlayerStatisticService;
 use Mush\Game\Enum\CharacterEnum;
+use Mush\Game\Enum\EventPriorityEnum;
 use Mush\Player\Event\PlayerCycleEvent;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -17,7 +18,7 @@ final class PlayerCycleEventSubscriber implements EventSubscriberInterface
     public static function getSubscribedEvents(): array
     {
         return [
-            PlayerCycleEvent::PLAYER_NEW_CYCLE => 'onPlayerNewCycle',
+            PlayerCycleEvent::PLAYER_NEW_CYCLE => ['onPlayerNewCycle', EventPriorityEnum::LOWEST],
         ];
     }
 

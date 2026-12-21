@@ -21,6 +21,7 @@ abstract class DiseaseCauseEnum
     public const string INFECTION = 'infection'; // receiving a spore through most means
     public const string MAKE_SICK = 'make_sick'; // bacterophilia
     public const string SURGERY = 'surgery'; // failing a surgery
+    public const string RAW_ALIEN_FOOD = 'raw_alien_food'; // steak / fish / insect
 
     // special reasons, used as tags only
     public const string OVERRODE = 'overrode';

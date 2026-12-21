@@ -119,6 +119,12 @@
         <target>Ce plant arrivera à maturité dans {quantity} cycles</target>
       </segment>
     </unit>
+    <unit id="healthy_food_effect">
+      <segment id="healthy_food_effect" state="translated">
+        <source>healthy_food_effect</source>
+        <target>Aide à combattre les maladies pendant **{quantity}** cycles.</target>
+      </segment>
+    </unit>
     <unit id="exploration_archive">
       <segment id="exploration_archive" state="translated">
         <source>exploration_archive</source>

@@ -14,22 +14,33 @@ use Mush\Disease\Enum\MedicalConditionTypeEnum;
 use Mush\Disease\Repository\ConsumableDiseaseRepository;
 use Mush\Equipment\Enum\GameDrugEnum;
 use Mush\Game\Entity\Collection\ProbaCollection;
+use Mush\Game\Service\Random\GetRandomIntegerServiceInterface;
 use Mush\Game\Service\RandomServiceInterface;
+use Symfony\Contracts\Service\Attribute\Required;
 
 class ConsumableDiseaseService implements ConsumableDiseaseServiceInterface
 {
+    public const int HEALTHY_STATUS_DURATION_MIN = 2;
+    public const int HEALTHY_STATUS_DURATION_MAX = 4;
     private ConsumableDiseaseRepository $consumableDiseaseRepository;
     private EntityManagerInterface $entityManager;
     private RandomServiceInterface $randomService;
+    private GetRandomIntegerServiceInterface $getRandomIntegerService;
 
     public function __construct(
         ConsumableDiseaseRepository $consumableDiseaseRepository,
         EntityManagerInterface $entityManager,
-        RandomServiceInterface $randomService
+        RandomServiceInterface $randomService,
     ) {
         $this->consumableDiseaseRepository = $consumableDiseaseRepository;
         $this->entityManager = $entityManager;
         $this->randomService = $randomService;
+    }
+
+    #[Required]
+    public function setGetRandomIntegerService(GetRandomIntegerServiceInterface $getRandomIntegerService): void
+    {
+        $this->getRandomIntegerService = $getRandomIntegerService;
     }
 
     public function removeAllConsumableDisease(Daedalus $daedalus): void
@@ -96,39 +107,26 @@ class ConsumableDiseaseService implements ConsumableDiseaseServiceInterface
             ->setName($name);
         $this->entityManager->persist($consumableDisease);
 
-        $effectsNumber = 0;
-        // if the ration is a fruit 0 to 4 effects should be dispatched among diseases, cures and extraEffects
+        // for now extra effect only work for diseases.
+        $diseaseAmount = 0;
         if (\count($consumableDiseaseConfig->getEffectNumber()) > 0) {
-            $effectsNumber = (int) $this->randomService->getSingleRandomElementFromProbaCollection(
+            $diseaseAmount = (int) $this->randomService->getSingleRandomElementFromProbaCollection(
                 $consumableDiseaseConfig->getEffectNumber()
             );
         }
-
         $diseasesNumberPossible = \count($consumableDiseaseConfig->getDiseasesName());
-        $curesNumberPossible = \count($consumableDiseaseConfig->getCuresName());
 
-        if ($effectsNumber > 0) {
-            // We chose 0 to 4 unique id for the effects
-            $pickedEffects = $this->randomService->getRandomElements(
-                range(
-                    1,
-                    $diseasesNumberPossible + $curesNumberPossible
-                ),
-                $effectsNumber
-            );
-
-            // Get the number of cures, disease and special effect from the id
-            $curesNumber = \count(array_filter($pickedEffects, static fn ($idEffect) => $idEffect <= $curesNumberPossible));
-
-            $diseasesNumber = $effectsNumber - $curesNumber;
-
-            if ($curesNumber > 0 && $curesNumberPossible > 0) {
-                $this->createMedicinalEffectFromConfigForConsumableDisease($consumableDisease, $consumableDiseaseConfig, MedicalConditionTypeEnum::CURE, $curesNumber);
-            }
-
-            if ($diseasesNumber > 0 && $diseasesNumberPossible > 0) {
-                $this->createMedicinalEffectFromConfigForConsumableDisease($consumableDisease, $consumableDiseaseConfig, MedicalConditionTypeEnum::DISEASE, $diseasesNumber);
-            }
+        // handle the creation of diseases effect if possible
+        if ($diseaseAmount > 0 && $diseasesNumberPossible > 0) {
+            $this->createDiseaseEffectFromConfigForConsumableDisease($consumableDisease, $consumableDiseaseConfig, $diseaseAmount);
+        }
+        // handle the healthy food effect
+        $healthyFoodChance = $consumableDiseaseConfig->getHealthyFood();
+        if ($healthyFoodChance > 0 && $this->getRandomIntegerService->execute(1, 100) <= $healthyFoodChance) {
+            $consumableDisease->setHealthyDuration($this->randomService->random(
+                self::HEALTHY_STATUS_DURATION_MIN,
+                self::HEALTHY_STATUS_DURATION_MAX
+            ));
         }
 
         /** @var ConsumableDiseaseAttribute $disease */
@@ -178,17 +176,16 @@ class ConsumableDiseaseService implements ConsumableDiseaseServiceInterface
         return $consumableDiseaseConfigs->first();
     }
 
-    private function createMedicinalEffectFromConfigForConsumableDisease(
+    private function createDiseaseEffectFromConfigForConsumableDisease(
         ConsumableDisease $consumableDisease,
         ConsumableDiseaseConfig $consumableDiseaseConfig,
-        string $type,
         int $number
     ): ConsumableDisease {
-        $names = $type === MedicalConditionTypeEnum::DISEASE ? $consumableDiseaseConfig->getDiseasesName() : $consumableDiseaseConfig->getCuresName();
-        $diseasesNames = $this->randomService->getRandomElementsFromProbaCollection(new ProbaCollection($names), $number);
+        $diseasesNames = $consumableDiseaseConfig->getDiseasesName();
+        $selectedDiseases = $this->randomService->getRandomElementsFromProbaCollection(new ProbaCollection($diseasesNames), $number);
 
-        foreach ($diseasesNames as $diseaseName) {
-            $diseaseCharacteristic = $this->createMedicalCharacteristic($diseaseName, $consumableDiseaseConfig, $type);
+        foreach ($selectedDiseases as $name) {
+            $diseaseCharacteristic = $this->createMedicalCharacteristic($name, $consumableDiseaseConfig, MedicalConditionTypeEnum::DISEASE);
             $diseaseCharacteristic->setConsumableDisease($consumableDisease);
             $this->entityManager->persist($diseaseCharacteristic);
         }

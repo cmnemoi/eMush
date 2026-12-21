@@ -57,7 +57,7 @@ final class SurgeryCest extends AbstractFunctionalTest
         $this->thenActionShouldNotBeVisible($I);
     }
 
-    public function shouldNotVisibleIfPlayerHasMedikit(FunctionalTester $I): void
+    public function shouldBeVisibleIfPlayerHasMedikit(FunctionalTester $I): void
     {
         $this->givenChunHasMedikit();
 

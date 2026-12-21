@@ -17,7 +17,10 @@ use Mush\Game\Service\RandomServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\RoomLog\Enum\LogEnum;
 use Mush\RoomLog\Service\RoomLogServiceInterface;
+use Mush\Status\Entity\ChargeStatus;
 use Mush\Status\Enum\EquipmentStatusEnum;
+use Mush\Status\Enum\PlayerStatusEnum;
+use Mush\Status\Service\StatusServiceInterface;
 
 final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
 {
@@ -31,6 +34,7 @@ final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
         private PlayerDiseaseServiceInterface $playerDiseaseService,
         private RandomServiceInterface $randomService,
         private RoomLogServiceInterface $roomLogService,
+        private StatusServiceInterface $statusService,
     ) {}
 
     public function handleSpoiledFood(Player $player, GameEquipment $gameEquipment): void
@@ -45,6 +49,9 @@ final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
         $consumableEffect = $this->consumableDiseaseService->findConsumableDiseases($gameEquipment->getName(), $player->getDaedalus());
 
         if ($consumableEffect !== null) {
+            $time = new \DateTime();
+
+            // make diseases
             /** @var ConsumableDiseaseAttribute $disease */
             foreach ($consumableEffect->getDiseases() as $disease) {
                 if ($this->d100Roll->isSuccessful($disease->getRate())) {
@@ -58,6 +65,7 @@ final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
                 }
             }
 
+            // set diseases as medicated
             /** @var ConsumableDiseaseAttribute $cure */
             foreach ($consumableEffect->getCures() as $cure) {
                 $disease = $player->getMedicalConditionByName($cure->getDisease());
@@ -72,7 +80,7 @@ final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
                             'event_log',
                             $player,
                             [$config->getLogKey() => $config->getLogName()],
-                            new \DateTime()
+                            $time
                         );
                     }
 
@@ -80,6 +88,24 @@ final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
                     $disease->setReceivedMedication(true);
                     $this->playerDiseaseService->persist($disease);
                 }
+            }
+
+            // give the healthy food status or extend it
+            if ($consumableEffect->getHealthyDuration() > 0) {
+                /** @var ChargeStatus $status */
+                $status = $this->statusService->createStatusFromName( // create or grab the existing status
+                    PlayerStatusEnum::HEALTHY_FOOD,
+                    $player,
+                    [DiseaseCauseEnum::CONSUMABLE_EFFECT],
+                    $time
+                );
+
+                $this->statusService->updateCharge(
+                    $status,
+                    $consumableEffect->getHealthyDuration(),
+                    [DiseaseCauseEnum::CONSUMABLE_EFFECT],
+                    $time,
+                );
             }
         }
     }

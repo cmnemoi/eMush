@@ -9,6 +9,7 @@ use Mush\Action\Enum\ActionHolderEnum;
 use Mush\Action\Normalizer\ActionHolderNormalizerTrait;
 use Mush\Communications\Repository\RebelBaseRepositoryInterface;
 use Mush\Daedalus\Entity\Daedalus;
+use Mush\Disease\Entity\ConsumableDisease;
 use Mush\Disease\Entity\ConsumableDiseaseAttribute;
 use Mush\Disease\Service\ConsumableDiseaseServiceInterface;
 use Mush\Equipment\Entity\ConsumableEffect;
@@ -152,14 +153,16 @@ class EquipmentNormalizer implements NormalizerInterface, NormalizerAwareInterfa
     private function getNameParameters(GameEquipment $equipment): array
     {
         $nameParameters = [];
-        if (($blueprint = $equipment->getEquipment()->getMechanicByName(EquipmentMechanicEnum::BLUEPRINT)) instanceof Blueprint) {
+        $blueprint = $equipment->getEquipment()->getMechanicByName(EquipmentMechanicEnum::BLUEPRINT);
+        if ($blueprint instanceof Blueprint) {
             $resultEquipmentName = $blueprint->getCraftedEquipmentName();
             $nameParameters['item'] = $resultEquipmentName;
         }
         if ($equipment->getEquipment()->getMechanicByName(EquipmentMechanicEnum::PLANT) instanceof Plant) {
             $nameParameters['age'] = $equipment->hasStatus(EquipmentStatusEnum::PLANT_YOUNG) ? 'young' : '';
         }
-        if (($book = $equipment->getEquipment()->getMechanicByName(EquipmentMechanicEnum::BOOK)) instanceof Book) {
+        $book = $equipment->getEquipment()->getMechanicByName(EquipmentMechanicEnum::BOOK);
+        if ($book instanceof Book) {
             $nameParameters['skill'] = $book->getSkill()->toString();
             $nameParameters['character_gender'] = 'other';
             $nameParameters['character'] = 'other';
@@ -195,6 +198,10 @@ class EquipmentNormalizer implements NormalizerInterface, NormalizerAwareInterfa
 
         $consumableDiseaseEffect = $this->consumableDiseaseService->findConsumableDiseases($gameEquipment->getName(), $daedalus);
         if ($consumableDiseaseEffect !== null) {
+            if ($consumableDiseaseEffect->getHealthyDuration() > 0) {
+                $effects[] = $this->createHealthyFoodLine($consumableDiseaseEffect, $language);
+            }
+
             /** @var ConsumableDiseaseAttribute $disease */
             foreach ($consumableDiseaseEffect->getDiseases() as $disease) {
                 $effects[] = $this->createDiseaseLine($disease, $language);
@@ -312,6 +319,11 @@ class EquipmentNormalizer implements NormalizerInterface, NormalizerAwareInterfa
         }
 
         return $this->translationService->translate($key, $params, 'misc', $language);
+    }
+
+    private function createHealthyFoodLine(ConsumableDisease $consumableDisease, string $language): string
+    {
+        return $this->translationService->translate('healthy_food_effect', ['quantity' => $consumableDisease->getHealthyDuration()], 'misc', $language);
     }
 
     private function createEffectLine(int $quantity, string $key, string $language): string

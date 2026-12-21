@@ -52,6 +52,7 @@ export enum EmoteStatusEnum {
     COMMS_MANAGER = 'st_comms_manager',
     NERON_MANAGER = 'st_neron_manager',
     PROTECTED_BY_PET = 'protected_by_pet',
+    HEALTHY_FOOD = 'healthy_food',
 }
 
 export const EmoteStatusAliases: { [index: string]: string } = {
@@ -117,6 +118,7 @@ export const EmoteStatusAliases: { [index: string]: string } = {
     ['antisocial']: EmoteStatusEnum.UNSOCIABLE,
     ['outcast']: EmoteStatusEnum.UNSOCIABLE,
     ['pet_protec']: EmoteStatusEnum.PROTECTED_BY_PET,
+    ['healthy_food']: EmoteStatusEnum.HEALTHY_FOOD,
 };
 
 
@@ -172,4 +174,5 @@ export const EmoteStatusIcons: {[index: string]: {img: string; max_height: strin
     [EmoteStatusEnum.COMMS_MANAGER]: { img: getImgUrl('title_com_manager.png'), max_height: "1.2em" },
     [EmoteStatusEnum.NERON_MANAGER]: { img: getImgUrl('title_neron_manager.png'), max_height: "1.2em" },
     [EmoteStatusEnum.PROTECTED_BY_PET]: { img: getImgUrl('status/she_protec.png'), max_height: "1.2em" },
+    [EmoteStatusEnum.HEALTHY_FOOD]: { img: getImgUrl('status/healthy_food.png'), max_height: "1.2em" },
 };

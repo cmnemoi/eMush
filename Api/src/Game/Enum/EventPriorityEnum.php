@@ -10,6 +10,7 @@ abstract class EventPriorityEnum
     public const int VERY_LOW = -100;
     public const int LOW = -10;
     public const int NORMAL = 0;
+    public const int BEFORE_HIGH = 5;
     public const int HIGH = 10;
     public const int VERY_HIGH = 100;
     public const int HIGHEST = 1000;

@@ -37,6 +37,7 @@ use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Entity\Config\StatusConfig;
 use Mush\Status\Entity\Status;
 use Mush\Status\Enum\EquipmentStatusEnum;
+use Mush\Status\Service\StatusServiceInterface;
 use Mush\Tests\unit\Modifier\TestDoubles\InMemoryModifierConfigRepository;
 use PHPUnit\Framework\TestCase;
 
@@ -85,6 +86,7 @@ final class DiseaseCauseServiceTest extends TestCase
             playerDiseaseService: $this->playerDiseaseService,
             randomService: $randomService,
             roomLogService: self::createStub(RoomLogServiceInterface::class),
+            statusService: self::createStub(StatusServiceInterface::class),
         );
     }
 

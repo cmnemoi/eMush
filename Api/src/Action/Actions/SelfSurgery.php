@@ -39,8 +39,6 @@ use Symfony\Component\Validator\Validator\ValidatorInterface;
  */
 class SelfSurgery extends AbstractAction
 {
-    public const FAIL_CHANCES = 10;
-    public const CRITICAL_SUCCESS_CHANCES = 5;
     protected ActionEnum $name = ActionEnum::SELF_SURGERY;
     protected DiseaseCauseServiceInterface $diseaseCauseService;
 
@@ -88,9 +86,9 @@ class SelfSurgery extends AbstractAction
     protected function checkResult(): ActionResult
     {
         $result = $this->randomService->outputCriticalChances(
-            $this->getModifiedPercentage(self::FAIL_CHANCES),
+            $this->getModifiedPercentage($this->failChances()),
             0,
-            $this->getModifiedPercentage(self::CRITICAL_SUCCESS_CHANCES, ActionVariableEnum::PERCENTAGE_CRITICAL)
+            $this->getModifiedPercentage($this->criticalChances(), ActionVariableEnum::PERCENTAGE_CRITICAL)
         );
 
         if ($result === ActionOutputEnum::FAIL) {
@@ -151,5 +149,15 @@ class SelfSurgery extends AbstractAction
         $criticalRollEvent = $this->eventService->computeEventModifications($criticalRollEvent, ActionVariableEvent::ROLL_ACTION_PERCENTAGE);
 
         return $criticalRollEvent->getRoundedQuantity();
+    }
+
+    private function failChances(): int
+    {
+        return $this->getOutputQuantity();
+    }
+
+    private function criticalChances(): int
+    {
+        return $this->actionConfig->getCriticalRate();
     }
 }

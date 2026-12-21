@@ -105,6 +105,7 @@ abstract class PlayerStatusEnum
     public const string PROTECTED_BY_PET = 'protected_by_pet';
     public const string ATTEMPT_DETACHED = 'attempt_detached';
     public const string ANONYMUSH_TEMPORARY = 'anonymush_temporary';
+    public const string HEALTHY_FOOD = 'healthy_food';
 
     public const array MUSH_SKILL_STATUSES_SWAPPED_BY_TRANSFER = [
         self::HAS_ADAPTED_EPIGENETICS,

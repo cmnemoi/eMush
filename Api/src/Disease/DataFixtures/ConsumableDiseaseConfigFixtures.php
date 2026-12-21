@@ -9,6 +9,7 @@ use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
 use Mush\Disease\ConfigData\ConsumableDiseaseConfigData;
 use Mush\Disease\Entity\Config\ConsumableDiseaseConfig;
+use Mush\Disease\Entity\Config\DiseaseCauseConfig;
 use Mush\Game\DataFixtures\GameConfigFixtures;
 use Mush\Game\Entity\GameConfig;
 
@@ -25,12 +26,20 @@ class ConsumableDiseaseConfigFixtures extends Fixture implements DependentFixtur
             $consumableDiseaseConfig
                 ->setName($consumableDiseaseConfigData['name'])
                 ->setCauseName($consumableDiseaseConfigData['causeName'])
-                ->setDiseasesName($consumableDiseaseConfigData['diseasesName'])
-                ->setCuresName($consumableDiseaseConfigData['curesName'])
                 ->setDiseasesChances($consumableDiseaseConfigData['diseasesChances'])
                 ->setDiseasesDelayMin($consumableDiseaseConfigData['diseasesDelayMin'])
                 ->setDiseasesDelayLength($consumableDiseaseConfigData['diseasesDelayLength'])
-                ->setEffectNumber($consumableDiseaseConfigData['effectNumber']);
+                ->setEffectNumber($consumableDiseaseConfigData['effectNumber'])
+                ->setHealthyFood($consumableDiseaseConfigData['healthyFood']);
+
+            if ($consumableDiseaseConfigData['diseaseCause'] !== null) {
+                /** @var ?DiseaseCauseConfig $cause */
+                $cause = $this->getReference($consumableDiseaseConfigData['diseaseCause'] . '_cause');
+                if ($cause === null) {
+                    throw new \Exception("Disease cause config {$consumableDiseaseConfigData['diseaseCause']} set by {$consumableDiseaseConfig->getName()} do not exist.(fixture)");
+                }
+                $consumableDiseaseConfig->setDiseasesName($cause->getDiseases()->toArray());
+            }
 
             $manager->persist($consumableDiseaseConfig);
             $gameConfig->addConsumableDiseaseConfig($consumableDiseaseConfig);
@@ -43,6 +52,7 @@ class ConsumableDiseaseConfigFixtures extends Fixture implements DependentFixtur
     {
         return [
             GameConfigFixtures::class,
+            DiseaseCausesConfigFixtures::class,
         ];
     }
 }

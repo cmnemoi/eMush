@@ -24,7 +24,7 @@ class DiseaseCausesConfigFixtures extends Fixture implements DependentFixtureInt
             $diseaseCauseConfig = DiseaseCauseConfig::fromDto($diseaseCauseConfigDto);
 
             $manager->persist($diseaseCauseConfig);
-            $this->addReference($diseaseCauseConfig->getName(), $diseaseCauseConfig);
+            $this->addReference($diseaseCauseConfig->getCauseName() . '_cause', $diseaseCauseConfig);
             $diseaseCauses->add($diseaseCauseConfig);
         }
 

@@ -29,6 +29,7 @@ use Mush\Player\Entity\Player;
 use Mush\Player\Entity\PlayerInfo;
 use Mush\RoomLog\Entity\RoomLog;
 use Mush\RoomLog\Enum\LogEnum;
+use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 use Mush\User\Entity\User;
@@ -187,5 +188,31 @@ final class DiseaseCauseServiceCest extends AbstractFunctionalTest
         $I->assertFalse($flu->hasReceivedMedication());
         // then player do not see a private log
         $I->dontSeeInRepository(RoomLog::class, ['playerInfo' => $this->player->getPlayerInfo(), 'log' => LogEnum::DISEASE_TREATED_DRUG]);
+    }
+
+    public function testHandleConsumableGiveHealthyStatus(FunctionalTester $I): void
+    {
+        // given I have a fruit giving the healthy food status for 4 cycle
+        $consumableDiseaseConfig = $this->consumableDiseaseService->findConsumableDiseases(GameFruitEnum::KUBINUS, $this->daedalus);
+        $consumableDiseaseConfig->setHealthyDuration(2);
+
+        $fluHealerFruit = $this->gameEquipmentService->createGameEquipmentFromName(
+            equipmentName: GameFruitEnum::KUBINUS,
+            equipmentHolder: $this->player,
+            reasons: [],
+            time: new \DateTime(),
+        );
+
+        // when I call handleConsumable on the player
+        $this->diseaseCauseService->handleConsumable($this->player, $fluHealerFruit);
+
+        // then the player has the healthy food status for 2 cycle
+        $I->assertTrue($this->player->hasStatus(PlayerStatusEnum::HEALTHY_FOOD));
+        $I->assertEquals(2, $this->player->getChargeStatusByName(PlayerStatusEnum::HEALTHY_FOOD)->getCharge());
+
+        // when I call handleConsumable on the player a second time
+        $this->diseaseCauseService->handleConsumable($this->player, $fluHealerFruit);
+        // then I can see that the duration of the status was extended
+        $I->assertEquals(4, $this->player->getChargeStatusByName(PlayerStatusEnum::HEALTHY_FOOD)->getCharge());
     }
 }

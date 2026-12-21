@@ -9,6 +9,7 @@ use Mush\Disease\Enum\DiseaseCauseEnum;
 use Mush\Disease\Enum\DiseaseEnum;
 use Mush\Disease\Enum\DisorderEnum;
 use Mush\Disease\Enum\InjuryEnum;
+use Mush\Equipment\Enum\GameRationEnum;
 
 /** @codeCoverageIgnore */
 class DiseaseCauseConfigData
@@ -39,7 +40,7 @@ class DiseaseCauseConfigData
                 ]
             ),
             new DiseaseCauseConfigDto(
-                DiseaseCauseEnum::ALIEN_FRUIT_CAUSE . '_default', // @TODO: Currently unused, please plug fruits into me instead of consumable disease config data
+                DiseaseCauseEnum::ALIEN_FRUIT_CAUSE . '_default',
                 DiseaseCauseEnum::ALIEN_FRUIT_CAUSE,
                 [
                     DiseaseEnum::SINUS_STORM->toString() => 20,
@@ -69,38 +70,18 @@ class DiseaseCauseConfigData
                 ]
             ),
             new DiseaseCauseConfigDto(
-                DiseaseCauseEnum::ALIEN_FRUIT_CURE . '_default', // @TODO: Currently unused, please plug fruits into me instead of consumable disease config data
-                DiseaseCauseEnum::ALIEN_FRUIT_CURE,
+                DiseaseCauseEnum::RAW_ALIEN_FOOD . '_default',
+                DiseaseCauseEnum::RAW_ALIEN_FOOD,
                 [
-                    DiseaseEnum::COLD->toString() => 50,
-                    DiseaseEnum::SINUS_STORM->toString() => 20,
-                    DiseaseEnum::MIGRAINE->toString() => 50,
-                    DiseaseEnum::VITAMIN_DEFICIENCY->toString() => 40,
-                    DisorderEnum::CHRONIC_MIGRAINE->toString() => 10,
-                    DiseaseEnum::EXTREME_TINNITUS->toString() => 10,
                     DiseaseEnum::ACID_REFLUX->toString() => 10,
-                    DiseaseEnum::FLU->toString() => 20,
-                    DiseaseEnum::RUBELLA->toString() => 10,
-                    DiseaseEnum::GASTROENTERIS->toString() => 40,
-                    DiseaseEnum::SYPHILIS->toString() => 5,
-                    DiseaseEnum::BLACK_BITE->toString() => 10,
-                    DiseaseEnum::REJUVENATION->toString() => 10,
-                    DisorderEnum::DEPRESSION->toString() => 10,
-                    DisorderEnum::PSYCHOTIC_EPISODE->toString() => 10,
-                    DisorderEnum::AGORAPHOBIA->toString() => 5,
-                    DiseaseEnum::CAT_ALLERGY->toString() => 2,
-                    DisorderEnum::CRABISM->toString() => 10,
-                    DisorderEnum::COPROLALIA->toString() => 10,
-                    DisorderEnum::CHRONIC_VERTIGO->toString() => 5,
-                    DisorderEnum::VERTIGO->toString() => 15,
-                    DiseaseEnum::SKIN_INFLAMMATION->toString() => 10,
-                    DiseaseEnum::SPACE_RABIES->toString() => 10,
-                    DiseaseEnum::MUSH_ALLERGY->toString() => 2,
-                    DiseaseEnum::TAPEWORM->toString() => 50,
-                    DiseaseEnum::SEPSIS->toString() => 3,
-                    DiseaseEnum::FOOD_POISONING->toString() => 10,
-                    DiseaseEnum::FUNGIC_INFECTION->toString() => 10,
-                    DiseaseEnum::SLIGHT_NAUSEA->toString() => 5,
+                    DiseaseEnum::TAPEWORM->toString() => 10,
+                ]
+            ),
+            new DiseaseCauseConfigDto(
+                GameRationEnum::SUPERVITAMIN_BAR . '_default',
+                GameRationEnum::SUPERVITAMIN_BAR,
+                [
+                    DiseaseEnum::SLIGHT_NAUSEA->toString() => 10,
                 ]
             ),
             new DiseaseCauseConfigDto(

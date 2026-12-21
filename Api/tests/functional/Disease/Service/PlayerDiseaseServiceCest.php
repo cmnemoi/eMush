@@ -12,6 +12,7 @@ use Mush\Disease\Service\PlayerDiseaseServiceInterface;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\RoomLog\Entity\RoomLog;
 use Mush\RoomLog\Enum\LogEnum;
+use Mush\Status\Entity\ChargeStatus;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
@@ -198,5 +199,39 @@ final class PlayerDiseaseServiceCest extends AbstractFunctionalTest
         $I->assertEquals(2, $crabism->getDuration(), 'Disorder should have lost 1 duration.');
 
         $I->assertEquals(3, $brokenLegs->getDuration(), 'Injuries should not loose any duration.');
+    }
+
+    public function testHandleDiseasesNewCycleWithHealthyFoodStatus(FunctionalTester $I): void
+    {
+        // given the player has the healthy food status
+        /** @var ChargeStatus $status */
+        $status = $this->createStatusOn(PlayerStatusEnum::HEALTHY_FOOD, $this->player);
+        $status->setCharge(4);
+
+        // given we have a normal disease
+        $cold = $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DiseaseEnum::COLD->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+        $cold->getDiseaseConfig()->setNaturalHeal(true);
+        $cold->setDuration(4);
+
+        // given we have a normal disease which was medicated
+        $flu = $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DiseaseEnum::FLU->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+        $flu->getDiseaseConfig()->setNaturalHeal(true);
+        $flu->setDuration(4);
+        $flu->setReceivedMedication(true);
+
+        // when a new cycle happen
+        $this->playerDiseaseService->handleNewCycleForPlayer($this->player, new \DateTime());
+
+        $I->assertEquals(2, $cold->getDuration(), 'Disease should have lost 2 duration.');
+
+        $I->assertEquals(1, $flu->getDuration(), 'Medicated disease should have lost 3 duration.');
     }
 }

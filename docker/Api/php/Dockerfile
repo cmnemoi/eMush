@@ -23,6 +23,8 @@ RUN apt-get -yq update && \
     docker-php-ext-install intl && \
     docker-php-ext-configure pgsql -with-pgsql=/usr/local/pgsql && \
     docker-php-ext-install pdo pdo_pgsql pgsql && \
+    # Process control (lets Psalm and phpcs run in parallel)
+    docker-php-ext-install pcntl && \
     # Xdebug
     pecl install xdebug && \
     docker-php-ext-enable xdebug && \

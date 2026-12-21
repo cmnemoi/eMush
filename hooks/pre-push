@@ -20,38 +20,102 @@ check_local_commands() {
     fi
 }
 
-check_containers_are_launched() {
-    if ! docker ps --format '{{.Names}}' | grep -q 'mush-php' || ! docker ps --format '{{.Names}}' | grep -q 'mush-front'; then
-        echo "Error: mush-php or mush-front Docker containers are not running. If you use Docker installation, run 'make docker-start' to fix this."
-        return 1
-    fi
+containers_are_running() {
+    running_containers=$(docker ps --format '{{.Names}}' 2>/dev/null)
+    echo "$running_containers" | grep -q 'mush-php' && echo "$running_containers" | grep -q 'mush-front'
 }
 
-run_local_commands() {
-    check_local_commands || return 1
-
-    cd Api
-    vendor/bin/php-cs-fixer check --diff || return 1
-    vendor/bin/phpcs --standard=PSR1 src tests -p -n || return 1
-    vendor/bin/psalm || return 1
-    vendor/bin/phpmd analyze src --format text --ruleset phpmd.xml --exclude "src/*/DataFixtures/*" --exclude "src/*/ConfigData/*" --ignore-errors-on-exit --ignore-violations-on-exit || return 1
-    cd ..
-
-    cd App
-    yarn lint --no-fix || return 1
-    cd ..
-    return 0
+# Commands run from API_DIR / APP_DIR, prefixed by API_EXEC / APP_EXEC (deliberately unquoted when used).
+use_docker() {
+    API_DIR=.
+    APP_DIR=.
+    API_EXEC="docker compose -f docker/docker-compose.yml exec -T -u dev mush-php"
+    APP_EXEC="docker compose -f docker/docker-compose.yml exec -T -u node mush-front"
 }
 
-run_docker_commands() {
-    check_containers_are_launched || return 1
-
-    docker compose -f docker/docker-compose.yml exec -T -u dev mush-php vendor/bin/php-cs-fixer check --diff || return 1
-    docker compose -f docker/docker-compose.yml exec -T -u dev mush-php vendor/bin/phpcs --standard=PSR1 src tests -p -n || return 1
-    docker compose -f docker/docker-compose.yml exec -T -u dev mush-php vendor/bin/psalm || return 1
-    docker compose -f docker/docker-compose.yml exec -T -u dev mush-php vendor/bin/phpmd analyze src --format text --ruleset phpmd.xml --exclude "src/*/DataFixtures/*" --exclude "src/*/ConfigData/*" --ignore-errors-on-exit --ignore-violations-on-exit || return 1
-    docker compose -f docker/docker-compose.yml exec -T -u node mush-front yarn lint --no-fix || return 1
-    return 0
+use_local() {
+    API_DIR=Api
+    APP_DIR=App
+    API_EXEC=""
+    APP_EXEC=""
 }
 
-run_docker_commands || run_local_commands
+# Usage: start_check <name> <function>. Runs the function in the background, keeping its output for wait_for_checks.
+start_check() {
+    echo "Running $1"
+    "$2" >"$LOG_DIR/$1" 2>&1 &
+    CHECKS="$CHECKS $1:$!"
+}
+
+# Prints the output of each check, and fails if any of them failed.
+wait_for_checks() {
+    exit_code=0
+    for check in $CHECKS; do
+        name=${check%%:*}
+        if wait "${check##*:}"; then
+            echo "=== $name: OK"
+        else
+            echo "=== $name: FAILED"
+            exit_code=1
+        fi
+        cat "$LOG_DIR/$name"
+    done
+    return $exit_code
+}
+
+check_php_cs_fixer() {
+    (cd "$API_DIR" && $API_EXEC vendor/bin/php-cs-fixer check --diff)
+}
+
+# Usage: worker_count <MB per worker>
+# Prints how many workers fit in half the available RAM and half the CPU cores (half because hpcs and Psalm run at the same time).
+worker_count() {
+    $API_EXEC sh -c '
+        cpus=$(nproc 2>/dev/null || getconf _NPROCESSORS_ONLN 2>/dev/null || echo 1)
+        available_mb=$(awk "/MemAvailable/ {print int(\$2 / 1024)}" /proc/meminfo 2>/dev/null)
+        # Unknown RAM (e.g. macOS without Docker): at most 4 workers
+        by_ram=$(( ${available_mb:-$((8 * $1))} / 2 / $1 ))
+        by_cpu=$(( cpus / 2 ))
+        workers=$(( by_cpu < by_ram ? by_cpu : by_ram ))
+        echo $(( workers > 1 ? workers : 1 ))
+    ' sh "$1"
+}
+
+check_phpcs() {
+    workers=$(worker_count 256) || return 1
+    (cd "$API_DIR" && $API_EXEC vendor/bin/phpcs --standard=PSR1 src tests -p -n --parallel="$workers")
+}
+
+check_psalm() {
+    workers=$(worker_count 512) || return 1
+    (cd "$API_DIR" && $API_EXEC vendor/bin/psalm --threads="$workers" --scan-threads="$workers")
+}
+
+check_phpmd() {
+    (cd "$API_DIR" && $API_EXEC vendor/bin/phpmd analyze src --format text --ruleset phpmd.xml --exclude "src/*/DataFixtures/*" --exclude "src/*/ConfigData/*" --ignore-errors-on-exit --ignore-violations-on-exit)
+}
+
+check_eslint() {
+    (cd "$APP_DIR" && $APP_EXEC yarn lint --no-fix --concurrency=auto)
+}
+
+if containers_are_running; then
+    use_docker
+else
+    echo "mush-php or mush-front Docker containers are not running: using local tools. If you use Docker installation, run 'make docker-start' to fix this."
+    check_local_commands || exit 1
+    use_local
+fi
+
+CHECKS=""
+LOG_DIR=$(mktemp -d) || exit 1
+trap 'rm -rf "$LOG_DIR"' EXIT
+trap 'kill $(jobs -p) 2>/dev/null; exit 130' INT TERM
+
+start_check php-cs-fixer check_php_cs_fixer
+start_check phpcs check_phpcs
+start_check psalm check_psalm
+start_check phpmd check_phpmd
+start_check eslint check_eslint
+
+wait_for_checks

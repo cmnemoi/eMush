@@ -187,12 +187,23 @@ export default defineComponent ({
     }
 }
 
+.crew {
+    flex-wrap: wrap;
+    row-gap: 0.5em;
+    max-width: 23.4em; // fits 7 explorators (7 * 3.3em) but not 8
+
+    @media screen and (max-width: $breakpoint-desktop-s) {
+        max-width: 16.8em; // fits 5 explorators (5 * 3.3em) but not 6
+    }
+}
+
 .crew li {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    margin-left: 0.5em;
+    width: 3.1em;
+    margin-left: 0.2em;
 
     p {
         align-items: center;

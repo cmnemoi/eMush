@@ -10,6 +10,7 @@ use Mush\Action\Enum\ActionEnum;
 use Mush\Communications\Entity\NeronVersion;
 use Mush\Communications\Repository\NeronVersionRepositoryInterface;
 use Mush\Equipment\Enum\EquipmentEnum;
+use Mush\Equipment\Enum\GameDrugEnum;
 use Mush\Equipment\Enum\GameRationEnum;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Enum\ToolItemEnum;
@@ -23,6 +24,7 @@ use Mush\Player\Service\PlayerService;
 use Mush\Player\Service\PlayerServiceInterface;
 use Mush\Project\Entity\Project;
 use Mush\Project\Enum\ProjectName;
+use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -115,6 +117,71 @@ final class TerminalNormalizerCest extends AbstractFunctionalTest
         $I->assertArrayHasKey('projects', $normalizedTerminal);
         $normalizedPilgredProject = $normalizedTerminal['projects'][0];
         $I->assertEquals(expected: 'PILGRED', actual: $normalizedPilgredProject['name']);
+    }
+
+    public function shouldNormalizeNarcoticDistillerTerminal(FunctionalTester $I): void
+    {
+        // given we have a room for what is inside the distiller and 3 drugs in it
+        $inside = $this->createExtraPlace(RoomEnum::DISTILLER_INSIDE, $I, $this->daedalus);
+        $this->createEquipment(GameDrugEnum::TWINOID, $inside);
+        $this->createEquipment(GameDrugEnum::BACTA, $inside);
+        $this->createEquipment(GameDrugEnum::NEWKE, $inside);
+
+        // given I have a Narcotic Distiller "terminal"
+        $terminal = $this->gameEquipmentService->createGameEquipmentFromName(
+            equipmentName: EquipmentEnum::NARCOTIC_DISTILLER,
+            equipmentHolder: $this->daedalus->getPlaceByName(RoomEnum::LABORATORY),
+            reasons: [],
+            time: new \DateTime()
+        );
+
+        // given Chun is focused on the terminal
+        $this->statusService->createStatusFromName(
+            statusName: PlayerStatusEnum::FOCUSED,
+            holder: $this->chun,
+            tags: [],
+            time: new \DateTime(),
+            target: $terminal
+        );
+
+        // we get the translation directly to make the test more resilient
+        $name = $this->translationService->translate('narcotic_distiller.name', [], 'terminal');
+        $tips = $this->translationService->translate('narcotic_distiller.tips', [], 'terminal');
+
+        // when I normalize the terminal for Chun
+        $normalizedTerminal = $this->terminalNormalizer->normalize($terminal, format: null, context: ['currentPlayer' => $this->chun]);
+
+        // then I should get the normalized terminal
+        $I->assertEquals(expected: EquipmentEnum::NARCOTIC_DISTILLER, actual: $normalizedTerminal['key']);
+        $I->assertEquals(expected: $name, actual: $normalizedTerminal['name']);
+        $I->assertEquals(expected: $tips, actual: $normalizedTerminal['tips']);
+
+        // then we have the exit terminal action
+        $I->assertEquals(
+            expected: ['exit_terminal'],
+            actual: array_map(static fn ($action) => $action['key'], $normalizedTerminal['actions'])
+        );
+
+        // we have normalized items
+        $I->assertArrayHasKey('items', $normalizedTerminal);
+        $normalizedItems = $normalizedTerminal['items'];
+
+        // only one without medic or nurse
+        $I->assertCount(1, $normalizedItems);
+        $I->assertEquals(expected: 'Twinoid', actual: $normalizedItems[0]['name']);
+
+        // then Chun has the medic skill
+        $this->addSkillToPlayer(SkillEnum::MEDIC, $I, $this->chun);
+
+        // we normlize again
+        $normalizedTerminal = $this->terminalNormalizer->normalize($terminal, format: null, context: ['currentPlayer' => $this->chun]);
+
+        // we now have the 3 items
+        $normalizedItems = $normalizedTerminal['items'];
+        $I->assertCount(3, $normalizedItems);
+        $I->assertEquals(expected: 'Twinoid', actual: $normalizedItems[0]['name']);
+        $I->assertEquals(expected: 'Bacta', actual: $normalizedItems[1]['name']);
+        $I->assertEquals(expected: 'Nuke', actual: $normalizedItems[2]['name']);
     }
 
     public function testShouldNormalizeExtraInfosWhenPilgredIsFinished(FunctionalTester $I): void

@@ -331,5 +331,13 @@ class PlaceConfigData
             'items' => [],
             'equipments' => [],
         ],
+        [
+            'name' => RoomEnum::DISTILLER_INSIDE . '_default',
+            'placeName' => RoomEnum::DISTILLER_INSIDE,
+            'type' => PlaceTypeEnum::QUEUE,
+            'doors' => [],
+            'items' => [],
+            'equipments' => [],
+        ],
     ];
 }

@@ -48,7 +48,7 @@
       </segment>
       <segment id="cure_info" state="translated">
         <source>cure_info</source>
-        <target> Aide à guérir la maladie {diseaseName} plus rapidemment.</target>
+        <target> Aide à guérir la maladie **{diseaseName}** plus rapidemment.</target>
       </segment>
     </unit>
     <unit id="orientation">

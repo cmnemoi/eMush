@@ -219,7 +219,8 @@
         <target>{character_gender, select, male {L'Infirmier} female {L'Infirmière} other {L'Infirmièr·e}} est toujours {character_gender, select, male {prêt} female {prête} other {prêt·e}} à rendre service.//
 :point: +2 :pa_heal: chaque jour (point d'action **Soin**).//
 :point: Peut lire les **propriétés des médicaments.**//
-:point: 1 **Projet NERON** bénéficie d'un bonus lié à cette compétence.</target>
+:point: 1 **Projet NERON** bénéficie d'un bonus lié à cette compétence.//
+:point: Peut choisir entre 3 médicaments en utilisant le Distillateur de Stupéfiants.</target>
       </segment>
     </unit>
     <unit id="paranoid">
@@ -820,7 +821,7 @@
       </segment>
       <segment id="medic.description" state="translated">
         <source>medic.description</source>
-        <target>Le médecin possède une formation médicale, ce qui permet d'effectuer des soins rapides et précis. Il est également habilité à la chirurgie.//:point: Les actions **Soins** font gagner 2 :hp: supplémentaires.//:point: Peut effectuer des **Opérations**.//:point: Peut lire les **propriétés des médicaments**.//:point: **+4 % de bonus** sur chacune des **Recherches** du Laboratoire.</target>
+        <target>Le médecin possède une formation médicale, ce qui permet d'effectuer des soins rapides et précis. Il est également habilité à la chirurgie.//:point: Les actions **Soins** font gagner 2 :hp: supplémentaires.//:point: Peut effectuer des **Opérations**.//:point: Peut lire les **propriétés des médicaments**.//:point: **+4 % de bonus** sur chacune des **Recherches** du Laboratoire.//:point: Peut choisir entre 3 médicaments en utilisant le Distillateur de Stupéfiants.</target>
       </segment>
     </unit>
     <unit id="rebel">

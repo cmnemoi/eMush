@@ -11,6 +11,7 @@
             <ResearchLabTerminal v-else-if="player.isFocusedOnTerminal(TerminalEnum.RESEARCH_LAB_TERMINAL)" :terminal="player.terminal" />
             <CalculatorTerminal v-else-if="player.isFocusedOnTerminal(TerminalEnum.CALCULATOR)" :terminal="player.terminal" />
             <CommunicationsTerminal v-else-if="player.isFocusedOnTerminal(TerminalEnum.COMMUNICATIONS_TERMINAL)" :terminal="player.terminal" />
+            <DistillerTerminal v-else-if="player.isFocusedOnTerminal(TerminalEnum.DISTILLER_TERMINAL)" :terminal="player.terminal" />
         </div>
         <TerminalExitButton :terminal="player.terminal" />
     </div>
@@ -31,6 +32,7 @@ import { Player } from "@/entities/Player";
 import { getImgUrl } from "@/utils/getImgUrl";
 import CalculatorTerminal from "./CalculatorTerminal.vue";
 import CommunicationsTerminal from "./CommunicationsTerminal.vue";
+import DistillerTerminal from "./DistillerTerminal.vue";
 
 export default defineComponent ({
     name: "TerminalPanel",
@@ -44,7 +46,8 @@ export default defineComponent ({
         ProjectsTerminal,
         ResearchLabTerminal,
         CalculatorTerminal,
-        CommunicationsTerminal
+        CommunicationsTerminal,
+        DistillerTerminal,
     },
     props: {
         player: {

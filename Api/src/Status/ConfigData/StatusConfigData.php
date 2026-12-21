@@ -781,7 +781,7 @@ abstract class StatusConfigData
             'chargeStrategy' => ChargeStrategyTypeEnum::DAILY_RESET,
             'maxCharge' => 2,
             'startCharge' => 2,
-            'dischargeStrategies' => ['dispense'],
+            'dischargeStrategies' => [],
             'autoRemove' => false,
             'modifierConfigs' => [],
             'actionConfigs' => [],

@@ -31,10 +31,17 @@ class HasStatusValidator extends ConstraintValidator
 
         $target = $this->getTarget($value, $constraint);
 
+        if ($target === null) {
+            $this->context->buildViolation($constraint->message)
+                ->addViolation();
+
+            return;
+        }
+
         $this->checkValidator($constraint, $target);
     }
 
-    private function getTarget(AbstractAction $value, HasStatus $constraint): StatusHolderInterface
+    private function getTarget(AbstractAction $value, HasStatus $constraint): ?StatusHolderInterface
     {
         $target = match ($constraint->target) {
             HasStatus::PARAMETER => $value->getTarget(),
@@ -42,10 +49,11 @@ class HasStatusValidator extends ConstraintValidator
             HasStatus::PLAYER_ROOM => $value->getPlayer()->getPlace(),
             HasStatus::DAEDALUS => $value->getPlayer()->getDaedalus(),
             HasStatus::ACTION_PROVIDER => $value->getActionProvider(),
+            HasStatus::TERMINAL => $value->getPlayer()->getFocusedTerminal(),
             default => throw new LogicException('unsupported target'),
         };
 
-        if (!$target instanceof StatusHolderInterface) {
+        if (!$target instanceof StatusHolderInterface && $target !== null) {
             throw new UnexpectedTypeException($target, StatusHolderInterface::class);
         }
 
@@ -59,7 +67,7 @@ class HasStatusValidator extends ConstraintValidator
         }
 
         if ($status instanceof ChargeStatus) {
-            return $constraint->charge === HasStatus::MAX_CHARGE ? $status->isChargedToMax() : !$status->isCharged();
+            return $constraint->charge === HasStatus::MAX_CHARGE ? $status->isChargedToMax() : $status->isCharged();
         }
 
         throw new UnexpectedTypeException($status, ChargeStatus::class);

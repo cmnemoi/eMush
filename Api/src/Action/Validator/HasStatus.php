@@ -22,6 +22,7 @@ class HasStatus extends ClassConstraint
     public const string ACTION_PROVIDER = 'action_provider';
     public const string PLAYER_ROOM = 'player_room';
     public const string DAEDALUS = 'daedalus';
+    public const string TERMINAL = 'terminal';
     public const string MAX_CHARGE = 'max_charge';
     public const string MIN_CHARGE = 'min_charge';
     public const string ANY_CHARGE = 'any_charge';

@@ -46,7 +46,7 @@
     <unit id="daily_limit">
       <segment id="description" state="translated">
         <source>daily_limit.description</source>
-        <target>This action can only be carried out once per day. It will be available again after cycle 8.</target>
+        <target>This action can only be carried out once per day. It will be available again after cycle 8.[translation need update]</target>
       </segment>
     </unit>
     <unit id="ceasefire">

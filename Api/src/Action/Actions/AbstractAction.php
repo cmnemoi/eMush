@@ -16,6 +16,7 @@ use Mush\Action\Event\ActionEvent;
 use Mush\Action\Service\ActionServiceInterface;
 use Mush\Action\Validator\AdminAction;
 use Mush\Action\Validator\AggressivePreMush;
+use Mush\Action\Validator\CanReachTarget;
 use Mush\Action\Validator\ClassConstraint;
 use Mush\Action\Validator\HasAction;
 use Mush\Action\Validator\IsActionProviderOperational;
@@ -87,6 +88,7 @@ abstract class AbstractAction
     {
         $metadata->addConstraint(new PlayerAlive(['groups' => ['visibility']]));
         $metadata->addConstraint(new HasAction(['groups' => ['visibility']]));
+        $metadata->addConstraint(new CanReachTarget(['groups' => ['visibility']]));
         $metadata->addConstraint(new PlayerMutated(['groups' => ['execute'], 'message' => ActionImpossibleCauseEnum::MUTATED]));
         $metadata->addConstraint(new PlayerCanAffordPoints(['groups' => ['execute']]));
         $metadata->addConstraint(new ModifierPreventAction(['groups' => ['execute'], 'message' => ActionImpossibleCauseEnum::SYMPTOMS_ARE_PREVENTING_ACTION]));
@@ -295,6 +297,11 @@ abstract class AbstractAction
     public function isAdminAction(): bool
     {
         return \in_array(ActionTypeEnum::ACTION_ADMIN->toString(), $this->getActionConfig()->getTypes(), true);
+    }
+
+    public function doesProviderNeedToBeReached(): bool
+    {
+        return true;
     }
 
     abstract public function support(?LogParameterInterface $target, array $parameters): bool;

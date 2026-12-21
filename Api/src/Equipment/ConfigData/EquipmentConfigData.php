@@ -532,6 +532,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_bacta_default',
@@ -551,6 +552,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_betapropyl_default',
@@ -570,6 +572,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_eufurylate_default',
@@ -589,6 +592,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_newke_default',
@@ -608,6 +612,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_phuxx_default',
@@ -627,6 +632,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_pinq_default',
@@ -646,6 +652,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_pymp_default',
@@ -665,6 +672,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_rosebud_default',
@@ -684,6 +692,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_soma_default',
@@ -703,6 +712,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_spyce_default',
@@ -722,6 +732,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_twinoid_default',
@@ -741,6 +752,7 @@ class EquipmentConfigData
                 'drop',
                 'hide',
                 'examine',
+                ActionEnum::DISPENSE->value,
             ],
             'mechanics' => [
                 'drug_xenox_default',

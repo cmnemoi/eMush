@@ -240,7 +240,7 @@
         <target>{character_gender, select,
         female {La enfermera siempre está lista para servir.}
         other {El enfermero siempre está listo para servir.}}//:point: +2 :pa_heal: cada día (punto de acción **Curar**).//
-:point: Puede leer las **propiedades de los medicamentos.**//:point: 1 **Proyecto NERON** se beneficia de una bonificación relacionada con esta habilidad.</target>
+:point: Puede leer las **propiedades de los medicamentos.**//:point: 1 **Proyecto NERON** se beneficia de una bonificación relacionada con esta habilidad.[translation need update]</target>
       </segment>
     </unit>
     <unit id="paranoid">
@@ -910,7 +910,7 @@
         other {El médico}} tiene los conocimientos necesarios para realizar curaciones rápidas y precisas. También puede realizar cirugías.//:point: Tus **Curas** otorgan 2 :hp: adicionales.//
 :point: Puedes realizar **Operaciones**.//
 :point: Puedes leer las **propiedades de los medicamentos**.//
-:point: **+4% de bonus** en cada **Investigación** del Laboratorio.</target>
+:point: **+4% de bonus** en cada **Investigación** del Laboratorio.[translation need update]</target>
       </segment>
     </unit>
     <unit id="rebel">

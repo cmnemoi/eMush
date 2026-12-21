@@ -28,9 +28,11 @@ use Mush\Exploration\Service\PlanetServiceInterface;
 use Mush\Game\Enum\DifficultyEnum;
 use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Hunter\Enum\HunterEnum;
+use Mush\Place\Enum\RoomEnum;
 use Mush\Place\Normalizer\PlaceNormalizer;
 use Mush\Player\Entity\Player;
 use Mush\Project\Enum\ProjectName;
+use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\DaedalusStatusEnum;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerAwareTrait;
@@ -50,7 +52,8 @@ class TerminalNormalizer implements NormalizerInterface, NormalizerAwareInterfac
         private readonly RebelBaseRepositoryInterface $rebelBaseRepository,
         private readonly TranslationServiceInterface $translationService,
         private readonly TradeRepositoryInterface $tradeRepository,
-        private readonly XylophRepositoryInterface $xylophEntryRepository
+        private readonly XylophRepositoryInterface $xylophEntryRepository,
+        private readonly EquipmentNormalizer $equipmentNormalizer,
     ) {}
 
     public function supportsNormalization($data, ?string $format = null, array $context = []): bool
@@ -193,22 +196,34 @@ class TerminalNormalizer implements NormalizerInterface, NormalizerAwareInterfac
 
     private function getNormalizedTerminalItems(GameEquipment $terminal, ?string $format, array $context): array
     {
-        if ($terminal->getName() !== EquipmentEnum::RESEARCH_LABORATORY) {
-            return [];
-        }
-
         /** @var Player $currentPlayer */
         $currentPlayer = $context['currentPlayer'];
 
         // Display the same items as the room's inventory (same filters, grouping and sorting),
         // plus the items in the player's own inventory.
-        return $this->placeNormalizer->normalizeReachableItems(
-            $terminal->getPlace(),
-            $currentPlayer->getEquipments(),
-            $currentPlayer,
-            $format,
-            $context,
-        );
+        if ($terminal->getName() === EquipmentEnum::RESEARCH_LABORATORY) {
+            return $this->placeNormalizer->normalizeReachableItems(
+                $terminal->getPlace(),
+                $currentPlayer->getEquipments(),
+                $currentPlayer,
+                $format,
+                $context,
+            );
+        }
+        // normalize medication for the distiller
+        if ($terminal->getName() === EquipmentEnum::NARCOTIC_DISTILLER) {
+            $distillerInside = $currentPlayer->getDaedalus()->getPlaceByNameOrThrow(RoomEnum::DISTILLER_INSIDE);
+            if ($currentPlayer->hasAnySkill([SkillEnum::NURSE, SkillEnum::MEDIC])) {
+                return $distillerInside
+                    ->getItems()
+                    ->map(fn (GameItem $gameItem) => $this->equipmentNormalizer->normalize($gameItem, $format, $context))
+                    ->getValues();
+            }
+
+            return [$this->equipmentNormalizer->normalize($distillerInside->getItems()->first(), $format, $context)];
+        }
+
+        return [];
     }
 
     private function getNormalizedTerminalButtons(GameEquipment $terminal): array
@@ -237,6 +252,9 @@ class TerminalNormalizer implements NormalizerInterface, NormalizerAwareInterfac
 
     private function getNormalizedRebelBases(GameEquipment $terminal, ?string $format, array $context): array
     {
+        if ($terminal->getName() !== EquipmentEnum::COMMUNICATION_CENTER) {
+            return [];
+        }
         $daedalus = $terminal->getDaedalus();
         $rebelBases = $this->rebelBaseRepository->findAllByDaedalusId($daedalus->getId());
 
@@ -663,6 +681,10 @@ class TerminalNormalizer implements NormalizerInterface, NormalizerAwareInterfac
 
     private function getNormalizedXylophEntries(GameEquipment $terminal, ?string $format, array $context): array
     {
+        if ($terminal->getName() !== EquipmentEnum::COMMUNICATION_CENTER) {
+            return [];
+        }
+
         $daedalus = $terminal->getDaedalus();
         $xylophEntries = $this->xylophEntryRepository->findAllByDaedalusId($daedalus->getId());
 

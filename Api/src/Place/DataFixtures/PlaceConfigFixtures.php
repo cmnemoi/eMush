@@ -601,6 +601,13 @@ class PlaceConfigFixtures extends Fixture implements DependentFixtureInterface
             ->buildName(GameConfigEnum::DEFAULT);
         $manager->persist($tabulatrixQueue);
 
+        $distillerInside = new PlaceConfig();
+        $distillerInside
+            ->setPlaceName(RoomEnum::DISTILLER_INSIDE)
+            ->setType(PlaceTypeEnum::QUEUE)
+            ->buildName(GameConfigEnum::DEFAULT);
+        $manager->persist($distillerInside);
+
         /** @var ArrayCollection $placeCollection */
         $placeCollection = new ArrayCollection([
             $bridge,
@@ -659,6 +666,7 @@ class PlaceConfigFixtures extends Fixture implements DependentFixtureInterface
         $this->addReference(RoomEnum::PLANET, $planet);
         $this->addReference(RoomEnum::PLANET_DEPTHS, $planetDepths);
         $this->addReference(RoomEnum::TABULATRIX_QUEUE, $tabulatrixQueue);
+        $this->addReference(RoomEnum::DISTILLER_INSIDE, $distillerInside);
     }
 
     public function getDependencies(): array

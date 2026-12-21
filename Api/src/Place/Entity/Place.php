@@ -218,6 +218,14 @@ class Place implements StatusHolderInterface, VisibleStatusHolderInterface, Modi
         return $this->equipments;
     }
 
+    /**
+     * @return Collection<array-key, GameItem>
+     */
+    public function getItems(): Collection
+    {
+        return $this->equipments->filter(static fn ($equipment) => $equipment instanceof GameItem);
+    }
+
     public function getEquipmentsInRoomAndOnPlayers(): Collection
     {
         $equipments = $this->equipments->toArray();

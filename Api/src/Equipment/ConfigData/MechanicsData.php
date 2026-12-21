@@ -1593,7 +1593,8 @@ class MechanicsData
             'name' => 'tool_narcotic_distiller_default',
             'type' => 'tool',
             'actions' => [
-                'dispense',
+                ActionEnum::ACCESS_TERMINAL->value,
+                ActionEnum::EXIT_TERMINAL->value,
             ],
             'modifierConfigs' => [],
         ],

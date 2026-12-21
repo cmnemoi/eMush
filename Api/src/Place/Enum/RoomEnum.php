@@ -47,6 +47,7 @@ class RoomEnum
     public const string PASIPHAE = 'pasiphae';
     public const string PLANET_DEPTHS = 'planet_depths';
     public const string TABULATRIX_QUEUE = 'tabulatrix_queue';
+    public const string DISTILLER_INSIDE = 'distiller_inside'; // contain the next selection of medication to be created
     public const string NULL = '';
 
     public static function getAllDaedalusRooms(): array

@@ -339,6 +339,16 @@ Une seule personne, même si elle possède les compétences conseillées, peut d
         <target>Partager l'avancement des réparations du PILGRED avec l'équipage.</target>
       </segment>
     </unit>
+    <unit id="narcotic_distiller">
+      <segment id="name" state="translated">
+        <source>narcotic_distiller.name</source>
+        <target>Distillateur de Stupéfiants</target>
+      </segment>
+      <segment id="tips" state="translated">
+        <source>narcotic_distiller.tips</source>
+        <target>Le Distillateur de Stupéfiants permet de créer un nouveau médicament deux fois par jour. Les médicaments sont précieux, ils sont le principal moyen de combattre les maladies. Il est donc important d'avoir un stock varié. Les **Médecins** et les **Infirmiers** ont le choix entre **trois médicaments**, les autres n'ont pas d'autre choix que de distiller le seul disponible.</target>
+      </segment>
+    </unit>
     <unit id="neron_core">
       <segment id="name" state="translated">
         <source>neron_core.name</source>

@@ -93,6 +93,7 @@ class DaedalusConfigData
                 RoomEnum::PLANET . '_default',
                 RoomEnum::PLANET_DEPTHS . '_default',
                 RoomEnum::TABULATRIX_QUEUE . '_default',
+                RoomEnum::DISTILLER_INSIDE . '_default',
             ],
             'numberOfProjectsByBatch' => 3,
             'humanSkillSlots' => 3,

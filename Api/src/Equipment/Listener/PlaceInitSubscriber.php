@@ -25,6 +25,7 @@ class PlaceInitSubscriber implements EventSubscriberInterface
 {
     public const int STARTING_MEDICATION = 8;
     public const int EXTRA_MEDICATION = 4;
+    public const int DISTILLER_MEDICATION = 3;
 
     private GameEquipmentServiceInterface $gameEquipmentService;
     private EquipmentServiceInterface $equipmentService;
@@ -60,6 +61,7 @@ class PlaceInitSubscriber implements EventSubscriberInterface
         }
 
         $this->createMedication($event); // only if medlab
+        $this->initializeDistiller($event); // only if distiller room
 
         $patrolShipNames = $placeConfig->getPatrolShipNames();
         foreach ($placeConfig->getEquipments() as $equipmentName) {
@@ -159,6 +161,27 @@ class PlaceInitSubscriber implements EventSubscriberInterface
         for ($i = 0; $i < self::EXTRA_MEDICATION; ++$i) {
             $itemName = $this->randomService->getRandomElement($startingMedications);
 
+            $this->gameEquipmentService->createGameEquipmentFromName(
+                $itemName,
+                $event->getPlace(),
+                $event->getTags(),
+                $event->getTime()
+            );
+        }
+    }
+
+    /**
+     * Add 3 medications to the distiller room.
+     */
+    private function initializeDistiller(PlaceInitEvent $event): void
+    {
+        if ($event->getPlace()->getName() !== RoomEnum::DISTILLER_INSIDE) {
+            return;
+        }
+
+        $distillerMedications = $this->randomService->getRandomElements(GameDrugEnum::getAll(), self::DISTILLER_MEDICATION);
+
+        foreach ($distillerMedications as $itemName) {
             $this->gameEquipmentService->createGameEquipmentFromName(
                 $itemName,
                 $event->getPlace(),

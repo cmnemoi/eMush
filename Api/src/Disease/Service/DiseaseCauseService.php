@@ -10,6 +10,7 @@ use Mush\Disease\Entity\ConsumableDiseaseAttribute;
 use Mush\Disease\Entity\PlayerDisease;
 use Mush\Disease\Enum\DiseaseCauseEnum;
 use Mush\Equipment\Entity\GameEquipment;
+use Mush\Game\Entity\Collection\ProbaCollection;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\Random\D100RollServiceInterface;
 use Mush\Game\Service\Random\ProbaCollectionRandomElementServiceInterface;
@@ -123,11 +124,21 @@ final readonly class DiseaseCauseService implements DiseaseCauseServiceInterface
 
     public function handleDiseaseForCause(string $cause, Player $player, int $delayMin = 0, int $delayLength = 0, \DateTime $time = new \DateTime()): PlayerDisease
     {
-        $diseasesProbaCollection = $this->findCauseConfigByDaedalus($cause, $player->getDaedalus())->getDiseases();
+        $diseasesProbaCollection = $this->getAvailableDiseasesForCause($cause, $player);
+        if ($diseasesProbaCollection->isEmpty()) {
+            return PlayerDisease::createNull();
+        }
 
         $diseaseName = (string) $this->probaCollectionRandomElement->generateFrom($diseasesProbaCollection);
 
         return $this->playerDiseaseService->createDiseaseFromName($diseaseName, $player, [$cause], $delayMin, $delayLength, $time);
+    }
+
+    public function getAvailableDiseasesForCause(string $cause, Player $player): ProbaCollection
+    {
+        $diseasesProbaCollection = $this->findCauseConfigByDaedalus($cause, $player->getDaedalus())->getDiseases();
+
+        return $diseasesProbaCollection->filter(static fn ($value, $disease) => \is_string($disease) && $player->hasMedicalConditionByName($disease) === false);
     }
 
     public function giveAnyDisease(Player $player, int $delayMin = 0, int $delayLength = 0): PlayerDisease

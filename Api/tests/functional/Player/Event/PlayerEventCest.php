@@ -5,10 +5,6 @@ declare(strict_types=1);
 namespace Mush\Tests\functional\Player\Event;
 
 use Mush\Action\Enum\ActionEnum;
-use Mush\Disease\Entity\Config\DiseaseCauseConfig;
-use Mush\Disease\Entity\Config\DiseaseConfig;
-use Mush\Disease\Enum\DiseaseCauseEnum;
-use Mush\Disease\Enum\DiseaseEnum;
 use Mush\Game\Enum\GameConfigEnum;
 use Mush\Game\Enum\GameStatusEnum;
 use Mush\Game\Enum\VisibilityEnum;
@@ -186,34 +182,9 @@ final class PlayerEventCest extends AbstractFunctionalTest
             ->buildName(GameConfigEnum::TEST);
         $I->haveInRepository($mushStatusConfig);
 
-        $diseaseConfig = new DiseaseConfig();
-        $diseaseConfig
-            ->setDiseaseName(DiseaseEnum::FUNGIC_INFECTION->toString())
-            ->buildName(GameConfigEnum::TEST);
-        $I->haveInRepository($diseaseConfig);
-
-        $diseaseCause = new DiseaseCauseConfig();
-        $diseaseCause
-            ->setCauseName(DiseaseCauseEnum::INFECTION)
-            ->setDiseases([
-                DiseaseEnum::FUNGIC_INFECTION->toString() => 1,
-            ])
-            ->buildName(GameConfigEnum::TEST);
-        $I->haveInRepository($diseaseCause);
-
-        $diseaseCause
-            ->setCauseName(DiseaseCauseEnum::INFECTION)
-            ->setDiseases([
-                DiseaseEnum::FUNGIC_INFECTION->toString() => 1,
-            ])
-            ->buildName(GameConfigEnum::TEST);
-        $I->haveInRepository($diseaseCause);
-
         $mushStartConfig = TriumphConfig::fromDto(TriumphConfigData::getByName(TriumphEnum::MUSH_INITIAL_BONUS));
         $I->haveInRepository($mushStartConfig);
 
-        $playerInfo = $this->player->getPlayerInfo();
-        $daedalusInfo = $this->daedalus->getDaedalusInfo();
         $room = $this->player->getPlace();
 
         $playerEvent = new PlayerVariableEvent(

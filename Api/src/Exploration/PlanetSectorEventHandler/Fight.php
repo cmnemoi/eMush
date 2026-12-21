@@ -250,18 +250,20 @@ final class Fight extends AbstractLootItemsEventHandler
         foreach ($fighters as $explorator) {
             if ($this->randomService->isSuccessful(self::DISEASE_CHANCE)) {
                 $disease = $this->diseaseCauseService->handleDiseaseForCause(DiseaseCauseEnum::ALIEN_FIGHT, $explorator, 0, 0, $event->getTime());
-                $this->roomLogService->createLog(
-                    LogEnum::DISEASE_BY_ALIEN_FIGHT,
-                    $explorator->getPlace(),
-                    VisibilityEnum::PRIVATE,
-                    'event_log',
-                    $explorator,
-                    [
-                        'disease' => $disease->getName(),
-                        'is_player_mush' => $explorator->isMush() ? 'true' : 'false',
-                    ],
-                    $event->getTime()
-                );
+                if ($disease->isNull() === false) {
+                    $this->roomLogService->createLog(
+                        LogEnum::DISEASE_BY_ALIEN_FIGHT,
+                        $explorator->getPlace(),
+                        VisibilityEnum::PRIVATE,
+                        'event_log',
+                        $explorator,
+                        [
+                            'disease' => $disease->getName(),
+                            'is_player_mush' => $explorator->isMush() ? 'true' : 'false',
+                        ],
+                        $event->getTime()
+                    );
+                }
             }
         }
     }

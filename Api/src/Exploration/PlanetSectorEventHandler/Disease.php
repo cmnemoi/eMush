@@ -49,18 +49,24 @@ final class Disease extends AbstractPlanetSectorEventHandler
             time: $event->getTime(),
         );
 
-        $this->roomLogService->createLog(
-            logKey: LogEnum::DISEASE_BY_ALIEN_TRAVEL,
-            place: $diseasedPlayer->getPlace(),
-            visibility: VisibilityEnum::PRIVATE,
-            type: 'event_log',
-            player: $diseasedPlayer,
-            parameters: [
-                'disease' => $disease->getName(),
-                'is_player_mush' => $diseasedPlayer->isMush() ? 'true' : 'false',
-            ],
-            dateTime: $event->getTime(),
-        );
+        if ($disease->isNull()) {
+            $disease->getDiseaseConfig()->setDiseaseName('fake_name');
+        }
+
+        if ($disease->isNull() === false || $diseasedPlayer->isMush()) {
+            $this->roomLogService->createLog(
+                logKey: LogEnum::DISEASE_BY_ALIEN_TRAVEL,
+                place: $diseasedPlayer->getPlace(),
+                visibility: VisibilityEnum::PRIVATE,
+                type: 'event_log',
+                player: $diseasedPlayer,
+                parameters: [
+                    'disease' => $disease->getName(),
+                    'is_player_mush' => $diseasedPlayer->isMush() ? 'true' : 'false',
+                ],
+                dateTime: $event->getTime(),
+            );
+        }
 
         $logParameters = $this->getLogParameters($event);
         $logParameters[$diseasedPlayer->getLogKey()] = $diseasedPlayer->getLogName();

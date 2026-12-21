@@ -9,14 +9,19 @@ use Mush\Action\Entity\ActionResult\Success;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Action\Enum\ActionImpossibleCauseEnum;
 use Mush\Action\Service\ActionServiceInterface;
+use Mush\Action\Validator\CanHaveDiseaseForCause;
 use Mush\Action\Validator\HasStatus;
 use Mush\Action\Validator\PlaceType;
 use Mush\Action\Validator\Reach;
+use Mush\Disease\Enum\DiseaseCauseEnum;
 use Mush\Disease\Service\DiseaseCauseServiceInterface;
 use Mush\Equipment\Enum\ReachEnum;
+use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\RoomLog\Entity\LogParameterInterface;
+use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Symfony\Component\Validator\Mapping\ClassMetadata;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
@@ -41,7 +46,9 @@ class MakeSick extends AbstractAction
         EventServiceInterface $eventService,
         ActionServiceInterface $actionService,
         ValidatorInterface $validator,
-        DiseaseCauseServiceInterface $diseaseCauseService
+        DiseaseCauseServiceInterface $diseaseCauseService,
+        private RoomLogServiceInterface $roomLogService,
+        private TranslationServiceInterface $translationService,
     ) {
         parent::__construct($eventService, $actionService, $validator);
 
@@ -57,6 +64,7 @@ class MakeSick extends AbstractAction
             'groups' => ['visibility'],
         ]));
         $metadata->addConstraint(new PlaceType(['groups' => ['execute'], 'type' => 'planet', 'allowIfTypeMatches' => false, 'message' => ActionImpossibleCauseEnum::ON_PLANET]));
+        $metadata->addConstraint(new CanHaveDiseaseForCause(['groups' => ['execute'], 'cause' => DiseaseCauseEnum::MAKE_SICK, 'message' => ActionImpossibleCauseEnum::MAKE_SICK_TARGET_ALREADY_SICK]));
     }
 
     public function support(?LogParameterInterface $target, array $parameters): bool
@@ -74,11 +82,26 @@ class MakeSick extends AbstractAction
         /** @var Player $target */
         $target = $this->target;
 
-        $this->diseaseCauseService->handleDiseaseForCause(
+        $disease = $this->diseaseCauseService->handleDiseaseForCause(
             $this->getActionName(),
             $target,
             self::MAKE_SICK_DELAY_MIN,
             self::MAKE_SICK_DELAY_LENGTH
+        );
+
+        if ($disease->isNull()) {
+            return;
+        }
+
+        $translatedName = $this->translationService->translate($disease->getName(), [], 'disease', $this->player->getLanguage());
+
+        $this->roomLogService->createLog(
+            'make_sick.author_log',
+            $this->player->getPlace(),
+            VisibilityEnum::PRIVATE,
+            'actions_log',
+            $this->player,
+            ['disease' => $translatedName, 'delay' => $disease->getDuration()]
         );
     }
 }

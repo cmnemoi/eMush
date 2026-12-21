@@ -4,12 +4,10 @@ declare(strict_types=1);
 
 namespace Mush\Disease\Listener;
 
-use Mush\Daedalus\Event\DaedalusEvent;
 use Mush\Disease\Entity\Config\DiseaseConfig;
 use Mush\Disease\Enum\DiseaseCauseEnum;
 use Mush\Disease\Service\DiseaseCauseServiceInterface;
 use Mush\Disease\Service\PlayerDiseaseServiceInterface;
-use Mush\Exploration\Event\PlanetSectorEvent;
 use Mush\Game\Enum\EventEnum;
 use Mush\Game\Enum\EventPriorityEnum;
 use Mush\Game\Enum\VisibilityEnum;
@@ -29,10 +27,6 @@ final class PlayerSubscriber implements EventSubscriberInterface
 {
     public const TRAUMA_AUTHOR_PROBABILTY = 33;
     public const TRAUMA_WITNESS_PROBABILTY = 5;
-
-    private const INFECTION_DISEASE_RATE = 2;
-    private const INFECTION_DISEASES_INCUBATING_DELAY = 2;
-    private const INFECTION_DISEASES_INCUBATING_LENGTH = 2;
 
     private PlayerDiseaseServiceInterface $playerDiseaseService;
     private DiseaseCauseServiceInterface $diseaseCauseService;
@@ -59,7 +53,6 @@ final class PlayerSubscriber implements EventSubscriberInterface
         return [
             PlayerEvent::CYCLE_DISEASE => 'onCycleDisease',
             PlayerEvent::DEATH_PLAYER => ['onDeathPlayer', 20], // higher priority than Death log
-            PlayerEvent::INFECTION_PLAYER => 'onInfectionPlayer',
             PlayerEvent::NEW_PLAYER => ['onNewPlayer', EventPriorityEnum::HIGH],
         ];
     }
@@ -107,25 +100,6 @@ final class PlayerSubscriber implements EventSubscriberInterface
 
         $this->applyTraumaToDeathAuthor($event);
         $this->applyTraumaToDeathWitnesses($event);
-    }
-
-    public function onInfectionPlayer(PlayerEvent $event): void
-    {
-        $player = $event->getPlayer();
-
-        if ($event->hasAnyTag([PlanetSectorEvent::MUSH_TRAP, DaedalusEvent::FULL_DAEDALUS])) {
-            return;
-        }
-
-        if ($this->randomService->isSuccessful(self::INFECTION_DISEASE_RATE)) {
-            $this->diseaseCauseService->handleDiseaseForCause(
-                DiseaseCauseEnum::INFECTION,
-                $player,
-                self::INFECTION_DISEASES_INCUBATING_DELAY,
-                self::INFECTION_DISEASES_INCUBATING_LENGTH,
-                $event->getTime()
-            );
-        }
     }
 
     public function onNewPlayer(PlayerEvent $event): void

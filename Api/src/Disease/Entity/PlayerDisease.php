@@ -65,6 +65,11 @@ class PlayerDisease implements ModifierProviderInterface
         return $disease;
     }
 
+    public function isNull(): bool
+    {
+        return $this->player->isNull();
+    }
+
     public function getId(): int
     {
         return $this->id;

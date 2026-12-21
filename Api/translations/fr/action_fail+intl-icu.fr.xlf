@@ -937,6 +937,12 @@
         <target>La sécurité biologique sur cet objet vous refuse cette action car son propriétaire est toujours en vie.</target>
       </segment>
     </unit>
+    <unit id="make_sick_target_already_sick">
+      <segment id="description" state="translated">
+        <source>make_sick_target_already_sick.description</source>
+        <target>La cible est déja contaminée par toute les maladies qui sont à votre disposition.</target>
+      </segment>
+    </unit>
     <unit id="planet_impossible_to_scan">
       <segment id="description" state="translated">
         <source>planet_impossible_to_scan.description</source>

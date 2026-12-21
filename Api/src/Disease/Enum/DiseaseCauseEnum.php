@@ -18,7 +18,6 @@ abstract class DiseaseCauseEnum
     public const string ALIEN_FRUIT_CURE = 'alien_fruit_cure'; // can be selected to be cured by alien fruits
     public const string DRUG_CURE = 'drug_cure'; // can be selected to be cured by drugs
     public const string SPACE_TRAVEL = 'space_travel'; // upon ship movement (either turning or travelling)
-    public const string INFECTION = 'infection'; // receiving a spore through most means
     public const string MAKE_SICK = 'make_sick'; // bacterophilia
     public const string SURGERY = 'surgery'; // failing a surgery
     public const string RAW_ALIEN_FOOD = 'raw_alien_food'; // steak / fish / insect

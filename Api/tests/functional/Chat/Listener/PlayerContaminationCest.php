@@ -12,10 +12,6 @@ use Mush\Chat\Enum\ChannelScopeEnum;
 use Mush\Chat\Enum\MushMessageEnum;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Entity\DaedalusInfo;
-use Mush\Disease\Entity\Config\DiseaseCauseConfig;
-use Mush\Disease\Entity\Config\DiseaseConfig;
-use Mush\Disease\Enum\DiseaseCauseEnum;
-use Mush\Disease\Enum\DiseaseEnum;
 use Mush\Game\Entity\GameConfig;
 use Mush\Game\Entity\LocalizationConfig;
 use Mush\Game\Enum\GameConfigEnum;
@@ -52,29 +48,12 @@ class PlayerContaminationCest
             ->buildName(GameConfigEnum::TEST);
         $I->haveInRepository($mushStatusConfig);
 
-        $diseaseConfig = new DiseaseConfig();
-        $diseaseConfig
-            ->setDiseaseName(DiseaseEnum::FUNGIC_INFECTION->toString())
-            ->buildName(GameConfigEnum::TEST);
-        $I->haveInRepository($diseaseConfig);
-
-        $diseaseCause = new DiseaseCauseConfig();
-        $diseaseCause
-            ->setCauseName(DiseaseCauseEnum::INFECTION)
-            ->setDiseases([
-                DiseaseEnum::FUNGIC_INFECTION->toString() => 1,
-            ])
-            ->buildName(GameConfigEnum::TEST);
-        $I->haveInRepository($diseaseCause);
-
         /** @var LocalizationConfig $localizationConfig */
         $localizationConfig = $I->have(LocalizationConfig::class, ['name' => 'test']);
 
         /** @var GameConfig $gameConfig */
         $gameConfig = $I->have(GameConfig::class, [
             'statusConfigs' => new ArrayCollection([$mushStatusConfig]),
-            'diseaseCauseConfig' => new ArrayCollection([$diseaseCause]),
-            'diseaseConfig' => new ArrayCollection([$diseaseConfig]),
         ]);
 
         /** @var User $user */
@@ -159,21 +138,6 @@ class PlayerContaminationCest
             ->buildName(GameConfigEnum::TEST);
         $I->haveInRepository($tempAnonConfig);
 
-        $diseaseConfig = new DiseaseConfig();
-        $diseaseConfig
-            ->setDiseaseName(DiseaseEnum::FUNGIC_INFECTION->toString())
-            ->buildName(GameConfigEnum::TEST);
-        $I->haveInRepository($diseaseConfig);
-
-        $diseaseCause = new DiseaseCauseConfig();
-        $diseaseCause
-            ->setCauseName(DiseaseCauseEnum::INFECTION)
-            ->setDiseases([
-                DiseaseEnum::FUNGIC_INFECTION->toString() => 1,
-            ])
-            ->buildName(GameConfigEnum::TEST);
-        $I->haveInRepository($diseaseCause);
-
         $mushStartConfig = TriumphConfig::fromDto(TriumphConfigData::getByName(TriumphEnum::MUSH_INITIAL_BONUS));
         $I->haveInRepository($mushStartConfig);
 
@@ -183,8 +147,6 @@ class PlayerContaminationCest
         /** @var GameConfig $gameConfig */
         $gameConfig = $I->have(GameConfig::class, [
             'statusConfigs' => new ArrayCollection([$mushStatusConfig, $tempAnonConfig]),
-            'diseaseCauseConfig' => new ArrayCollection([$diseaseCause]),
-            'diseaseConfig' => new ArrayCollection([$diseaseConfig]),
             'triumphConfig' => new ArrayCollection([$mushStartConfig]),
         ]);
 

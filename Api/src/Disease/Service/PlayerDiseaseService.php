@@ -73,12 +73,7 @@ final class PlayerDiseaseService implements PlayerDiseaseServiceInterface
         $diseaseConfig = $this->findDiseaseConfigByNameAndDaedalus($diseaseName, $player->getDaedalus());
 
         if ($player->shouldNotCatchDisease($diseaseConfig, $this->d100Roll)) {
-            $dummyDisease = new PlayerDisease();
-            $dummyDisease
-                ->setPlayer($player)
-                ->setDiseaseConfig($diseaseConfig);
-
-            return $dummyDisease;
+            return PlayerDisease::createNull();
         }
 
         if (($disease = $player->getMedicalConditionByName($diseaseName)) !== null) {

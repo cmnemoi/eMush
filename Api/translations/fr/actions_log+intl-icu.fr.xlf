@@ -794,6 +794,10 @@
         <source>make_sick</source>
         <target>:mush: **{character}** souffle sur **{target_character}** un nuage étrange...</target>
       </segment>
+      <segment id="author_log" state="translated">
+        <source>make_sick.author_log</source>
+        <target>Vous sentez qu'il faudra **{delay, plural, =1 {# cycle} other {# cycles}}** avant que la maladie **{disease}** finisse d'incuber.</target>
+      </segment>
     </unit>
     <unit id="fake_disease">
       <segment id="fake_disease" state="translated">

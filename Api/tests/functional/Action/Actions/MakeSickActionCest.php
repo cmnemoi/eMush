@@ -17,6 +17,7 @@ use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Game\Enum\EventEnum;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Modifier\Entity\Config\VariableEventModifierConfig;
 use Mush\Player\Enum\PlayerVariableEnum;
 use Mush\Player\Event\PlayerCycleEvent;
 use Mush\Player\Event\PlayerEvent;
@@ -65,10 +66,47 @@ final class MakeSickActionCest extends AbstractFunctionalTest
             'visibility' => VisibilityEnum::COVERT,
         ]);
 
+        $I->seeInRepository(RoomLog::class, [
+            'place' => $this->player1->getPlace()->getName(),
+            'daedalusInfo' => $this->daedalus->getDaedalusInfo(),
+            'playerInfo' => $this->player1->getPlayerInfo()->getId(),
+            'log' => 'make_sick.author_log',
+            'visibility' => VisibilityEnum::PRIVATE,
+        ]);
+
         $I->seeInRepository(PlayerDisease::class, [
             'player' => $this->player2->getId(),
             'status' => DiseaseStatusEnum::INCUBATING,
             'diseaseConfig' => $I->grabEntityFromRepository(DiseaseConfig::class, ['diseaseName' => DiseaseEnum::FLU->toString()]),
+        ]);
+
+        // make sick can't be used again since kuan ti already has all the diseases
+        $I->assertNotNull($this->makeSickAction->cannotExecuteReason());
+    }
+
+    public function testMakeSickFailWithHygienist(FunctionalTester $I): void
+    {
+        $this->givenMakeSickOnlyGivesFlu($I);
+
+        // given kuan ti is hygienist
+        $this->addSkillToPlayer(SkillEnum::HYGIENIST, $I, $this->kuanTi);
+        $I->grabEntityFromRepository(VariableEventModifierConfig::class, ['name' => 'player_50_percent_chance_to_prevent_disease'])->setDelta(100);
+
+        $this->whenChunMakesSickKuanTi();
+
+        // kuan ti has no disease and we see no log
+        $I->dontSeeInRepository(PlayerDisease::class, [
+            'player' => $this->player2->getId(),
+            'status' => DiseaseStatusEnum::INCUBATING,
+            'diseaseConfig' => $I->grabEntityFromRepository(DiseaseConfig::class, ['diseaseName' => DiseaseEnum::FLU->toString()]),
+        ]);
+
+        $I->dontSeeInRepository(RoomLog::class, [
+            'place' => $this->player1->getPlace()->getName(),
+            'daedalusInfo' => $this->daedalus->getDaedalusInfo(),
+            'playerInfo' => $this->player1->getPlayerInfo()->getId(),
+            'log' => 'make_sick.author_log',
+            'visibility' => VisibilityEnum::PRIVATE,
         ]);
     }
 

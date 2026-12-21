@@ -407,6 +407,30 @@ h2 {
     td {
         font-size: 1.4rem;
     }
+
+    @media only screen and (max-width: $breakpoint-mobile-l) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-auto-flow: row dense;
+
+        thead, tbody, tr { display: contents; }
+
+        th, td {
+            display: flex;
+            align-items: center;
+            padding: 0.5em 0.75em;
+        }
+
+        th {
+            grid-column: 1;
+            text-align: left;
+        }
+
+        td {
+            grid-column: 2;
+            justify-content: flex-end;
+        }
+    }
 }
 
 .explorations-table {

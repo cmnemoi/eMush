@@ -84,6 +84,7 @@ final class StatusEventSubscriber implements EventSubscriberInterface
             PlayerStatusEnum::MUSH => $this->handleMushStatusRemoved($event),
             PlayerStatusEnum::LYING_DOWN => $this->removeStatusFromPlayer(PlayerStatusEnum::FITFUL_SLEEP, $event),
             EquipmentStatusEnum::PLANT_DISEASED => $this->handlePlantDisease($event),
+            EquipmentStatusEnum::SMOULDERING => $this->handleItemBurningAway($event),
             default => null,
         };
     }
@@ -261,6 +262,19 @@ final class StatusEventSubscriber implements EventSubscriberInterface
         $holder = $status->getEquipmentOwnerOrThrow();
 
         if (!$holder->isAPlant() || !$event->hasTag(EventEnum::NEW_CYCLE)) {
+            return;
+        }
+
+        $event->setGameEquipmentToDelete($holder);
+    }
+
+    private function handleItemBurningAway(
+        StatusEvent $event
+    ): void {
+        $status = $event->getStatus();
+        $holder = $status->getEquipmentOwnerOrThrow();
+
+        if (!$event->hasTag(EventEnum::NEW_CYCLE)) {
             return;
         }
 

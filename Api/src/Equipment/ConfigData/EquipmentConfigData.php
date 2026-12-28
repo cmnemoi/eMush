@@ -3635,6 +3635,8 @@ class EquipmentConfigData
             'isStackable' => true,
             'actions' => [
                 'take',
+                'drop',
+                'hide',
                 'examine',
                 'insert_fuel_chamber',
             ],

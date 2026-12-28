@@ -18,7 +18,6 @@ use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\Status\Enum\EquipmentStatusEnum;
-use Mush\Status\Enum\StatusEnum;
 use Mush\Status\Service\StatusServiceInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
@@ -163,7 +162,7 @@ class EquipmentSubscriber implements EventSubscriberInterface
     private function createHydropotIfPlantIsDestroyedByFire(EquipmentEvent $event): void
     {
         $gameEquipment = $event->getGameEquipment();
-        if (!$gameEquipment->isAPlant() || !$event->hasAnyTag([StatusEnum::FIRE, EquipmentStatusEnum::PLANT_DISEASED])) {
+        if (!$gameEquipment->isAPlant() || !$event->hasAnyTag([EquipmentStatusEnum::SMOULDERING, EquipmentStatusEnum::PLANT_DISEASED])) {
             return;
         }
 

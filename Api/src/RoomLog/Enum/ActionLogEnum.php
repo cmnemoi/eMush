@@ -708,6 +708,9 @@ abstract class ActionLogEnum
         ActionEnum::CURE->value => [
             ActionOutputEnum::SUCCESS => self::CURE_SUCCESS,
         ],
+        ActionEnum::EXTINGUISH_ITEM->value => [
+            ActionOutputEnum::SUCCESS => ActionEnum::EXTINGUISH_ITEM->value,
+        ],
     ];
 
     public static function dependsOnNeronMood(string $logKey): bool

@@ -9,7 +9,6 @@ use Mush\Action\Enum\ActionEnum;
 use Mush\Disease\Enum\DiseaseEventEnum;
 use Mush\Equipment\Entity\GameItem;
 use Mush\Equipment\Enum\EquipmentEventReason;
-use Mush\Equipment\Enum\GearItemEnum;
 use Mush\Equipment\Event\EquipmentEvent;
 use Mush\Equipment\Event\MoveEquipmentEvent;
 use Mush\Exploration\Event\PlanetSectorEvent;
@@ -42,10 +41,10 @@ class EquipmentSubscriber implements EventSubscriberInterface
     ];
 
     private const DESTRUCTION_LOG_MAP = [
-        GearItemEnum::INVERTEBRATE_SHELL => LogEnum::INVERTEBRATE_SHELL_EXPLOSION,
         EventEnum::FIRE => LogEnum::EQUIPMENT_DESTROYED,
         EquipmentStatusEnum::PLANT_DISEASED => PlantLogEnum::PLANT_DEATH,
         PlantLogEnum::PLANT_DEATH => PlantLogEnum::PLANT_DEATH,
+        EquipmentStatusEnum::SMOULDERING => LogEnum::EQUIPMENT_DESTROYED,
         EndCauseEnum::ASPHYXIA => LogEnum::OXY_LOW_USE_CAPSULE,
         PlanetSectorEvent::ITEM_LOST => LogEnum::LOST_ITEM_IN_EXPLORATION,
         ActionEnum::SHOOT_EQUIPMENT->value => LogEnum::PET_SHOT_DEAD,

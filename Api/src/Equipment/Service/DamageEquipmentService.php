@@ -6,6 +6,7 @@ namespace Mush\Equipment\Service;
 
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\BreakableTypeEnum;
+use Mush\Game\Enum\EventEnum;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Status\Service\StatusServiceInterface;
@@ -23,9 +24,11 @@ final class DamageEquipmentService implements DamageEquipmentServiceInterface
         array $tags = [],
         \DateTime $time = new \DateTime(),
     ): void {
+        $shouldBurn = \in_array(EventEnum::FIRE, $tags, true);
+
         match ($gameEquipment->getEquipment()->getBreakableType()) {
             BreakableTypeEnum::BREAKABLE => $this->break($gameEquipment, $visibility, $tags, $time),
-            BreakableTypeEnum::DESTROY_ON_BREAK => $this->destroy($gameEquipment, $visibility, $tags, $time),
+            BreakableTypeEnum::DESTROY_ON_BREAK => $shouldBurn ? $this->burn($gameEquipment, $visibility, $tags, $time) : $this->destroy($gameEquipment, $visibility, $tags, $time),
             default => null,
         };
     }
@@ -45,6 +48,17 @@ final class DamageEquipmentService implements DamageEquipmentServiceInterface
     {
         $this->deleteEquipment->execute(
             gameEquipment: $gameEquipment,
+            visibility: $visibility,
+            tags: $tags,
+            time: $time
+        );
+    }
+
+    private function burn(GameEquipment $gameEquipment, string $visibility, array $tags, \DateTime $time): void
+    {
+        $this->statusService->createStatusFromName(
+            statusName: EquipmentStatusEnum::SMOULDERING,
+            holder: $gameEquipment,
             visibility: $visibility,
             tags: $tags,
             time: $time

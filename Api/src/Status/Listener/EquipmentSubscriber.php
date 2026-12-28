@@ -13,25 +13,33 @@ use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Event\EquipmentEvent;
 use Mush\Equipment\Event\TransformEquipmentEvent;
 use Mush\Equipment\Service\DamageEquipmentServiceInterface;
-use Mush\Game\Enum\EventEnum;
 use Mush\Game\Enum\VisibilityEnum;
+use Mush\Game\Service\RandomServiceInterface;
+use Mush\Place\Entity\Place;
 use Mush\Player\Entity\Player;
+use Mush\RoomLog\Enum\LogEnum;
 use Mush\RoomLog\Enum\StatusEventLogEnum;
+use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Entity\Status;
 use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
+use Mush\Status\Enum\PlaceStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
+use Mush\Status\Enum\StatusEnum;
 use Mush\Status\Service\StatusServiceInterface;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 
 final class EquipmentSubscriber implements EventSubscriberInterface
 {
+    public const int ROOM_TO_PUT_ON_FIRE = 3;
     private DamageEquipmentServiceInterface $damageEquipmentService;
     private StatusServiceInterface $statusService;
 
     public function __construct(
         DamageEquipmentServiceInterface $damageEquipmentService,
         StatusServiceInterface $statusService,
+        private RoomLogServiceInterface $roomLogService,
+        private RandomServiceInterface $randomService,
     ) {
         $this->damageEquipmentService = $damageEquipmentService;
         $this->statusService = $statusService;
@@ -87,6 +95,7 @@ final class EquipmentSubscriber implements EventSubscriberInterface
     {
         $equipment = $event->getGameEquipment();
         $holder = $equipment->getHolder();
+        $daedalus = $event->getDaedalus();
 
         $this->makeLaidDownPlayerGetUp($equipment, $event->getTags(), $event->getTime());
 
@@ -96,9 +105,11 @@ final class EquipmentSubscriber implements EventSubscriberInterface
 
         $this->statusService->removeAllStatuses($equipment, $event->getTags(), $event->getTime());
 
-        if ($event->hasAllTags([GearItemEnum::INVERTEBRATE_SHELL, EventEnum::FIRE]) && $event->doesNotHaveTag('shell_explosion')) {
+        if ($event->hasAllTags([GearItemEnum::INVERTEBRATE_SHELL, EquipmentStatusEnum::SMOULDERING]) && $event->doesNotHaveTag('shell_explosion')) {
             $event->addTag('shell_explosion');
             $this->breakPlaceEquipment($event);
+        } elseif ($event->hasAllTags([ItemEnum::FUEL_CAPSULE, EquipmentStatusEnum::SMOULDERING]) && $equipment->getPlace()->hasStatus(PlaceStatusEnum::FUEL_EXPLOSION_OCCURED->toString()) === false) {
+            $this->propagateFires($event);
         }
 
         $this->removeProtectedByPetStatus($equipment, $event);
@@ -156,6 +167,14 @@ final class EquipmentSubscriber implements EventSubscriberInterface
             return $equipment->getEquipment()->canBeDamaged() && $event->getGameEquipment() !== $equipment;
         });
 
+        $this->roomLogService->createLog(
+            LogEnum::INVERTEBRATE_SHELL_EXPLOSION,
+            $place,
+            VisibilityEnum::PUBLIC,
+            'event_log',
+            dateTime: $event->getTime()
+        );
+
         /** @var GameEquipment $equipment */
         foreach ($breakablePlaceEquipment as $equipment) {
             $this->damageEquipmentService->execute(
@@ -165,6 +184,53 @@ final class EquipmentSubscriber implements EventSubscriberInterface
                 visibility: VisibilityEnum::PUBLIC,
             );
         }
+    }
+
+    private function propagateFires(EquipmentEvent $event): void
+    {
+        $place = $event->getGameEquipment()->getPlace();
+
+        // get up to 3 adjacent rooms
+        /** @var Place[] $placesToPutOnFire */
+        $placesToPutOnFire = $this->randomService->getRandomElements(
+            $place->getAdjacentRoomsAsPlaceCollection()
+                ->getAllInsideDaedalus()
+                ->getAllWithoutStatus(StatusEnum::FIRE)
+                ->toArray(),
+            self::ROOM_TO_PUT_ON_FIRE
+        );
+
+        // add the original room if not on fire already
+        if ($place->hasStatus(StatusEnum::FIRE) === false) {
+            $placesToPutOnFire[] = $place;
+        }
+
+        // make the log
+        $this->roomLogService->createLog(
+            LogEnum::FUEL_EXPLOSION,
+            $place,
+            VisibilityEnum::PUBLIC,
+            'event_log',
+            dateTime: $event->getTime()
+        );
+
+        // everything is on fire now
+        foreach ($placesToPutOnFire as $targetPlace) {
+            $this->statusService->createStatusFromName(
+                StatusEnum::FIRE,
+                $targetPlace,
+                $event->getTags(),
+                $event->getTime()
+            );
+        }
+
+        // mark the room to prevent another explosion
+        $this->statusService->createStatusFromName(
+            PlaceStatusEnum::FUEL_EXPLOSION_OCCURED->toString(),
+            $place,
+            $event->getTags(),
+            $event->getTime()
+        );
     }
 
     private function makeLaidDownPlayerGetUp(
@@ -210,6 +276,10 @@ final class EquipmentSubscriber implements EventSubscriberInterface
 
     private function removeProtectedByPetStatus(GameEquipment $equipment, EquipmentEvent $event): void
     {
+        // protection in case the equipment is already destroyed
+        if ($equipment->isNull()) {
+            return;
+        }
         $status = $this->statusService->getByTargetAndName($equipment, PlayerStatusEnum::PROTECTED_BY_PET);
         if (!$status) {
             return;

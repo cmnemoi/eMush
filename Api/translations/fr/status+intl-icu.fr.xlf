@@ -702,5 +702,15 @@
         <target>Une bonne santé commence par une nourriture saine et revigorante. Toutes vos maladies actuelles progressent plus rapidement vers la guérison.</target>
       </segment>
     </unit>
+    <unit id="smouldering">
+      <segment id="name" state="translated">
+        <source>smouldering.name</source>
+        <target>En Feu</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>smouldering.description</source>
+        <target>Cet objet est en train d'être consumé par les flammes et ne sera bientôt qu'un petit tas de cendres.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

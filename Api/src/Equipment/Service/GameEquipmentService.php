@@ -244,7 +244,7 @@ final class GameEquipmentService implements GameEquipmentServiceInterface
             return;
         }
 
-        if ($gameEquipment->getStatusByName(EquipmentStatusEnum::BROKEN)) {
+        if ($gameEquipment->hasAnyStatuses([EquipmentStatusEnum::BROKEN, EquipmentStatusEnum::SMOULDERING])) {
             return;
         }
 

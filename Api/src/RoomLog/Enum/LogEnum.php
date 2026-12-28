@@ -60,6 +60,7 @@ abstract class LogEnum
     public const string DISEASE_BY_ALIEN_FIGHT = 'disease_by_alien_fight';
     public const string DISEASE_BY_ALIEN_TRAVEL = 'disease_by_alien_travel';
     public const string INVERTEBRATE_SHELL_EXPLOSION = 'invertebrate_shell_explosion';
+    public const string FUEL_EXPLOSION = 'fuel_explosion';
     public const string LOST_ITEM_IN_EXPLORATION = 'lost_item_in_exploration';
     public const string VISIBILITY = 'visibility';
     public const string SCREAMING = 'screaming';

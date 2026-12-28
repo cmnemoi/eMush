@@ -234,6 +234,7 @@ enum ActionEnum: string
     // Statuses-related actions
 
     case REMOVE_BEGINNER = 'remove_beginner';
+    case EXTINGUISH_ITEM = 'extinguish_item';
 
     // summer event actions
     case TRAVEL_TO_EVENT_PLANET = 'travel_to_event_planet';

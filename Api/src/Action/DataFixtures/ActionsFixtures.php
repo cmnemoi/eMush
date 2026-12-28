@@ -676,6 +676,9 @@ class ActionsFixtures extends Fixture
         $feedPet = ActionConfig::fromConfigData(ActionData::getByName(ActionEnum::FEED_THE_PET));
         $manager->persist($feedPet);
 
+        $extinguishItemAction = ActionConfig::fromConfigData(ActionData::getByName(ActionEnum::EXTINGUISH_ITEM));
+        $manager->persist($extinguishItemAction);
+
         $manager->flush();
 
         $this->addReference(self::SUICIDE, $suicide);
@@ -852,5 +855,6 @@ class ActionsFixtures extends Fixture
         $this->addReference(ActionEnum::OPEN_TREASURE->value, $openTreasure);
         $this->addReference(ActionEnum::SEARCH_FOR_THE_TREASURE->value, $searchTreasure);
         $this->addReference(ActionEnum::FEED_THE_PET->value, $feedPet);
+        $this->addReference(ActionEnum::EXTINGUISH_ITEM->value, $extinguishItemAction);
     }
 }

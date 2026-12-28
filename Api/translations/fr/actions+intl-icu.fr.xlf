@@ -496,6 +496,16 @@ Se laver à la cuisine ne permet pas de bénéficier des effets de la Thalasso.<
         <target>Avec un peu d'adresse, vous arriverez à vous débarrasser du feu. Faites attention à ne pas vous brûler.</target>
       </segment>
     </unit>
+    <unit id="extinguish_item">
+      <segment id="name" state="translated">
+        <source>extinguish_item.name</source>
+        <target>Éteindre</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>extinguish_item.description</source>
+        <target>Avec un peu d'adresse, vous arriverez à empêcher cet objet de finir en cendre. Faites attention à ne pas vous brûler.</target>
+      </segment>
+    </unit>
     <unit id="heal">
       <segment id="name" state="translated">
         <source>heal.name</source>

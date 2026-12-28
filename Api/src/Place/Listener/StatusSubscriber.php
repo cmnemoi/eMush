@@ -44,6 +44,10 @@ class StatusSubscriber implements EventSubscriberInterface
             throw new UnexpectedTypeException($place, Place::class);
         }
 
+        if ($place->hasStatus(StatusEnum::FIRE)) {
+            return;
+        }
+
         $fire = $this->statusService->createStatusFromName(
             StatusEnum::FIRE,
             $place,

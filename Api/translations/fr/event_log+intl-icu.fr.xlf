@@ -856,6 +856,12 @@
         <target>La **Cartouche invertébrée** explose dans une gerbe de flammes qui met hors service tous les équipements de la pièce !</target>
       </segment>
     </unit>
+    <unit id="fuel_explosion">
+      <segment state="translated">
+        <source>fuel_explosion</source>
+        <target>La **Capsules de fuel** explose dans une gerbe de flammes qui se répand dans les salles voisines !</target>
+      </segment>
+    </unit>
     <unit id="lost_item_in_exploration">
       <segment state="translated">
         <source>lost_item_in_exploration</source>

@@ -6,9 +6,13 @@ namespace Mush\Status\CycleHandler;
 
 use Codeception\Attribute\DataProvider;
 use Codeception\Example;
+use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\GamePlantEnum;
 use Mush\Equipment\Enum\ItemEnum;
+use Mush\Equipment\Event\EquipmentCycleEvent;
 use Mush\Equipment\Service\GameEquipmentService;
+use Mush\Game\Enum\EventEnum;
+use Mush\Game\Service\EventServiceInterface;
 use Mush\Status\Entity\Status;
 use Mush\Status\Enum\StatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
@@ -21,6 +25,7 @@ final class FireCest extends AbstractFunctionalTest
 {
     private Fire $fire;
     private GameEquipmentService $gameEquipmentService;
+    private EventServiceInterface $eventService;
 
     private Status $fireStatus;
 
@@ -30,16 +35,19 @@ final class FireCest extends AbstractFunctionalTest
 
         $this->fire = $I->grabService(Fire::class);
         $this->gameEquipmentService = $I->grabService(GameEquipmentService::class);
+        $this->eventService = $I->grabService(EventServiceInterface::class);
     }
 
     #[DataProvider('plantProvider')]
     public function shouldCreateHydropotWhenAnyPlantIsDestroyedByFire(FunctionalTester $I, Example $example): void
     {
-        $this->givenItemInRoom($example[0]);
+        $plant = $this->givenItemInRoom($example[0]);
         $this->givenFireInRoom();
         $this->givenFireHas100PercentChanceToDestroyItems();
 
         $this->whenFireActs();
+
+        $this->whenNewEquipmentCycle($plant);
 
         $this->thenPlantShouldBeDestroyed($example[0], $I);
         $this->thenHydropotShouldBeCreatedInRoom($I);
@@ -70,9 +78,9 @@ final class FireCest extends AbstractFunctionalTest
         );
     }
 
-    private function givenItemInRoom(string $itemName): void
+    private function givenItemInRoom(string $itemName): GameEquipment
     {
-        $this->gameEquipmentService->createGameEquipmentFromName(
+        return $this->gameEquipmentService->createGameEquipmentFromName(
             equipmentName: $itemName,
             equipmentHolder: $this->player->getPlace(),
             reasons: [],
@@ -98,6 +106,18 @@ final class FireCest extends AbstractFunctionalTest
     private function whenFireActs(): void
     {
         $this->fire->handleNewCycle($this->fireStatus, $this->player->getPlace(), new \DateTime());
+    }
+
+    private function whenNewEquipmentCycle(GameEquipment $gameEquipment): void
+    {
+        $event = new EquipmentCycleEvent(
+            $gameEquipment,
+            $this->daedalus,
+            [EventEnum::NEW_CYCLE],
+            new \DateTime()
+        );
+
+        $this->eventService->callEvent($event, EquipmentCycleEvent::EQUIPMENT_NEW_CYCLE);
     }
 
     private function thenPlantShouldBeDestroyed(string $plantName, FunctionalTester $I): void

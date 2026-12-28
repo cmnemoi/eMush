@@ -13,6 +13,7 @@ enum PlaceStatusEnum: string
     case SELECTED_FOR_ELECTROCUTION = 'selected_for_electrocution';
     case SELECTED_FOR_JOLT = 'selected_for_jolt';
     case SELECTED_FOR_FIRE = 'selected_for_fire';
+    case FUEL_EXPLOSION_OCCURED = 'fuel_explosion_occured';
 
     public function toString(): string
     {

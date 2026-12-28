@@ -358,6 +358,8 @@ class GameConfigData
                     PlayerStatusEnum::ATTEMPT_DETACHED . '_default',
                     PlayerStatusEnum::ANONYMUSH_TEMPORARY . '_default',
                     PlayerStatusEnum::HEALTHY_FOOD . '_default',
+                    EquipmentStatusEnum::SMOULDERING . '_default',
+                    PlaceStatusEnum::FUEL_EXPLOSION_OCCURED->value . '_default',
                 ],
                 'triumphConfigs' => array_map(static fn (TriumphConfigDto $triumphConfig) => $triumphConfig->name->toConfigKey('default'), TriumphConfigData::getAll()),
                 'hunterConfigs' => [

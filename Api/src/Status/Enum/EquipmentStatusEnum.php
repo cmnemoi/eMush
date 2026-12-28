@@ -42,7 +42,7 @@ class EquipmentStatusEnum
     public const SENSOR_DRONE_UPGRADE = 'sensor_drone_upgrade';
     public const EVIL_DRONE_TARGET = 'evil_drone_target';
     public const PRIVATE_PROPERTY = 'private_property';
-
+    public const SMOULDERING = 'smouldering';
     public const UPDATING = 'updating';
 
     public static function splitItemPileStatus(): array
@@ -57,6 +57,7 @@ class EquipmentStatusEnum
             self::FROZEN,
             self::DOCUMENT_CONTENT,
             self::PRIVATE_PROPERTY,
+            self::SMOULDERING,
         ];
     }
 

@@ -937,6 +937,12 @@
         <target>La sécurité biologique sur cet objet vous refuse cette action car son propriétaire est toujours en vie.</target>
       </segment>
     </unit>
+    <unit id="on_fire">
+      <segment id="description" state="translated">
+        <source>on_fire.description</source>
+        <target>Cet objet est en pleine combustion, il vaudrait donc mieux l'éteindre avant de le mettre dans votre poche.</target>
+      </segment>
+    </unit>
     <unit id="make_sick_target_already_sick">
       <segment id="description" state="translated">
         <source>make_sick_target_already_sick.description</source>

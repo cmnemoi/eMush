@@ -19,6 +19,7 @@ export enum StatusItemNameEnum {
     CAT_INFECTED = "cat_infected",
     CHICKEN_INFECTED = "chicken_infected",
     PRIVATE_PROPERTY = "private_propety",
+    SMOULDERING = "smouldering",
 }
 
 export const statusItemEnum: {[index: string]: {icon: string}} = {
@@ -69,6 +70,9 @@ export const statusItemEnum: {[index: string]: {icon: string}} = {
     },
     [StatusItemNameEnum.CHICKEN_INFECTED]: {
         'icon': getImgUrl('status/mush.png')
+    },
+    [StatusItemNameEnum.SMOULDERING]: {
+        'icon': getImgUrl('alerts/fire.png')
     }
 };
 export const StatusItemPriorityEnum: {[index: string]: number} = {

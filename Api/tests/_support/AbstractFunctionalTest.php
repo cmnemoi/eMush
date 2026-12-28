@@ -14,6 +14,8 @@ use Mush\Daedalus\Entity\DaedalusInfo;
 use Mush\Daedalus\Entity\Neron;
 use Mush\Daedalus\Entity\TitlePriority;
 use Mush\Daedalus\ValueObject\GameDate;
+use Mush\Equipment\Entity\Config\EquipmentConfig;
+use Mush\Equipment\Entity\Door;
 use Mush\Equipment\Entity\EquipmentHolderInterface;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
@@ -191,7 +193,7 @@ class AbstractFunctionalTest
         return new PlaceCollection([$laboratory, $space, $planet, $planetDepths]);
     }
 
-    protected function createExtraPlace(string $placeName, FunctionalTester $I, Daedalus $daedalus): Place
+    protected function createExtraPlace(string $placeName, FunctionalTester $I, Daedalus $daedalus, ?Place $placeToConnectTo = null): Place
     {
         $extraRoomConfig = $I->grabEntityFromRepository(PlaceConfig::class, ['placeName' => $placeName]);
         $extraRoom = new Place();
@@ -201,6 +203,12 @@ class AbstractFunctionalTest
             ->setDaedalus($daedalus);
         $I->haveInRepository($extraRoom);
         $I->haveInRepository($daedalus);
+
+        if ($placeToConnectTo) {
+            $doorConfig = $I->grabEntityFromRepository(EquipmentConfig::class, ['name' => 'door_default']);
+            $door = Door::createFromRooms($placeToConnectTo, $extraRoom)->setEquipment($doorConfig);
+            $I->haveInRepository($door);
+        }
 
         return $extraRoom;
     }

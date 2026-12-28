@@ -7,11 +7,13 @@ namespace Mush\Chat\Listener;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Chat\Enum\MushMessageEnum;
 use Mush\Chat\Enum\NeronMessageEnum;
+use Mush\Chat\Enum\TipEnum;
 use Mush\Chat\Enum\TipTypeEnum;
 use Mush\Chat\Repository\TipRepositoryInterface;
 use Mush\Chat\Services\ChannelServiceInterface;
 use Mush\Chat\Services\MessageServiceInterface;
 use Mush\Chat\Services\NeronMessageServiceInterface;
+use Mush\Chat\Services\TipService;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Event\EquipmentEvent;
 use Mush\Game\Enum\EventEnum;
@@ -33,6 +35,7 @@ final class StatusSubscriber implements EventSubscriberInterface
         private ChannelServiceInterface $channelService,
         MessageServiceInterface $messageService,
         private TipRepositoryInterface $tipRepository,
+        private TipService $tipService,
     ) {
         $this->messageService = $messageService;
     }
@@ -53,7 +56,7 @@ final class StatusSubscriber implements EventSubscriberInterface
 
         match ($event->getStatusName()) {
             EquipmentStatusEnum::BROKEN => $this->handleBrokenStatusApplied($event),
-            StatusEnum::FIRE => $this->neronMessageService->createNewFireMessage($event->getDaedalus(), $event->getTime(), $event->getTags()),
+            StatusEnum::FIRE => $this->handleFire($event),
             DaedalusStatusEnum::DISEASE_INCIDENT_COOLDOWN => $this->neronMessageService->createPlantDiseaseMessage($event->getDaedalus(), $event->getTime(), $event->getTags()),
             PlayerStatusEnum::LOST => $this->channelService->updatePlayerPrivateChannels($event->getPlayerStatusHolder(), PlayerStatusEnum::LOST, $event->getTime()),
             EquipmentStatusEnum::CAT_INFECTED => $this->messageService->createSystemMessage(MushMessageEnum::MUSH_CONVERT_CAT_EVENT, $mushChannel, $params, $time),
@@ -87,6 +90,13 @@ final class StatusSubscriber implements EventSubscriberInterface
             PlayerStatusEnum::MUSH => $this->handleMushStatusRemoved($event),
             default => null,
         };
+    }
+
+    private function handleFire(StatusEvent $event): void
+    {
+        $this->neronMessageService->createNewFireMessage($event->getDaedalus(), $event->getTime(), $event->getTags());
+
+        $this->tipService->createTipForDaedalus(TipEnum::FIRE, $event->getDaedalus());
     }
 
     private function handleBrokenStatusApplied(StatusEvent $event): void

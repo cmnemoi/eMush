@@ -5,6 +5,10 @@ declare(strict_types=1);
 namespace Mush\Tests\functional\Disease\Service;
 
 use Mush\Action\Enum\ActionEnum;
+use Mush\Chat\Entity\Tip;
+use Mush\Chat\Enum\TipEnum;
+use Mush\Chat\Enum\TipTypeEnum;
+use Mush\Chat\Repository\TipRepositoryInterface;
 use Mush\Disease\Enum\DiseaseEnum;
 use Mush\Disease\Enum\DisorderEnum;
 use Mush\Disease\Enum\InjuryEnum;
@@ -23,11 +27,13 @@ use Mush\Tests\FunctionalTester;
 final class PlayerDiseaseServiceCest extends AbstractFunctionalTest
 {
     private PlayerDiseaseServiceInterface $playerDiseaseService;
+    private TipRepositoryInterface $tipRepository;
 
     public function _before(FunctionalTester $I): void
     {
         parent::_before($I);
         $this->playerDiseaseService = $I->grabService(PlayerDiseaseServiceInterface::class);
+        $this->tipRepository = $I->grabService(TipRepositoryInterface::class);
     }
 
     public function testIncubatingDiseaseHealsSilentlyWhenPlayerTurnsOutMush(FunctionalTester $I): void
@@ -233,5 +239,44 @@ final class PlayerDiseaseServiceCest extends AbstractFunctionalTest
         $I->assertEquals(2, $cold->getDuration(), 'Disease should have lost 2 duration.');
 
         $I->assertEquals(1, $flu->getDuration(), 'Medicated disease should have lost 3 duration.');
+    }
+
+    public function testReceivingDiseaseGiveTip(FunctionalTester $I): void
+    {
+        $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DiseaseEnum::FLU->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+
+        $controlTip = new Tip($this->player, TipEnum::DISEASE_RECEIVED, TipTypeEnum::GENERAL);
+
+        $I->assertTrue($this->tipRepository->alreadyExist($controlTip));
+    }
+
+    public function testReceivingDisorderGiveTip(FunctionalTester $I): void
+    {
+        $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: DisorderEnum::CRABISM->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+
+        $controlTip = new Tip($this->player, TipEnum::DISORDER_RECEIVED, TipTypeEnum::GENERAL);
+
+        $I->assertTrue($this->tipRepository->alreadyExist($controlTip));
+    }
+
+    public function testReceivingInjuryGiveTip(FunctionalTester $I): void
+    {
+        $this->playerDiseaseService->createDiseaseFromName(
+            diseaseName: InjuryEnum::BROKEN_RIBS->toString(),
+            player: $this->player,
+            reasons: [],
+        );
+
+        $controlTip = new Tip($this->player, TipEnum::INJURY_RECEIVED, TipTypeEnum::GENERAL);
+
+        $I->assertTrue($this->tipRepository->alreadyExist($controlTip));
     }
 }

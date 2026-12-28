@@ -9,7 +9,11 @@ use Mush\Action\Entity\ActionConfig;
 use Mush\Action\Enum\ActionEnum;
 use Mush\Chat\Entity\Channel;
 use Mush\Chat\Entity\ChannelPlayer;
+use Mush\Chat\Entity\Tip;
 use Mush\Chat\Enum\ChannelScopeEnum;
+use Mush\Chat\Enum\TipEnum;
+use Mush\Chat\Enum\TipTypeEnum;
+use Mush\Chat\Repository\TipRepositoryInterface;
 use Mush\Communications\Entity\LinkWithSol;
 use Mush\Communications\Repository\LinkWithSolRepositoryInterface;
 use Mush\Daedalus\Entity\Daedalus;
@@ -34,19 +38,28 @@ use Mush\Player\Entity\PlayerInfo;
 use Mush\Status\Entity\Config\StatusConfig;
 use Mush\Status\Entity\Status;
 use Mush\Status\Enum\EquipmentStatusEnum;
+use Mush\Status\Enum\StatusEnum;
 use Mush\Status\Event\StatusEvent;
+use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 use Mush\User\Entity\User;
 
-class StatusSubscriberCest
+/**
+ * @internal
+ */
+final class StatusSubscriberCest extends AbstractFunctionalTest
 {
     private EventServiceInterface $eventService;
     private LinkWithSolRepositoryInterface $linkWithSolRepository;
+    private TipRepositoryInterface $tipRepository;
 
     public function _before(FunctionalTester $I): void
     {
+        parent::_before($I);
+
         $this->eventService = $I->grabService(EventServiceInterface::class);
         $this->linkWithSolRepository = $I->grabService(LinkWithSolRepositoryInterface::class);
+        $this->tipRepository = $I->grabService(TipRepositoryInterface::class);
     }
 
     public function testCommsCenterBreak(FunctionalTester $I): void
@@ -173,5 +186,16 @@ class StatusSubscriberCest
         $I->assertCount(1, $privateChannel->getMessages());
         $I->assertCount(1, $privateChannel->getParticipants());
         $I->assertEquals($player2Info, $privateChannel->getParticipants()->first()->getParticipant());
+    }
+
+    public function fireShouldGiveTip(FunctionalTester $I): void
+    {
+        $this->createStatusOn(StatusEnum::FIRE, $this->player->getPlace());
+
+        $controlTip1 = new Tip($this->player1, TipEnum::FIRE, TipTypeEnum::GENERAL);
+        $controlTip2 = new Tip($this->player2, TipEnum::FIRE, TipTypeEnum::GENERAL);
+
+        $I->assertTrue($this->tipRepository->alreadyExist($controlTip1));
+        $I->assertTrue($this->tipRepository->alreadyExist($controlTip2));
     }
 }

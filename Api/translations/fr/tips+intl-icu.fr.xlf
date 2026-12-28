@@ -28,5 +28,65 @@
         </target>
       </segment>
     </unit>
+    <unit id="disease_received">
+      <segment id="title" state="translated">
+        <source>disease_received.title</source>
+        <target>Maladie</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>disease_received.description</source>
+        <target>Votre personnage est tombé **malade**.//
+        Une maladie **se soigne toute seule** après un nombre semi-aléatoire de cycles.//
+        **Seuls les humains peuvent tomber malades.** Il est donc utile pour votre camp de prouver votre humanité avec vos symptômes.//
+        Une fois par maladie, il est possible de **prendre un médicament** qui réduit par deux le temps restant.//
+        Chaque maladie a un médicament qui lui est associé.//
+        Certains fruits aliens peuvent aussi **accélérer la guérison** des maladies.
+        </target>
+      </segment>
+    </unit>
+    <unit id="disorder_received">
+      <segment id="title" state="translated">
+        <source>disorder_received.title</source>
+        <target>Trouble Psychologique</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>disorder_received.description</source>
+        <target>Votre personnage a attrapé un **trouble psychologique**.//
+        Certains troubles peuvent **disparaître avec le temps**.//
+        Dormir plusieurs cycles à côté d'un personnage avec la **compétence Psy** :sk_shrink: soigne les troubles.//
+        **Seuls les humains peuvent attraper un trouble.**
+        </target>
+      </segment>
+    </unit>
+    <unit id="injury_received">
+      <segment id="title" state="translated">
+        <source>injury_received.title</source>
+        <target>Blessure</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>injury_received.description</source>
+        <target>Votre personnage a reçu **une blessure**.//
+        Les blessures sont graves et demandent **une opération chirurgicale** pour être soignées.//
+        Vous pouvez effectuer **vous-même** l'opération en **infirmerie**.//
+        Un personnage avec la compétence **Médecin** :sk_medic: peut effectuer une opération sur vous en **infirmerie**, ou n'importe où avec un lit s'il possède **le médikit**.
+        </target>
+      </segment>
+    </unit>
+    <unit id="fire">
+      <segment id="title" state="translated">
+        <source>fire.title</source>
+        <target>Incendie</target>
+      </segment>
+      <segment id="description" state="translated">
+        <source>fire.description</source>
+        <target>Les incendies **apparaissent en groupe** au changement de cycle.//
+        Rester dans une pièce avec un incendie au changement de cycle ou essayer d'en sortir **retire 2**:pv:.//
+        Les incendies infligent des dégâts à la **coque du vaisseau** et ils peuvent **casser** ou **mettre le feu aux objets** et équipements dans la pièce.//
+        Les objets en feu sont **détruits** après **un cycle**.//
+        Une **capsule de fuel** détruite par un incendie **explose** et répand l'incendie dans les salles voisines.//
+        Il vous faut un **exctincteur** pour éteindre les incendies ou la compétence **Pompier** :sk_fireman:.
+        </target>
+      </segment>
+    </unit>
   </file>
 </xliff>

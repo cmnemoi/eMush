@@ -7,37 +7,31 @@ namespace Mush\Daedalus\tests\unit\Service;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Enum\CycleIncidentEnum;
 use Mush\Daedalus\Factory\DaedalusFactory;
-use Mush\Daedalus\Service\DaedalusIncidentService;
+use Mush\Daedalus\Service\DaedalusIncidentServiceInterface;
 use Mush\Daedalus\Service\DispatchCycleIncidentsService;
 use Mush\Equipment\ConfigData\EquipmentConfigData;
 use Mush\Equipment\Entity\Config\EquipmentConfig;
 use Mush\Equipment\Entity\Door;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Enum\EquipmentEnum;
+use Mush\Equipment\Enum\GamePlantEnum;
 use Mush\Equipment\Factory\GameEquipmentFactory;
 use Mush\Equipment\Repository\InMemoryGameEquipmentRepository;
+use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Enum\GameStatusEnum;
-use Mush\Game\Event\AbstractGameEvent;
-use Mush\Game\Service\EventServiceInterface;
-use Mush\Game\Service\Random\FakeD100RollService;
-use Mush\Game\Service\Random\FakeGetRandomElementsFromArrayService;
 use Mush\Game\Service\Random\FakeProbaCollectionRandomElementService;
 use Mush\Game\Service\Random\FakeRandomFloatService;
-use Mush\Game\Service\RandomServiceInterface;
 use Mush\Place\Entity\Place;
 use Mush\Place\Enum\DoorEnum;
+use Mush\Place\Enum\PlaceTypeEnum;
 use Mush\Place\Enum\RoomEnum;
-use Mush\Place\Event\RoomEvent;
 use Mush\Player\Entity\Player;
-use Mush\Player\Event\PlayerEvent;
 use Mush\Player\Factory\PlayerFactory;
-use Mush\Project\Enum\ProjectName;
-use Mush\Project\Factory\ProjectFactory;
+use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
+use Mush\Status\Enum\PlaceStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
-use Mush\Status\Enum\StatusEnum;
 use Mush\Status\Factory\StatusFactory;
-use Mush\Status\Service\FakeStatusService;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -47,16 +41,15 @@ final class DispatchCycleIncidentsServiceTest extends TestCase
 {
     private DispatchCycleIncidentsService $dispatchCycleIncidents;
 
-    private DaedalusIncidentService $daedalusIncidentService;
-    private FakeD100RollService $d100Roll;
-    private EventServiceInterface $eventService;
+    private DaedalusIncidentServiceInterface $daedalusIncidentService;
     private FakeProbaCollectionRandomElementService $probaCollectionRandomElement;
     private FakeRandomFloatService $randomFloat;
 
     private InMemoryGameEquipmentRepository $gameEquipmentRepository;
-    private RandomServiceInterface $randomService;
-    private FakeStatusService $statusService;
-    private FakeGetRandomElementsFromArrayService $getRandomElementsFromArray;
+
+    private Daedalus $daedalus;
+    private Place $lab;
+    private Player $derek;
 
     /**
      * @before
@@ -64,30 +57,23 @@ final class DispatchCycleIncidentsServiceTest extends TestCase
     protected function setUp(): void
     {
         $this->gameEquipmentRepository = new InMemoryGameEquipmentRepository();
-        $this->randomService = \Mockery::mock(RandomServiceInterface::class);
-        $this->statusService = new FakeStatusService();
-        $this->getRandomElementsFromArray = new FakeGetRandomElementsFromArrayService();
-        $this->eventService = \Mockery::spy(EventServiceInterface::class);
-
-        $this->daedalusIncidentService = new DaedalusIncidentService(
-            eventService: $this->eventService,
-            gameEquipmentRepository: $this->gameEquipmentRepository,
-            getRandomElementsFromArray: $this->getRandomElementsFromArray,
-            randomService: $this->randomService,
-            statusService: $this->statusService,
-        );
-        $this->d100Roll = new FakeD100RollService();
+        $this->daedalusIncidentService = \Mockery::mock(DaedalusIncidentServiceInterface::class);
         $this->probaCollectionRandomElement = new FakeProbaCollectionRandomElementService();
         $this->randomFloat = new FakeRandomFloatService();
 
         $this->dispatchCycleIncidents = new DispatchCycleIncidentsService(
             daedalusIncidentService: $this->daedalusIncidentService,
-            d100Roll: $this->d100Roll,
-            eventService: $this->eventService,
             gameEquipmentRepository: $this->gameEquipmentRepository,
             probaCollectionRandomElement: $this->probaCollectionRandomElement,
             randomFloat: $this->randomFloat,
         );
+
+        $this->daedalus = DaedalusFactory::createDaedalus();
+        $this->daedalus->getDaedalusInfo()->setGameStatus(GameStatusEnum::CURRENT);
+        $this->lab = $this->daedalus->getPlaceByNameOrThrow(RoomEnum::LABORATORY);
+        $this->lab->setType(PlaceTypeEnum::ROOM);
+
+        $this->derek = PlayerFactory::createPlayerByNameAndPlace(CharacterEnum::DEREK, $this->lab);
     }
 
     /**
@@ -98,708 +84,350 @@ final class DispatchCycleIncidentsServiceTest extends TestCase
         \Mockery::close();
     }
 
-    public function testShouldNotBeExecutedIfDaedalusIsFilling(): void
+    public function testDispatchFireStartSuccess(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::STARTING);
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::FIRE_START);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::FIRE_START->getCost());
 
-        // When
-        $result = $this->whenDispatchingCycleIncidents($daedalus);
+        $this->daedalusIncidentService->shouldReceive('handleFireEvents')->once();
 
-        // Then
-        $this->thenIncidentsShouldNotBeExecuted($result, 'Incidents should not be executed if Daedalus is filling');
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotBeExecutedIfNotEnoughIncidentPoints(): void
+    public function testDispatchFireStartFail(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenRandomFloatIsVerySmall();
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::FIRE_START);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::FIRE_START->getCost());
 
-        // When
-        $result = $this->whenDispatchingCycleIncidents($daedalus);
+        // lab already selected for fire
+        StatusFactory::createStatusByNameForHolder(PlaceStatusEnum::SELECTED_FOR_FIRE->toString(), $this->lab);
 
-        // Then
-        $this->thenIncidentsShouldNotBeExecuted($result, 'Not enough incident points should prevent the execution');
+        self::expectException(\LogicException::class);
+        self::expectExceptionMessage('Incident fire_start not found');
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldMakeRoomBurnIfSelected(): void
+    public function testDispatchFireExtraSuccess(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 4);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::FIRE);
-        $room = $this->givenLaboratoryExists($daedalus);
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::FIRE_EXTRA);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::FIRE_EXTRA->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        // lab already selected for fire
+        StatusFactory::createChargeStatusFromStatusName(PlaceStatusEnum::SELECTED_FOR_FIRE->toString(), $this->lab, 1);
+        // but medlab exist
+        $this->givenDoorBetweenLaboratoryAndMedlab($this->daedalus);
 
-        // Then
-        $this->thenRoomShouldBeBurning($room);
+        $this->daedalusIncidentService->shouldReceive('handleFireEvents')->once();
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotDispatchFireIncidentIfAllRoomsAreBurning(): void
+    public function testDispatchFireExtraFail(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 4);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::FIRE);
-        $room = $this->givenLaboratoryExists($daedalus);
-        StatusFactory::createStatusByNameForHolder(
-            name: StatusEnum::FIRE,
-            holder: $room,
-        );
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::FIRE_EXTRA);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::FIRE_EXTRA->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        // no room selected for fire
 
-        // Then
-        $this->eventService->shouldNotHaveReceived('callEvent');
+        self::expectException(\LogicException::class);
+        self::expectExceptionMessage('Incident fire_extra not found');
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldBreakOxygenTankIfSelected(): void
+    public function testDispatchFireExtraFailIfNoRoomConnectedToOrigin(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::FIRE_EXTRA);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::FIRE_EXTRA->getCost());
+
+        // given turret selected
+        $turret = $this->givenNewTurretRoom($this->daedalus);
+        StatusFactory::createChargeStatusFromStatusName(PlaceStatusEnum::SELECTED_FOR_FIRE->toString(), $turret, 1);
+
+        self::expectException(\LogicException::class);
+        self::expectExceptionMessage('Incident fire_extra not found');
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
+    }
+
+    public function testDispatchOxygenSuccess(): void
+    {
         $this->givenSelectedIncidentIs(CycleIncidentEnum::OXYGEN_LEAK);
-        $oxygenTank = $this->givenEquipmentInLaboratory($daedalus, EquipmentEnum::OXYGEN_TANK);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::OXYGEN_LEAK->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->givenEquipmentInLaboratory($this->daedalus, EquipmentEnum::OXYGEN_TANK);
 
-        // Then
-        $this->thenEquipmentShouldBeBroken($oxygenTank, 'Oxygen tank should be broken');
+        $this->daedalusIncidentService->shouldReceive('handleOxygenTankBreak')->once();
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotBreakOxygenTankIfAllOxygenTanksAreBroken(): void
+    public function testDispatchOxygenFail(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
         $this->givenSelectedIncidentIs(CycleIncidentEnum::OXYGEN_LEAK);
-        $oxygenTank = $this->givenEquipmentInLaboratory($daedalus, EquipmentEnum::OXYGEN_TANK);
-        StatusFactory::createStatusByNameForHolder(
-            name: EquipmentStatusEnum::BROKEN,
-            holder: $oxygenTank,
-        );
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::OXYGEN_LEAK->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $tank = $this->givenEquipmentInLaboratory($this->daedalus, EquipmentEnum::OXYGEN_TANK);
 
-        // Then
-        $this->eventService->shouldNotHaveReceived('callEvent');
+        // oxygen tank already broken
+        StatusFactory::createStatusByNameForHolder(EquipmentStatusEnum::BROKEN, $tank);
+
+        self::expectException(\LogicException::class);
+        self::expectExceptionMessage('Incident oxygen_leak not found');
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldBreakFuelTankIfSelected(): void
+    public function testDispatchFuelSuccess(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
         $this->givenSelectedIncidentIs(CycleIncidentEnum::FUEL_LEAK);
-        $fuelTank = $this->givenEquipmentInLaboratory($daedalus, EquipmentEnum::FUEL_TANK);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::FUEL_LEAK->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->givenEquipmentInLaboratory($this->daedalus, EquipmentEnum::FUEL_TANK);
 
-        // Then
-        $this->thenEquipmentShouldBeBroken($fuelTank, 'Fuel tank should be broken');
+        $this->daedalusIncidentService->shouldReceive('handleFuelTankBreak')->once();
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotBreakFuelTankIfAllFuelTanksAreBroken(): void
+    public function testDispatchFuelFail(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
         $this->givenSelectedIncidentIs(CycleIncidentEnum::FUEL_LEAK);
-        $fuelTank = $this->givenEquipmentInLaboratory($daedalus, EquipmentEnum::FUEL_TANK);
-        StatusFactory::createStatusByNameForHolder(
-            name: EquipmentStatusEnum::BROKEN,
-            holder: $fuelTank,
-        );
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::FUEL_LEAK->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $tank = $this->givenEquipmentInLaboratory($this->daedalus, EquipmentEnum::FUEL_TANK);
 
-        // Then
-        $this->eventService->shouldNotHaveReceived('callEvent');
+        // fuel tank already broken
+        StatusFactory::createStatusByNameForHolder(EquipmentStatusEnum::BROKEN, $tank);
+
+        self::expectException(\LogicException::class);
+        self::expectExceptionMessage('Incident fuel_leak not found');
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldBreakDoorIfSelected(): void
+    public function testDispatchElectrocutionSuccess(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::DOOR_BLOCKED);
-        $door = $this->givenDoorBetweenLaboratoryAndMedlab($daedalus);
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-
-        // Then
-        $this->thenEquipmentShouldBeBroken($door, 'Door should be broken');
-    }
-
-    public function testShouldNotBreakDoorIfAllDoorsAreBroken(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::DOOR_BLOCKED);
-        $door = $this->givenDoorBetweenLaboratoryAndFrontCorridor($daedalus);
-        StatusFactory::createStatusByNameForHolder(
-            name: EquipmentStatusEnum::BROKEN,
-            holder: $door,
-        );
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-
-        // Then
-        $this->eventService->shouldNotHaveReceived('callEvent');
-    }
-
-    public function testShouldBreakEquipmentIfSelected(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::EQUIPMENT_FAILURE);
-        $equipment = $this->givenEquipmentInLaboratory($daedalus, EquipmentEnum::GRAVITY_SIMULATOR);
-        $this->givenRandomServiceWillReturn([$equipment]);
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-
-        // Then
-        $this->thenEquipmentShouldBeBroken($equipment, 'Equipment should be broken');
-    }
-
-    public function testShouldNotBreakEquipmentIfAllEquipmentAreBroken(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::EQUIPMENT_FAILURE);
-        $equipment = $this->givenEquipmentInLaboratory($daedalus, EquipmentEnum::GRAVITY_SIMULATOR);
-        StatusFactory::createStatusByNameForHolder(
-            name: EquipmentStatusEnum::BROKEN,
-            holder: $equipment,
-        );
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-
-        // Then
-        $this->eventService->shouldNotHaveReceived('callEvent');
-    }
-
-    public function testShouldSteelPlatePlayerIfSelected(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 2);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::ACCIDENT);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-
-        // Then
-        $this->thenEventShouldBeCalledWithTag(PlayerEvent::METAL_PLATE);
-    }
-
-    public function testShouldCreatePanicCrisisIfSelected(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 2);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::ANXIETY_ATTACK);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-
-        // Then
-        $this->thenEventShouldBeCalledWithTag(PlayerEvent::PANIC_CRISIS);
-    }
-
-    public function testShouldMakePlayerSickIfSelected(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::BOARD_DISEASE);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-
-        // Then
-        $this->thenEventShouldBeCalledWithTag(PlayerEvent::CYCLE_DISEASE);
-    }
-
-    public function testShouldCreateTremorIfSelected(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 2);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::JOLT);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-
-        // Then
-        $this->thenEventShouldBeCalledWithTag(RoomEvent::TREMOR);
-    }
-
-    public function testShouldCreateElectricArcIfSelected(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 10);
-        $this->givenRandomFloatIsZero();
         $this->givenSelectedIncidentIs(CycleIncidentEnum::ELECTROCUTION);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::ELECTROCUTION->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->daedalusIncidentService->shouldReceive('handleElectricArcEvents')->once();
 
-        // Then
-        $this->thenEventShouldBeCalledWithTag(RoomEvent::ELECTRIC_ARC);
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotSelectPlayerForAccidentTwice(): void
+    public function testDispatchElectrocutiontFail(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 4);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::ACCIDENT);
-        $this->givenPlayerInDaedalus($daedalus);
-
-        // Then
-        self::expectException(\LogicException::class);
-        self::expectExceptionMessage('Incident accident not found');
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-    }
-
-    public function testShouldNotSelectPlayerForJoltTwice(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 4);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::JOLT);
-        $this->givenPlayerInDaedalus($daedalus);
-
-        // Then
-        self::expectException(\LogicException::class);
-        self::expectExceptionMessage('Incident jolt not found');
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-    }
-
-    public function testShouldNotSelectPlayerForBoardDiseaseTwice(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 6);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::BOARD_DISEASE);
-        $this->givenPlayerInDaedalus($daedalus);
-
-        // Then
-        self::expectException(\LogicException::class);
-        self::expectExceptionMessage('Incident board_disease not found');
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-    }
-
-    public function testShouldNotSelectPlayerForElectrocutionTwice(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 16);
-        $this->givenRandomFloatIsZero();
         $this->givenSelectedIncidentIs(CycleIncidentEnum::ELECTROCUTION);
-        $this->givenPlayerInDaedalus($daedalus);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::ELECTROCUTION->getCost());
 
-        // Then
+        // lab already selected for electrocution
+        StatusFactory::createStatusByNameForHolder(PlaceStatusEnum::SELECTED_FOR_ELECTROCUTION->toString(), $this->lab);
+
         self::expectException(\LogicException::class);
         self::expectExceptionMessage('Incident electrocution not found');
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotSelectDeadPlayerForAccident(): void
+    public function testDispatchJoltSuccess(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 4);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::ACCIDENT);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-        $player->kill();
-
-        // Then
-        self::expectException(\LogicException::class);
-        self::expectExceptionMessage('Incident accident not found');
-
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
-    }
-
-    public function testShouldNotSelectDeadPlayerForJolt(): void
-    {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 4);
-        $this->givenRandomFloatIsZero();
         $this->givenSelectedIncidentIs(CycleIncidentEnum::JOLT);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-        $player->kill();
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::JOLT->getCost());
 
-        // Then
+        $this->daedalusIncidentService->shouldReceive('handleTremorEvents')->once();
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
+    }
+
+    public function testDispatchJoltFail(): void
+    {
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::JOLT);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::JOLT->getCost());
+
+        // lab already selected for jolt
+        StatusFactory::createStatusByNameForHolder(PlaceStatusEnum::SELECTED_FOR_JOLT->toString(), $this->lab);
+
         self::expectException(\LogicException::class);
         self::expectExceptionMessage('Incident jolt not found');
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotSelectDeadPlayerForBoardDisease(): void
+    public function testDispatchAccidentSuccess(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::BOARD_DISEASE);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-        $player->kill();
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::ACCIDENT);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::ACCIDENT->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->daedalusIncidentService->shouldReceive('handleMetalPlates')->once();
 
-        // Then
-        $this->eventService->shouldNotHaveReceived('callEvent');
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotSelectDeadPlayerForAnxietyAttack(): void
+    public function testDispatchAccidentFail(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 2);
-        $this->givenRandomFloatIsZero();
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::ACCIDENT);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::ACCIDENT->getCost());
+
+        // derek already selected for steel plate
+        StatusFactory::createStatusByNameForHolder(PlayerStatusEnum::SELECTED_FOR_STEEL_PLATE, $this->derek);
+
+        self::expectException(\LogicException::class);
+        self::expectExceptionMessage('Incident accident not found');
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
+    }
+
+    public function testDispatchPanicAttackSuccess(): void
+    {
         $this->givenSelectedIncidentIs(CycleIncidentEnum::ANXIETY_ATTACK);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-        $player->kill();
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::ANXIETY_ATTACK->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->daedalusIncidentService->shouldReceive('handlePanicCrisis')->once();
 
-        // Then
-        $this->eventService->shouldNotHaveReceived('callEvent');
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotSelectMushPlayerForBoardDisease(): void
+    public function testDispatchPanicAttackFail(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::BOARD_DISEASE);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-        StatusFactory::createChargeStatusWithName(
-            PlayerStatusEnum::MUSH,
-            $player,
-        );
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::ANXIETY_ATTACK);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::ANXIETY_ATTACK->getCost());
 
-        // Then
+        // derek already selected for plate
+        StatusFactory::createStatusByNameForHolder(PlayerStatusEnum::SELECTED_FOR_ANXIETY_ATTACK, $this->derek);
+
+        self::expectException(\LogicException::class);
+        self::expectExceptionMessage('Incident anxiety_attack not found');
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
+    }
+
+    public function testDispatchPanicAttackFailMush(): void
+    {
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::ANXIETY_ATTACK);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::ANXIETY_ATTACK->getCost());
+
+        // derek is mush
+        StatusFactory::createStatusByNameForHolder(PlayerStatusEnum::MUSH, $this->derek);
+
+        self::expectException(\LogicException::class);
+        self::expectExceptionMessage('Incident anxiety_attack not found');
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
+    }
+
+    public function testDispatchDiseaseSuccess(): void
+    {
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::BOARD_DISEASE);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::BOARD_DISEASE->getCost());
+
+        $this->daedalusIncidentService->shouldReceive('handleCrewDisease')->once();
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
+    }
+
+    public function testDispatchDiseaseFail(): void
+    {
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::BOARD_DISEASE);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::BOARD_DISEASE->getCost());
+
+        // derek already selected for receiving a disease
+        StatusFactory::createStatusByNameForHolder(PlayerStatusEnum::SELECTED_FOR_BOARD_DISEASE, $this->derek);
+
         self::expectException(\LogicException::class);
         self::expectExceptionMessage('Incident board_disease not found');
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function shouldNotSelectPlayerInSpaceForAccident(): void
+    public function testDispatchEquipmentFailureSuccess(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 4);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::ACCIDENT);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-        $player->changePlace($daedalus->getPlaceByName(RoomEnum::SPACE));
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::EQUIPMENT_FAILURE);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::EQUIPMENT_FAILURE->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->givenEquipmentInLaboratory($this->daedalus, EquipmentEnum::CAMERA_EQUIPMENT);
 
-        // Then
-        $this->eventService->shouldNotHaveReceived('callEvent');
+        $this->daedalusIncidentService->shouldReceive('handleEquipmentBreak')->once();
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotSelectMushPlayerForAnxietyAttack(): void
+    public function testDispatchEquipmentFailureFail(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 2);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::ANXIETY_ATTACK);
-        $player = $this->givenPlayerInDaedalus($daedalus);
-        StatusFactory::createChargeStatusWithName(
-            PlayerStatusEnum::MUSH,
-            $player,
-        );
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::EQUIPMENT_FAILURE);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::EQUIPMENT_FAILURE->getCost());
 
-        // Then
-        // We except an exception because other incidents support Mush player targets
-        // but we force the incident anxiety_attack to be selected
+        $camera = $this->givenEquipmentInLaboratory($this->daedalus, EquipmentEnum::CAMERA_EQUIPMENT);
+
+        // camera already broken
+        StatusFactory::createStatusByNameForHolder(EquipmentStatusEnum::BROKEN, $camera);
+
         self::expectException(\LogicException::class);
-        self::expectExceptionMessage('Incident anxiety_attack not found');
+        self::expectExceptionMessage('Incident equipment_failure not found');
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldNotSelectSamePlayerForAnxietyAttackTwice(): void
+    public function testDispatchPlantDiseaseSuccess(): void
     {
-        // Given
-        $daedalus = $this->givenADaedalus();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 4);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::ANXIETY_ATTACK);
-        $this->givenPlayerInDaedalus($daedalus);
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::PLANT_DISEASE);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::PLANT_DISEASE->getCost());
 
-        // Then
+        $this->givenEquipmentInLaboratory($this->daedalus, GamePlantEnum::BANANA_TREE);
+
+        $this->daedalusIncidentService->shouldReceive('handlePlantDisease')->once();
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
+    }
+
+    public function testDispatchPlantDiseaseFail(): void
+    {
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::PLANT_DISEASE);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::PLANT_DISEASE->getCost());
+
+        $this->givenEquipmentInLaboratory($this->daedalus, GamePlantEnum::BANANA_TREE);
+
+        // daedalus already dispatched a disease incident
+        StatusFactory::createStatusByNameForHolder(DaedalusStatusEnum::DISEASE_INCIDENT_COOLDOWN, $this->daedalus);
+
         self::expectException(\LogicException::class);
-        self::expectExceptionMessage('Incident anxiety_attack not found');
+        self::expectExceptionMessage('Incident plant_disease not found');
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    public function testShouldCallRepositoryOnlyOnceForIncidentTargetSelectionAndDispatch(): void
+    public function testDispatchBrokenDoorSuccess(): void
     {
-        // Given
-        $repository = $this->givenRepositoryThatCountsFindByNameAndDaedalusCalls();
-        $daedalus = $this->givenADaedalusWithSingleEquipmentTypeInDistribution();
-        $this->givenDaedalusIsInState($daedalus, GameStatusEnum::CURRENT);
-        $this->givenBricBrocProjectExists($daedalus);
-        $this->givenDaedalusHasIncidentPoints($daedalus, 3);
-        $this->givenRandomFloatIsZero();
-        $this->givenSelectedIncidentIs(CycleIncidentEnum::OXYGEN_LEAK);
-        $this->givenEquipmentInLaboratory($daedalus, EquipmentEnum::OXYGEN_TANK);
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::DOOR_BLOCKED);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::DOOR_BLOCKED->getCost());
 
-        // When
-        $this->whenDispatchingCycleIncidents($daedalus);
+        $this->givenDoorBetweenLaboratoryAndMedlab($this->daedalus);
 
-        // Then
-        $this->thenRepositoryShouldBeCalledOncePerGameEquipmentIncidentType($repository);
+        $this->daedalusIncidentService->shouldReceive('handleDoorBreak')->once();
+
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
-    private function givenRepositoryThatCountsFindByNameAndDaedalusCalls(): InMemoryGameEquipmentRepository
+    public function testDispatchBrokenDoorFail(): void
     {
-        $repository = new class extends InMemoryGameEquipmentRepository {
-            public int $findByNameAndDaedalusCallCount = 0;
+        $this->givenSelectedIncidentIs(CycleIncidentEnum::DOOR_BLOCKED);
+        $this->daedalus->addIncidentPoints(CycleIncidentEnum::DOOR_BLOCKED->getCost());
 
-            public function findByNameAndDaedalus(string $name, Daedalus $daedalus): array
-            {
-                ++$this->findByNameAndDaedalusCallCount;
+        $door = $this->givenDoorBetweenLaboratoryAndMedlab($this->daedalus);
 
-                return parent::findByNameAndDaedalus($name, $daedalus);
-            }
-        };
-        $this->gameEquipmentRepository = $repository;
-        $this->daedalusIncidentService = new DaedalusIncidentService(
-            eventService: $this->eventService,
-            gameEquipmentRepository: $this->gameEquipmentRepository,
-            getRandomElementsFromArray: $this->getRandomElementsFromArray,
-            randomService: $this->randomService,
-            statusService: $this->statusService,
-        );
-        $this->dispatchCycleIncidents = new DispatchCycleIncidentsService(
-            daedalusIncidentService: $this->daedalusIncidentService,
-            d100Roll: $this->d100Roll,
-            eventService: $this->eventService,
-            gameEquipmentRepository: $this->gameEquipmentRepository,
-            probaCollectionRandomElement: $this->probaCollectionRandomElement,
-            randomFloat: $this->randomFloat,
-        );
+        // door already broken
+        StatusFactory::createStatusByNameForHolder(EquipmentStatusEnum::BROKEN, $door);
 
-        return $repository;
-    }
+        self::expectException(\LogicException::class);
+        self::expectExceptionMessage('Incident door_blocked not found');
 
-    private function givenADaedalusWithSingleEquipmentTypeInDistribution(): Daedalus
-    {
-        $daedalus = $this->givenADaedalus();
-        $difficultyConfig = $daedalus->getGameConfig()->getDifficultyConfig();
-        $difficultyConfig->setEquipmentBreakRateDistribution([
-            EquipmentEnum::OXYGEN_TANK => 1,
-        ]);
-
-        return $daedalus;
-    }
-
-    private function thenRepositoryShouldBeCalledOncePerGameEquipmentIncidentType($repository): void
-    {
-        // Il y a 3 incidents GameEquipment (OXYGEN_LEAK, FUEL_LEAK, DOOR_BLOCKED) évalués dans le cycle,
-        // donc 3 appels à findByNameAndDaedalus sont attendus.
-        self::assertSame(3, $repository->findByNameAndDaedalusCallCount, 'findByNameAndDaedalus should be called once per GameEquipment incident type');
-    }
-
-    private function givenADaedalus(): Daedalus
-    {
-        return DaedalusFactory::createDaedalus();
-    }
-
-    private function givenDaedalusIsInState(Daedalus $daedalus, string $status): void
-    {
-        $daedalus->getDaedalusInfo()->setGameStatus($status);
-    }
-
-    private function givenBricBrocProjectIsFinished(Daedalus $daedalus): void
-    {
-        $bricBroc = ProjectFactory::createNeronProjectByNameForDaedalus(ProjectName::BRIC_BROC, $daedalus);
-        $bricBroc->finish();
-    }
-
-    private function givenBricBrocProjectExists(Daedalus $daedalus): void
-    {
-        ProjectFactory::createNeronProjectByNameForDaedalus(ProjectName::BRIC_BROC, $daedalus);
-    }
-
-    private function givenD100RollIsSuccessful(): void
-    {
-        $this->d100Roll->makeSuccessful();
-    }
-
-    private function givenRandomFloatIsVerySmall(): void
-    {
-        $this->randomFloat->setResult(10 ** -3);
-    }
-
-    private function givenRandomFloatIsZero(): void
-    {
-        $this->randomFloat->setResult(0);
-    }
-
-    private function givenDaedalusHasIncidentPoints(Daedalus $daedalus, int $points): void
-    {
-        $daedalus->addIncidentPoints($points);
+        $this->dispatchCycleIncidents->execute($this->daedalus, new \DateTime());
     }
 
     private function givenSelectedIncidentIs(CycleIncidentEnum $incident): void
     {
         $this->probaCollectionRandomElement->setResult($incident->value);
-    }
-
-    private function givenLaboratoryExists(Daedalus $daedalus): Place
-    {
-        return $daedalus->getPlaceByNameOrThrow(RoomEnum::LABORATORY);
-    }
-
-    private function whenDispatchingCycleIncidents(Daedalus $daedalus): bool
-    {
-        return $this->dispatchCycleIncidents->execute($daedalus, new \DateTime());
-    }
-
-    private function thenIncidentsShouldNotBeExecuted(bool $result, ?string $message = null): void
-    {
-        self::assertFalse($result, $message);
-    }
-
-    private function thenRoomShouldBeBurning(Place $room): void
-    {
-        self::assertTrue($room->hasStatus(StatusEnum::FIRE), 'Room should burn');
-    }
-
-    private function givenEquipmentInLaboratory(Daedalus $daedalus, string $equipmentName): GameEquipment
-    {
-        $equipment = GameEquipmentFactory::createEquipmentByNameForHolder(
-            name: $equipmentName,
-            holder: $daedalus->getPlaceByNameOrThrow(RoomEnum::LABORATORY)
-        );
-        $this->gameEquipmentRepository->save($equipment);
-
-        return $equipment;
     }
 
     private function givenDoorBetweenLaboratoryAndMedlab(Daedalus $daedalus): Door
@@ -815,43 +443,19 @@ final class DispatchCycleIncidentsServiceTest extends TestCase
         return $door;
     }
 
-    private function givenDoorBetweenLaboratoryAndFrontCorridor(Daedalus $daedalus): Door
+    private function givenNewTurretRoom(Daedalus $daedalus): Place
     {
-        $door = Door::createFromRooms(
-            $daedalus->getPlaceByNameOrThrow(RoomEnum::LABORATORY),
-            Place::createRoomByNameInDaedalus(RoomEnum::FRONT_CORRIDOR, $daedalus)
+        return Place::createRoomByNameInDaedalus(RoomEnum::REAR_BRAVO_TURRET, $daedalus);
+    }
+
+    private function givenEquipmentInLaboratory(Daedalus $daedalus, string $equipmentName): GameEquipment
+    {
+        $equipment = GameEquipmentFactory::createEquipmentByNameForHolder(
+            name: $equipmentName,
+            holder: $daedalus->getPlaceByNameOrThrow(RoomEnum::LABORATORY)
         );
-        $door->setEquipment(EquipmentConfig::fromConfigData(EquipmentConfigData::getByEquipmentName(EquipmentEnum::DOOR)));
-        $this->gameEquipmentRepository->save($door);
+        $this->gameEquipmentRepository->save($equipment);
 
-        return $door;
-    }
-
-    private function givenRandomServiceWillReturn(array $equipment): void
-    {
-        $this->randomService->shouldReceive('getRandomDaedalusEquipmentFromProbaCollection')->once()->andReturn($equipment);
-    }
-
-    private function givenPlayerInDaedalus(Daedalus $daedalus): Player
-    {
-        return PlayerFactory::createPlayerWithDaedalus($daedalus);
-    }
-
-    private function thenEquipmentShouldBeBroken(GameEquipment $equipment, string $message): void
-    {
-        self::assertTrue($equipment->isBroken(), $message);
-    }
-
-    private function thenEquipmentShouldNotBeBroken(GameEquipment $equipment, string $message): void
-    {
-        self::assertFalse($equipment->isBroken(), $message);
-    }
-
-    private function thenEventShouldBeCalledWithTag(string $tag): void
-    {
-        $this->eventService
-            ->shouldHaveReceived('callEvent')
-            ->withArgs(static fn (AbstractGameEvent $event) => $event->hasTag($tag))
-            ->once();
+        return $equipment;
     }
 }

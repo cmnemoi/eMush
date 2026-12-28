@@ -8,9 +8,9 @@ use Mush\Daedalus\Entity\Daedalus;
 use Mush\Equipment\Entity\Door;
 use Mush\Equipment\Entity\GameEquipment;
 use Mush\Equipment\Event\EquipmentEvent;
-use Mush\Equipment\Repository\GameEquipmentRepositoryInterface;
 use Mush\Game\Entity\Collection\ProbaCollection;
 use Mush\Game\Enum\EventEnum;
+use Mush\Game\Event\VariableEventInterface;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Game\Service\Random\GetRandomElementsFromArrayServiceInterface;
 use Mush\Game\Service\RandomServiceInterface;
@@ -20,6 +20,7 @@ use Mush\Place\Event\RoomEvent;
 use Mush\Player\Entity\Player;
 use Mush\Player\Event\PlayerEvent;
 use Mush\Project\Enum\ProjectName;
+use Mush\Status\Entity\ChargeStatus;
 use Mush\Status\Enum\DaedalusStatusEnum;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Status\Enum\PlaceStatusEnum;
@@ -29,30 +30,39 @@ use Mush\Status\Service\StatusServiceInterface;
 
 final class DaedalusIncidentService implements DaedalusIncidentServiceInterface
 {
+    private const int FIRE_WEIGHT = 1000000;
+
     public function __construct(
         private EventServiceInterface $eventService,
-        private GameEquipmentRepositoryInterface $gameEquipmentRepository,
         private GetRandomElementsFromArrayServiceInterface $getRandomElementsFromArray,
         private RandomServiceInterface $randomService,
         private StatusServiceInterface $statusService,
     ) {}
 
-    public function handleFireEvents(array $rooms, \DateTime $date): void
+    public function handleFireEvents(array $parentChargeByRoomName, Daedalus $daedalus, \DateTime $date): void
     {
-        /** @var Place $roomToFire */
-        $roomToFire = $this->getRandomElementsFromArray->execute(
-            elements: $rooms,
-            number: 1
-        )->first();
-        if (!$roomToFire) {
-            return;
-        }
+        /** @var string $targetName */
+        $targetName = $this->randomService->getSingleRandomElementFromProbaCollection(
+            $this->getFireWeights($parentChargeByRoomName)
+        );
 
-        $this->statusService->createStatusFromName(
-            StatusEnum::FIRE,
+        $roomToFire = $daedalus->getPlaceByNameOrThrow($targetName);
+
+        /** @var ChargeStatus $status */
+        $status = $this->statusService->createStatusFromName(
+            PlaceStatusEnum::SELECTED_FOR_FIRE->toString(),
             $roomToFire,
             [EventEnum::NEW_CYCLE, StatusEnum::FIRE],
             $date
+        );
+
+        // the charge stores how far the room is from the origin of the fire, to weight the next selections
+        $this->statusService->updateCharge(
+            $status,
+            $parentChargeByRoomName[$targetName] + 1,
+            [EventEnum::NEW_CYCLE, StatusEnum::FIRE],
+            $date,
+            VariableEventInterface::SET_VALUE
         );
     }
 
@@ -295,5 +305,18 @@ final class DaedalusIncidentService implements DaedalusIncidentServiceInterface
             [EventEnum::NEW_CYCLE, EquipmentEvent::EQUIPMENT_BROKEN],
             $date
         );
+    }
+
+    /**
+     * The further a room is from the origin of the fire, the less likely it is to be selected.
+     *
+     * @param array<string, int> $parentChargeByRoomName
+     */
+    private function getFireWeights(array $parentChargeByRoomName): ProbaCollection
+    {
+        return new ProbaCollection(array_map(
+            static fn (int $parentCharge) => intdiv(self::FIRE_WEIGHT, $parentCharge),
+            $parentChargeByRoomName
+        ));
     }
 }

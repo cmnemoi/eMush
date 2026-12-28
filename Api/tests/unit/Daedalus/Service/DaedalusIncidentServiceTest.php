@@ -11,7 +11,6 @@ use Mush\Daedalus\Service\DaedalusIncidentServiceInterface;
 use Mush\Equipment\Entity\Door;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Factory\GameEquipmentFactory;
-use Mush\Equipment\Repository\GameEquipmentRepositoryInterface;
 use Mush\Game\Entity\Collection\ProbaCollection;
 use Mush\Game\Service\EventServiceInterface;
 use Mush\Game\Service\Random\FakeGetRandomElementsFromArrayService;
@@ -19,6 +18,7 @@ use Mush\Game\Service\RandomServiceInterface;
 use Mush\Place\Entity\Place;
 use Mush\Place\Enum\RoomEnum;
 use Mush\Player\Factory\PlayerFactory;
+use Mush\Status\Entity\ChargeStatus;
 use Mush\Status\Service\StatusServiceInterface;
 use PHPUnit\Framework\TestCase;
 
@@ -33,9 +33,6 @@ final class DaedalusIncidentServiceTest extends TestCase
     /** @var EventServiceInterface|Mockery\Spy */
     private EventServiceInterface $eventService;
 
-    /** @var GameEquipmentRepositoryInterface|Mockery\Mock */
-    private GameEquipmentRepositoryInterface $gameEquipmentRepository;
-
     /** @var Mockery\Spy|StatusServiceInterface */
     private StatusServiceInterface $statusService;
 
@@ -48,12 +45,10 @@ final class DaedalusIncidentServiceTest extends TestCase
     {
         $this->randomService = \Mockery::mock(RandomServiceInterface::class);
         $this->eventService = \Mockery::spy(EventServiceInterface::class);
-        $this->gameEquipmentRepository = \Mockery::mock(GameEquipmentRepositoryInterface::class);
-        $this->statusService = \Mockery::spy(StatusServiceInterface::class);
+        $this->statusService = \Mockery::mock(StatusServiceInterface::class);
 
         $this->service = new DaedalusIncidentService(
             eventService: $this->eventService,
-            gameEquipmentRepository: $this->gameEquipmentRepository,
             getRandomElementsFromArray: new FakeGetRandomElementsFromArrayService(),
             randomService: $this->randomService,
             statusService: $this->statusService,
@@ -73,13 +68,30 @@ final class DaedalusIncidentServiceTest extends TestCase
         // given a Daedalus
         $daedalus = DaedalusFactory::createDaedalus();
 
-        // when we handle fire events
-        $this->service->handleFireEvents($daedalus->getRooms()->toArray(), new \DateTime());
+        /** @var string[] $roomNames */
+        $roomNames = $daedalus->getRooms()->map(static fn (Place $place) => $place->getName())->toArray();
 
-        // then we should have one fire event
+        $rooms = array_fill_keys(
+            $roomNames,
+            10000000
+        );
+
+        $this->randomService
+            ->shouldReceive('getSingleRandomElementFromProbaCollection')
+            ->once()
+            ->andReturn('laboratory');
+
         $this->statusService
-            ->shouldHaveReceived('createStatusFromName')
+            ->shouldReceive('createStatusFromName')
+            ->once()
+            ->andReturn(ChargeStatus::createNull());
+
+        $this->statusService
+            ->shouldReceive('updateCharge')
             ->once();
+
+        // when we handle fire events
+        $this->service->handleFireEvents($rooms, $daedalus, new \DateTime());
     }
 
     public function testShouldHandleTremorEventsInRoomWithAlivePlayers(): void
@@ -93,6 +105,10 @@ final class DaedalusIncidentServiceTest extends TestCase
         // given a player in this room
         $player = PlayerFactory::createPlayerWithDaedalus($daedalus);
         $player->changePlace($room);
+
+        $this->statusService
+            ->shouldReceive('createStatusFromName')
+            ->once();
 
         // when we handle tremor events
         $this->service->handleTremorEvents($daedalus->getRooms()->toArray(), new \DateTime());
@@ -110,6 +126,10 @@ final class DaedalusIncidentServiceTest extends TestCase
 
         // given laboratory
         $laboratory = $daedalus->getPlaceByName(RoomEnum::LABORATORY);
+
+        $this->statusService
+            ->shouldReceive('createStatusFromName')
+            ->once();
 
         // when we handle electric arc events
         $this->service->handleElectricArcEvents($daedalus->getRooms()->toArray(), new \DateTime());
@@ -131,13 +151,13 @@ final class DaedalusIncidentServiceTest extends TestCase
         // setup universe state
         $this->randomService->shouldReceive('getRandomDaedalusEquipmentFromProbaCollection')->once()->andReturn([$mycoscan]);
 
-        // when we handle equipment break events
-        $this->service->handleEquipmentBreak(new ProbaCollection([$mycoscan->getName() => 1]), $daedalus, new \DateTime());
-
         // then we should have one equipment break event
         $this->statusService
-            ->shouldHaveReceived('createStatusFromName')
+            ->shouldReceive('createStatusFromName')
             ->once();
+
+        // when we handle equipment break events
+        $this->service->handleEquipmentBreak(new ProbaCollection([$mycoscan->getName() => 1]), $daedalus, new \DateTime());
     }
 
     public function testShouldHandleDoorBreakWithBreakableDoor(): void
@@ -151,13 +171,13 @@ final class DaedalusIncidentServiceTest extends TestCase
         // given a door
         $door = Door::createFromRooms($medlab, $laboratory);
 
-        // when we handle door break events
-        $this->service->handleDoorBreak([$door], new \DateTime());
-
         // then we should have one door break event
         $this->statusService
-            ->shouldHaveReceived('createStatusFromName')
+            ->shouldReceive('createStatusFromName')
             ->once();
+
+        // when we handle door break events
+        $this->service->handleDoorBreak([$door], new \DateTime());
     }
 
     public function testShouldHandlePanicCrisisWithHumanPlayer(): void
@@ -168,13 +188,13 @@ final class DaedalusIncidentServiceTest extends TestCase
         // given a player in this Daedalus
         $player = PlayerFactory::createPlayerWithDaedalus($daedalus);
 
+        // then we should have one panic event
+        $this->statusService
+            ->shouldReceive('createStatusFromName')
+            ->once();
+
         // when we handle panic crisis events
         $this->service->handlePanicCrisis($daedalus->getAlivePlayers()->toArray(), new \DateTime());
-
-        // then we should have one panic event
-        $this->eventService
-            ->shouldHaveReceived('callEvent')
-            ->once();
     }
 
     public function testShouldHandleMetalPlatesWithPlayersInRoom(): void
@@ -189,13 +209,13 @@ final class DaedalusIncidentServiceTest extends TestCase
         $player = PlayerFactory::createPlayerWithDaedalus($daedalus);
         $player->changePlace($room);
 
+        // then we should have one metal plates event
+        $this->statusService
+            ->shouldReceive('createStatusFromName')
+            ->once();
+
         // when we handle metal plates events
         $this->service->handleMetalPlates($daedalus->getAlivePlayers()->toArray(), new \DateTime());
-
-        // then we should have one metal plates event
-        $this->eventService
-            ->shouldHaveReceived('callEvent')
-            ->once();
     }
 
     public function testShouldHandleOxygenTankBreak(): void
@@ -209,13 +229,13 @@ final class DaedalusIncidentServiceTest extends TestCase
             $daedalus->getPlaceByNameOrThrow(RoomEnum::LABORATORY)
         );
 
+        // we should have one break event
+        $this->statusService
+            ->shouldReceive('createStatusFromName')
+            ->once();
+
         // when we handle break oxygen tank events
         $this->service->handleOxygenTankBreak([$oxygenTank], new \DateTime());
-
-        // then we should have one break event
-        $this->statusService
-            ->shouldHaveReceived('createStatusFromName')
-            ->once();
     }
 
     public function testShouldHandleFuelTankBreak(): void
@@ -229,12 +249,12 @@ final class DaedalusIncidentServiceTest extends TestCase
             $daedalus->getPlaceByNameOrThrow(RoomEnum::LABORATORY)
         );
 
+        // we should have one break event
+        $this->statusService
+            ->shouldReceive('createStatusFromName')
+            ->once();
+
         // when we handle break fuel tank events
         $this->service->handleFuelTankBreak([$fuelTank], new \DateTime());
-
-        // then we should have one break event
-        $this->statusService
-            ->shouldHaveReceived('createStatusFromName')
-            ->once();
     }
 }

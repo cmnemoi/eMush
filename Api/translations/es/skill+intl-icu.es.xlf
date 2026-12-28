@@ -629,7 +629,7 @@
       </segment>
       <segment id="pyromaniac.description" state="translated">
         <source>pyromaniac.description</source>
-        <target>El pirómano puede inyectar microesporas explosivas en un material inflamable para causar un incendio capaz de dañar la nave.//:point: Por **4** :pa: puedes provocar un **Incendio** en una sala que iniciará al principio del próximo ciclo.</target>
+        <target>El pirómano puede inyectar microesporas explosivas en un material inflamable para causar un incendio capaz de dañar la nave.//:point: Por **4** :pa: puedes provocar un **Incendio** en una sala que iniciará al principio del próximo ciclo.[translation need update]</target>
       </segment>
     </unit>
     <unit id="observant">

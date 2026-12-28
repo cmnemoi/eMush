@@ -33,6 +33,14 @@ class ChargeStatus extends Status implements GameVariableHolderInterface
         $this->charge = new ChargeVariable($statusConfig);
     }
 
+    public static function createNull(): self
+    {
+        $status = new self(statusHolder: Player::createNull(), statusConfig: ChargeStatusConfig::createNull());
+        $status->setId(0);
+
+        return $status;
+    }
+
     public function getGameVariables(): GameVariableCollection
     {
         return $this->charge;

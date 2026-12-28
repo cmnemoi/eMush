@@ -15,8 +15,6 @@ use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\GamePlantEnum;
 use Mush\Equipment\Repository\GameEquipmentRepositoryInterface;
 use Mush\Game\Entity\Collection\ProbaCollection;
-use Mush\Game\Service\EventServiceInterface;
-use Mush\Game\Service\Random\D100RollServiceInterface;
 use Mush\Game\Service\Random\ProbaCollectionRandomElementServiceInterface;
 use Mush\Game\Service\Random\RandomFloatServiceInterface;
 use Mush\Place\Entity\Place;
@@ -28,12 +26,12 @@ use Mush\Status\Enum\StatusEnum;
 
 final class DispatchCycleIncidentsService
 {
+    private const FIRE_ORIGIN_PARENT_CHARGE = 1; // a fire origin has no parent: we act as if its parent charge was 1
     private const INCIDENT_POINTS_THRESHOLD = 18;
+    private const STARTING_FIRE_EXTRA = 2; // 1 starting fire + X extra around it
 
     public function __construct(
-        private D100RollServiceInterface $d100Roll,
         private DaedalusIncidentServiceInterface $daedalusIncidentService,
-        private EventServiceInterface $eventService,
         private GameEquipmentRepositoryInterface $gameEquipmentRepository,
         private ProbaCollectionRandomElementServiceInterface $probaCollectionRandomElement,
         private RandomFloatServiceInterface $randomFloat,
@@ -48,6 +46,67 @@ final class DispatchCycleIncidentsService
         $this->dispatchIncidents($daedalus, $time);
 
         return true;
+    }
+
+    private function triggerIncidentForDaedalus(CycleIncident $incident, Daedalus $daedalus, \DateTime $time): void
+    {
+        $targets = $incident->targets;
+
+        match ($incident->name) {
+            CycleIncidentEnum::FIRE_START => $this->handleStartingFire(
+                incident: $incident,
+                daedalus: $daedalus,
+                time: $time,
+            ),
+            CycleIncidentEnum::FIRE_EXTRA => $this->daedalusIncidentService->handleFireEvents(
+                parentChargeByRoomName: $targets,
+                daedalus: $daedalus,
+                date: $time,
+            ),
+            CycleIncidentEnum::OXYGEN_LEAK => $this->daedalusIncidentService->handleOxygenTankBreak(
+                tanks: $targets,
+                date: $time,
+            ),
+            CycleIncidentEnum::FUEL_LEAK => $this->daedalusIncidentService->handleFuelTankBreak(
+                tanks: $targets,
+                date: $time,
+            ),
+            CycleIncidentEnum::JOLT => $this->daedalusIncidentService->handleTremorEvents(
+                rooms: $targets,
+                date: $time,
+            ),
+            CycleIncidentEnum::EQUIPMENT_FAILURE => $this->daedalusIncidentService->handleEquipmentBreak(
+                equipments: new ProbaCollection($targets),
+                daedalus: $daedalus,
+                date: $time,
+            ),
+            CycleIncidentEnum::DOOR_BLOCKED => $this->daedalusIncidentService->handleDoorBreak(
+                doors: $targets,
+                date: $time,
+            ),
+            CycleIncidentEnum::ANXIETY_ATTACK => $this->daedalusIncidentService->handlePanicCrisis(
+                players: $targets,
+                date: $time,
+            ),
+            CycleIncidentEnum::BOARD_DISEASE => $this->daedalusIncidentService->handleCrewDisease(
+                players: $targets,
+                date: $time,
+            ),
+            CycleIncidentEnum::ACCIDENT => $this->daedalusIncidentService->handleMetalPlates(
+                players: $targets,
+                date: $time,
+            ),
+            CycleIncidentEnum::ELECTROCUTION => $this->daedalusIncidentService->handleElectricArcEvents(
+                rooms: $targets,
+                date: $time,
+            ),
+            CycleIncidentEnum::PLANT_DISEASE => $this->daedalusIncidentService->handlePlantDisease(
+                plants: $targets,
+                daedalus: $daedalus,
+                date: $time,
+            ),
+            default => throw new \LogicException("Incident type {$incident->name->value} not supported"),
+        };
     }
 
     private function isPrevented(Daedalus $daedalus, \DateTime $time): bool
@@ -106,64 +165,24 @@ final class DispatchCycleIncidentsService
         return $incidents->getByNameOrThrow($selectedIncident);
     }
 
-    private function triggerIncidentForDaedalus(CycleIncident $incident, Daedalus $daedalus, \DateTime $time): void
-    {
-        $targets = $incident->targets;
-
-        match ($incident->name) {
-            CycleIncidentEnum::FIRE => $this->daedalusIncidentService->handleFireEvents(
-                rooms: $targets,
-                date: $time,
-            ),
-            CycleIncidentEnum::OXYGEN_LEAK => $this->daedalusIncidentService->handleOxygenTankBreak(
-                tanks: $targets,
-                date: $time,
-            ),
-            CycleIncidentEnum::FUEL_LEAK => $this->daedalusIncidentService->handleFuelTankBreak(
-                tanks: $targets,
-                date: $time,
-            ),
-            CycleIncidentEnum::JOLT => $this->daedalusIncidentService->handleTremorEvents(
-                rooms: $targets,
-                date: $time,
-            ),
-            CycleIncidentEnum::EQUIPMENT_FAILURE => $this->daedalusIncidentService->handleEquipmentBreak(
-                equipments: new ProbaCollection($targets),
-                daedalus: $daedalus,
-                date: $time,
-            ),
-            CycleIncidentEnum::DOOR_BLOCKED => $this->daedalusIncidentService->handleDoorBreak(
-                doors: $targets,
-                date: $time,
-            ),
-            CycleIncidentEnum::ANXIETY_ATTACK => $this->daedalusIncidentService->handlePanicCrisis(
-                players: $targets,
-                date: $time,
-            ),
-            CycleIncidentEnum::BOARD_DISEASE => $this->daedalusIncidentService->handleCrewDisease(
-                players: $targets,
-                date: $time,
-            ),
-            CycleIncidentEnum::ACCIDENT => $this->daedalusIncidentService->handleMetalPlates(
-                players: $targets,
-                date: $time,
-            ),
-            CycleIncidentEnum::ELECTROCUTION => $this->daedalusIncidentService->handleElectricArcEvents(
-                rooms: $targets,
-                date: $time,
-            ),
-            CycleIncidentEnum::PLANT_DISEASE => $this->daedalusIncidentService->handlePlantDisease(
-                plants: $targets,
-                daedalus: $daedalus,
-                date: $time,
-            ),
-            default => throw new \LogicException("Incident type {$incident->name->value} not supported"),
-        };
-    }
-
     private function daedalusCannotAffordIncident(Daedalus $daedalus, CycleIncidentEnum $incident): bool
     {
         return $daedalus->getIncidentPoints() < $incident->getCost();
+    }
+
+    private function handleStartingFire(CycleIncident $incident, Daedalus $daedalus, \DateTime $time): void
+    {
+        // assign one random room as the origin of the fire
+        $this->daedalusIncidentService->handleFireEvents($incident->targets, $daedalus, $time);
+
+        // assign X more rooms to be put on fire around the first one if any is available
+        for ($i = self::STARTING_FIRE_EXTRA; $i > 0; --$i) {
+            $targets = $this->getValidDaedalusRoomsForExtraFire($daedalus);
+            if (\count($targets) === 0) {
+                return;
+            }
+            $this->daedalusIncidentService->handleFireEvents($targets, $daedalus, $time);
+        }
     }
 
     /**
@@ -179,17 +198,80 @@ final class DispatchCycleIncidentsService
         };
     }
 
-    /**
-     * @return Place[]
-     */
     private function getValidDaedalusRoomsForIncident(Daedalus $daedalus, CycleIncidentEnum $incidentName): array
     {
         return match ($incidentName) {
             CycleIncidentEnum::ELECTROCUTION => $daedalus->getRooms()->getAllWithoutStatus(PlaceStatusEnum::SELECTED_FOR_ELECTROCUTION->toString())->toArray(),
-            CycleIncidentEnum::FIRE => $daedalus->getRooms()->getAllWithoutStatus(StatusEnum::FIRE)->getAllWithoutStatus(PlaceStatusEnum::SELECTED_FOR_FIRE->toString())->toArray(),
+            CycleIncidentEnum::FIRE_START => $this->getValidDaedalusRoomsForStartingFire($daedalus),
+            CycleIncidentEnum::FIRE_EXTRA => $this->getValidDaedalusRoomsForExtraFire($daedalus),
             CycleIncidentEnum::JOLT => $daedalus->getRooms()->getAllWithAlivePlayers()->getAllWithoutStatus(PlaceStatusEnum::SELECTED_FOR_JOLT->toString())->toArray(),
             default => throw new \LogicException("Incident type {$incidentName->toString()} not supported"),
         };
+    }
+
+    /**
+     * Fire incident are supposed to create fires in group. This one grab all the rooms not on fire to be later used as a starting point.
+     *
+     * @return array<string, int>
+     */
+    private function getValidDaedalusRoomsForStartingFire(Daedalus $daedalus): array
+    {
+        $fires = $daedalus->getRooms()->getAllWithStatus(PlaceStatusEnum::SELECTED_FOR_FIRE->toString());
+
+        if ($fires->isEmpty()) {
+            /** @var string[] $roomNames */
+            $roomNames = $daedalus->getRooms()->getAllWithoutStatus(StatusEnum::FIRE)->map(static fn (Place $place) => $place->getName())->toArray();
+
+            return array_fill_keys(
+                $roomNames,
+                self::FIRE_ORIGIN_PARENT_CHARGE
+            );
+        }
+
+        // if already a room selected for fire then we don't want this incident to work
+        return [];
+    }
+
+    /**
+     * Fire incident are supposed to create fires in group. This one only select rooms connected to one already selected.
+     *
+     * @return array<string, int>
+     */
+    private function getValidDaedalusRoomsForExtraFire(Daedalus $daedalus): array
+    {
+        // If no previous room has been selected for fire we don't want this incident to work until that happen
+        $fires = $daedalus->getRooms()->getAllWithStatus(PlaceStatusEnum::SELECTED_FOR_FIRE->toString());
+
+        if ($fires->isEmpty()) {
+            return [];
+        }
+
+        // else we map each candidate room to the charge of the selected room it would spread from.
+        $targets = [];
+
+        foreach ($fires as $room) {
+            $adjacentRooms = $room->getAdjacentRoomsAsPlaceCollection()
+                ->getAllInsideDaedalus()
+                ->getAllWithoutStatus(StatusEnum::FIRE)
+                ->getAllWithoutStatus(PlaceStatusEnum::SELECTED_FOR_FIRE->toString());
+
+            if ($adjacentRooms->isEmpty()) {
+                continue;
+            }
+
+            // we store in the charge the distance from the origin
+            $selectedForFireStatus = $room->getChargeStatusByNameOrThrow(PlaceStatusEnum::SELECTED_FOR_FIRE->toString());
+
+            foreach ($adjacentRooms as $newTarget) {
+                // if room adjacent to multiple room already selected, we want to keep the lowest distance
+                $originalCharge = $targets[$newTarget->getName()] ?? null;
+                if ($originalCharge === null || $originalCharge > $selectedForFireStatus->getCharge()) {
+                    $targets[$newTarget->getName()] = $selectedForFireStatus->getCharge();
+                }
+            }
+        }
+
+        return $targets;
     }
 
     /**

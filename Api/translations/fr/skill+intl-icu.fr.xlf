@@ -569,7 +569,7 @@
       </segment>
       <segment id="pyromaniac.description" state="translated">
         <source>pyromaniac.description</source>
-        <target>La sueur huileuse du mush brûle étonnament bien, si seulement vous aviez une étincelle...//:point: Pour **4** :pa:, vous pouvez piéger une salle. Un **incendie** s'y déclarera au prochain cycle.</target>
+        <target>La sueur huileuse du mush brûle étonnament bien, si seulement vous aviez une étincelle...//:point: Pour **4** :pa:, vous pouvez piéger une salle. Un **incendie** s'y déclarera au prochain cycle avec une chance de se propager immédiatement à une salle voisine.</target>
       </segment>
     </unit>
     <unit id="observant">

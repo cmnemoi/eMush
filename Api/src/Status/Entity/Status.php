@@ -406,6 +406,13 @@ class Status implements ActionProviderInterface, ModifierProviderInterface
         return $this->owner === null;
     }
 
+    protected function setId(int $id): self
+    {
+        $this->id = $id;
+
+        return $this;
+    }
+
     private function setOwner(StatusHolderInterface $owner): self
     {
         $statusOwner = new StatusTarget();
@@ -423,13 +430,6 @@ class Status implements ActionProviderInterface, ModifierProviderInterface
         }
 
         $this->owner = $statusOwner;
-
-        return $this;
-    }
-
-    private function setId(int $id): self
-    {
-        $this->id = $id;
 
         return $this;
     }

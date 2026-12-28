@@ -10,7 +10,7 @@ use Mush\Game\Entity\Collection\ProbaCollection;
 
 interface DaedalusIncidentServiceInterface
 {
-    public function handleFireEvents(array $rooms, \DateTime $date): void;
+    public function handleFireEvents(array $parentChargeByRoomName, Daedalus $daedalus, \DateTime $date): void;
 
     public function handleTremorEvents(array $rooms, \DateTime $date): void;
 

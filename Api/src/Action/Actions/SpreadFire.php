@@ -14,6 +14,8 @@ use Mush\Action\Validator\HasSkill;
 use Mush\Action\Validator\HasStatus;
 use Mush\Action\Validator\PlaceType;
 use Mush\Game\Service\EventServiceInterface;
+use Mush\Game\Service\RandomServiceInterface;
+use Mush\Place\Entity\Place;
 use Mush\RoomLog\Entity\LogParameterInterface;
 use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\PlaceStatusEnum;
@@ -33,7 +35,8 @@ class SpreadFire extends AbstractAction
         EventServiceInterface $eventService,
         ActionServiceInterface $actionService,
         ValidatorInterface $validator,
-        StatusServiceInterface $statusService
+        StatusServiceInterface $statusService,
+        private RandomServiceInterface $randomService,
     ) {
         parent::__construct($eventService, $actionService, $validator);
 
@@ -70,5 +73,30 @@ class SpreadFire extends AbstractAction
             $this->getActionConfig()->getActionTags(),
             new \DateTime(),
         );
+
+        $this->spreadToAnotherRoom($this->player->getPlace()); // we cheat a bit allow the fire to spread
+    }
+
+    private function spreadToAnotherRoom(Place $origin): void
+    {
+        $propagationRate = $origin->getDaedalus()->getGameConfig()->getDifficultyConfig()->getPropagatingFireRate();
+        if ($this->randomService->isSuccessful($propagationRate)) {
+            $adjacentRooms = $origin->getAdjacentRoomsAsPlaceCollection()
+                ->getAllInsideDaedalus()
+                ->getAllWithoutStatus(PlaceStatusEnum::SELECTED_FOR_FIRE->toString())
+                ->getAllWithoutStatus(StatusEnum::FIRE);
+
+            if ($adjacentRooms->isEmpty()) {
+                return;
+            }
+            $target = $this->randomService->getRandomElement($adjacentRooms->toArray());
+
+            $this->statusService->createStatusFromName(
+                PlaceStatusEnum::SELECTED_FOR_FIRE->toString(),
+                $target,
+                $this->getActionConfig()->getActionTags(),
+                new \DateTime(),
+            );
+        }
     }
 }

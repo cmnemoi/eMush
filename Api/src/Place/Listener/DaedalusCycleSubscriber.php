@@ -83,6 +83,9 @@ class DaedalusCycleSubscriber implements EventSubscriberInterface
                 // maximum number of spreading fires reached, stopping foreach
                 return;
             }
+            if ($room->getChargeStatusByNameOrThrow(StatusEnum::FIRE)->isCharged() === false) {
+                continue;
+            }
             if (!$this->randomService->isSuccessful($difficultyConfig->getPropagatingFireRate())) {
                 // fire failed to spread, moving to next fire
                 continue;

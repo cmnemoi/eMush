@@ -19,7 +19,6 @@ use Mush\Game\Entity\GameConfig;
 use Mush\Game\Entity\LocalizationConfig;
 use Mush\Game\Service\DifficultyServiceInterface;
 use Mush\Game\Service\EventServiceInterface;
-use Mush\Game\Service\Random\FakeD100RollService;
 use Mush\Game\Service\Random\FakeGetRandomIntegerService;
 use Mush\Game\Service\Random\FakeRandomFloatService;
 use Mush\Game\Service\Random\ProbaCollectionRandomElementService;
@@ -67,8 +66,6 @@ final class DaedalusCycleEventTest extends TestCase
         $this->daedalusService = \Mockery::mock(DaedalusServiceInterface::class);
         $this->dispatchCycleIncidents = new DispatchCycleIncidentsService(
             daedalusIncidentService: self::createStub(DaedalusIncidentServiceInterface::class),
-            d100Roll: new FakeD100RollService(),
-            eventService: self::createStub(EventServiceInterface::class),
             gameEquipmentRepository: self::createStub(GameEquipmentRepositoryInterface::class),
             probaCollectionRandomElement: new ProbaCollectionRandomElementService(new FakeGetRandomIntegerService(0)),
             randomFloat: new FakeRandomFloatService(),

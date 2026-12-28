@@ -8,7 +8,8 @@ use Mockery;
 use Mush\Action\Actions\SpreadFire;
 use Mush\Action\Entity\ActionResult\Success;
 use Mush\Action\Enum\ActionEnum;
-use Mush\Daedalus\Entity\Daedalus;
+use Mush\Daedalus\Factory\DaedalusFactory;
+use Mush\Game\Service\RandomServiceInterface;
 use Mush\Place\Entity\Place;
 use Mush\Status\Service\StatusServiceInterface;
 
@@ -33,7 +34,8 @@ final class SpreadFireActionTest extends AbstractActionTest
             $this->eventService,
             $this->actionService,
             $this->validator,
-            $this->statusService
+            $this->statusService,
+            self::createStub(RandomServiceInterface::class)
         );
     }
 
@@ -49,7 +51,8 @@ final class SpreadFireActionTest extends AbstractActionTest
     {
         $room = new Place();
 
-        $player = $this->createPlayer(new Daedalus(), $room);
+        $daedalus = DaedalusFactory::createDaedalus();
+        $player = $this->createPlayer($daedalus, $room);
 
         $room->setDaedalus($player->getDaedalus());
 

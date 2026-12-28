@@ -18,6 +18,7 @@ namespace Mush\Status\Enum;
  * COFFEE_MACHINE_CHARGE_INCREMENT: charge increase by 1 every cycle if PILGRED is completed, else 1 on cycle 1
  * DAILY_DECREMENT_RESET: on cycle 1 the charge is set to the min amount
  * NONE: charge do not change with cycle or days
+ * CYCLE_ZERO : Charge go down to 0 each cycle no matter what
  */
 abstract class ChargeStrategyTypeEnum
 {
@@ -26,6 +27,7 @@ abstract class ChargeStrategyTypeEnum
     public const string CYCLE_INCREMENT = 'cycle_increment';
     public const string CYCLE_DECREMENT = 'cycle_decrement';
     public const string CYCLE_RESET = 'cycle_reset';
+    public const string CYCLE_ZERO = 'cycle_zero';
     public const string GROWING_PLANT = 'growing_plant';
     public const string DAILY_RESET = 'daily_reset';
     public const string NONE = 'none';

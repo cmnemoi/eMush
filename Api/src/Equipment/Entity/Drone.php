@@ -11,6 +11,7 @@ use Mush\Action\Repository\ActionConfigRepositoryInterface;
 use Mush\Equipment\Enum\EquipmentClassEnum;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\EquipmentMechanicEnum;
+use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\NPCTasks\Drone\AbstractDroneTask;
 use Mush\Equipment\NPCTasks\Drone\ExtinguishFireTask;
 use Mush\Equipment\NPCTasks\Drone\LandTask;
@@ -231,7 +232,11 @@ class Drone extends Npc
 
     public function getNormalizationClass(): string
     {
-        return EquipmentClassEnum::ENTITY;
+        if (\in_array($this->getName(), [ItemEnum::SUPPORT_DRONE], true)) {
+            return EquipmentClassEnum::ENTITY;
+        }
+
+        return EquipmentClassEnum::GAME_ITEM;
     }
 
     /**

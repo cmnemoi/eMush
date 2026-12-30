@@ -89,6 +89,12 @@
                     </label>
                 </div>
             </div>
+            <div class="subsection">
+                <span class="subsection-title">{{ $t('userProfile.shipHistory.sort.title') }}</span>
+                <div class="subsection-fields">
+                    <ShipHistorySortInput v-model="draft.sort" :available-highlights="options.highlights" />
+                </div>
+            </div>
         </div>
 
         <div class="filter-actions">
@@ -101,6 +107,7 @@
 import CountFilterToggle from '@/components/User/CountFilterToggle.vue';
 import FilterToggleIcon from '@/components/User/FilterToggleIcon.vue';
 import NumberFilterInput from '@/components/User/NumberFilterInput.vue';
+import ShipHistorySortInput from '@/components/User/ShipHistorySortInput.vue';
 import { PLAYER_END_CAUSES, SHIP_END_CAUSES } from '@/enums/endcause.enum';
 import { ShipHighlightEnum, ShipHighlightRecord, UNCOUNTED_SHIP_HIGHLIGHTS } from '@/enums/ship_highlight.enum';
 import { emptyShipHistoryFilters, nextPresence, ShipHistoryFilterOptions, ShipHistoryFilters } from '@/features/userProfile/models';

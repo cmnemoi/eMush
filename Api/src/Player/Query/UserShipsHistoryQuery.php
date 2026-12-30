@@ -6,6 +6,7 @@ namespace Mush\Player\Query;
 
 use Mush\Player\Enum\EndCauseEnum;
 use Mush\Player\Enum\ShipHighlightEnum;
+use Mush\Player\Enum\SortDirectionEnum;
 use Symfony\Component\Validator\Constraints as Assert;
 
 final readonly class UserShipsHistoryQuery
@@ -39,6 +40,9 @@ final readonly class UserShipsHistoryQuery
         public ?bool $sharedWithViewer = null,
         /** User browsing the history: overridden with the authenticated user, never trusted from the query string. */
         public ?string $viewerUserId = null,
+        #[Assert\Choice(callback: [UserShipsHistoryOrderClause::class, 'getCriteria'])]
+        public string $sortBy = UserShipsHistoryOrderClause::FINISHED_AT,
+        public SortDirectionEnum $sortDirection = SortDirectionEnum::DESCENDING,
     ) {}
 
     /**

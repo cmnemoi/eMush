@@ -7,6 +7,7 @@ namespace Mush\Player\Enum;
 enum ShipHighlightEnum: string
 {
     case MUSH = 'mush';
+    case SPORES_EXTRACTED = 'spores_extracted';
     case PROJECTS = 'projects';
     case RESEARCHES = 'researches';
     case PLASMA_SHIELD = 'plasma_shield';
@@ -38,6 +39,7 @@ enum ShipHighlightEnum: string
     {
         return [
             self::MUSH,
+            self::SPORES_EXTRACTED,
             self::PROJECTS,
             self::RESEARCHES,
             self::EXPLORATIONS,

@@ -226,10 +226,22 @@
 				"notSharedWithViewer": "Ships I was not aboard",
 				"reset": "Reset"
 			},
+			"sort": {
+				"title": "Sort by",
+				"finishedAt": "Date",
+				"shipDays": "Ship days",
+				"playerDays": "Character days",
+				"ascending": "Ascending",
+				"descending": "Descending"
+			},
 			"highlight": {
 				"mush": {
 					"title": "Mush",
 					"description": "{count} Mush aboard"
+				},
+				"spores_extracted": {
+					"title": "Spores extracted",
+					"description": "{count} spores extracted aboard"
 				},
 				"projects": {
 					"title": "NERON projects",

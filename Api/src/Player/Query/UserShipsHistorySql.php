@@ -27,6 +27,7 @@ final class UserShipsHistorySql
                 split_part(daedalus_info.daedalus_projects_statistics_research_projets_completed, \':\', 2)::integer
             ELSE 0 END AS nb_researches,
             daedalus_info.daedalus_statistics_mush_amount AS mush_amount,
+            daedalus_info.daedalus_statistics_spores_created AS spores_extracted,
             daedalus_info.daedalus_statistics_starmap_fragments_found AS starmap_fragments_found,
             daedalus_info.daedalus_statistics_mankarog_kill_count AS mankarog_kill_count,
             daedalus_info.daedalus_statistics_rocket_launched AS rocket_launched,
@@ -77,6 +78,7 @@ final class UserShipsHistorySql
     {
         return match ($highlight) {
             ShipHighlightEnum::MUSH => 'mush_amount',
+            ShipHighlightEnum::SPORES_EXTRACTED => 'spores_extracted',
             ShipHighlightEnum::PROJECTS => 'nb_projects',
             ShipHighlightEnum::RESEARCHES => 'nb_researches',
             ShipHighlightEnum::PLASMA_SHIELD => 'plasma_shield_completed',

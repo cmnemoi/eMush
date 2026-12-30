@@ -52,6 +52,26 @@ export type HighlightCountFilter = ToggleableNumberFilter & {
     highlight: ShipHighlightEnum;
 };
 
+/** Sortable fields of a ship history, besides its counted highlights. */
+export enum ShipHistorySortField {
+    FINISHED_AT = 'finished_at',
+    SHIP_DAYS = 'ship_days',
+    PLAYER_DAYS = 'player_days',
+    TRIUMPH = 'triumph'
+}
+
+export type ShipHistorySortCriterion = ShipHistorySortField | ShipHighlightEnum;
+
+export enum SortDirection {
+    ASCENDING = 'asc',
+    DESCENDING = 'desc'
+}
+
+export interface ShipHistorySort {
+    criterion: ShipHistorySortCriterion;
+    direction: SortDirection;
+}
+
 export type ShipHistoryFilters = {
     shipDays: NumberFilter;
     playerDays: NumberFilter;
@@ -63,6 +83,7 @@ export type ShipHistoryFilters = {
     achievedHighlights: ShipHighlightEnum[];
     missedHighlights: ShipHighlightEnum[];
     sharedWithViewer: boolean | null;
+    sort: ShipHistorySort;
 };
 
 function emptyNumberFilter(): NumberFilter {
@@ -96,7 +117,8 @@ export function emptyShipHistoryFilters(): ShipHistoryFilters {
         highlightCounts: COUNTED_SHIP_HIGHLIGHTS.map(highlight => ({ highlight, ...disabledToggleableNumberFilter() })),
         achievedHighlights: [],
         missedHighlights: [],
-        sharedWithViewer: null
+        sharedWithViewer: null,
+        sort: { criterion: ShipHistorySortField.FINISHED_AT, direction: SortDirection.DESCENDING }
     };
 }
 

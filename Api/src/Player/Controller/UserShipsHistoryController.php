@@ -60,6 +60,8 @@ final class UserShipsHistoryController extends AbstractController
     #[OA\Parameter(name: 'achievedHighlights', description: 'Uncounted highlights the ship must have', in: 'query', required: false)]
     #[OA\Parameter(name: 'missedHighlights', description: 'Uncounted highlights the ship must not have', in: 'query', required: false)]
     #[OA\Parameter(name: 'sharedWithViewer', description: 'true for ships the authenticated user was also aboard, false for ships they were not', in: 'query', required: false)]
+    #[OA\Parameter(name: 'sortBy', description: 'finished_at (default), ship_days, player_days, triumph or a counted highlight', in: 'query', required: false)]
+    #[OA\Parameter(name: 'sortDirection', description: 'asc or desc (default)', in: 'query', required: false)]
     #[Route('/players/ships-history', methods: ['GET'])]
     public function __invoke(#[MapQueryString] UserShipsHistoryQuery $userShipsHistoryQuery): JsonResponse
     {

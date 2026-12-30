@@ -104,6 +104,23 @@ final class UserShipsHistoryControllerCest
         $I->seeResponseCodeIs(404);
     }
 
+    public function shouldAcceptSortFromQueryString(ApiTester $I): void
+    {
+        $this->givenDaedalusIsCreatedWithPlayerAndEnded($I);
+
+        $this->whenIRequestUserShipsHistoryWithFilters($I, ['sortBy' => 'spores_extracted', 'sortDirection' => 'asc']);
+
+        $I->seeResponseCodeIs(200);
+        $I->seeResponseContainsJson(['totalItems' => 1]);
+    }
+
+    public function shouldRejectSortByUncountedHighlight(ApiTester $I): void
+    {
+        $this->whenIRequestUserShipsHistoryWithFilters($I, ['sortBy' => 'pilgred']);
+
+        $I->seeResponseCodeIs(404);
+    }
+
     private function givenDaedalusIsCreatedWithPlayerAndEnded(ApiTester $I): void
     {
         $this->daedalus = $this->daedalusService->createDaedalus($this->gameConfig, 'my_daedalus', LanguageEnum::FRENCH);

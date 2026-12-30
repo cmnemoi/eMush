@@ -63,6 +63,7 @@ final class UserShipsHistoryQueryHandlerCest extends AbstractFunctionalTest
     {
         // given
         $this->daedalus->getDaedalusInfo()->getDaedalusStatistics()->incrementExplorationsStarted(1);
+        $this->daedalus->getDaedalusInfo()->getDaedalusStatistics()->incrementSporesCreated(3);
         $this->daedalus->getDaedalusInfo()->getDaedalusProjectsStatistics()->addCompletedProject(
             $this->daedalus->getProjectByName(ProjectName::ANTISPORE_GAS)
         );
@@ -90,6 +91,7 @@ final class UserShipsHistoryQueryHandlerCest extends AbstractFunctionalTest
                         dayDeath: 0,
                         cycleDeath: 0,
                         highlights: [
+                            new ShipHighlightViewModel(ShipHighlightEnum::SPORES_EXTRACTED, 3),
                             new ShipHighlightViewModel(ShipHighlightEnum::PROJECTS, 1),
                             new ShipHighlightViewModel(ShipHighlightEnum::RESEARCHES, 1),
                             new ShipHighlightViewModel(ShipHighlightEnum::EXPLORATIONS, 1),

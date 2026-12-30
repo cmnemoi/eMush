@@ -23,6 +23,7 @@ final readonly class ShipHighlightViewModel
         return array_values(array_filter([
             self::dayReached((int) $row['ship_end_day']),
             self::countedIfPositive(ShipHighlightEnum::MUSH, (int) $row['mush_amount']),
+            self::countedIfPositive(ShipHighlightEnum::SPORES_EXTRACTED, (int) $row['spores_extracted']),
             self::countedIfPositive(ShipHighlightEnum::PROJECTS, (int) $row['nb_projects']),
             self::countedIfPositive(ShipHighlightEnum::RESEARCHES, (int) $row['nb_researches']),
             self::countedIfPositive(ShipHighlightEnum::EXPLORATIONS, (int) $row['nb_explorations']),

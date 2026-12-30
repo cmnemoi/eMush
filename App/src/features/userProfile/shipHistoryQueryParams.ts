@@ -1,10 +1,10 @@
 import { ShipHighlightEnum } from "@/enums/ship_highlight.enum";
-import { ComparisonOperator, HighlightCountFilter, NumberFilter, ShipHistoryFilters, ToggleableNumberFilter } from "./models";
+import { ComparisonOperator, HighlightCountFilter, NumberFilter, ShipHistoryFilters, ShipHistorySort, ShipHistorySortField, SortDirection, ToggleableNumberFilter } from "./models";
 
 type NumberFilterParam = { operator: ComparisonOperator; value: integer };
 type HighlightCountParam = NumberFilterParam & { highlight: ShipHighlightEnum };
 
-/** Query string parameters of the ships history endpoint. Filters left blank are omitted. */
+/** Query string parameters of the ships history endpoint. Filters left blank and default sort are omitted. */
 export function toShipHistoryQueryParams(filters: ShipHistoryFilters): Record<string, unknown> {
     return {
         shipDays: toNumberFilterParam(filters.shipDays),
@@ -16,7 +16,15 @@ export function toShipHistoryQueryParams(filters: ShipHistoryFilters): Record<st
         highlightCounts: toHighlightCountParams(filters.highlightCounts),
         achievedHighlights: filters.achievedHighlights,
         missedHighlights: filters.missedHighlights,
-        sharedWithViewer: filters.sharedWithViewer ?? undefined
+        sharedWithViewer: filters.sharedWithViewer ?? undefined,
+        ...toSortParams(filters.sort)
+    };
+}
+
+function toSortParams({ criterion, direction }: ShipHistorySort): Record<string, unknown> {
+    return {
+        sortBy: criterion === ShipHistorySortField.FINISHED_AT ? undefined : criterion,
+        sortDirection: direction === SortDirection.DESCENDING ? undefined : direction
     };
 }
 

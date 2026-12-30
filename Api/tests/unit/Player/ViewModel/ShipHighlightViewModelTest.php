@@ -30,6 +30,7 @@ final class ShipHighlightViewModelTest extends TestCase
         // given a ship where everything happened
         $row = $this->givenShipRow([
             'ship_end_day' => 16,
+            'spores_extracted' => 7,
             'nb_projects' => 3,
             'nb_researches' => 2,
             'nb_explorations' => 6,
@@ -49,6 +50,7 @@ final class ShipHighlightViewModelTest extends TestCase
         self::assertEquals([
             new ShipHighlightViewModel(ShipHighlightEnum::DAY_15_REACHED),
             new ShipHighlightViewModel(ShipHighlightEnum::MUSH, 2),
+            new ShipHighlightViewModel(ShipHighlightEnum::SPORES_EXTRACTED, 7),
             new ShipHighlightViewModel(ShipHighlightEnum::PROJECTS, 3),
             new ShipHighlightViewModel(ShipHighlightEnum::RESEARCHES, 2),
             new ShipHighlightViewModel(ShipHighlightEnum::EXPLORATIONS, 6),
@@ -120,6 +122,7 @@ final class ShipHighlightViewModelTest extends TestCase
         return array_merge([
             'ship_end_day' => 0,
             'mush_amount' => 2,
+            'spores_extracted' => 0,
             'nb_projects' => 0,
             'nb_researches' => 0,
             'plasma_shield_completed' => false,

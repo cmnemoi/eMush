@@ -226,10 +226,22 @@
 				"notSharedWithViewer": "Naves en las que no estuve a bordo",
 				"reset": "Reiniciar"
 			},
+			"sort": {
+				"title": "Ordenar por",
+				"finishedAt": "Fecha",
+				"shipDays": "Días de la nave",
+				"playerDays": "Días del personaje",
+				"ascending": "Orden ascendente",
+				"descending": "Orden descendente"
+			},
 			"highlight": {
 				"mush": {
 					"title": "Mush",
 					"description": "{count} Mush abordo"
+				},
+				"spores_extracted": {
+					"title": "Esporas extraídas",
+					"description": "{count} esporas extraídas a bordo"
 				},
 				"projects": {
 					"title": "Proyectos NERON",

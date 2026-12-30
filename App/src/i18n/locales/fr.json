@@ -230,10 +230,22 @@
 				"notSharedWithViewer": "Vaisseaux où je n'étais pas à bord",
 				"reset": "Réinitialiser"
 			},
+			"sort": {
+				"title": "Trier par",
+				"finishedAt": "Date",
+				"shipDays": "Jours du vaisseau",
+				"playerDays": "Jours du personnage",
+				"ascending": "Ordre croissant",
+				"descending": "Ordre décroissant"
+			},
 			"highlight": {
 				"mush": {
 					"title": "Mush",
 					"description": "{count} Mush à bord"
+				},
+				"spores_extracted": {
+					"title": "Spores extraites",
+					"description": "{count} spores extraites à bord"
 				},
 				"projects": {
 					"title": "Projets NERON",

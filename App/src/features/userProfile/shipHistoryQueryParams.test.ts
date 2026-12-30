@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import qs from "qs";
 import { EndCauseEnum } from "@/enums/endcause.enum";
 import { ShipHighlightEnum } from "@/enums/ship_highlight.enum";
-import { ComparisonOperator, emptyShipHistoryFilters } from "./models";
+import { ComparisonOperator, emptyShipHistoryFilters, ShipHistorySortField, SortDirection } from "./models";
 import { toShipHistoryQueryParams } from "./shipHistoryQueryParams";
 
 describe("Ships history query params", () => {
@@ -39,5 +39,19 @@ describe("Ships history query params", () => {
             missedHighlights: ["treasure_hunt"],
             sharedWithViewer: "true"
         });
+    });
+
+    it("serializes a sort by highlight", () => {
+        const filters = emptyShipHistoryFilters();
+        filters.sort = { criterion: ShipHighlightEnum.SPORES_EXTRACTED, direction: SortDirection.DESCENDING };
+
+        expect(qs.stringify(toShipHistoryQueryParams(filters))).toBe("sortBy=spores_extracted");
+    });
+
+    it("serializes an ascending sort", () => {
+        const filters = emptyShipHistoryFilters();
+        filters.sort = { criterion: ShipHistorySortField.SHIP_DAYS, direction: SortDirection.ASCENDING };
+
+        expect(qs.stringify(toShipHistoryQueryParams(filters))).toBe("sortBy=ship_days&sortDirection=asc");
     });
 });

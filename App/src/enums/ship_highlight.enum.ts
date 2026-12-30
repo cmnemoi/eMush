@@ -2,6 +2,7 @@ import { getImgUrl } from "@/utils/getImgUrl";
 
 export enum ShipHighlightEnum {
     MUSH = 'mush',
+    SPORES_EXTRACTED = 'spores_extracted',
     PROJECTS = 'projects',
     RESEARCHES = 'researches',
     PLASMA_SHIELD = 'plasma_shield',
@@ -19,6 +20,7 @@ export enum ShipHighlightEnum {
 
 export const COUNTED_SHIP_HIGHLIGHTS: ShipHighlightEnum[] = [
     ShipHighlightEnum.MUSH,
+    ShipHighlightEnum.SPORES_EXTRACTED,
     ShipHighlightEnum.PROJECTS,
     ShipHighlightEnum.RESEARCHES,
     ShipHighlightEnum.EXPLORATIONS,
@@ -46,6 +48,7 @@ function highlight(key: ShipHighlightEnum, img: string): ShipHighlightConfig {
 
 export const ShipHighlightRecord: Record<ShipHighlightEnum, ShipHighlightConfig> = {
     [ShipHighlightEnum.MUSH]: highlight(ShipHighlightEnum.MUSH, 'status/mush.png'),
+    [ShipHighlightEnum.SPORES_EXTRACTED]: highlight(ShipHighlightEnum.SPORES_EXTRACTED, 'status/spore.png'),
     [ShipHighlightEnum.PROJECTS]: highlight(ShipHighlightEnum.PROJECTS, 'achievements/conceptor.png'),
     [ShipHighlightEnum.RESEARCHES]: highlight(ShipHighlightEnum.RESEARCHES, 'achievements/research_digged.png'),
     [ShipHighlightEnum.PLASMA_SHIELD]: highlight(ShipHighlightEnum.PLASMA_SHIELD, 'plasma.png'),

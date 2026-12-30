@@ -28,11 +28,12 @@ final readonly class UserShipsHistoryQueryHandler
             SELECT *
             FROM ships_history
             WHERE %s
-            ORDER BY player_finished_at DESC
+            ORDER BY %s
             LIMIT :items_per_page
             OFFSET :offset',
             UserShipsHistorySql::BASE,
             $whereClause->sql(),
+            UserShipsHistoryOrderClause::fromQuery($query)->sql(),
         );
 
         $params = [

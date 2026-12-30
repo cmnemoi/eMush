@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Mush\Tests\unit\Communications\Service;
 
 use Mush\Communications\Service\CreateLinkWithSolForDaedalusService;
-use Mush\Game\Service\EventServiceInterface;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryLinkWithSolRepository;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -14,18 +14,10 @@ use PHPUnit\Framework\TestCase;
  */
 final class CreateLinkWithSolForDaedalusServiceTest extends TestCase
 {
+    use Autowired;
+
     private InMemoryLinkWithSolRepository $linkWithSolRepository;
     private CreateLinkWithSolForDaedalusService $createLinkWithSolForDaedalusService;
-
-    protected function setUp(): void
-    {
-        $eventService = self::createStub(EventServiceInterface::class);
-        $this->linkWithSolRepository = new InMemoryLinkWithSolRepository();
-        $this->createLinkWithSolForDaedalusService = new CreateLinkWithSolForDaedalusService(
-            $eventService,
-            $this->linkWithSolRepository
-        );
-    }
 
     public function testShouldCreateLinkWithSolForDaedalus(): void
     {

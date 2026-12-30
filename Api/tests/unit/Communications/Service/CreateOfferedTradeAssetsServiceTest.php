@@ -4,44 +4,26 @@ declare(strict_types=1);
 
 namespace Mush\Tests\unit\Communications\Service;
 
-use Doctrine\ORM\EntityManagerInterface;
-use Mockery\MockInterface;
 use Mush\Communications\Entity\TradeAsset;
 use Mush\Communications\Entity\TradeOption;
 use Mush\Communications\Enum\TradeAssetEnum;
+use Mush\Communications\Event\TradeAssetsCreatedEvent;
 use Mush\Communications\Service\CreateOfferedTradeAssetsService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Enum\DaedalusVariableEnum;
 use Mush\Daedalus\Factory\DaedalusFactory;
 use Mush\Daedalus\Repository\InMemoryDaedalusRepository;
 use Mush\Equipment\Enum\ItemEnum;
-use Mush\Equipment\Repository\GameEquipmentRepositoryInterface;
-use Mush\Equipment\Service\DamageEquipmentServiceInterface;
-use Mush\Equipment\Service\EquipmentEffectServiceInterface;
-use Mush\Equipment\Service\EquipmentService;
-use Mush\Equipment\Service\GameEquipmentService;
-use Mush\Equipment\Service\GameEquipmentServiceInterface;
-use Mush\Game\Service\CycleServiceInterface;
-use Mush\Game\Service\EventServiceInterface;
-use Mush\Game\Service\Random\FakeD100RollService;
-use Mush\Game\Service\Random\FakeGetRandomElementsFromArrayService;
-use Mush\Game\Service\Random\FakeGetRandomIntegerService;
-use Mush\Game\Service\RandomServiceInterface;
-use Mush\Game\Service\TranslationServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\Player\Factory\PlayerFactory;
 use Mush\Project\Entity\Project;
 use Mush\Project\Enum\ProjectName;
 use Mush\Project\Factory\ProjectFactory;
-use Mush\Project\Repository\InMemoryProjectRepository;
-use Mush\Project\Service\FinishProjectService;
-use Mush\Project\Service\FinishRandomDaedalusProjectsService;
 use Mush\RoomLog\Enum\LogEnum;
 use Mush\RoomLog\Repository\InMemoryRoomLogRepository;
-use Mush\RoomLog\Service\RoomLogService;
-use Mush\Status\Service\StatusServiceInterface;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryTradeOptionRepository;
 use Mush\Tests\unit\Communications\TestDoubles\Service\FakeEventService;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -49,68 +31,14 @@ use PHPUnit\Framework\TestCase;
  */
 final class CreateOfferedTradeAssetsServiceTest extends TestCase
 {
+    use Autowired;
+
     private CreateOfferedTradeAssetsService $createOfferedTradeAssets;
 
-    private FinishProjectService $finishProject;
-    private FinishRandomDaedalusProjectsService $finishRandomDaedalusProjects;
-    private DamageEquipmentServiceInterface $damageEquipmentService;
-    private GameEquipmentServiceInterface $gameEquipmentService;
+    private FakeEventService $eventService;
     private InMemoryDaedalusRepository $daedalusRepository;
     private InMemoryTradeOptionRepository $tradeOptionRepository;
-    private InMemoryProjectRepository $projectRepository;
     private InMemoryRoomLogRepository $roomLogRepository;
-    private RoomLogService $roomLogService;
-    private EventServiceInterface|MockInterface $eventServiceSpy;
-
-    protected function setUp(): void
-    {
-        $this->daedalusRepository = new InMemoryDaedalusRepository();
-        $this->projectRepository = new InMemoryProjectRepository();
-        $this->roomLogRepository = new InMemoryRoomLogRepository();
-        $this->roomLogService = new RoomLogService(
-            cycleService: self::createStub(CycleServiceInterface::class),
-            d100Roll: new FakeD100RollService(),
-            getRandomInteger: new FakeGetRandomIntegerService(0),
-            roomLogRepository: $this->roomLogRepository,
-            translationService: self::createStub(TranslationServiceInterface::class),
-        );
-        $this->eventServiceSpy = \Mockery::spy(EventServiceInterface::class);
-
-        $this->finishRandomDaedalusProjects = new FinishRandomDaedalusProjectsService(
-            daedalusRepository: $this->daedalusRepository,
-            eventService: new FakeEventService(),
-            getRandomElementsFromArray: new FakeGetRandomElementsFromArrayService(),
-            projectRepository: $this->projectRepository
-        );
-
-        $this->finishProject = new FinishProjectService(
-            eventService: new FakeEventService(),
-            projectRepository: $this->projectRepository
-        );
-
-        $this->tradeOptionRepository = new InMemoryTradeOptionRepository();
-
-        $this->gameEquipmentService = new GameEquipmentService(
-            entityManager: self::createStub(EntityManagerInterface::class),
-            repository: self::createStub(GameEquipmentRepositoryInterface::class),
-            damageEquipmentService: self::createStub(DamageEquipmentServiceInterface::class),
-            equipmentService: new EquipmentService(),
-            randomService: self::createStub(RandomServiceInterface::class),
-            eventService: self::createStub(EventServiceInterface::class),
-            statusService: self::createStub(StatusServiceInterface::class),
-            equipmentEffectService: self::createStub(EquipmentEffectServiceInterface::class),
-            translationService: self::createStub(TranslationServiceInterface::class),
-        );
-
-        $this->createOfferedTradeAssets = new CreateOfferedTradeAssetsService(
-            eventService: $this->eventServiceSpy,
-            finishProject: $this->finishProject,
-            finishRandomDaedalusProjects: $this->finishRandomDaedalusProjects,
-            gameEquipmentService: $this->gameEquipmentService,
-            roomLogService: $this->roomLogService,
-            tradeOptionRepository: $this->tradeOptionRepository
-        );
-    }
 
     public function testShouldCreateOfferedTradeItemAssetsInPlayerRoom(): void
     {
@@ -191,7 +119,7 @@ final class CreateOfferedTradeAssetsServiceTest extends TestCase
 
         $this->whenICreateOfferedTradeAssets($player, $tradeOption);
 
-        $this->eventServiceSpy->shouldHaveReceived('callEvent')->once();
+        self::assertSame(1, $this->eventService->numberOfCallsTo(TradeAssetsCreatedEvent::class));
     }
 
     private function givenPlayerInDaedalus(): Player

@@ -15,7 +15,7 @@ use Mush\Daedalus\Factory\DaedalusFactory;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryNeronVersionRepository;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryRebelBaseRepository;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryXylophRepository;
-use Mush\Tests\unit\Status\TestDoubles\InMemoryStatusRepository;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -23,31 +23,14 @@ use PHPUnit\Framework\TestCase;
  */
 final class ShouldIncrementCommunicationsExpertStatisticServiceTest extends TestCase
 {
+    use Autowired;
+
     private Daedalus $daedalus;
     private InMemoryRebelBaseRepository $rebelBaseRepository;
     private InMemoryNeronVersionRepository $neronVersionRepository;
     private InMemoryXylophRepository $xylophRepository;
-    private InMemoryStatusRepository $statusRepository;
     private ShouldIncrementCommunicationsExpertStatisticService $service;
     private bool $result;
-
-    /**
-     * @before
-     */
-    protected function setUp(): void
-    {
-        $this->rebelBaseRepository = new InMemoryRebelBaseRepository();
-        $this->neronVersionRepository = new InMemoryNeronVersionRepository();
-        $this->xylophRepository = new InMemoryXylophRepository();
-        $this->statusRepository = new InMemoryStatusRepository();
-
-        $this->service = new ShouldIncrementCommunicationsExpertStatisticService(
-            neronVersion: $this->neronVersionRepository,
-            rebelBaseRepository: $this->rebelBaseRepository,
-            statusRepository: $this->statusRepository,
-            xylophEntryRepository: $this->xylophRepository,
-        );
-    }
 
     public function testShouldReturnTrueIfAllWorkIsDone(): void
     {

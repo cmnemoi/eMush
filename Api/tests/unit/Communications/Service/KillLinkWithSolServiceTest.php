@@ -4,15 +4,15 @@ declare(strict_types=1);
 
 namespace Mush\Tests\unit\Communications\Service;
 
-use Mockery\MockInterface;
 use Mush\Communications\Entity\LinkWithSol;
+use Mush\Communications\Event\LinkWithSolKilledEvent;
 use Mush\Communications\Service\KillLinkWithSolService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Factory\DaedalusFactory;
-use Mush\Game\Service\EventServiceInterface;
-use Mush\Game\Service\Random\D100RollService as D100Roll;
-use Mush\Game\Service\Random\GetRandomIntegerService as RandomInteger;
+use Mush\Game\Service\Random\FakeD100RollService;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryLinkWithSolRepository;
+use Mush\Tests\unit\Communications\TestDoubles\Service\FakeEventService;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -20,13 +20,16 @@ use PHPUnit\Framework\TestCase;
  */
 final class KillLinkWithSolServiceTest extends TestCase
 {
+    use Autowired;
+
     private Daedalus $daedalus;
+    private FakeEventService $eventService;
     private InMemoryLinkWithSolRepository $linkWithSolRepository;
+    private KillLinkWithSolService $killLinkWithSol;
 
     protected function setUp(): void
     {
         $this->daedalus = DaedalusFactory::createDaedalus();
-        $this->linkWithSolRepository = new InMemoryLinkWithSolRepository();
     }
 
     public function testShouldMakeLinkWithSolUnestablishedOnSuccess(): void
@@ -51,9 +54,9 @@ final class KillLinkWithSolServiceTest extends TestCase
     {
         $this->givenLinkWithSolIsNotEstablished();
 
-        $spy = $this->whenISuccessfullyKillLinkWithSolWithSpy();
+        $this->whenISuccessfullyKillLinkWithSol();
 
-        $this->thenLinkWithSolEventShouldNotBeDispatched($spy);
+        $this->thenLinkWithSolEventShouldNotBeDispatched();
     }
 
     private function givenLinkWithSolIsEstablished(): LinkWithSol
@@ -74,37 +77,13 @@ final class KillLinkWithSolServiceTest extends TestCase
 
     private function whenISuccessfullyKillLinkWithSol(): void
     {
-        $eventService = self::createStub(EventServiceInterface::class);
-        $killLinkWithSolService = new KillLinkWithSolService(
-            new D100Roll(new RandomInteger()),
-            $eventService,
-            $this->linkWithSolRepository
-        );
-        $killLinkWithSolService->execute($this->daedalus->getId(), successRate: 100);
-    }
-
-    private function whenISuccessfullyKillLinkWithSolWithSpy(): MockInterface
-    {
-        $eventService = \Mockery::spy(EventServiceInterface::class);
-        $killLinkWithSolService = new KillLinkWithSolService(
-            new D100Roll(new RandomInteger()),
-            $eventService,
-            $this->linkWithSolRepository
-        );
-        $killLinkWithSolService->execute($this->daedalus->getId(), successRate: 100);
-
-        return $eventService;
+        $this->killLinkWithSol->execute($this->daedalus->getId(), successRate: 100);
     }
 
     private function whenIFailToKillLinkWithSol(): void
     {
-        $eventService = self::createStub(EventServiceInterface::class);
-        $killLinkWithSolService = new KillLinkWithSolService(
-            new D100Roll(new RandomInteger()),
-            $eventService,
-            $this->linkWithSolRepository
-        );
-        $killLinkWithSolService->execute($this->daedalus->getId(), successRate: 0);
+        $this->useFakes(new FakeD100RollService(isSuccessful: false));
+        $this->killLinkWithSol->execute($this->daedalus->getId(), successRate: 0);
     }
 
     private function thenLinkWithSolShouldNotBeEstablished(LinkWithSol $linkWithSol): void
@@ -117,8 +96,8 @@ final class KillLinkWithSolServiceTest extends TestCase
         self::assertTrue($linkWithSol->isEstablished(), 'LinkWithSol should be established');
     }
 
-    private function thenLinkWithSolEventShouldNotBeDispatched(MockInterface $eventService): void
+    private function thenLinkWithSolEventShouldNotBeDispatched(): void
     {
-        $eventService->shouldNotHaveReceived('callEvent');
+        self::assertSame(0, $this->eventService->numberOfCallsTo(LinkWithSolKilledEvent::class));
     }
 }

@@ -10,6 +10,7 @@ use Mush\Communications\Service\KillAllRebelBaseContactsService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Factory\DaedalusFactory;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryRebelBaseRepository;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -17,18 +18,14 @@ use PHPUnit\Framework\TestCase;
  */
 final class KillRebelBaseContactsServiceTest extends TestCase
 {
+    use Autowired;
+
     private KillAllRebelBaseContactsService $killAllRebelBaseContacts;
     private InMemoryRebelBaseRepository $rebelBaseRepository;
     private Daedalus $daedalus;
 
     protected function setUp(): void
     {
-        $this->rebelBaseRepository = new InMemoryRebelBaseRepository();
-
-        $this->killAllRebelBaseContacts = new KillAllRebelBaseContactsService(
-            $this->rebelBaseRepository,
-        );
-
         $this->daedalus = DaedalusFactory::createDaedalus();
     }
 

@@ -9,16 +9,13 @@ use Mush\Communications\Entity\RebelBase;
 use Mush\Communications\Entity\RebelBaseConfig;
 use Mush\Communications\Entity\XylophConfig;
 use Mush\Communications\Entity\XylophEntry;
-use Mush\Communications\Repository\NeronVersionRepositoryInterface;
-use Mush\Communications\Repository\RebelBaseRepositoryInterface;
-use Mush\Communications\Repository\XylophRepositoryInterface;
 use Mush\Communications\Service\ShouldIncrementCommunicationsExpertStatisticService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Factory\DaedalusFactory;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryNeronVersionRepository;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryRebelBaseRepository;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryXylophRepository;
-use Mush\Tests\unit\TestDoubles\TestServices;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -26,24 +23,14 @@ use PHPUnit\Framework\TestCase;
  */
 final class ShouldIncrementCommunicationsExpertStatisticServiceTest extends TestCase
 {
+    use Autowired;
+
     private Daedalus $daedalus;
     private InMemoryRebelBaseRepository $rebelBaseRepository;
     private InMemoryNeronVersionRepository $neronVersionRepository;
     private InMemoryXylophRepository $xylophRepository;
     private ShouldIncrementCommunicationsExpertStatisticService $service;
     private bool $result;
-
-    /**
-     * @before
-     */
-    protected function setUp(): void
-    {
-        $services = new TestServices();
-        $this->rebelBaseRepository = $services->get(RebelBaseRepositoryInterface::class);
-        $this->neronVersionRepository = $services->get(NeronVersionRepositoryInterface::class);
-        $this->xylophRepository = $services->get(XylophRepositoryInterface::class);
-        $this->service = $services->get(ShouldIncrementCommunicationsExpertStatisticService::class);
-    }
 
     public function testShouldReturnTrueIfAllWorkIsDone(): void
     {

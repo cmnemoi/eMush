@@ -8,8 +8,8 @@ use Mush\Communications\Entity\NeronVersion;
 use Mush\Communications\Service\UpdateNeronVersionService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Factory\DaedalusFactory;
-use Mush\Game\Service\EventServiceInterface;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryNeronVersionRepository;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -17,6 +17,8 @@ use PHPUnit\Framework\TestCase;
  */
 final class UpdateNeronVersionServiceTest extends TestCase
 {
+    use Autowired;
+
     private InMemoryNeronVersionRepository $neronVersionRepository;
     private Daedalus $daedalus;
     private UpdateNeronVersionService $updateNeronVersion;
@@ -24,13 +26,6 @@ final class UpdateNeronVersionServiceTest extends TestCase
     protected function setUp(): void
     {
         $this->daedalus = DaedalusFactory::createDaedalus();
-        $this->neronVersionRepository = new InMemoryNeronVersionRepository();
-
-        $eventService = self::createStub(EventServiceInterface::class);
-        $this->updateNeronVersion = new UpdateNeronVersionService(
-            $eventService,
-            $this->neronVersionRepository,
-        );
     }
 
     public function testShouldIncrementMajorWhenMinorExceeds100(): void

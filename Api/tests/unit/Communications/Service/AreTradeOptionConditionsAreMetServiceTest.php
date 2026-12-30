@@ -24,6 +24,7 @@ use Mush\Skill\Enum\SkillEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Factory\StatusFactory;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryTradeOptionRepository;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -31,6 +32,8 @@ use PHPUnit\Framework\TestCase;
  */
 final class AreTradeOptionConditionsAreMetServiceTest extends TestCase
 {
+    use Autowired;
+
     private AreTradeOptionConditionsAreMetService $areTradeOptionConditionsAreMet;
     private InMemoryTradeOptionRepository $tradeOptionRepository;
     private Daedalus $daedalus;
@@ -39,8 +42,6 @@ final class AreTradeOptionConditionsAreMetServiceTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->tradeOptionRepository = new InMemoryTradeOptionRepository();
-        $this->areTradeOptionConditionsAreMet = new AreTradeOptionConditionsAreMetService($this->tradeOptionRepository);
         $this->daedalus = DaedalusFactory::createDaedalus();
         $this->trader = PlayerFactory::createPlayerWithDaedalus($this->daedalus);
     }

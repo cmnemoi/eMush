@@ -4,11 +4,9 @@ declare(strict_types=1);
 
 namespace Mush\Tests\unit\Communications\Service;
 
-use Doctrine\ORM\EntityManagerInterface;
 use Mush\Communications\Entity\TradeAsset;
 use Mush\Communications\Entity\TradeOption;
 use Mush\Communications\Enum\TradeAssetEnum;
-use Mush\Communications\Repository\TradeOptionRepositoryInterface;
 use Mush\Communications\Service\ConsumeRequiredTradeAssetsService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Enum\DaedalusVariableEnum;
@@ -17,7 +15,6 @@ use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Factory\GameEquipmentFactory;
 use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Exception\GameException;
-use Mush\Game\Service\CycleServiceInterface;
 use Mush\Place\Entity\Place;
 use Mush\Place\Enum\RoomEnum;
 use Mush\Player\Entity\Player;
@@ -27,7 +24,7 @@ use Mush\Project\Factory\ProjectFactory;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Factory\StatusFactory;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryTradeOptionRepository;
-use Mush\Tests\unit\TestDoubles\TestServices;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -35,20 +32,12 @@ use PHPUnit\Framework\TestCase;
  */
 final class ConsumeRequiredTradeAssetsServiceTest extends TestCase
 {
+    use Autowired;
+
     private ConsumeRequiredTradeAssetsService $consumeRequiredTradeAssets;
     private InMemoryTradeOptionRepository $tradeOptionRepository;
     private Daedalus $daedalus;
     private Player $trader;
-
-    protected function setUp(): void
-    {
-        $services = (new TestServices())
-            ->provide(CycleServiceInterface::class, self::createStub(CycleServiceInterface::class))
-            ->provide(EntityManagerInterface::class, self::createStub(EntityManagerInterface::class));
-
-        $this->tradeOptionRepository = $services->get(TradeOptionRepositoryInterface::class);
-        $this->consumeRequiredTradeAssets = $services->get(ConsumeRequiredTradeAssetsService::class);
-    }
 
     /**
      * @dataProvider provideShouldRemoveExpectedAmountOfDaedalusVariableCases

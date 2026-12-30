@@ -4,22 +4,16 @@ declare(strict_types=1);
 
 namespace Mush\Tests\unit\Communications\Service;
 
-use Doctrine\ORM\EntityManagerInterface;
 use Mush\Communications\Entity\TradeAsset;
 use Mush\Communications\Entity\TradeOption;
 use Mush\Communications\Enum\TradeAssetEnum;
 use Mush\Communications\Event\TradeAssetsCreatedEvent;
-use Mush\Communications\Repository\TradeOptionRepositoryInterface;
 use Mush\Communications\Service\CreateOfferedTradeAssetsService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Enum\DaedalusVariableEnum;
 use Mush\Daedalus\Factory\DaedalusFactory;
-use Mush\Daedalus\Repository\DaedalusRepositoryInterface;
 use Mush\Daedalus\Repository\InMemoryDaedalusRepository;
 use Mush\Equipment\Enum\ItemEnum;
-use Mush\Equipment\Service\EquipmentEffectServiceInterface;
-use Mush\Game\Service\CycleServiceInterface;
-use Mush\Game\Service\EventServiceInterface;
 use Mush\Player\Entity\Player;
 use Mush\Player\Factory\PlayerFactory;
 use Mush\Project\Entity\Project;
@@ -27,10 +21,9 @@ use Mush\Project\Enum\ProjectName;
 use Mush\Project\Factory\ProjectFactory;
 use Mush\RoomLog\Enum\LogEnum;
 use Mush\RoomLog\Repository\InMemoryRoomLogRepository;
-use Mush\RoomLog\Repository\RoomLogRepositoryInterface;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryTradeOptionRepository;
 use Mush\Tests\unit\Communications\TestDoubles\Service\FakeEventService;
-use Mush\Tests\unit\TestDoubles\TestServices;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -38,26 +31,14 @@ use PHPUnit\Framework\TestCase;
  */
 final class CreateOfferedTradeAssetsServiceTest extends TestCase
 {
+    use Autowired;
+
     private CreateOfferedTradeAssetsService $createOfferedTradeAssets;
 
     private FakeEventService $eventService;
     private InMemoryDaedalusRepository $daedalusRepository;
     private InMemoryTradeOptionRepository $tradeOptionRepository;
     private InMemoryRoomLogRepository $roomLogRepository;
-
-    protected function setUp(): void
-    {
-        $services = (new TestServices())
-            ->provide(CycleServiceInterface::class, self::createStub(CycleServiceInterface::class))
-            ->provide(EntityManagerInterface::class, self::createStub(EntityManagerInterface::class))
-            ->provide(EquipmentEffectServiceInterface::class, self::createStub(EquipmentEffectServiceInterface::class));
-
-        $this->eventService = $services->get(EventServiceInterface::class);
-        $this->daedalusRepository = $services->get(DaedalusRepositoryInterface::class);
-        $this->tradeOptionRepository = $services->get(TradeOptionRepositoryInterface::class);
-        $this->roomLogRepository = $services->get(RoomLogRepositoryInterface::class);
-        $this->createOfferedTradeAssets = $services->get(CreateOfferedTradeAssetsService::class);
-    }
 
     public function testShouldCreateOfferedTradeItemAssetsInPlayerRoom(): void
     {

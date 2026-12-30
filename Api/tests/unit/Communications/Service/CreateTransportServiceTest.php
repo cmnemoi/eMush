@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Mush\Tests\unit\Communications\Service;
 
-use Mush\Communications\Repository\TradeRepositoryInterface;
 use Mush\Communications\Service\CreateTransportTradeService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Factory\DaedalusFactory;
@@ -12,10 +11,10 @@ use Mush\Hunter\ConfigData\HunterConfigData;
 use Mush\Hunter\Entity\Hunter;
 use Mush\Hunter\Entity\HunterConfig;
 use Mush\Hunter\Enum\HunterEnum;
-use Mush\Hunter\Repository\HunterRepositoryInterface;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryTradeRepository;
+use Mush\Tests\unit\Communications\TestDoubles\Service\GenerateFixedTradeService;
 use Mush\Tests\unit\Hunter\TestDoubles\InMemoryHunterRepository;
-use Mush\Tests\unit\TestDoubles\TestServices;
+use Mush\Tests\unit\TestDoubles\Autowired;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -23,19 +22,17 @@ use PHPUnit\Framework\TestCase;
  */
 final class CreateTransportServiceTest extends TestCase
 {
+    use Autowired;
+
     private Daedalus $daedalus;
     private InMemoryHunterRepository $hunterRepository;
     private InMemoryTradeRepository $tradeRepository;
     private CreateTransportTradeService $createTransportService;
+    private GenerateFixedTradeService $generateTrade;
 
     protected function setUp(): void
     {
         $this->daedalus = DaedalusFactory::createDaedalus();
-
-        $services = new TestServices();
-        $this->hunterRepository = $services->get(HunterRepositoryInterface::class);
-        $this->tradeRepository = $services->get(TradeRepositoryInterface::class);
-        $this->createTransportService = $services->get(CreateTransportTradeService::class);
     }
 
     public function testShouldCreateTradeForTransport(): void

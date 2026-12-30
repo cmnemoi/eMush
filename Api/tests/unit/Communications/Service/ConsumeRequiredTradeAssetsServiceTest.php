@@ -8,39 +8,26 @@ use Doctrine\ORM\EntityManagerInterface;
 use Mush\Communications\Entity\TradeAsset;
 use Mush\Communications\Entity\TradeOption;
 use Mush\Communications\Enum\TradeAssetEnum;
+use Mush\Communications\Repository\TradeOptionRepositoryInterface;
 use Mush\Communications\Service\ConsumeRequiredTradeAssetsService;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Enum\DaedalusVariableEnum;
 use Mush\Daedalus\Factory\DaedalusFactory;
-use Mush\Daedalus\Repository\DaedalusRepositoryInterface;
 use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Factory\GameEquipmentFactory;
-use Mush\Equipment\Repository\GameEquipmentRepository;
 use Mush\Game\Enum\CharacterEnum;
 use Mush\Game\Exception\GameException;
-use Mush\Game\Service\Random\FakeGetRandomElementsFromArrayService;
-use Mush\Game\Service\RandomService;
-use Mush\Modifier\Service\ModifierCreationServiceInterface;
+use Mush\Game\Service\CycleServiceInterface;
 use Mush\Place\Entity\Place;
 use Mush\Place\Enum\RoomEnum;
 use Mush\Player\Entity\Player;
 use Mush\Player\Factory\PlayerFactory;
-use Mush\Player\Repository\ClosedPlayerRepositoryInterface;
-use Mush\Player\Repository\PlayerInfoRepositoryInterface;
-use Mush\Player\Repository\PlayerRepositoryInterface;
-use Mush\Player\Service\PlayerService;
-use Mush\Player\Service\ResolveCharacterToEmbodyService;
 use Mush\Project\Entity\Project;
 use Mush\Project\Factory\ProjectFactory;
-use Mush\Project\Repository\ProjectRepositoryInterface;
-use Mush\Project\Service\DeactivateProjectService;
-use Mush\RoomLog\Service\RoomLogServiceInterface;
 use Mush\Status\Enum\PlayerStatusEnum;
 use Mush\Status\Factory\StatusFactory;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryTradeOptionRepository;
-use Mush\Tests\unit\Communications\TestDoubles\Service\FakeDeleteEquipmentService;
-use Mush\Tests\unit\Communications\TestDoubles\Service\FakeEventService;
-use Mush\Tests\unit\Game\TestDoubles\FakeAdminService;
+use Mush\Tests\unit\TestDoubles\TestServices;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -50,20 +37,17 @@ final class ConsumeRequiredTradeAssetsServiceTest extends TestCase
 {
     private ConsumeRequiredTradeAssetsService $consumeRequiredTradeAssets;
     private InMemoryTradeOptionRepository $tradeOptionRepository;
-    private DeactivateProjectService $deactivateProject;
-    private FakeDeleteEquipmentService $deleteEquipmentService;
-    private FakeEventService $eventService;
-    private FakeGetRandomElementsFromArrayService $getRandomElementsFromArray;
-    private PlayerService $playerService;
-    private RandomService $randomService;
     private Daedalus $daedalus;
     private Player $trader;
 
     protected function setUp(): void
     {
-        $this->initializeServices();
-        $this->initializeTradeOptionRepository();
-        $this->initializeConsumeRequiredTradeAssetsService();
+        $services = (new TestServices())
+            ->provide(CycleServiceInterface::class, self::createStub(CycleServiceInterface::class))
+            ->provide(EntityManagerInterface::class, self::createStub(EntityManagerInterface::class));
+
+        $this->tradeOptionRepository = $services->get(TradeOptionRepositoryInterface::class);
+        $this->consumeRequiredTradeAssets = $services->get(ConsumeRequiredTradeAssetsService::class);
     }
 
     /**
@@ -390,104 +374,5 @@ final class ConsumeRequiredTradeAssetsServiceTest extends TestCase
     {
         $this->expectException(GameException::class);
         $this->whenConsumingTradeAssets($tradeOption);
-    }
-
-    // Setup methods
-    private function initializeServices(): void
-    {
-        $this->deactivateProject = new DeactivateProjectService(
-            $this->createModifierCreationServiceStub(),
-            $this->createProjectRepositoryStub(),
-        );
-        $this->deleteEquipmentService = new FakeDeleteEquipmentService();
-        $this->eventService = new FakeEventService();
-        $this->getRandomElementsFromArray = new FakeGetRandomElementsFromArrayService();
-        $this->playerService = new PlayerService(
-            $this->createClosedPlayerRepositoryStub(),
-            $this->createDaedalusRepositoryStub(),
-            $this->eventService,
-            $this->createPlayerRepositoryStub(),
-            $this->createRoomLogServiceStub(),
-            $this->createPlayerInfoRepositoryStub(),
-            $this->createEntityManagerInterfaceStub(),
-            adminService: new FakeAdminService(),
-            resolveCharacterToEmbody: new ResolveCharacterToEmbodyService(new FakeGetRandomElementsFromArrayService()),
-        );
-        $this->randomService = new RandomService(
-            $this->createEntityManagerInterfaceStub(),
-            $this->createGameEquipmentRepositoryStub()
-        );
-    }
-
-    private function initializeTradeOptionRepository(): void
-    {
-        $this->tradeOptionRepository = new InMemoryTradeOptionRepository();
-    }
-
-    private function initializeConsumeRequiredTradeAssetsService(): void
-    {
-        $this->consumeRequiredTradeAssets = new ConsumeRequiredTradeAssetsService(
-            $this->deactivateProject,
-            $this->deleteEquipmentService,
-            $this->eventService,
-            $this->getRandomElementsFromArray,
-            $this->playerService,
-            $this->tradeOptionRepository,
-            $this->randomService
-        );
-    }
-
-    private function createModifierCreationServiceStub(): ModifierCreationServiceInterface
-    {
-        // @var ModifierCreationServiceInterface
-        return self::createStub(ModifierCreationServiceInterface::class);
-    }
-
-    private function createProjectRepositoryStub(): ProjectRepositoryInterface
-    {
-        // @var ProjectRepositoryInterface
-        return self::createStub(ProjectRepositoryInterface::class);
-    }
-
-    private function createClosedPlayerRepositoryStub(): ClosedPlayerRepositoryInterface
-    {
-        // @var ClosedPlayerRepositoryInterface
-        return self::createStub(ClosedPlayerRepositoryInterface::class);
-    }
-
-    private function createDaedalusRepositoryStub(): DaedalusRepositoryInterface
-    {
-        // @var DaedalusRepositoryInterface
-        return self::createStub(DaedalusRepositoryInterface::class);
-    }
-
-    private function createPlayerRepositoryStub(): PlayerRepositoryInterface
-    {
-        // @var PlayerRepositoryInterface
-        return self::createStub(PlayerRepositoryInterface::class);
-    }
-
-    private function createRoomLogServiceStub(): RoomLogServiceInterface
-    {
-        // @var RoomLogServiceInterface
-        return self::createStub(RoomLogServiceInterface::class);
-    }
-
-    private function createPlayerInfoRepositoryStub(): PlayerInfoRepositoryInterface
-    {
-        // @var PlayerInfoRepositoryInterface
-        return self::createStub(PlayerInfoRepositoryInterface::class);
-    }
-
-    private function createEntityManagerInterfaceStub(): EntityManagerInterface
-    {
-        // @var EntityManagerInterface
-        return self::createStub(EntityManagerInterface::class);
-    }
-
-    private function createGameEquipmentRepositoryStub(): GameEquipmentRepository
-    {
-        // @var GameEquipmentRepository
-        return self::createStub(GameEquipmentRepository::class);
     }
 }

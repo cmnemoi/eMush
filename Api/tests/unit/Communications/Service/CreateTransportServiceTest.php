@@ -4,18 +4,18 @@ declare(strict_types=1);
 
 namespace Mush\Tests\unit\Communications\Service;
 
+use Mush\Communications\Repository\TradeRepositoryInterface;
 use Mush\Communications\Service\CreateTransportTradeService;
-use Mush\Communications\Service\GenerateTradeInterface;
 use Mush\Daedalus\Entity\Daedalus;
 use Mush\Daedalus\Factory\DaedalusFactory;
-use Mush\Game\Service\EventServiceInterface;
 use Mush\Hunter\ConfigData\HunterConfigData;
 use Mush\Hunter\Entity\Hunter;
 use Mush\Hunter\Entity\HunterConfig;
 use Mush\Hunter\Enum\HunterEnum;
+use Mush\Hunter\Repository\HunterRepositoryInterface;
 use Mush\Tests\unit\Communications\TestDoubles\Repository\InMemoryTradeRepository;
-use Mush\Tests\unit\Communications\TestDoubles\Service\GenerateFixedTradeService;
 use Mush\Tests\unit\Hunter\TestDoubles\InMemoryHunterRepository;
+use Mush\Tests\unit\TestDoubles\TestServices;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -26,22 +26,16 @@ final class CreateTransportServiceTest extends TestCase
     private Daedalus $daedalus;
     private InMemoryHunterRepository $hunterRepository;
     private InMemoryTradeRepository $tradeRepository;
-    private GenerateTradeInterface $generateTrade;
     private CreateTransportTradeService $createTransportService;
 
     protected function setUp(): void
     {
         $this->daedalus = DaedalusFactory::createDaedalus();
-        $this->hunterRepository = new InMemoryHunterRepository();
-        $this->tradeRepository = new InMemoryTradeRepository();
-        $this->generateTrade = new GenerateFixedTradeService();
 
-        $this->createTransportService = new CreateTransportTradeService(
-            eventService: self::createStub(EventServiceInterface::class),
-            generateTrade: $this->generateTrade,
-            hunterRepository: $this->hunterRepository,
-            tradeRepository: $this->tradeRepository,
-        );
+        $services = new TestServices();
+        $this->hunterRepository = $services->get(HunterRepositoryInterface::class);
+        $this->tradeRepository = $services->get(TradeRepositoryInterface::class);
+        $this->createTransportService = $services->get(CreateTransportTradeService::class);
     }
 
     public function testShouldCreateTradeForTransport(): void

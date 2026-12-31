@@ -324,6 +324,31 @@ final class ExchangeBodyCest extends AbstractFunctionalTest
         $this->thenThereShouldBeNoContaminatorStatistic($I);
     }
 
+    public function formerAlphaMushShouldBeTemporarilyAnonymousWhenConvertedAgain(FunctionalTester $I): void
+    {
+        $this->givenSourcePlayerIsAlphaMush();
+        $this->givenSourceExchangesBodyWithTarget();
+
+        $this->whenSourcePlayerIsConverted();
+
+        $this->thenSourcePlayerShouldBeTemporarilyAnonymous($I);
+    }
+
+    private function givenSourcePlayerIsAlphaMush(): void
+    {
+        $this->source->flagAsAlphaMush();
+    }
+
+    private function whenSourcePlayerIsConverted(): void
+    {
+        $this->givenSourcePlayerIsMush();
+    }
+
+    private function thenSourcePlayerShouldBeTemporarilyAnonymous(FunctionalTester $I): void
+    {
+        $I->assertTrue($this->source->hasStatus(PlayerStatusEnum::ANONYMUSH_TEMPORARY));
+    }
+
     private function givenTargetPlayerHasShooterSkill(FunctionalTester $I): void
     {
         $this->addSkillToPlayer(SkillEnum::SHOOTER, $I, $this->target);

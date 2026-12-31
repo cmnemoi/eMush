@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Mush\Status\Listener;
 
 use Mush\Action\Enum\ActionEnum;
+use Mush\Daedalus\Event\DaedalusEvent;
 use Mush\Game\Enum\EventPriorityEnum;
 use Mush\Game\Enum\TitleEnum;
 use Mush\Game\Enum\VisibilityEnum;
@@ -53,7 +54,7 @@ final class PlayerSubscriber implements EventSubscriberInterface
     {
         $player = $playerEvent->getPlayer();
 
-        if ($player->isAlphaMush() === false && $playerEvent->doesNotHaveTag(ActionEnum::EXCHANGE_BODY->toString())) {
+        if ($playerEvent->doesNotHaveAnyTag([DaedalusEvent::FULL_DAEDALUS, ActionEnum::EXCHANGE_BODY->toString()])) {
             /** @var ChargeStatus $status */
             $status = $this->statusService->createStatusFromName(PlayerStatusEnum::ANONYMUSH_TEMPORARY, $player, $playerEvent->getTags(), $playerEvent->getTime());
             $durationToRemove = $this->getRandomIntegerService->execute(0, self::MAXIMUM_ANONYMUSH_CYCLE_TO_REMOVE);

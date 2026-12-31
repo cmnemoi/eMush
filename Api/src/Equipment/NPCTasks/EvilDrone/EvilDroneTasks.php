@@ -4,11 +4,12 @@ declare(strict_types=1);
 
 namespace Mush\Equipment\NPCTasks\EvilDrone;
 
+use Mush\Equipment\Entity\Door;
 use Mush\Equipment\Entity\Drone;
 use Mush\Equipment\Entity\GameEquipment;
+use Mush\Equipment\Entity\Npc;
 use Mush\Equipment\Enum\EquipmentEnum;
 use Mush\Equipment\Enum\GameRationEnum;
-use Mush\Equipment\Enum\ItemEnum;
 use Mush\Equipment\Service\GameEquipmentServiceInterface;
 use Mush\Game\Enum\VisibilityEnum;
 use Mush\Game\Service\RandomServiceInterface;
@@ -51,7 +52,12 @@ class EvilDroneTasks
 
     public function executeIdleTask(Drone $npc, \DateTime $time = new \DateTime()): void
     {
-        $placeEquipments = $npc->getPlace()->getEquipments()->filter(static fn (GameEquipment $gameEquipment) => $gameEquipment->getName() !== ItemEnum::EVIL_DRONE);
+        $placeEquipments = $npc->getPlace()->getEquipments()
+            ->filter(
+                static fn (GameEquipment $gameEquipment) => $gameEquipment instanceof Npc === false
+            && $gameEquipment instanceof Door === false
+            && $gameEquipment->doesNotHaveStatus(EquipmentStatusEnum::HIDDEN)
+            );
 
         if ($placeEquipments->isEmpty()) {
             return;

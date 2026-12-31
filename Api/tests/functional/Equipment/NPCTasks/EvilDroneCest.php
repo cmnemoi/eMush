@@ -52,6 +52,14 @@ final class EvilDroneCest extends AbstractFunctionalTest
         $this->door = Door::createFromRooms($this->nexus, $this->corridor);
         Door::createFromRooms($this->corridor, $this->storage);
 
+        // need an item be cleaned in corridor
+        $this->gameEquipmentService->createGameEquipmentFromName(
+            equipmentName: ItemEnum::COFFEE_THERMOS,
+            equipmentHolder: $this->corridor,
+            reasons: [],
+            time: new \DateTime(),
+        );
+
         $this->evilDrone = $this->gameEquipmentService->createGameEquipmentFromName(
             equipmentName: ItemEnum::EVIL_DRONE,
             equipmentHolder: $this->storage,

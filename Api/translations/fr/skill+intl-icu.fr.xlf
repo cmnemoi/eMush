@@ -539,7 +539,7 @@
       </segment>
       <segment id="trapper.description" state="translated">
         <source>trapper.description</source>
-        <target>Surprise !//:point: Pour **1** :pa:, vous pouvez piéger une **pièce** avec une **spore**. Si une personne manipule un **objet** ou un **équipement** de la pièce, elle sera **infectée**. Si c'est un Mush (dont vous-même) ou un Immunisé, la spore est perdue.</target>
+        <target>Surprise !//:point: Pour **1** :pa:, vous pouvez piéger une **pièce** avec une **spore**. Si une personne manipule un **objet** ou un **équipement** de la pièce, elle sera **infectée**. Si c'est un autre Mush que vous ou un Immunisé, la spore est perdue.</target>
       </segment>
     </unit>
     <unit id="tracker">

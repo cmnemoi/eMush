@@ -528,7 +528,7 @@
       </segment>
       <segment id="trapper.description" state="translated">
         <source>trapper.description</source>
-        <target>Surprise!//:point: For **1** :pa:, you can booby-trap a **room** with a **spore**. As soon as someone interacts with any **object** or piece of **equipment** they will become **infected**. However, if they're Mush or Immunized, the spore will be lost.</target>
+        <target>Surprise!//:point: For **1** :pa:, you can booby-trap a **room** with a **spore**. As soon as someone interacts with any **object** or piece of **equipment** they will become **infected**. However, if they're Mush or Immunized, the spore will be lost.[translation need update]</target>
       </segment>
     </unit>
     <unit id="tracker">

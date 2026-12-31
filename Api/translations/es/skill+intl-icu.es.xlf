@@ -593,7 +593,7 @@
       </segment>
       <segment id="trapper.description" state="translated">
         <source>trapper.description</source>
-        <target>¡Sorpresa!//:point: Por **1** :pa:, puedes poner una trampa en una **Estantería** colocando una **Espora**. Si alguien interactúa con un **objeto** u **equipo** en la sala, será **Infectado**. Sin embargo, si es un Mush (incluyéndote) o un Inmunizado, la espora se pierde.</target>
+        <target>¡Sorpresa!//:point: Por **1** :pa:, puedes poner una trampa en una **Estantería** colocando una **Espora**. Si alguien interactúa con un **objeto** u **equipo** en la sala, será **Infectado**. Sin embargo, si es un Mush (incluyéndote) o un Inmunizado, la espora se pierde.[translation need update]</target>
       </segment>
     </unit>
     <unit id="tracker">

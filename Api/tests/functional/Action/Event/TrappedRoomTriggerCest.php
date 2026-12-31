@@ -89,6 +89,45 @@ final class TrappedRoomTriggerCest extends AbstractFunctionalTest
         $I->assertFalse($this->kuanTi->getPlace()->hasStatus(PlaceStatusEnum::MUSH_TRAPPED->value));
     }
 
+    public function shouldNotRemoveTrappedStatusFromPlayerRoomIfAuthorIsTheTrapper(FunctionalTester $I): void
+    {
+        $this->givenRoomHasBeenTrappedByKuanTi($this->kuanTi->getPlace());
+        $this->convertPlayerToMush($I, $this->kuanTi);
+
+        $postIt = $this->givenEquipmentHeldBy(ItemEnum::POST_IT, $this->kuanTi->getPlace());
+
+        // when KT starts an action
+        $this->take->loadParameters(
+            actionConfig: $this->takeActionConfig,
+            actionProvider: $postIt,
+            player: $this->kuanTi,
+            target: $postIt,
+        );
+        $this->take->execute();
+
+        // then the trapped status should not be removed from the room
+        $I->assertTrue($this->kuanTi->getPlace()->hasStatus(PlaceStatusEnum::MUSH_TRAPPED->value));
+    }
+
+    public function shouldRemoveTrappedStatusFromPlayerRoomIfAuthorIsTheTrapperButIsHuman(FunctionalTester $I): void
+    {
+        $this->givenRoomHasBeenTrappedByKuanTi($this->kuanTi->getPlace());
+
+        $postIt = $this->givenEquipmentHeldBy(ItemEnum::POST_IT, $this->kuanTi->getPlace());
+
+        // when KT starts an action
+        $this->take->loadParameters(
+            actionConfig: $this->takeActionConfig,
+            actionProvider: $postIt,
+            player: $this->kuanTi,
+            target: $postIt,
+        );
+        $this->take->execute();
+
+        // then the trapped status should be removed from the room
+        $I->assertFalse($this->kuanTi->getPlace()->hasStatus(PlaceStatusEnum::MUSH_TRAPPED->value));
+    }
+
     public function shouldInfectPlayerInteractingWithTrappedRoom(FunctionalTester $I): void
     {
         $this->givenRoomHasBeenTrapped($this->kuanTi->getPlace());
@@ -408,6 +447,17 @@ final class TrappedRoomTriggerCest extends AbstractFunctionalTest
             holder: $room,
             tags: [],
             time: new \DateTime(),
+        );
+    }
+
+    private function givenRoomHasBeenTrappedByKuanTi(Place $room): void
+    {
+        $this->statusService->createStatusFromName(
+            statusName: PlaceStatusEnum::MUSH_TRAPPED->value,
+            holder: $room,
+            tags: [],
+            time: new \DateTime(),
+            target: $this->kuanTi
         );
     }
 

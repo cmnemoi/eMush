@@ -43,12 +43,17 @@ final readonly class ActionSubscriber implements EventSubscriberInterface
     public function onResultAction(ActionEvent $event): void
     {
         if ($event->shouldTriggerRoomTrap()) {
-            $this->statusService->removeStatus(
-                statusName: PlaceStatusEnum::MUSH_TRAPPED->value,
-                holder: $event->getPlace(),
-                tags: $event->getTags(),
-                time: $event->getTime()
-            );
+            $mushTrapped = $event->getPlace()->getStatusByName(PlaceStatusEnum::MUSH_TRAPPED->value);
+            $author = $event->getAuthor();
+
+            if ($mushTrapped?->getPlayerTargetOrNull() !== $author || $author->isHuman()) {
+                $this->statusService->removeStatus(
+                    statusName: PlaceStatusEnum::MUSH_TRAPPED->value,
+                    holder: $event->getPlace(),
+                    tags: $event->getTags(),
+                    time: $event->getTime()
+                );
+            }
             $this->statusService->removeStatus(
                 statusName: PlaceStatusEnum::CHICKEN_TRAPPED->value,
                 holder: $event->getPlace(),

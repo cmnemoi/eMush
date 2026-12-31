@@ -961,5 +961,11 @@
         <target>Il faudrait être un génie pour effectuer cette action... Si vous n'avez personne de cette trempe à bord, il ne vous reste plus qu'à écumer les restes des civilisations éteintes de Magellan, dans l'espoir que quelqu'un ai déjà réfléchi à la question.</target>
       </segment>
     </unit>
+    <unit id="room_on_fire_low_health">
+      <segment id="description" state="translated">
+        <source>room_on_fire_low_health.description</source>
+        <target>Il n'y a que feu et fumée autour de vous, et vous êtes en trop mauvaise santé pour vous enfuir. Si les secours n'arrivent pas rapidement, il ne restera de vous qu'une viande trop cuite.</target>
+      </segment>
+    </unit>
   </file>
 </xliff>

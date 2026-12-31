@@ -25,6 +25,7 @@ use Mush\Skill\Enum\SkillEnum;
 use Mush\Skill\Service\AddSkillToPlayerService;
 use Mush\Status\Enum\EquipmentStatusEnum;
 use Mush\Status\Enum\PlayerStatusEnum;
+use Mush\Status\Enum\StatusEnum;
 use Mush\Tests\AbstractFunctionalTest;
 use Mush\Tests\FunctionalTester;
 
@@ -223,6 +224,38 @@ final class MoveCest extends AbstractFunctionalTest
         $this->thenChunShouldHaveMovementPoint(4, $I);
     }
 
+    public function leavingARoomOnFireShouldDealDamage(FunctionalTester $I): void
+    {
+        // given there is a door leading to Icarus Bay
+        $door = $this->createDoorFromTo($I, RoomEnum::LABORATORY, RoomEnum::ICARUS_BAY);
+
+        // given the lab is on fire
+        $this->createStatusOn(StatusEnum::FIRE, $this->chun->getPlace());
+
+        $this->chun->setHealthPoint(10);
+
+        $this->whenChunMovesToIcarusBay($door);
+
+        // Chun has lost 2 HP
+        $I->assertEquals(8, $this->chun->getHealthPoint());
+    }
+
+    public function cantLeaveRoomIfItWouldKillYou(FunctionalTester $I): void
+    {
+        // given there is a door leading to Icarus Bay
+        $door = $this->createDoorFromTo($I, RoomEnum::LABORATORY, RoomEnum::ICARUS_BAY);
+
+        // given the lab is on fire
+        $this->createStatusOn(StatusEnum::FIRE, $this->chun->getPlace());
+
+        $this->chun->setHealthPoint(1);
+
+        $this->whenChunTryToMoveToIcarusBay($door);
+
+        // Chun can't leave the room
+        $I->assertNotNull($this->moveAction->cannotExecuteReason());
+    }
+
     private function givenChunIsSolidPlayer(): void
     {
         $this->addSkillToPlayer->execute(SkillEnum::SOLID, $this->chun);
@@ -268,6 +301,16 @@ final class MoveCest extends AbstractFunctionalTest
         );
 
         return $this->moveAction->execute();
+    }
+
+    private function whenChunTryToMoveToIcarusBay(Door $door): void
+    {
+        $this->moveAction->loadParameters(
+            actionConfig: $this->moveConfig,
+            actionProvider: $door,
+            player: $this->chun,
+            target: $door
+        );
     }
 
     private function thenChunShouldHaveMovementPoint(int $expected, FunctionalTester $I): void

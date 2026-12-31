@@ -12,6 +12,7 @@ use Mush\Daedalus\Entity\Daedalus;
 use Mush\Equipment\Entity\Door;
 use Mush\Place\Entity\Place;
 use Mush\Player\Service\PlayerServiceInterface;
+use Mush\RoomLog\Service\RoomLogServiceInterface;
 
 /**
  * @internal
@@ -37,6 +38,7 @@ final class MoveActionTest extends AbstractActionTest
             $this->actionService,
             $this->validator,
             $this->playerService,
+            self::createStub(RoomLogServiceInterface::class)
         );
     }
 

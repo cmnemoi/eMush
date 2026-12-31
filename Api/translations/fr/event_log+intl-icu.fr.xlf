@@ -1572,7 +1572,13 @@
     <unit id="pirate_ship_free_spore">
       <segment id="pirate_ship_free_spore" state="translated">
         <source>pirate_ship_free_spore</source>
-        <target>Vous profitez de l'exploration de l'épave pour extirper un spore en douce. (Sabotage)</target>
+        <target>Vous profitez de l'exploration de l'épave pour extirper une spore en douce. (Sabotage)</target>
+      </segment>
+    </unit>
+    <unit id="fire_leaving_room_damage">
+      <segment id="fire_leaving_room_damage" state="translated">
+        <source>fire_leaving_room_damage</source>
+        <target>Vous avez bravé les flammes pour sortir de la pièce. Malheureusement, vous y aviez laissé quelques poils.</target>
       </segment>
     </unit>
   </file>
